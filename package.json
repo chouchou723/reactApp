@@ -1,0 +1,48 @@
+{
+  "name": "app",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "test": "jest",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^12.0.5",
+    "@react-navigation/bottom-tabs": "^6.0.9",
+    "@react-navigation/native": "^6.0.6",
+    "@react-navigation/native-stack": "^6.2.5",
+    "expo-asset": "^8.4.3",
+    "expo-constants": "^12.1.3",
+    "expo-file-system": "^13.0.3",
+    "expo-font": "^10.0.3",
+    "expo-modules-core": "^0.4.7",
+    "native-echarts": "^0.5.0",
+    "react": "17.0.2",
+    "react-native": "0.66.2",
+    "react-native-echarts": "^0.0.1",
+    "react-native-gesture-handler": "^1.10.3",
+    "react-native-safe-area-context": "^3.3.2",
+    "react-native-screens": "^3.9.0",
+    "react-native-secharts": "^1.7.0",
+    "react-native-slidepicker": "^1.1.2",
+    "react-native-vector-icons": "^9.0.0",
+    "react-native-webview": "^11.14.2",
+    "react-native-zy-echarts": "^1.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.16.0",
+    "@babel/runtime": "^7.16.0",
+    "@react-native-community/eslint-config": "^3.0.1",
+    "babel-jest": "^27.3.1",
+    "eslint": "^8.2.0",
+    "jest": "^27.3.1",
+    "metro-react-native-babel-preset": "^0.66.2",
+    "react-test-renderer": "17.0.2"
+  },
+  "jest": {
+    "preset": "react-native"
+  }
+}
