@@ -8,41 +8,47 @@ export default () => {
       <View style={styles.row1}>
         <Necharts />
       </View>
-      <View style={styles.title}>
-        <Text>实时状况</Text>
-      </View>
-      <View style={styles.row2}>
-        {[1, 2, 3, 4, 5, 6].map(item =>
-          <View style={styles.item2} key={item}>
-            <Icon name="home" size={25} color={'red'} />
-            <Text>
-              资产总数
-            </Text>
-            <Text>
-              10个
-            </Text>
-          </View>
-        )}
-      </View>
-      <View style={styles.title}>
-        <Text>数据中心</Text>
-      </View>
-      <View style={styles.row3}>
-        {[1, 2].map(item =>
-          <View style={styles.item3} key={item}>
-            <Text>
-              数据中心
-            </Text>
-            <View style={styles.item3text}>
+
+      <View style={{ flex: 2 }}>
+        <View style={styles.title}>
+          <Text>实时状况</Text>
+        </View>
+        <View style={styles.row2}>
+          {[1, 2, 3, 4, 5, 6].map(item =>
+            <View style={styles.item2} key={item}>
+              <Icon name="home" size={25} color={'red'} />
               <Text>
-                正常：12
+                资产总数
               </Text>
               <Text>
-                异常：1
+                10个
               </Text>
             </View>
-          </View>
-        )}
+          )}
+        </View>
+      </View>
+
+      <View style={{ flex: 2 }}>
+        <View style={styles.title}>
+          <Text>数据中心</Text>
+        </View>
+        <View style={styles.row3}>
+          {[1, 2].map(item =>
+            <View style={styles.item3} key={item}>
+              <Text>
+                数据中心
+              </Text>
+              <View style={styles.item3text}>
+                <Text>
+                  正常：12
+                </Text>
+                <Text>
+                  异常：1
+                </Text>
+              </View>
+            </View>
+          )}
+        </View>
       </View>
     </View >
   );
@@ -51,6 +57,7 @@ export default () => {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: "oldlace",
+    flex: 1,
   },
   title: {
     flexDirection: "row",
@@ -59,6 +66,7 @@ const styles = StyleSheet.create({
   row1: {
     flexDirection: "row",
     justifyContent: 'center',
+    flex: 2
   },
   row2: {
     flexDirection: "row",

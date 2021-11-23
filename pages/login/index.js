@@ -11,6 +11,8 @@ function Login({ navigation }) {
   const login = async () => {
     const res = await getLoginFetch()
     console.log('1111', userName, password, res)
+    Alert.alert(res?.resultCode)
+    Alert.alert(res?.resultDesc)
     if (res?.resultCode === 0) {
       navigation.navigate('Home')
     } else {

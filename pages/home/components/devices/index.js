@@ -10,14 +10,11 @@ import {
   TouchableOpacity,
   Alert,
   Modal,
+  TouchableHighlight
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import { CascadePicker } from "react-native-slidepicker";
-
-
-let pageNo = 1;//当前第几页
-let totalPage = 5;//总的页数
 
 const getList = (arr) => {
   const res = []
@@ -57,7 +54,8 @@ export default () => {
     isRefreshing: false,//下拉控制
   })
   const [cascades, setCascades] = useState([])
-  const [modalVisible, setModalVisible] = useState(false);
+  const [modalVisible, setModalVisible] = useState(true);
+  const [showSearch, setShowSearch] = useState(false);
 
   console.log('cascades', cascades)
   useEffect(() => {
@@ -85,7 +83,7 @@ export default () => {
     const { deviceName, healthStatus, ip, serialNum, joinDeviceType } = renderProps.item
     return (
       <View style={{
-        marginBottom: 10,
+        marginBottom: 5,
         backgroundColor: 'white',
         padding: 10,
         color: 'black'
@@ -203,33 +201,68 @@ export default () => {
     }
   ]
   const handleCancel = () => {
-
+    setModalVisible(false)
   }
   const handleConfirm = (dataArray) => {
     console.log('dataArray', dataArray)
+    setModalVisible(false)
   }
 
+  const handleShowSearch = () => {
+    setShowSearch(true)
+  }
+
+  const goback = () => {
+    setShowSearch(false)
+  }
+  const handleshuju = () => {
+    setModalVisible(true)
+  }
   return (
-    <View style={{ paddingRight: 15, paddingLeft: 15, marginTop: 10, marginBottom: 80 }}>
-      <View
-        style={{
-          height: 40,
-          backgroundColor: "#fff",
-          borderRadius: 10,
-          paddingLeft: 25,
-          flexDirection: 'row',
-          alignItems: 'center'
-        }} >
-        {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
-        <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: 10, width: '80%' }}
-          onChangeText={onChangeText}
-          value={inputValue}
-          onSubmitEditing={onSubmitEditing}>
-        </TextInput>
-        <TouchableOpacity onPress={onPress}>
-          <Text style={{ color: '#0391ff', fontSize: 14 }}>搜索</Text>
-        </TouchableOpacity>
-      </View>
+    <View style={{
+      paddingRight: 15,
+      paddingLeft: 15,
+      marginTop: 10,
+      marginBottom: 60
+    }}>
+      <>
+        {showSearch ?
+          <View
+            style={{
+              height: 40,
+              backgroundColor: "#fff",
+              borderRadius: 10,
+              paddingLeft: 25,
+              flexDirection: 'row',
+              alignItems: 'center'
+            }} >
+            {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
+            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: 10, width: '80%' }}
+              onChangeText={onChangeText}
+              value={inputValue}
+              onSubmitEditing={onSubmitEditing}>
+            </TextInput>
+            <TouchableOpacity onPress={onPress}>
+              <Text style={{ color: '#0391ff', fontSize: 14 }}>搜索</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={goback}><Icon name="ios-close" size={15} />
+            </TouchableOpacity>
+          </View> :
+          <View style={styles.search}>
+            <TouchableHighlight onPress={handleshuju}>
+              <View style={styles.searchItem}><Text numberOfLines={2}>数据中心</Text></View>
+            </TouchableHighlight>
+            <View style={styles.searchItem}><Text numberOfLines={2}>健康状态</Text></View>
+            <View style={styles.searchItem}><Text numberOfLines={2}>厂商型号</Text></View>
+            <TouchableHighlight onPress={handleShowSearch}>
+              <View style={styles.searchItem} >
+                <Icon name="ios-search-outline" size={12} />
+              </View>
+            </TouchableHighlight>
+          </View>
+        }
+      </>
       <Modal
         animationType="slide"
         transparent={true}
@@ -239,7 +272,7 @@ export default () => {
           setModalVisible(!modalVisible);
         }}
       >
-        <View>
+        <View style={{ backgroundColor: 'blue' }}>
           {cascades && cascades.length > 0 ?
             <CascadePicker
               dataSource={cascades}
@@ -270,7 +303,7 @@ const styles = StyleSheet.create({
   },
   item: {
     backgroundColor: '#f9c2ff',
-    padding: 20,
+    padding: 10,
     marginVertical: 8,
     marginHorizontal: 16,
   },
@@ -284,4 +317,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
   },
+  search: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  searchItem: {
+    padding: 5,
+    backgroundColor: 'green',
+    borderRadius: 10
+  }
 });
