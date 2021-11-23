@@ -115,8 +115,13 @@ export default () => {
 
   console.log('cascadesData', cascadesData)
 
+  // search
   useEffect(() => {
     const getData = async () => {
+      // condition1
+      // condition2
+      // condition3
+      // searchValue
       const res = await getFetch(`/assetManagement/queryAssetsByCondition?page=${searchResult.page}`)
       setSearchResult({ ...res, data: [...searchResult.data, ...res.data] })
       console.log('res', res)
