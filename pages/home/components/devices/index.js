@@ -36,6 +36,24 @@ const getList = (arr) => {
   return res
 }
 
+const ConditionCom = ({ conditions, setConditions }) => {
+  if (Array.isArray(conditions) && conditions.length > 0) {
+    return (
+      <View style={styles.tagItem}>
+        <View><Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text></View>
+        <View style={{ width: 15 }}>
+          <TouchableOpacity
+            onPress={() => setConditions([])}
+          >
+            <Icon name="ios-close" size={15} />
+          </TouchableOpacity>
+        </View>
+      </View>
+    )
+  }
+  return null
+}
+
 export default () => {
   const [inputValue, setInputValue] = useState('')
   const [searchResult, setSearchResult] = useState({
@@ -53,20 +71,49 @@ export default () => {
     showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
     isRefreshing: false,//下拉控制
   })
-  const [cascades, setCascades] = useState([])
+  const [cascade1, setCascade1] = useState([])
+  const [cascade2, setCascade2] = useState([])
+  const [cascade3, setCascade3] = useState([])
+  const [condition1, setCondition1] = useState([])
+  const [condition2, setCondition2] = useState([])
+  const [condition3, setCondition3] = useState([])
   const [modalVisible, setModalVisible] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [curCascade, setCurCascade] = useState(1);
 
-  console.log('cascades', cascades)
   useEffect(() => {
-    const getApi = async () => {
+    const getApi1 = async () => {
       const res = await getFetch(`/assetManagement/queryManufacturerTree`)
       console.log('queryManufacturerTree', res)
       const cs = getList(res)
-      setCascades(cs)
+      setCascade1(cs)
     }
-    getApi()
+
+    const getApi2 = async () => {
+      const res = await getFetch(`/assetManagement/queryManufacturerTree`)
+      console.log('queryManufacturerTree', res)
+      const cs = getList(res)
+      setCascade2(cs)
+    }
+
+    const getApi3 = async () => {
+      const res = await getFetch(`/assetManagement/queryManufacturerTree`)
+      console.log('queryManufacturerTree', res)
+      const cs = getList(res)
+      setCascade3(cs)
+    }
+    getApi1()
+    getApi2()
+    getApi3()
   }, [])
+
+  const cascadesData = {
+    1: cascade1,
+    2: cascade2,
+    3: cascade3
+  }[curCascade]
+
+  console.log('cascadesData', cascadesData)
 
   useEffect(() => {
     const getData = async () => {
@@ -207,6 +254,15 @@ export default () => {
   }
   const handleConfirm = (dataArray) => {
     console.log('dataArray', dataArray)
+    if (curCascade === 1) {
+      setCondition1(dataArray)
+    }
+    if (curCascade === 2) {
+      setCondition2(dataArray)
+    }
+    if (curCascade === 3) {
+      setCondition3(dataArray)
+    }
     setModalVisible(false)
   }
 
@@ -217,7 +273,8 @@ export default () => {
   const goback = () => {
     setShowSearch(false)
   }
-  const handleshuju = () => {
+  const handleSelect = (num) => {
+    setCurCascade(num)
     setModalVisible(true)
   }
 
@@ -257,11 +314,15 @@ export default () => {
             </TouchableOpacity>
           </View> :
           <View style={styles.search}>
-            <TouchableHighlight onPress={handleshuju}>
+            <TouchableHighlight onPress={() => handleSelect(1)}>
               <View style={styles.searchItem}><Text>数据中心</Text></View>
             </TouchableHighlight>
-            <View style={styles.searchItem}><Text>健康状态</Text></View>
-            <View style={styles.searchItem}><Text>厂商型号</Text></View>
+            <TouchableHighlight onPress={() => handleSelect(2)}>
+              <View style={styles.searchItem}><Text>健康状态</Text></View>
+            </TouchableHighlight>
+            <TouchableHighlight onPress={() => handleSelect(3)}>
+              <View style={styles.searchItem}><Text>厂商型号</Text></View>
+            </TouchableHighlight>
             <TouchableHighlight onPress={handleShowSearch}>
               <View style={styles.searchItem} >
                 <Icon name="ios-search-outline" size={12} />
@@ -271,17 +332,24 @@ export default () => {
         }
       </>
       <View style={styles.tagsty}>
-        {[1, 2, 3].map(item =>
-          <View style={styles.tagItem}>
-            <View><Text numberOfLines={1}>1111111111231231231231231231231</Text></View>
-            <View style={{ width: 15 }}>
-              <TouchableOpacity
-                onPress={handleDelTag}><Icon name="ios-close" size={15} />
-              </TouchableOpacity>
-            </View>
-          </View>
-        )}
+
+        <ConditionCom
+          conditions={condition1}
+          setConditions={setCondition1}
+        />
+
+        <ConditionCom
+          conditions={condition2}
+          setConditions={setCondition2}
+        />
+
+        <ConditionCom
+          conditions={condition3}
+          setConditions={setCondition3}
+        />
+
       </View>
+
       <Modal
         animationType="slide"
         transparent={true}
@@ -292,11 +360,12 @@ export default () => {
         }}
       >
         <View style={{ backgroundColor: 'blue' }}>
-          {cascades && cascades.length > 0 ?
+          {cascadesData && cascadesData.length > 0 ?
             <CascadePicker
-              dataSource={cascades}
+              dataSource={cascadesData}
               cancel={handleCancel}
               confirm={handleConfirm}
+              pickerDeep={2}
             /> : null}
         </View>
       </Modal>
@@ -343,7 +412,7 @@ const styles = StyleSheet.create({
   },
   searchItem: {
     padding: 5,
-    backgroundColor: 'green',
+    backgroundColor: 'oldlace',
     borderRadius: 10
   },
   tagItem: {
