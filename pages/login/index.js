@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, TextInput, View, Image, StyleSheet, Text, TouchableHighlight, Alert } from 'react-native';
+import { Button, TextInput, View, Image, StyleSheet, Text, TouchableHighlight, Alert, Modal } from 'react-native';
 import { getLoginFetch } from '../../utils'
 const portraitUrl = require('../../imgs/1.png');
 
@@ -11,8 +11,6 @@ function Login({ navigation }) {
   const login = async () => {
     const res = await getLoginFetch()
     console.log('1111', userName, password, res)
-    Alert.alert(res?.resultCode)
-    Alert.alert(res?.resultDesc)
     if (res?.resultCode === 0) {
       navigation.navigate('Home')
     } else {
@@ -23,9 +21,7 @@ function Login({ navigation }) {
 
   return (
     <View style={styles.container}>
-
       <Image source={portraitUrl} style={styles.style_image} />
-
       <TextInput
         style={styles.text_input}
         placeholder={'请输入账号'}

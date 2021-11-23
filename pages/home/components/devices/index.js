@@ -54,7 +54,7 @@ export default () => {
     isRefreshing: false,//下拉控制
   })
   const [cascades, setCascades] = useState([])
-  const [modalVisible, setModalVisible] = useState(true);
+  const [modalVisible, setModalVisible] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
 
   console.log('cascades', cascades)
@@ -68,7 +68,6 @@ export default () => {
     getApi()
   }, [])
 
-
   useEffect(() => {
     const getData = async () => {
       const res = await getFetch(`/assetManagement/queryAssetsByCondition?page=${searchResult.page}`)
@@ -79,15 +78,18 @@ export default () => {
     getData()
   }, [searchResult.page])
 
-  const renderItem = (renderProps) => {
+  const renderItem = (renderProps, index) => {
     const { deviceName, healthStatus, ip, serialNum, joinDeviceType } = renderProps.item
     return (
-      <View style={{
-        marginBottom: 5,
-        backgroundColor: 'white',
-        padding: 10,
-        color: 'black'
-      }}>
+      <View
+        style={{
+          marginBottom: 5,
+          backgroundColor: 'white',
+          padding: 10,
+          color: 'black'
+        }}
+        key={index}
+      >
         <View style={{
           flexDirection: 'row',
           width: 180,
@@ -218,12 +220,17 @@ export default () => {
   const handleshuju = () => {
     setModalVisible(true)
   }
+
+  const handleDelTag = () => {
+
+  }
+
   return (
     <View style={{
       paddingRight: 15,
       paddingLeft: 15,
       marginTop: 10,
-      marginBottom: 60
+      marginBottom: 100
     }}>
       <>
         {showSearch ?
@@ -251,10 +258,10 @@ export default () => {
           </View> :
           <View style={styles.search}>
             <TouchableHighlight onPress={handleshuju}>
-              <View style={styles.searchItem}><Text numberOfLines={2}>数据中心</Text></View>
+              <View style={styles.searchItem}><Text>数据中心</Text></View>
             </TouchableHighlight>
-            <View style={styles.searchItem}><Text numberOfLines={2}>健康状态</Text></View>
-            <View style={styles.searchItem}><Text numberOfLines={2}>厂商型号</Text></View>
+            <View style={styles.searchItem}><Text>健康状态</Text></View>
+            <View style={styles.searchItem}><Text>厂商型号</Text></View>
             <TouchableHighlight onPress={handleShowSearch}>
               <View style={styles.searchItem} >
                 <Icon name="ios-search-outline" size={12} />
@@ -263,6 +270,18 @@ export default () => {
           </View>
         }
       </>
+      <View style={styles.tagsty}>
+        {[1, 2, 3].map(item =>
+          <View style={styles.tagItem}>
+            <View><Text numberOfLines={1}>1111111111231231231231231231231</Text></View>
+            <View style={{ width: 15 }}>
+              <TouchableOpacity
+                onPress={handleDelTag}><Icon name="ios-close" size={15} />
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+      </View>
       <Modal
         animationType="slide"
         transparent={true}
@@ -326,5 +345,18 @@ const styles = StyleSheet.create({
     padding: 5,
     backgroundColor: 'green',
     borderRadius: 10
+  },
+  tagItem: {
+    // backgroundColor: 'yellow',
+    padding: 5,
+    width: 100,
+    marginRight: 10,
+    flexWrap: 'nowrap',
+    flexDirection: 'row',
+  },
+  tagsty: {
+    fontSize: 5,
+    flexWrap: 'nowrap',
+    flexDirection: 'row',
   }
 });

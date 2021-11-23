@@ -9,7 +9,7 @@ export default () => {
         <Necharts />
       </View>
 
-      <View style={{ flex: 2 }}>
+      <View>
         <View style={styles.title}>
           <Text>实时状况</Text>
         </View>
@@ -66,7 +66,6 @@ const styles = StyleSheet.create({
   row1: {
     flexDirection: "row",
     justifyContent: 'center',
-    flex: 2
   },
   row2: {
     flexDirection: "row",
