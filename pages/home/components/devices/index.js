@@ -16,24 +16,18 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import { CascadePicker } from "react-native-slidepicker";
 
-const getList = (arr) => {
-  const res = []
+const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
     obj.name = item.label
     obj.id = item.id
+    arrList.push(obj)
     if (item.children) {
       obj.list = []
-      item.children.map(child => {
-        obj.list.push({
-          name: child.label,
-          id: child.id,
-        })
-      })
+      getList(item.children, obj.list)
     }
-    res.push(obj)
   })
-  return res
+  return arrList
 }
 
 const ConditionCom = ({ conditions, setConditions }) => {
@@ -126,20 +120,48 @@ export default () => {
 
   console.log('cascadesData', cascadesData)
 
+  console.log('condition1', condition1)
+  console.log('condition2', condition2)
+  console.log('condition3', condition3)
   // search
-  useEffect(() => {
+
+  const healthStatus = condition2.map(item => item.id)[0]
+  const productName = condition1.map(item => item.name)[1]
+
+  console.log('healthStatus', healthStatus)
+  console.log('productName', productName)
+
+  const handleSearch = (init) => {
     const getData = async () => {
       // condition1
       // condition2
       // condition3
       // searchValue
-      const res = await getFetch(`/assetManagement/queryAssetsByCondition?page=${searchResult.page}`)
-      setSearchResult({ ...res, data: [...searchResult.data, ...res.data] })
+      let url = `/assetManagement/queryAssetsByCondition?page=${searchResult.page}`
+      if (healthStatus !== undefined) {
+        url += `&healthStatus=${healthStatus}`
+      }
+      if (productName !== undefined) {
+        url += `&productName=${productName}`
+      }
+      const res = await getFetch(url)
+      setSearchResult({
+        ...res,
+        data: init ? res.data : [...searchResult.data, ...res.data] // 其他条件变化触发第一页更新
+      })
       console.log('res', res)
       setLoadItem({ ...loadItem, showFoot: 0 });
     }
     getData()
+  }
+
+  useEffect(() => {
+    handleSearch(false)
   }, [searchResult.page])
+
+  useEffect(() => {
+    handleSearch(true)
+  }, [healthStatus, productName])
 
   const renderItem = (renderProps, index) => {
     const { deviceName, healthStatus, ip, serialNum, joinDeviceType } = renderProps.item
