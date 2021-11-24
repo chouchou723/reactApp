@@ -123,9 +123,12 @@ export default () => {
 
   const healthStatus = condition2.map(item => item.id)[0]
   const productName = condition1.map(item => item.name)[1]
+  const dLocation = condition3.map(item => item.id)
 
   console.log('healthStatus', healthStatus)
   console.log('productName', productName)
+  console.log('dLocation', dLocation)
+  const [gid, fid, pid] = dLocation
 
   const handleSearch = (init) => {
     const getData = async () => {
@@ -140,6 +143,18 @@ export default () => {
       if (productName !== undefined) {
         url += `&productName=${productName}`
       }
+      // location
+
+      if (gid !== undefined) {
+        url += `&gid=${gid}`
+      }
+      if (fid !== undefined) {
+        url += `&fid=${fid}`
+      }
+      if (pid !== undefined) {
+        url += `&pid=${pid}`
+      }
+
       console.log('url', url)
       const res = await getFetch(url)
       setSearchResult({
@@ -159,7 +174,7 @@ export default () => {
   useEffect(() => {
     handleSearch(true)
     setShowSearch
-  }, [healthStatus, productName])
+  }, [healthStatus, productName, gid, fid, pid])
 
   const renderItem = (renderProps, index) => {
     const { deviceName, healthStatus, ip, serialNum, joinDeviceType } = renderProps.item
