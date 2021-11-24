@@ -10,12 +10,14 @@ import {
   TouchableOpacity,
   Alert,
   Modal,
-  TouchableHighlight
+  TouchableHighlight,
+  Dimensions
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import { CascadePicker } from "react-native-slidepicker";
 
+const { width, height } = Dimensions.get("window"); //第一种写法
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -54,17 +56,11 @@ export default () => {
     count: 0,
     page: 1,
     data: [],
-    code: 0
-  })
-  const [loadItem, setLoadItem] = useState({
-    isLoading: true,
+    code: 0,
     //网络请求状态
-    error: false,
-    errorInfo: "",
-    dataArray: [],
     showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
-    isRefreshing: false,//下拉控制
   })
+
   const [cascade1, setCascade1] = useState([])
   const [cascade2, setCascade2] = useState([
     {
@@ -144,13 +140,14 @@ export default () => {
       if (productName !== undefined) {
         url += `&productName=${productName}`
       }
+      console.log('url', url)
       const res = await getFetch(url)
       setSearchResult({
         ...res,
-        data: init ? res.data : [...searchResult.data, ...res.data] // 其他条件变化触发第一页更新
+        data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
+        showFoot: 0
       })
       console.log('res', res)
-      setLoadItem({ ...loadItem, showFoot: 0 });
     }
     getData()
   }
@@ -161,6 +158,7 @@ export default () => {
 
   useEffect(() => {
     handleSearch(true)
+    setShowSearch
   }, [healthStatus, productName])
 
   const renderItem = (renderProps, index) => {
@@ -226,23 +224,23 @@ export default () => {
     console.log('num', num)
     console.log('searchResult.page', searchResult.page)
     //如果是正在加载中或没有更多数据了，则返回
-    if (loadItem.showFoot != 0) {
+    if (searchResult.showFoot != 0) {
       return;
     }
     //如果当前页大于或等于总页数，那就是到最后一页了，返回
     if ((searchResult.page != 1) && (searchResult.page >= searchResult.count)) {
       return;
     } else {
-      setLoadItem({ ...loadItem, page: searchResult.page++ })
+      setSearchResult({ ...searchResult, page: searchResult.page + 1 })
     }
     //底部显示正在加载更多数据
-    setLoadItem({ ...loadItem, showFoot: 2 });
+    setSearchResult({ ...searchResult, showFoot: 2 });
     //获取数据
     // this.fetchData(pageNo);
   }
 
   const renderFooter = () => {
-    if (loadItem.showFoot === 1) {
+    if (searchResult.showFoot === 1) {
       return (
         <View style={{ height: 30, alignItems: 'center', justifyContent: 'flex-start', }}>
           <Text style={{ color: '#999999', fontSize: 14, marginTop: 5, marginBottom: 5, }}>
@@ -250,13 +248,13 @@ export default () => {
           </Text>
         </View>
       );
-    } else if (loadItem.showFoot === 2) {
+    } else if (searchResult.showFoot === 2) {
       return (
         <View style={styles.footer}>
           <Text>正在加载更多数据...</Text>
         </View>
       );
-    } else if (loadItem.showFoot === 0) {
+    } else if (searchResult.showFoot === 0) {
       return (
         <View style={styles.footer}>
           <Text></Text>
@@ -303,13 +301,14 @@ export default () => {
     }
   }
 
+  // const listHeight = 
 
   return (
     <View style={{
       paddingRight: 15,
       paddingLeft: 15,
       marginTop: 10,
-      marginBottom: 100
+      height: height - 120
     }}>
       <>
         {showSearch ?
