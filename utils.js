@@ -43,6 +43,9 @@ export const getFetch = (url = '') => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
+      // if (responseJson?.resultCode === 401) {
+      //   navigation.navigate('Login')
+      // }
       return responseJson;
     })
     .catch((error) => {

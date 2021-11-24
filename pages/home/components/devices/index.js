@@ -50,7 +50,8 @@ const ConditionCom = ({ conditions, setConditions }) => {
   return null
 }
 
-export default () => {
+export default (props) => {
+
   const [inputValue, setInputValue] = useState('')
   const [searchResult, setSearchResult] = useState({
     count: 0,
@@ -130,7 +131,7 @@ export default () => {
   console.log('dLocation', dLocation)
   const [gid, fid, pid] = dLocation
 
-  const handleSearch = (init) => {
+  const handleSearch = (init, searchText = '') => {
     const getData = async () => {
       // condition1
       // condition2
@@ -154,13 +155,17 @@ export default () => {
       if (pid !== undefined) {
         url += `&pid=${pid}`
       }
-
+      console.log('searchText', searchText)
+      if (searchText) {
+        url += `&serialNum=${searchText}`
+      }
       console.log('url', url)
       const res = await getFetch(url)
       setSearchResult({
         ...res,
         data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
-        showFoot: 0
+        showFoot: 0,
+        page: init ? 1 : searchResult.page
       })
       console.log('res', res)
     }
@@ -173,7 +178,7 @@ export default () => {
 
   useEffect(() => {
     handleSearch(true)
-    setShowSearch
+    // setSearchResult({ ...searchResult, page: 1 })
   }, [healthStatus, productName, gid, fid, pid])
 
   const renderItem = (renderProps, index) => {
@@ -190,12 +195,12 @@ export default () => {
       >
         <View style={{
           flexDirection: 'row',
-          width: 180,
-          justifyContent: 'space-around',
+          width: 200,
+          justifyContent: 'space-between',
           alignItems: 'center',
           marginBottom: 5
         }}>
-          <Icon name="flash" size={15} color={'red'} />
+          <Icon name="flash" size={15} color={healthStatus === 'OK' ? 'green' : 'red'} />
           <Text>{deviceName}</Text>
           <View style={{
             backgroundColor: 'green',
@@ -206,7 +211,7 @@ export default () => {
             flexWrap: "wrap",
             justifyContent: 'center'
           }}>
-            <Text style={{ fontSize: 12 }}>{healthStatus}</Text>
+            <Text style={{ fontSize: 12, color: 'white' }}>{healthStatus}</Text>
           </View>
         </View>
         <View>
@@ -222,8 +227,8 @@ export default () => {
     );
   }
 
-  const onPress = () => {
-
+  const handleSearchByInput = () => {
+    handleSearch(true, inputValue)
   }
 
   const onChangeText = (value) => {
@@ -234,24 +239,21 @@ export default () => {
   const onSubmitEditing = () => {
 
   }
+  console.log('searchResult---', searchResult)
 
   const onEndReached = (num) => {
-    console.log('num', num)
-    console.log('searchResult.page', searchResult.page)
+    console.log('onEndReached======')
     //如果是正在加载中或没有更多数据了，则返回
     if (searchResult.showFoot != 0) {
       return;
     }
     //如果当前页大于或等于总页数，那就是到最后一页了，返回
-    if ((searchResult.page != 1) && (searchResult.page >= searchResult.count)) {
-      return;
+    if (searchResult.page >= Math.ceil(searchResult.count / 10)) {
+      setSearchResult({ ...searchResult, showFoot: 1 })
     } else {
-      setSearchResult({ ...searchResult, page: searchResult.page + 1 })
+      const page = searchResult.page + 1
+      setSearchResult({ ...searchResult, page: page, showFoot: 2 })
     }
-    //底部显示正在加载更多数据
-    setSearchResult({ ...searchResult, showFoot: 2 });
-    //获取数据
-    // this.fetchData(pageNo);
   }
 
   const renderFooter = () => {
@@ -342,7 +344,7 @@ export default () => {
               value={inputValue}
               onSubmitEditing={onSubmitEditing}>
             </TextInput>
-            <TouchableOpacity onPress={onPress}>
+            <TouchableOpacity onPress={handleSearchByInput}>
               <Text style={{ color: '#0391ff', fontSize: 14 }}>搜索</Text>
             </TouchableOpacity>
             <TouchableOpacity
