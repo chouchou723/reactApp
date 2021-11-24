@@ -72,7 +72,16 @@ export default () => {
     isRefreshing: false,//下拉控制
   })
   const [cascade1, setCascade1] = useState([])
-  const [cascade2, setCascade2] = useState([])
+  const [cascade2, setCascade2] = useState([
+    {
+      "name": "正常",
+      "id": 1
+    },
+    {
+      "name": "异常",
+      "id": 0
+    }
+  ])
   const [cascade3, setCascade3] = useState([])
   const [condition1, setCondition1] = useState([])
   const [condition2, setCondition2] = useState([])
@@ -80,6 +89,8 @@ export default () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [curCascade, setCurCascade] = useState(1);
+  const [menuLevel, setMenuLevel] = useState(0);
+
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -89,21 +100,21 @@ export default () => {
       setCascade1(cs)
     }
 
-    const getApi2 = async () => {
-      const res = await getFetch(`/assetManagement/queryManufacturerTree`)
-      console.log('queryManufacturerTree', res)
-      const cs = getList(res)
-      setCascade2(cs)
-    }
+    // const getApi2 = async () => {
+    //   const res = await getFetch(`/assetManagement/queryManufacturerTree`)
+    //   console.log('queryManufacturerTree', res)
+    //   const cs = getList(res)
+    //   setCascade2(cs)
+    // }
 
     const getApi3 = async () => {
-      const res = await getFetch(`/assetManagement/queryManufacturerTree`)
-      console.log('queryManufacturerTree', res)
-      const cs = getList(res)
+      const res = await getFetch(`/dataCenter/queryDataCenterTreeByRole`)
+      console.log('queryDataCenterTreeByRole', res[0].children)
+      const cs = getList(res[0].children)
       setCascade3(cs)
     }
     getApi1()
-    getApi2()
+    // getApi2()
     getApi3()
   }, [])
 
@@ -231,29 +242,7 @@ export default () => {
       );
     }
   }
-  const ParaData = [
-    {
-      "name": "Asia",
-      "id": 1,
-      "list": [
-        {
-          "name": "China",
-          "id": 100,
-          "list": [
-            {
-              "name": "Beijing",
-              "id": 1101
-            }
-          ]
-        },
-        {
-          "name": "South Korea",
-          "id": 200,
-          "list": []
-        }
-      ]
-    }
-  ]
+
   const handleCancel = () => {
     setModalVisible(false)
   }
@@ -281,11 +270,17 @@ export default () => {
   const handleSelect = (num) => {
     setCurCascade(num)
     setModalVisible(true)
+    if (num === 1) { // 厂商型号是2级菜单
+      setMenuLevel(2)
+    }
+    if (num === 2) {// 健康状态是1级菜单
+      setMenuLevel(1)
+    }
+    if (num === 3) {// 上架位置是3级菜单
+      setMenuLevel(3)
+    }
   }
 
-  const handleDelTag = () => {
-
-  }
 
   return (
     <View style={{
@@ -320,13 +315,13 @@ export default () => {
           </View> :
           <View style={styles.search}>
             <TouchableHighlight onPress={() => handleSelect(1)}>
-              <View style={styles.searchItem}><Text>数据中心</Text></View>
+              <View style={styles.searchItem}><Text>厂商型号</Text></View>
             </TouchableHighlight>
             <TouchableHighlight onPress={() => handleSelect(2)}>
               <View style={styles.searchItem}><Text>健康状态</Text></View>
             </TouchableHighlight>
             <TouchableHighlight onPress={() => handleSelect(3)}>
-              <View style={styles.searchItem}><Text>厂商型号</Text></View>
+              <View style={styles.searchItem}><Text>上架位置</Text></View>
             </TouchableHighlight>
             <TouchableHighlight onPress={handleShowSearch}>
               <View style={styles.searchItem} >
@@ -370,7 +365,7 @@ export default () => {
               dataSource={cascadesData}
               cancel={handleCancel}
               confirm={handleConfirm}
-              pickerDeep={2}
+              pickerDeep={menuLevel}
             /> : null}
         </View>
       </Modal>

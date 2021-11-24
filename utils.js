@@ -2,8 +2,8 @@ let token = ''
 
 export const getLoginFetch = async (
   url = 'dcmLogin/login',
-  userName = 'shenfei',
-  password = 'Sf123321'
+  userName = 'app',
+  password = 'App123321'
 ) => {
   const baseUrl = 'http://172.16.5.241:8080/' + url
   console.log('baseUrl', baseUrl)
