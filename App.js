@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from './pages/login'
 import Home from './pages/home'
+import deviceDetails from './pages/home/components/devices/deviceDetails'
 
 function HomeScreen({ navigation }) {
   return (
@@ -41,6 +42,15 @@ function App() {
         <Stack.Screen
           name="Details"
           component={DetailsScreen}
+        />
+
+        <Stack.Screen
+          name="deviceDetails"
+          component={deviceDetails}
+          options={{
+            title: '详情',
+          }}
+        // options={{ headerShown: false }}
         />
       </Stack.Navigator>
     </NavigationContainer>

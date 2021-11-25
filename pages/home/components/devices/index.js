@@ -50,7 +50,7 @@ const ConditionCom = ({ conditions, setConditions }) => {
   return null
 }
 
-export default (props) => {
+export default ({ navigation }) => {
 
   const [inputValue, setInputValue] = useState('')
   const [searchResult, setSearchResult] = useState({
@@ -137,7 +137,7 @@ export default (props) => {
       // condition2
       // condition3
       // searchValue
-      let url = `/assetManagement/queryAssetsByCondition?page=${searchResult.page}`
+      let url = `/assetManagement/queryAssetsByCondition?page=${searchResult.page}&incorporateManagementStatus=1`
       if (healthStatus !== undefined) {
         url += `&healthStatus=${healthStatus}`
       }
@@ -181,49 +181,55 @@ export default (props) => {
     // setSearchResult({ ...searchResult, page: 1 })
   }, [healthStatus, productName, gid, fid, pid])
 
-  const renderItem = (renderProps, index) => {
-    const { deviceName, healthStatus, ip, serialNum, joinDeviceType } = renderProps.item
+  const handleGoDetail = (guid) => {
+    navigation.navigate('deviceDetails', { id: guid })
+  }
+
+  const renderItem = (renderProps) => {
+    const { deviceName, healthStatus, ip, serialNum, joinDeviceType, guid } = renderProps.item
     return (
-      <View
-        style={{
-          marginBottom: 5,
-          backgroundColor: 'white',
-          padding: 10,
-          color: 'black'
-        }}
-        key={index}
-      >
-        <View style={{
-          flexDirection: 'row',
-          width: 200,
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: 5
-        }}>
-          <Icon name="flash" size={15} color={healthStatus === 'OK' ? 'green' : 'red'} />
-          <Text>{deviceName}</Text>
+      <TouchableOpacity onPress={() => handleGoDetail(guid)}>
+        <View
+          style={{
+            marginBottom: 5,
+            backgroundColor: 'white',
+            padding: 10,
+            color: 'black'
+          }}
+        >
           <View style={{
-            backgroundColor: 'green',
-            borderRadius: 5,
-            padding: 2,
-            width: 50,
-            flexDirection: "row",
-            flexWrap: "wrap",
-            justifyContent: 'center'
+            flexDirection: 'row',
+            width: 200,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: 5
           }}>
-            <Text style={{ fontSize: 12, color: 'white' }}>{healthStatus}</Text>
+            <Icon name="flash" size={15} color={healthStatus === 'OK' ? 'green' : 'red'} />
+            <Text>{deviceName}</Text>
+            <View style={{
+              backgroundColor: 'green',
+              borderRadius: 5,
+              padding: 2,
+              width: 50,
+              flexDirection: "row",
+              flexWrap: "wrap",
+              justifyContent: 'center'
+            }}>
+              <Text style={{ fontSize: 12, color: 'white' }}>{healthStatus}</Text>
+            </View>
+          </View>
+          <View>
+            <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+              <Text>IP:{ip}</Text>
+              <Text>类型:{joinDeviceType?.split('-')[0]}</Text>
+            </View>
+            <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+              <Text>序列号:{serialNum}</Text>
+            </View>
           </View>
         </View>
-        <View>
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>IP:{ip}</Text>
-            <Text>类型:{joinDeviceType?.split('-')[0]}</Text>
-          </View>
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>序列号:{serialNum}</Text>
-          </View>
-        </View>
-      </View>
+      </TouchableOpacity>
+
     );
   }
 
