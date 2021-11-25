@@ -8,7 +8,8 @@ import {
   Button,
   FlatList,
   SafeAreaView,
-  StatusBar
+  StatusBar,
+  TextInput
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
@@ -42,6 +43,7 @@ const getList = (arr, arrList = []) => {
   return arrList
 }
 export default () => {
+  const [showSearch, setShowSearch] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [type, setType] = useState(1)
   const [conditionIndex, setConditionIndex] = useState(1)
@@ -66,7 +68,7 @@ export default () => {
   }
 
   const handleShowSearch = () => {
-
+    setShowSearch(true)
   }
 
   const handleClickBtn = (t) => {
@@ -199,6 +201,10 @@ export default () => {
     // setSearchResult({ ...searchResult, page: 1 })
   }, [])
 
+  const onChangeText = (value) => {
+    console.log(value)
+    setInputValue(value)
+  }
 
   const renderItem = (renderProps) => {
     console.log('renderProps', renderProps)
@@ -206,7 +212,8 @@ export default () => {
     return <View style={{
       flexDirection: 'row',
       margin: 5,
-      backgroundColor: 'yellow'
+      padding: 5,
+      backgroundColor: 'white'
     }}>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <Icon name="ios-megaphone" size={20} color='blue' />
@@ -220,66 +227,105 @@ export default () => {
     </View>
   }
 
+  const handleSearchByInput = () => {
+    handleSearch(true, inputValue)
+  }
+
+  const goback = () => {
+    setShowSearch(false)
+  }
+
+  const onSubmitEditing = () => {
+
+  }
+
   return (
     <View>
+      {
+        showSearch ?
+          <View
+            style={{
+              margin: 5,
+              height: 40,
+              backgroundColor: "#fff",
+              borderRadius: 10,
+              paddingLeft: 25,
+              flexDirection: 'row',
+              alignItems: 'center'
+            }} >
+            {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
+            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: 10, width: '80%' }}
+              onChangeText={onChangeText}
+              value={inputValue}
+              onSubmitEditing={onSubmitEditing}>
+            </TextInput>
+            <TouchableOpacity onPress={handleSearchByInput}>
+              <Text style={{ color: '#0391ff', fontSize: 14 }}>搜索</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={goback}><Icon name="ios-close" size={15} />
+            </TouchableOpacity>
+          </View> :
+          <>
+            <View style={styles.selects}>
+              <TouchableOpacity onPress={() => handleClick(1)}>
+                <Text style={type === 1 ? styles.selected : styles.noselect}>待处理</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => handleClick(2)}>
+                <Text style={type === 2 ? styles.selected : styles.noselect}>已处理</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => handleClick(3)}>
+                <Text style={type === 3 ? styles.selected : styles.noselect}>已屏蔽</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.coditions}>
+              <TouchableOpacity onPress={() => handleClickBtn(1)}>
+                <Text>发生时间</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => handleClickBtn(2)}>
+                <Text>设备类型</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => handleClickBtn(3)}>
+                <Text>告警级别</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={handleShowSearch}>
+                <View>
+                  <Icon name="ios-search-outline" size={12} />
+                </View>
+              </TouchableOpacity>
+            </View></>
+      }
+      <>
+        <View style={{ flexDirection: 'row' }}>
+          {(startDate || endDate) ?
+            <TouchableOpacity onPress={() => { setStartDate(''), setEndDate('') }}>
+              <View style={{ width: 100, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{`${startDate}~${endDate}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+            </TouchableOpacity> : null}
+          {
+            condition2.length > 0 ?
+              <TouchableOpacity onPress={() => { setCondition2([]) }}>
+                <View style={{ width: 30, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+              </TouchableOpacity> : null
+          }
+          {
+            condition3.length > 0 ?
+              <TouchableOpacity onPress={() => { setCondition3([]) }}>
+                <View style={{ width: 100, flexDirection: 'row' }}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+              </TouchableOpacity> : null
+          }
+        </View>
 
-      <View style={styles.selects}>
-        <TouchableOpacity onPress={() => handleClick(1)}>
-          <Text style={type === 1 ? styles.selected : styles.noselect}>待处理</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => handleClick(2)}>
-          <Text style={type === 2 ? styles.selected : styles.noselect}>已处理</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => handleClick(3)}>
-          <Text style={type === 3 ? styles.selected : styles.noselect}>已屏蔽</Text>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.coditions}>
-        <TouchableOpacity onPress={() => handleClickBtn(1)}>
-          <Text>发生时间</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => handleClickBtn(2)}>
-          <Text>设备类型</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => handleClickBtn(3)}>
-          <Text>告警级别</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={handleShowSearch}>
-          <View>
-            <Icon name="ios-search-outline" size={12} />
-          </View>
-        </TouchableOpacity>
-      </View>
-      <View style={{ flexDirection: 'row' }}>
-        {(startDate || endDate) ?
-          <TouchableOpacity onPress={() => { setStartDate(''), setEndDate('') }}>
-            <View style={{ width: 100, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{`${startDate}~${endDate}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
-          </TouchableOpacity> : null}
-        {
-          condition2.length > 0 ?
-            <TouchableOpacity onPress={() => { setCondition2([]) }}>
-              <View style={{ width: 30, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
-            </TouchableOpacity> : null
-        }
-        {
-          condition3.length > 0 ?
-            <TouchableOpacity onPress={() => { setCondition3([]) }}>
-              <View style={{ width: 100, flexDirection: 'row' }}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
-            </TouchableOpacity> : null
-        }
-      </View>
-
-      <SafeAreaView style={styles.safecontainer}>
-        <FlatList
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.08}
-          data={searchResult?.data}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          ListFooterComponent={renderFooter}
-        />
-      </SafeAreaView>
-
+        <SafeAreaView style={styles.safecontainer}>
+          <FlatList
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            data={searchResult?.data}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+            ListFooterComponent={renderFooter}
+          />
+        </SafeAreaView>
+      </>
       <Modal
         animationType="slide"
         transparent={true}
