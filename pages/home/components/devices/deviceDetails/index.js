@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button, TextInput, View, Image, StyleSheet, Text, TouchableHighlight, Alert, Modal, ScrollView } from 'react-native';
 import { getFetch } from '../../../../../utils'
-const portraitUrl = require('../../../../../imgs/1.png');
+
 const d = require('../../../../../imgs/d.png');
 const d1 = require('../../../../../imgs/d1.png');
 const d2 = require('../../../../../imgs/d2.png');
@@ -11,6 +11,11 @@ const d5 = require('../../../../../imgs/d5.png');
 const d6 = require('../../../../../imgs/d6.png');
 const d7 = require('../../../../../imgs/d7.png');
 const d8 = require('../../../../../imgs/d8.png');
+const d9 = require('../../../../../imgs/d9.png');
+const d10 = require('../../../../../imgs/d10.png');
+const d11 = require('../../../../../imgs/d11.png');
+const d12 = require('../../../../../imgs/d12.png');
+const d13 = require('../../../../../imgs/d13.png');
 
 const cunchu = [
   { name: '机柜', img: d },
@@ -23,6 +28,18 @@ const cunchu = [
   { name: '端口', img: d7 },
   { name: '文件系统', img: d8 },
 ]
+
+const fuwuqi = [
+  { name: '处理器', img: d13 },
+  { name: '内存', img: d10 },
+  { name: '存储', img: d2 },
+  { name: '网络', img: d9 },
+  { name: '电源', img: d3 },
+  { name: '风扇', img: d5 },
+  { name: 'pCle', img: d11 },
+  { name: '其他', img: d12 },
+]
+
 export default (props) => {
   const { route } = props
   console.log('props', props)
@@ -100,7 +117,7 @@ export default (props) => {
               justifyContent: 'space-around',
               flexWrap: 'wrap'
             }}>
-              {cunchu.map(item =>
+              {fuwuqi.map(item =>
                 <View style={{ margin: 5, alignItems: 'center', justifyContent: 'center' }}>
                   <Image source={item.img} style={styles.style_image} />
                   <Text>{item.name}</Text>

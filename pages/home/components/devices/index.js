@@ -422,7 +422,6 @@ export default ({ navigation }) => {
           renderItem={renderItem}
           keyExtractor={item => item.id}
           ListFooterComponent={renderFooter}
-
         />
       </SafeAreaView>
     </View>

@@ -33,6 +33,7 @@ function MyTabs() {
         options={{
           tabBarLabel: '设备',
           headerShown: false,
+          title: '设备',
           tabBarIcon: ({ color, size }) => (
             <Icon name="file-tray-stacked-outline" size={size} color={color} />
           ),
@@ -44,6 +45,7 @@ function MyTabs() {
         name="warnnings"
         options={{
           tabBarLabel: '告警',
+          title: '告警',
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Icon name="notifications-outline" size={size} color={color} />
