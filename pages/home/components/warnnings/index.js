@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet, TouchableOpacity, Modal, Button } from 'react-native';
+import {
+  Text,
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  Modal,
+  Button,
+  FlatList,
+  SafeAreaView,
+  StatusBar
+} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
@@ -35,12 +45,21 @@ export default () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [type, setType] = useState(1)
   const [conditionIndex, setConditionIndex] = useState(1)
-  const [startDate, setStartDate] = useState("2016-05-15") // condition1
-  const [endDate, setEndDate] = useState("2016-05-15")
+  const [startDate, setStartDate] = useState('') // condition1
+  const [endDate, setEndDate] = useState('')
   const [menuLevel, setMenuLevel] = useState(1)
   const [warnList, setWarnList] = useState([])
-  const [condition2, setCondition2] = useState({})
-  const [condition3, setCondition3] = useState({})
+  const [condition2, setCondition2] = useState([])
+  const [condition3, setCondition3] = useState([])
+  const [inputValue, setInputValue] = useState('')
+  const [searchResult, setSearchResult] = useState({
+    count: 0,
+    page: 1,
+    data: [],
+    code: 0,
+    //网络请求状态
+    showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
+  })
 
   const handleClick = (t) => {
     setType(t)
@@ -103,6 +122,104 @@ export default () => {
 
   console.log('condition', condition2, condition3)
 
+  const onEndReached = (num) => {
+    console.log('onEndReached======')
+    //如果是正在加载中或没有更多数据了，则返回
+    if (searchResult.showFoot != 0) {
+      return;
+    }
+    //如果当前页大于或等于总页数，那就是到最后一页了，返回
+    if (searchResult.page >= Math.ceil(searchResult.count / 10)) {
+      setSearchResult({ ...searchResult, showFoot: 1 })
+    } else {
+      const page = searchResult.page + 1
+      setSearchResult({ ...searchResult, page: page, showFoot: 2 })
+    }
+  }
+
+  const renderFooter = () => {
+    if (searchResult.showFoot === 1) {
+      return (
+        <View style={{ height: 30, alignItems: 'center', justifyContent: 'flex-start', }}>
+          <Text style={{ color: '#999999', fontSize: 14, marginTop: 5, marginBottom: 5, }}>
+            没有更多数据了
+          </Text>
+        </View>
+      );
+    } else if (searchResult.showFoot === 2) {
+      return (
+        <View style={styles.footer}>
+          <Text>正在加载更多数据...</Text>
+        </View>
+      );
+    } else if (searchResult.showFoot === 0) {
+      return (
+        <View style={styles.footer}>
+          <Text></Text>
+        </View>
+      );
+    }
+  }
+
+  const handleSearch = (init, searchText = '') => {
+    const getData = async () => {
+      // condition1
+      // condition2
+      // condition3
+      // searchValue
+      let url = `/warning/queryAllWarning?page=${searchResult.page}`
+
+      console.log('searchText', searchText)
+      if (searchText) {
+        url += `&serialNum=${searchText}`
+      }
+      console.log('url', url)
+      const res = await getFetch(url)
+      setSearchResult({
+        ...res,
+        data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
+        showFoot: 0,
+        page: init ? 1 : searchResult.page
+      })
+      console.log('res', res)
+    }
+    getData()
+  }
+
+  // const healthStatus = condition2.map(item => item.id)[0]
+  // const productName = condition3.map(item => item.name)[1]
+  // const dLocation = condition3.map(item => item.id)
+
+  // useEffect(() => {
+  //   handleSearch(false)
+  // }, [searchResult.page])
+
+  useEffect(() => {
+    handleSearch(true)
+    // setSearchResult({ ...searchResult, page: 1 })
+  }, [])
+
+
+  const renderItem = (renderProps) => {
+    console.log('renderProps', renderProps)
+    const { deviceName, ip, handlingSuggestion, createTime } = renderProps.item
+    return <View style={{
+      flexDirection: 'row',
+      margin: 5,
+      backgroundColor: 'yellow'
+    }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <Icon name="ios-megaphone" size={20} color='blue' />
+        <Text>轻微告警</Text>
+      </View>
+      <View style={{ flex: 4 }}>
+        <Text>{`${deviceName}(IP:${ip})`}</Text>
+        <Text numberOfLines={1}>{handlingSuggestion}</Text>
+        <Text>{createTime}</Text>
+      </View>
+    </View>
+  }
+
   return (
     <View>
 
@@ -133,11 +250,36 @@ export default () => {
           </View>
         </TouchableOpacity>
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-        <Text>{`${startDate}~${endDate}`}</Text>
-        <Text>{condition2[0]?.name}</Text>
-        <Text>{condition3.map(item => item.name).join('/')}</Text>
+      <View style={{ flexDirection: 'row' }}>
+        {(startDate || endDate) ?
+          <TouchableOpacity onPress={() => { setStartDate(''), setEndDate('') }}>
+            <View style={{ width: 100, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{`${startDate}~${endDate}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+          </TouchableOpacity> : null}
+        {
+          condition2.length > 0 ?
+            <TouchableOpacity onPress={() => { setCondition2([]) }}>
+              <View style={{ width: 30, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+            </TouchableOpacity> : null
+        }
+        {
+          condition3.length > 0 ?
+            <TouchableOpacity onPress={() => { setCondition3([]) }}>
+              <View style={{ width: 100, flexDirection: 'row' }}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+            </TouchableOpacity> : null
+        }
       </View>
+
+      <SafeAreaView style={styles.safecontainer}>
+        <FlatList
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.08}
+          data={searchResult?.data}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          ListFooterComponent={renderFooter}
+        />
+      </SafeAreaView>
+
       <Modal
         animationType="slide"
         transparent={true}
@@ -244,5 +386,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center'
-  }
+  },
+  safecontainer: {
+    marginTop: StatusBar.currentHeight || 0,
+  },
 })
