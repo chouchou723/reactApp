@@ -15,18 +15,19 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
 import { getFetch } from '../../../../utils'
+
 const warnType = [
   {
-    "name": "严重",
-    "id": 1
+    "name": "严重",//Critical
+    "id": 'Critical'
   },
   {
-    "name": "告警",
-    "id": 2
+    "name": "告警",//Warning
+    "id": 'Warning'
   },
   {
-    "name": "轻微",
-    "id": 3
+    "name": "轻微",// Minor
+    "id": 'Minor'
   }
 ]
 const getList = (arr, arrList = []) => {
@@ -45,10 +46,10 @@ const getList = (arr, arrList = []) => {
 export default () => {
   const [showSearch, setShowSearch] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
-  const [type, setType] = useState(1)
+  const [state, setState] = useState('untreated') //untreated待处理 processe已处理 masked已屏蔽
   const [conditionIndex, setConditionIndex] = useState(1)
-  const [startDate, setStartDate] = useState('') // condition1
-  const [endDate, setEndDate] = useState('')
+  const [startTime, setstartTime] = useState('') // condition1
+  const [endTime, setEndTime] = useState('')
   const [menuLevel, setMenuLevel] = useState(1)
   const [warnList, setWarnList] = useState([])
   const [condition2, setCondition2] = useState([])
@@ -64,7 +65,7 @@ export default () => {
   })
 
   const handleClick = (t) => {
-    setType(t)
+    setState(t)
   }
 
   const handleShowSearch = () => {
@@ -90,8 +91,6 @@ export default () => {
       setModalVisible(false)
     }
   }
-
-  console.log('type', type)
 
   const handleCancel = () => {
     setModalVisible(false)
@@ -162,20 +161,34 @@ export default () => {
       );
     }
   }
+  const severity = condition2.map(item => item.id)[0]
 
-  const handleSearch = (init, searchText = '') => {
+  const type = condition3[0]?.id
+  const deviceType = condition3[condition3.length - 1]?.id
+
+  const handleSearch = (init) => {
     const getData = async () => {
-      // condition1
-      // condition2
-      // condition3
-      // searchValue
       let url = `/warning/queryAllWarning?page=${searchResult.page}`
-
-      console.log('searchText', searchText)
-      if (searchText) {
-        url += `&serialNum=${searchText}`
+      if (state) {
+        url += `&state=${state}`
       }
-      console.log('url', url)
+      if (startTime && endTime) {
+        url += `&startTime=${startTime}&endTime=${endTime}`
+      }
+      if (severity) {
+        url += `&severity=${severity}`
+      }
+      if (type) {
+        url += `&type=${type}`
+      }
+      if (deviceType) {
+        url += `&deviceType=${deviceType}`
+      }
+
+      if (inputValue) {
+        url += `&warnContent=${inputValue}`
+      }
+
       const res = await getFetch(url)
       setSearchResult({
         ...res,
@@ -183,23 +196,19 @@ export default () => {
         showFoot: 0,
         page: init ? 1 : searchResult.page
       })
-      console.log('res', res)
+
     }
     getData()
   }
 
-  // const healthStatus = condition2.map(item => item.id)[0]
-  // const productName = condition3.map(item => item.name)[1]
-  // const dLocation = condition3.map(item => item.id)
 
-  // useEffect(() => {
-  //   handleSearch(false)
-  // }, [searchResult.page])
+  useEffect(() => {
+    handleSearch(false)
+  }, [searchResult.page])
 
   useEffect(() => {
     handleSearch(true)
-    // setSearchResult({ ...searchResult, page: 1 })
-  }, [])
+  }, [state, startTime, endTime, severity, inputValue])
 
   const onChangeText = (value) => {
     console.log(value)
@@ -228,7 +237,7 @@ export default () => {
   }
 
   const handleSearchByInput = () => {
-    handleSearch(true, inputValue)
+    handleSearch(true)
   }
 
   const goback = () => {
@@ -268,14 +277,14 @@ export default () => {
           </View> :
           <>
             <View style={styles.selects}>
-              <TouchableOpacity onPress={() => handleClick(1)}>
-                <Text style={type === 1 ? styles.selected : styles.noselect}>待处理</Text>
+              <TouchableOpacity onPress={() => handleClick('untreated')}>
+                <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleClick(2)}>
-                <Text style={type === 2 ? styles.selected : styles.noselect}>已处理</Text>
+              <TouchableOpacity onPress={() => handleClick('processe')}>
+                <Text style={state === 'processe' ? styles.selected : styles.noselect}>已处理</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleClick(3)}>
-                <Text style={type === 3 ? styles.selected : styles.noselect}>已屏蔽</Text>
+              <TouchableOpacity onPress={() => handleClick('masked')}>
+                <Text style={state === 'masked' ? styles.selected : styles.noselect}>已屏蔽</Text>
               </TouchableOpacity>
             </View>
             <View style={styles.coditions}>
@@ -283,10 +292,10 @@ export default () => {
                 <Text>发生时间</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => handleClickBtn(2)}>
-                <Text>设备类型</Text>
+                <Text>告警级别</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => handleClickBtn(3)}>
-                <Text>告警级别</Text>
+                <Text>设备类型</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={handleShowSearch}>
                 <View>
@@ -297,9 +306,9 @@ export default () => {
       }
       <>
         <View style={{ flexDirection: 'row' }}>
-          {(startDate || endDate) ?
-            <TouchableOpacity onPress={() => { setStartDate(''), setEndDate('') }}>
-              <View style={{ width: 100, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{`${startDate}~${endDate}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+          {(startTime || endTime) ?
+            <TouchableOpacity onPress={() => { setstartTime(''), setEndTime('') }}>
+              <View style={{ width: 100, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
             </TouchableOpacity> : null}
           {
             condition2.length > 0 ?
@@ -354,7 +363,7 @@ export default () => {
               <Text>开始时间</Text>
               <DatePicker
                 style={{ width: 200 }}
-                date={startDate}
+                date={startTime}
                 mode="date"
                 placeholder="select date"
                 format="YYYY-MM-DD"
@@ -374,12 +383,12 @@ export default () => {
                 //   }
                 //   // ... You can check the source to find the other keys.
                 // }}
-                onDateChange={(date) => { setStartDate(date) }}
+                onDateChange={(date) => { setstartTime(date) }}
               />
               <Text>结束时间</Text>
               <DatePicker
                 style={{ width: 200 }}
-                date={endDate}
+                date={endTime}
                 mode="date"
                 placeholder="select date"
                 format="YYYY-MM-DD"
@@ -399,7 +408,7 @@ export default () => {
                 //   }
                 //   // ... You can check the source to find the other keys.
                 // }}
-                onDateChange={(date) => { setEndDate(date) }}
+                onDateChange={(date) => { setEndTime(date) }}
               />
             </> :
             <CascadePicker
@@ -435,5 +444,13 @@ const styles = StyleSheet.create({
   },
   safecontainer: {
     marginTop: StatusBar.currentHeight || 0,
+    marginBottom: 100
+  },
+  footer: {
+    flexDirection: 'row',
+    height: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
   },
 })
