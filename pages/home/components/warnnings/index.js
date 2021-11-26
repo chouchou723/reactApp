@@ -16,13 +16,23 @@ import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
 import { getFetch } from '../../../../utils'
 
+const warnTypeObj = {
+  Critical: "严重",
+  Warning: "警告",
+  Minor: "轻微",
+}
+const colors = {
+  Critical: "red",
+  Warning: "#BA55D3",
+  Minor: "#FFDAB9",
+}
 const warnType = [
   {
     "name": "严重",//Critical
     "id": 'Critical'
   },
   {
-    "name": "告警",//Warning
+    "name": "警告",//Warning
     "id": 'Warning'
   },
   {
@@ -222,7 +232,7 @@ export default ({ navigation }) => {
 
   const renderItem = (renderProps) => {
     console.log('renderProps', renderProps)
-    const { deviceName, ip, message, createTime } = renderProps.item
+    const { deviceName, ip, message, createTime, severity } = renderProps.item
     return <TouchableOpacity onPress={() => goDetail(renderProps.item)}>
       <View style={{
         flexDirection: 'row',
@@ -231,8 +241,8 @@ export default ({ navigation }) => {
         backgroundColor: 'white'
       }}>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Icon name="ios-megaphone" size={20} color='blue' />
-          <Text>轻微告警</Text>
+          <Icon name="ios-megaphone" size={20} color={colors[severity]} />
+          <Text>{warnTypeObj[severity]}告警</Text>
         </View>
         <View style={{ flex: 4 }}>
           <Text>{`${deviceName}(IP:${ip})`}</Text>
@@ -350,73 +360,73 @@ export default ({ navigation }) => {
           setModalVisible(!modalVisible);
         }}
       >
-        <View style={{ backgroundColor: 'green' }}>
+        <View style={{ backgroundColor: 'white' }}>
           {conditionIndex === 1 ?
             <>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text>开始时间</Text>
+              <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
+                <DatePicker
+                  style={{ width: 200 }}
+                  date={startTime}
+                  mode="date"
+                  placeholder="请选择"
+                  format="YYYY-MM-DD"
+                  // minDate="2016-05-01"
+                  // maxDate="2016-06-01"
+                  confirmBtnText="确定"
+                  cancelBtnText="取消"
+                  // customStyles={{
+                  //   dateIcon: {
+                  //     position: 'absolute',
+                  //     left: 0,
+                  //     top: 4,
+                  //     marginLeft: 0
+                  //   },
+                  //   dateInput: {
+                  //     marginLeft: 36
+                  //   }
+                  //   // ... You can check the source to find the other keys.
+                  // }}
+                  onDateChange={(date) => { setstartTime(date) }}
+                />
+              </View>
+              <Text>结束时间</Text>
+              <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
+                <DatePicker
+                  style={{ width: 200 }}
+                  date={endTime}
+                  mode="date"
+                  placeholder="请选择"
+                  format="YYYY-MM-DD"
+                  // minDate="2016-05-01"
+                  // maxDate="2016-06-01"
+                  confirmBtnText="确定"
+                  cancelBtnText="取消"
+                  // customStyles={{
+                  //   dateIcon: {
+                  //     position: 'absolute',
+                  //     left: 0,
+                  //     top: 4,
+                  //     marginLeft: 0
+                  //   },
+                  //   dateInput: {
+                  //     marginLeft: 36
+                  //   }
+                  //   // ... You can check the source to find the other keys.
+                  // }}
+                  onDateChange={(date) => { setEndTime(date) }}
+                />
+              </View>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
                 <Button
                   onPress={() => onPressLearnMore(1)}
                   title="确定"
-                  color="#841584"
-                  accessibilityLabel="Learn more about this purple button"
                 />
                 <Button
                   onPress={() => onPressLearnMore(0)}
                   title="取消"
-                  color="#841584"
-                  accessibilityLabel="Learn more about this purple button"
                 />
               </View>
-              <Text>开始时间</Text>
-              <DatePicker
-                style={{ width: 200 }}
-                date={startTime}
-                mode="date"
-                placeholder="select date"
-                format="YYYY-MM-DD"
-                // minDate="2016-05-01"
-                // maxDate="2016-06-01"
-                confirmBtnText="确定"
-                cancelBtnText="取消"
-                // customStyles={{
-                //   dateIcon: {
-                //     position: 'absolute',
-                //     left: 0,
-                //     top: 4,
-                //     marginLeft: 0
-                //   },
-                //   dateInput: {
-                //     marginLeft: 36
-                //   }
-                //   // ... You can check the source to find the other keys.
-                // }}
-                onDateChange={(date) => { setstartTime(date) }}
-              />
-              <Text>结束时间</Text>
-              <DatePicker
-                style={{ width: 200 }}
-                date={endTime}
-                mode="date"
-                placeholder="select date"
-                format="YYYY-MM-DD"
-                // minDate="2016-05-01"
-                // maxDate="2016-06-01"
-                confirmBtnText="确定"
-                cancelBtnText="取消"
-                // customStyles={{
-                //   dateIcon: {
-                //     position: 'absolute',
-                //     left: 0,
-                //     top: 4,
-                //     marginLeft: 0
-                //   },
-                //   dateInput: {
-                //     marginLeft: 36
-                //   }
-                //   // ... You can check the source to find the other keys.
-                // }}
-                onDateChange={(date) => { setEndTime(date) }}
-              />
             </> :
             <CascadePicker
               dataSource={dataSource}

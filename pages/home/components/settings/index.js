@@ -1,37 +1,37 @@
 import React from "react";
 import { StyleSheet, Text, View, Image, Button } from "react-native";
 
-export default () => {
+export default ({ navigation }) => {
   const onPressLearnMore = () => {
-
+    navigation.navigate('Login')
   }
   return (
     <View style={[styles.container, {
       // Try setting `flexDirection` to `"row"`.
       flexDirection: "column"
     }]}>
-      <View style={{ flex: 2, backgroundColor: "red", justifyContent: 'center' }} >
-        <View style={{ backgroundColor: "green", width: 50, height: 50, alignSelf: 'center', borderRadius: 50 }} >
+      <View style={{ flex: 2, backgroundColor: "#E0FFFF", justifyContent: 'center', alignItems: 'center' }} >
+        <View style={{ backgroundColor: "green", width: 50, height: 50, borderRadius: 50 }} >
           <Image
             style={styles.tinyLogo}
             source={{
               uri: 'https://reactnative.dev/img/tiny_logo.png',
             }}
           />
-          <View style={styles.textview}><Text style={styles.textfont}>abc</Text></View>
         </View>
+        <View style={styles.textview}><Text style={styles.textfont}>abc</Text></View>
       </View>
-      <View style={{ flex: 3, backgroundColor: "darkorange" }} >
+      <View style={{ flex: 3, backgroundColor: "#D3D3D3" }} >
         <View style={styles.row}>
           <View><Text>角色</Text></View>
           <View><Text>超级管理员</Text></View>
         </View>
         <View style={styles.row}>
-          <View><Text>角色</Text></View>
+          <View><Text>手机号</Text></View>
           <View><Text>超级管理员</Text></View>
         </View>
         <View style={styles.row}>
-          <View><Text>角色</Text></View>
+          <View><Text>电子邮箱</Text></View>
           <View><Text>超级管理员</Text></View>
         </View>
       </View>
@@ -39,8 +39,6 @@ export default () => {
         <Button
           onPress={onPressLearnMore}
           title="退出"
-          color="#841584"
-          accessibilityLabel="Learn more about this purple button"
         />
       </View>
     </View>
@@ -69,10 +67,8 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 4,
     backgroundColor: "oldlace",
-    alignSelf: "flex-start",
     marginHorizontal: "1%",
     marginBottom: 6,
-    minWidth: "40%",
     textAlign: "center",
   },
   textfont: {
