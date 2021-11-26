@@ -43,7 +43,7 @@ const getList = (arr, arrList = []) => {
   })
   return arrList
 }
-export default () => {
+export default ({ navigation }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [state, setState] = useState('untreated') //untreated待处理 processe已处理 masked已屏蔽
@@ -215,25 +215,32 @@ export default () => {
     setInputValue(value)
   }
 
+  const goDetail = (item) => {
+    navigation.navigate('warnDetails', { item: item })
+    // 
+  }
+
   const renderItem = (renderProps) => {
     console.log('renderProps', renderProps)
-    const { deviceName, ip, handlingSuggestion, createTime } = renderProps.item
-    return <View style={{
-      flexDirection: 'row',
-      margin: 5,
-      padding: 5,
-      backgroundColor: 'white'
-    }}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Icon name="ios-megaphone" size={20} color='blue' />
-        <Text>轻微告警</Text>
+    const { deviceName, ip, message, createTime } = renderProps.item
+    return <TouchableOpacity onPress={() => goDetail(renderProps.item)}>
+      <View style={{
+        flexDirection: 'row',
+        margin: 5,
+        padding: 5,
+        backgroundColor: 'white'
+      }}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          <Icon name="ios-megaphone" size={20} color='blue' />
+          <Text>轻微告警</Text>
+        </View>
+        <View style={{ flex: 4 }}>
+          <Text>{`${deviceName}(IP:${ip})`}</Text>
+          <Text numberOfLines={1}>{message}</Text>
+          <Text>{createTime}</Text>
+        </View>
       </View>
-      <View style={{ flex: 4 }}>
-        <Text>{`${deviceName}(IP:${ip})`}</Text>
-        <Text numberOfLines={1}>{handlingSuggestion}</Text>
-        <Text>{createTime}</Text>
-      </View>
-    </View>
+    </TouchableOpacity>
   }
 
   const handleSearchByInput = () => {
@@ -263,7 +270,7 @@ export default () => {
               alignItems: 'center'
             }} >
             {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
-            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: 10, width: '80%' }}
+            <TextInput underlineColorAndroid="transparent" placeholder="流水号/告警设备/设备IP/序列号" style={{ marginLeft: 10, width: '80%' }}
               onChangeText={onChangeText}
               value={inputValue}
               onSubmitEditing={onSubmitEditing}>
