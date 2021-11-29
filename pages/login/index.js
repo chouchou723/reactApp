@@ -3,6 +3,7 @@ import { Button, TextInput, View, Image, StyleSheet, Text, TouchableHighlight, A
 import { getLoginFetch } from '../../utils'
 const portraitUrl = require('../../imgs/1.png');
 const allInfo = require('../../global');
+import people from './p.png'
 
 function Login({ navigation }) {
   const [userName, onChangeUserName] = React.useState('');
@@ -10,8 +11,8 @@ function Login({ navigation }) {
   // const [value, onChangeText] = React.useState('Useless Placeholder');
 
   const login = async () => {
-    const res = await getLoginFetch()
-    console.log('1111', userName, password, res)
+    const res = await getLoginFetch({ url: 'dcmLogin/login', userName, password })
+    console.log('res++', res)
     allInfo.userInfo = res
     if (res?.resultCode === 0) {
       navigation.navigate('Home')
@@ -23,7 +24,7 @@ function Login({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <Image source={portraitUrl} style={styles.style_image} />
+      <Image source={people} style={styles.style_image} />
       <TextInput
         style={styles.text_input}
         placeholder={'请输入账号'}
@@ -71,6 +72,7 @@ const styles = StyleSheet.create({
     width: 80,
     alignSelf: 'center',
     borderRadius: 50,
+    backgroundColor: '#87CEFA'
   },
   style_text_login: {
     width: '80%',

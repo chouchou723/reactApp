@@ -1,11 +1,10 @@
 let token = ''
-
-export const getLoginFetch = async (
-  url = 'dcmLogin/login',
-  userName = 'app',
-  password = 'App123321'
-) => {
+// url = 'dcmLogin/login',
+// userName = 'app',
+// password = 'App123321'
+export const getLoginFetch = async ({ url = '', userName = '', password = '' }) => {
   const baseUrl = 'http://172.16.5.241:8080/' + url
+  console.log('userName', userName)
   console.log('baseUrl', baseUrl)
   let formdata = new FormData();
   formdata.append("userName", userName);
