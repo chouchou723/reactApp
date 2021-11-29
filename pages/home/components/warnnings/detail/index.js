@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, TextInput, View, Image, StyleSheet, Text, Alert, Modal, ScrollView } from 'react-native';
-import { getFetch } from '../../../../../utils'
+import { postFetch } from '../../../../../utils'
 
 const warnType = {
   Critical: "严重",
@@ -9,13 +9,13 @@ const warnType = {
 }
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
-  const [value, onChangeText] = React.useState('Useless Placeholder');
+  const [value, onChangeText] = React.useState('');
   const { route } = props
   console.log('props', props)
   const item = route.params.item
   ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
   console.log('item', item)
-  const { severity, message, handlingSuggestion, createTime } = item
+  const { severity, message, handlingSuggestion, createTime, id } = item
   const onPressLearnMore = () => {
   }
   return (
@@ -66,7 +66,6 @@ export default (props) => {
         transparent={true}
         visible={modalVisible}
         onRequestClose={() => {
-          Alert.alert("Modal has been closed.");
           setModalVisible(!modalVisible);
         }}
       >
@@ -90,8 +89,19 @@ export default (props) => {
               marginBottom: 10
             }}>
               <Button
-                onPress={() => {
-                  setModalVisible(false);
+                onPress={async () => {
+                  let formdata = new FormData();
+                  formdata.append("TreatmentPlan", value);
+                  formdata.append("id", id);
+                  const res = await postFetch('/warning/addTreatmentPlan', formdata)
+                  if (res?.resultDesc === 'success') {
+                    setModalVisible(false);
+                    onChangeText('')
+                    Alert.alert('处理成功！')
+                    setV
+                  } else {
+                    Alert.alert(res?.resultDesc)
+                  }
                 }}
                 title="确定"
               />

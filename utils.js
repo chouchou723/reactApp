@@ -52,3 +52,24 @@ export const getFetch = (url = '') => {
       console.error(error);
     });
 }
+
+export const postFetch = (url = '', formdata) => {
+  const baseUrl = 'http://172.16.5.241:8080/' + url
+  return fetch(baseUrl, {
+    method: 'POST',
+    headers: {
+      'X-Auth-Token': token
+    },
+    body: formdata
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      // if (responseJson?.resultCode === 401) {
+      //   navigation.navigate('Login')
+      // }
+      return responseJson;
+    })
+    .catch((error) => {
+      console.error(error);
+    });
+}

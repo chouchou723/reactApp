@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View, Image, Button } from "react-native";
 import allInfo from '../../../../global';
-
+import pimg from './p.png'
 
 export default ({ navigation }) => {
   const onPressLearnMore = () => {
@@ -19,9 +19,7 @@ export default ({ navigation }) => {
         <View style={{ backgroundColor: "green", width: 50, height: 50, borderRadius: 50 }} >
           <Image
             style={styles.tinyLogo}
-            source={{
-              uri: 'https://reactnative.dev/img/tiny_logo.png',
-            }}
+            source={pimg}
           />
         </View>
         <View style={styles.textview}><Text style={styles.textfont}>{userInfo.userName}</Text></View>

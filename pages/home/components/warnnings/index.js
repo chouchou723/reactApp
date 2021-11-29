@@ -364,7 +364,7 @@ export default ({ navigation }) => {
         <View style={{ backgroundColor: 'blue' }}>
           {conditionIndex === 1 ?
             <>
-              <Text style={{ color: 'white' }}>开始时间</Text>
+              <Text style={{ color: 'white', margin: 5 }}>开始时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
                   style={{ width: 200 }}
@@ -391,7 +391,7 @@ export default ({ navigation }) => {
                   onDateChange={(date) => { setstartTime(date) }}
                 />
               </View>
-              <Text style={{ color: 'white' }}>结束时间</Text>
+              <Text style={{ color: 'white', margin: 5 }}>结束时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
                   style={{ width: 200 }}
@@ -418,7 +418,7 @@ export default ({ navigation }) => {
                   onDateChange={(date) => { setEndTime(date) }}
                 />
               </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: 10 }}>
                 <Button
                   onPress={() => onPressLearnMore(1)}
                   title="确定"
