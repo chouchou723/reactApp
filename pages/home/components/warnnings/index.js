@@ -23,7 +23,7 @@ const warnTypeObj = {
 }
 const colors = {
   Critical: "red",
-  Warning: "#BA55D3",
+  Warning: "#DAA520",
   Minor: "#FFDAB9",
 }
 const warnType = [

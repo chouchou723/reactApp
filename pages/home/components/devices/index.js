@@ -18,6 +18,19 @@ import { getFetch } from '../../../../utils'
 import { CascadePicker } from "react-native-slidepicker";
 
 const { width, height } = Dimensions.get("window"); //第一种写法
+
+const warnType = {
+  Critical: "严重",
+  Warning: "警告",
+  Minor: "轻微",
+  OK: '正常'
+}
+const colors = {
+  Critical: "red",
+  Warning: "#DAA520",
+  OK: "green",
+}
+
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -204,18 +217,22 @@ export default ({ navigation }) => {
             alignItems: 'center',
             marginBottom: 5
           }}>
-            <Icon name="flash" size={15} color={healthStatus === 'OK' ? 'green' : 'red'} />
-            <Text>{deviceName}</Text>
+            <View style={{ justifyContent: 'flex-start', flexDirection: 'row' }}>
+              <Icon name="flash" size={15} color={healthStatus === 'OK' ? 'green' : 'red'} />
+              <Text>{deviceName}</Text>
+            </View>
+
             <View style={{
-              backgroundColor: 'green',
+              backgroundColor: colors[healthStatus],
               borderRadius: 5,
               padding: 2,
               width: 50,
               flexDirection: "row",
               flexWrap: "wrap",
-              justifyContent: 'center'
+              justifyContent: 'center',
+              marginLeft: 5
             }}>
-              <Text style={{ fontSize: 12, color: 'white' }}>{healthStatus}</Text>
+              <Text style={{ fontSize: 12, color: 'white' }}>{warnType[healthStatus]}</Text>
             </View>
           </View>
           <View>
