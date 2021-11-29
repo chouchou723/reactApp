@@ -75,12 +75,10 @@ export default (props) => {
             backgroundColor: 'white',
             flex: 1
           }}>
-            <View style={{ flex: 3 }}>
-            </View>
             <View style={{ flex: 5 }}>
-              <Text>处理建议</Text>
+              <Text style={{ margin: 10 }}>处理建议</Text>
               <TextInput
-                style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
+                style={{ height: 40, margin: 10, borderColor: 'gray', borderWidth: 1 }}
                 onChangeText={text => onChangeText(text)}
                 value={value}
               />
@@ -89,6 +87,7 @@ export default (props) => {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-around',
+              marginBottom: 10
             }}>
               <Button
                 onPress={() => {

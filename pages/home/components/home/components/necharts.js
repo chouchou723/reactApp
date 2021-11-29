@@ -11,6 +11,11 @@ export default ({ data }) => {
     series: [
       {
         type: 'pie',
+        label: {
+          formatter: function (item) {
+            return item.name + item.value;
+          }
+        },
         radius: ['20%', '40%'],
         data: data
       }

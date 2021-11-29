@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { Text, View, StyleSheet, ScrollView, Image } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
 
 import { getFetch } from '../../../../utils'
-
+import img1 from './imgs/1.png'
+import img2 from './imgs/2.png'
+import img3 from './imgs/3.png'
+import img4 from './imgs/4.png'
+import img5 from './imgs/5.png'
+import img6 from './imgs/6.png'
 
 export default () => {
   const [info, setInfo] = useState({})
@@ -41,7 +46,10 @@ export default () => {
           </View>
           <View style={styles.row2}>
             <View style={styles.item2} key={1}>
-              <Icon name="home" size={25} color={'red'} />
+              <Image
+                style={styles.imgSty}
+                source={img1}
+              />
               <Text>
                 资产总数
               </Text>
@@ -50,7 +58,10 @@ export default () => {
               </Text>
             </View>
             <View style={styles.item2} key={1}>
-              <Icon name="home" size={25} color={'red'} />
+              <Image
+                style={styles.imgSty}
+                source={img2}
+              />
               <Text>
                 设备纳管
               </Text>
@@ -59,7 +70,10 @@ export default () => {
               </Text>
             </View>
             <View style={styles.item2} key={1}>
-              <Icon name="home" size={25} color={'red'} />
+              <Image
+                style={styles.imgSty}
+                source={img6}
+              />
               <Text>
                 告警总数
               </Text>
@@ -68,7 +82,10 @@ export default () => {
               </Text>
             </View>
             <View style={styles.item2} key={1}>
-              <Icon name="home" size={25} color={'red'} />
+              <Image
+                style={styles.imgSty}
+                source={img4}
+              />
               <Text>
                 数据中心
               </Text>
@@ -77,7 +94,10 @@ export default () => {
               </Text>
             </View>
             <View style={styles.item2} key={1}>
-              <Icon name="home" size={25} color={'red'} />
+              <Image
+                style={styles.imgSty}
+                source={img5}
+              />
               <Text>
                 机房数量
               </Text>
@@ -86,7 +106,10 @@ export default () => {
               </Text>
             </View>
             <View style={styles.item2} key={1}>
-              <Icon name="home" size={25} color={'red'} />
+              <Image
+                style={styles.imgSty}
+                source={img2}
+              />
               <Text>
                 机柜数量
               </Text>
@@ -102,16 +125,16 @@ export default () => {
             <Text>数据中心</Text>
           </View>
           <View style={styles.row3}>
-            {[1, 2].map(item =>
+            {[{ name: '上海数据中心' }, { name: '北京数据中心' }].map(item =>
               <View style={styles.item3} key={item}>
                 <Text>
-                  数据中心
+                  {item.name}
                 </Text>
                 <View style={styles.item3text}>
-                  <Text>
+                  <Text style={{ backgroundColor: 'green', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
                     正常：12
                   </Text>
-                  <Text>
+                  <Text style={{ backgroundColor: 'red', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
                     异常：1
                   </Text>
                 </View>
@@ -170,6 +193,10 @@ const styles = StyleSheet.create({
   item3text: {
     flexDirection: "row",
     padding: 5
+  },
+  imgSty: {
+    width: 25,
+    height: 25
   }
 });
 

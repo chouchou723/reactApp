@@ -277,7 +277,8 @@ export default ({ navigation }) => {
               borderRadius: 10,
               paddingLeft: 25,
               flexDirection: 'row',
-              alignItems: 'center'
+              alignItems: 'center',
+              marginTop: 10,
             }} >
             {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
             <TextInput underlineColorAndroid="transparent" placeholder="流水号/告警设备/设备IP/序列号" style={{ marginLeft: 10, width: '80%' }}
@@ -306,37 +307,37 @@ export default ({ navigation }) => {
             </View>
             <View style={styles.coditions}>
               <TouchableOpacity onPress={() => handleClickBtn(1)}>
-                <Text>发生时间</Text>
+                <Text style={styles.searchItem}>发生时间</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => handleClickBtn(2)}>
-                <Text>告警级别</Text>
+                <Text style={styles.searchItem}>告警级别</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => handleClickBtn(3)}>
-                <Text>设备类型</Text>
+                <Text style={styles.searchItem}>设备类型</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={handleShowSearch}>
-                <View>
+                <View style={styles.searchItem}>
                   <Icon name="ios-search-outline" size={12} />
                 </View>
               </TouchableOpacity>
             </View></>
       }
       <>
-        <View style={{ flexDirection: 'row' }}>
+        <View style={styles.tagsty}>
           {(startTime || endTime) ?
             <TouchableOpacity onPress={() => { setstartTime(''), setEndTime('') }}>
-              <View style={{ width: 100, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+              <View style={styles.tagItem}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
             </TouchableOpacity> : null}
           {
             condition2.length > 0 ?
               <TouchableOpacity onPress={() => { setCondition2([]) }}>
-                <View style={{ width: 30, flexDirection: 'row', marginRight: 20 }}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+                <View style={styles.tagItem}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
               </TouchableOpacity> : null
           }
           {
             condition3.length > 0 ?
               <TouchableOpacity onPress={() => { setCondition3([]) }}>
-                <View style={{ width: 100, flexDirection: 'row' }}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+                <View style={styles.tagItem}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
               </TouchableOpacity> : null
           }
         </View>
@@ -360,10 +361,10 @@ export default ({ navigation }) => {
           setModalVisible(!modalVisible);
         }}
       >
-        <View style={{ backgroundColor: 'white' }}>
+        <View style={{ backgroundColor: 'blue' }}>
           {conditionIndex === 1 ?
             <>
-              <Text>开始时间</Text>
+              <Text style={{ color: 'white' }}>开始时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
                   style={{ width: 200 }}
@@ -390,7 +391,7 @@ export default ({ navigation }) => {
                   onDateChange={(date) => { setstartTime(date) }}
                 />
               </View>
-              <Text>结束时间</Text>
+              <Text style={{ color: 'white' }}>结束时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
                   style={{ width: 200 }}
@@ -469,5 +470,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 10,
+  },
+  tagItem: {
+    // backgroundColor: 'yellow',
+    padding: 5,
+    width: 100,
+    marginRight: 10,
+    flexWrap: 'nowrap',
+    flexDirection: 'row',
+  },
+  tagsty: {
+    fontSize: 5,
+    flexWrap: 'nowrap',
+    flexDirection: 'row',
+  },
+  searchItem: {
+    padding: 5,
+    backgroundColor: 'oldlace',
+    borderRadius: 10
   },
 })
