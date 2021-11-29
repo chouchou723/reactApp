@@ -16,8 +16,37 @@ export default (props) => {
   ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
   console.log('item', item)
   const { severity, message, handlingSuggestion, createTime, id } = item
+
   const onPressLearnMore = () => {
+    Alert.alert(
+      "提示",
+      "确定要屏蔽吗?",
+      [
+        {
+          text: "Cancel",
+          onPress: () => console.log("Cancel Pressed"),
+          style: "cancel"
+        },
+        {
+          text: "OK", onPress: async () => {
+            let formdata = new FormData();
+            formdata.append("ruleName", '默认');
+            formdata.append("warnId", id);
+            formdata.append("effectiveDateType", 'allDay');
+            formdata.append("effectiveTimeType", 'byDay');
+            const res = await postFetch('/warning/addUpdateShieldingRules', formdata)
+            if (res?.resultDesc === 'success') {
+              Alert.alert('屏蔽成功！')
+              setV
+            } else {
+              Alert.alert(res?.resultDesc)
+            }
+          }
+        }
+      ]
+    );
   }
+
   return (
     <ScrollView style={{ flex: 1 }}>
       <View style={styles.container}>
