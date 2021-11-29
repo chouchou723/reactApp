@@ -60,7 +60,7 @@ export default () => {
             <View style={styles.item2} key={1}>
               <Image
                 style={styles.imgSty}
-                source={img2}
+                source={img3}
               />
               <Text>
                 设备纳管
@@ -150,7 +150,7 @@ export default () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "oldlace",
+    // backgroundColor: "oldlace",
   },
   title: {
     flexDirection: "row",

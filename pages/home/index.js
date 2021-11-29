@@ -15,7 +15,6 @@ function MyTabs() {
     <Tab.Navigator
       initialRouteName="Home"
     >
-
       <Tab.Screen
         name="home"
         options={{

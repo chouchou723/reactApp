@@ -271,8 +271,6 @@ export default ({ navigation }) => {
         showSearch ?
           <View
             style={{
-              margin: 5,
-              height: 40,
               backgroundColor: "#fff",
               borderRadius: 10,
               paddingLeft: 25,
@@ -450,7 +448,8 @@ const styles = StyleSheet.create({
     margin: 5
   },
   selected: {
-    color: 'green'
+    color: 'green',
+    backgroundColor: 'oldlace',
   },
   noselect: {
     color: 'black'
@@ -461,8 +460,8 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   safecontainer: {
-    marginTop: StatusBar.currentHeight || 0,
-    marginBottom: 100
+    // marginTop: StatusBar.currentHeight || 0,
+    // marginBottom: 100
   },
   footer: {
     flexDirection: 'row',

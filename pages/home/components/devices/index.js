@@ -341,27 +341,24 @@ export default ({ navigation }) => {
     }
   }
 
-  // const listHeight = 
-
   return (
     <View style={{
       paddingRight: 15,
       paddingLeft: 15,
-      marginTop: 10,
       height: height - 120
     }}>
       <>
         {showSearch ?
           <View
             style={{
-              height: 40,
               backgroundColor: "#fff",
               borderRadius: 10,
               paddingLeft: 25,
               flexDirection: 'row',
-              alignItems: 'center'
+              alignItems: 'center',
+              marginTop: 10,
+              marginBottom: 10,
             }} >
-            {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
             <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: 10, width: '80%' }}
               onChangeText={onChangeText}
               value={inputValue}
@@ -447,7 +444,7 @@ export default ({ navigation }) => {
 
 const styles = StyleSheet.create({
   safecontainer: {
-    marginTop: StatusBar.currentHeight || 0,
+    //  marginTop: StatusBar.currentHeight || 0,
   },
   item: {
     backgroundColor: '#f9c2ff',
@@ -469,6 +466,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
+    marginTop: 10,
+    marginBottom: 10
   },
   searchItem: {
     padding: 5,
