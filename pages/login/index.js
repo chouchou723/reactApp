@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Button, TextInput, View, Image, StyleSheet, Text, TouchableHighlight, Alert, Modal } from 'react-native';
 import { getLoginFetch } from '../../utils'
 const portraitUrl = require('../../imgs/1.png');
+const allInfo = require('../../global');
 
 function Login({ navigation }) {
   const [userName, onChangeUserName] = React.useState('');
@@ -11,6 +12,7 @@ function Login({ navigation }) {
   const login = async () => {
     const res = await getLoginFetch()
     console.log('1111', userName, password, res)
+    allInfo.userInfo = res
     if (res?.resultCode === 0) {
       navigation.navigate('Home')
     } else {

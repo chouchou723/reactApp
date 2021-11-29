@@ -1,10 +1,15 @@
 import React from "react";
 import { StyleSheet, Text, View, Image, Button } from "react-native";
+import allInfo from '../../../../global';
+
 
 export default ({ navigation }) => {
   const onPressLearnMore = () => {
     navigation.navigate('Login')
   }
+  console.log('allInfo', allInfo)
+  const userInfo = allInfo?.userInfo?.data?.user || {}
+
   return (
     <View style={[styles.container, {
       // Try setting `flexDirection` to `"row"`.
@@ -19,20 +24,20 @@ export default ({ navigation }) => {
             }}
           />
         </View>
-        <View style={styles.textview}><Text style={styles.textfont}>abc</Text></View>
+        <View style={styles.textview}><Text style={styles.textfont}>{userInfo.userName}</Text></View>
       </View>
-      <View style={{ flex: 3, backgroundColor: "#D3D3D3" }} >
+      <View style={{ flex: 3, backgroundColor: "white" }} >
         <View style={styles.row}>
           <View><Text>角色</Text></View>
-          <View><Text>超级管理员</Text></View>
+          <View><Text>{userInfo.roleName}</Text></View>
         </View>
         <View style={styles.row}>
           <View><Text>手机号</Text></View>
-          <View><Text>超级管理员</Text></View>
+          <View><Text>{userInfo.phone}</Text></View>
         </View>
         <View style={styles.row}>
           <View><Text>电子邮箱</Text></View>
-          <View><Text>超级管理员</Text></View>
+          <View><Text>{userInfo.mail}</Text></View>
         </View>
       </View>
       <View style={{ marginBottom: 0 }}>
