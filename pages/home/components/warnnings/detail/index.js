@@ -37,7 +37,6 @@ export default (props) => {
             const res = await postFetch('/warning/addUpdateShieldingRules', formdata)
             if (res?.resultDesc === 'success') {
               Alert.alert('屏蔽成功！')
-              setV
             } else {
               Alert.alert(res?.resultDesc)
             }
