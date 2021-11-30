@@ -205,6 +205,7 @@ export default (props) => {
       }
 
       const res = await getFetch(url)
+
       setSearchResult({
         ...res,
         data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
@@ -230,7 +231,7 @@ export default (props) => {
 
   useEffect(() => {
     handleSearch(true)
-  }, [state, startTime, endTime, severity, inputValue])
+  }, [state, startTime, endTime, severity, inputValue, type, deviceType])
 
   const onChangeText = (value) => {
     console.log(value)
