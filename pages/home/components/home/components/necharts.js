@@ -16,7 +16,7 @@ export default ({ data }) => {
             return item.name + item.value;
           }
         },
-        radius: ['20%', '40%'],
+        radius: ['30%', '50%'],
         data: data
       }
     ]
@@ -24,7 +24,7 @@ export default ({ data }) => {
 
 
   return (
-    <Echarts option={option} height={200} width={400} />
+    <Echarts option={option} height={300} width={400} />
   );
 }
 

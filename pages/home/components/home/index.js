@@ -131,10 +131,10 @@ export default () => {
                   {item.name}
                 </Text>
                 <View style={styles.item3text}>
-                  <Text style={{ backgroundColor: 'green', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
+                  <Text style={{ color: 'white', backgroundColor: 'green', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
                     正常：12
                   </Text>
-                  <Text style={{ backgroundColor: 'red', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
+                  <Text style={{ color: 'white', backgroundColor: 'red', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
                     异常：1
                   </Text>
                 </View>
@@ -168,12 +168,13 @@ const styles = StyleSheet.create({
   },
   item2: {
     width: '30%',
-    height: 70,
+    height: 75,
     margin: 5,
     backgroundColor: "white",
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 5
+    padding: 15,
+    borderRadius: 15
   },
   row3: {
     flexDirection: "row",
@@ -188,11 +189,12 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 15,
     padding: 5
   },
   item3text: {
     flexDirection: "row",
-    padding: 5
+    padding: 5,
   },
   imgSty: {
     width: 25,

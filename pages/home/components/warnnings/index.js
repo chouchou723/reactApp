@@ -9,12 +9,15 @@ import {
   FlatList,
   SafeAreaView,
   StatusBar,
-  TextInput
+  TextInput,
+  Dimensions
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
 import { getFetch } from '../../../../utils'
+
+const { width, height } = Dimensions.get("window"); //第一种写法
 
 const warnTypeObj = {
   Critical: "严重",
@@ -266,7 +269,13 @@ export default ({ navigation }) => {
   }
 
   return (
-    <View>
+    <View
+      style={{
+        paddingRight: 15,
+        paddingLeft: 15,
+        height: height - 100
+      }}
+    >
       {
         showSearch ?
           <View
