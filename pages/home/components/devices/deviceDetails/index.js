@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Button, TextInput, View, Image, StyleSheet, Text, TouchableHighlight, Alert, Modal, ScrollView } from 'react-native';
+import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, Modal, ScrollView } from 'react-native';
 import { getFetch } from '../../../../../utils'
+import { Text } from 'react-native-elements';
 
 const d = require('../../../../../imgs/d.png');
 const d1 = require('../../../../../imgs/d1.png');

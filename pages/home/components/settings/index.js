@@ -1,5 +1,6 @@
 import React from "react";
-import { StyleSheet, Text, View, Image, Button } from "react-native";
+import { StyleSheet, View, Image, Button } from "react-native";
+import { Text } from 'react-native-elements';
 import allInfo from '../../../../global';
 import pimg from './p.png'
 

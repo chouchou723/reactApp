@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Text,
   View,
   StyleSheet,
   TouchableOpacity,
@@ -12,6 +11,7 @@ import {
   TextInput,
   Dimensions
 } from 'react-native';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";

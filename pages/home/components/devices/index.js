@@ -4,8 +4,6 @@ import {
   View,
   FlatList,
   StyleSheet,
-  Text,
-  StatusBar,
   TextInput,
   TouchableOpacity,
   Alert,
@@ -13,6 +11,7 @@ import {
   TouchableHighlight,
   Dimensions
 } from 'react-native';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import { CascadePicker } from "react-native-slidepicker";

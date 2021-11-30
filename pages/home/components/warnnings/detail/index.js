@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Button, TextInput, View, Image, StyleSheet, Text, Alert, Modal, ScrollView } from 'react-native';
+import { Text } from 'react-native-elements';
+import { Button, TextInput, View, Image, StyleSheet, Alert, Modal, ScrollView } from 'react-native';
 import { postFetch } from '../../../../../utils'
 
 const warnType = {

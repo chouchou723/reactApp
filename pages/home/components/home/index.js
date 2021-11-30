@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet, ScrollView, Image } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import { View, StyleSheet, ScrollView, Image } from 'react-native';
+import { Text } from 'react-native-elements'
+
 import Necharts from './components/necharts'
 import { pTx } from '../../../../size';
 import { getFetch } from '../../../../utils'
