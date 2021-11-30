@@ -16,7 +16,7 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import { CascadePicker } from "react-native-slidepicker";
-
+import { pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
 const warnType = {
@@ -50,11 +50,11 @@ const ConditionCom = ({ conditions, setConditions }) => {
     return (
       <View style={styles.tagItem}>
         <View><Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text></View>
-        <View style={{ width: 15 }}>
+        <View style={{ width: pTx(15) }}>
           <TouchableOpacity
             onPress={() => setConditions([])}
           >
-            <Icon name="ios-close" size={15} />
+            <Icon name="ios-close" size={pTx(15)} />
           </TouchableOpacity>
         </View>
       </View>
@@ -204,35 +204,36 @@ export default ({ navigation }) => {
       <TouchableOpacity onPress={() => handleGoDetail(guid)}>
         <View
           style={{
-            marginBottom: 5,
+            marginBottom: pTx(5),
             backgroundColor: 'white',
-            padding: 10,
+            padding: pTx(10),
+            borderRadius: pTx(10),
             color: 'black'
           }}
         >
           <View style={{
             flexDirection: 'row',
-            width: 200,
+            width: pTx(200),
             justifyContent: 'space-between',
             alignItems: 'center',
-            marginBottom: 5
+            marginBottom: pTx(5)
           }}>
             <View style={{ justifyContent: 'flex-start', flexDirection: 'row' }}>
-              <Icon name="flash" size={15} color={healthStatus === 'OK' ? 'green' : 'red'} />
+              <Icon name="flash" size={pTx(15)} color={healthStatus === 'OK' ? 'green' : 'red'} />
               <Text>{deviceName}</Text>
             </View>
 
             <View style={{
               backgroundColor: colors[healthStatus],
-              borderRadius: 5,
-              padding: 2,
-              width: 50,
+              borderRadius: pTx(5),
+              padding: pTx(2),
+              width: pTx(50),
               flexDirection: "row",
               flexWrap: "wrap",
               justifyContent: 'center',
-              marginLeft: 5
+              marginLeft: pTx(5)
             }}>
-              <Text style={{ fontSize: 12, color: 'white' }}>{warnType[healthStatus]}</Text>
+              <Text style={{ fontSize: pTx(12), color: 'white' }}>{warnType[healthStatus]}</Text>
             </View>
           </View>
           <View>
@@ -262,7 +263,7 @@ export default ({ navigation }) => {
   const onSubmitEditing = () => {
 
   }
-  console.log('searchResult---', searchResult)
+
 
   const onEndReached = (num) => {
     console.log('onEndReached======')
@@ -282,8 +283,8 @@ export default ({ navigation }) => {
   const renderFooter = () => {
     if (searchResult.showFoot === 1) {
       return (
-        <View style={{ height: 30, alignItems: 'center', justifyContent: 'flex-start', }}>
-          <Text style={{ color: '#999999', fontSize: 14, marginTop: 5, marginBottom: 5, }}>
+        <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', }}>
+          <Text style={{ color: '#999999', fontSize: pTx(14), marginTop: pTx(5), marginBottom: pTx(5) }}>
             没有更多数据了
           </Text>
         </View>
@@ -307,7 +308,7 @@ export default ({ navigation }) => {
     setModalVisible(false)
   }
   const handleConfirm = (dataArray) => {
-    console.log('dataArray', dataArray)
+
     if (curCascade === 1) {
       setCondition1(dataArray)
     }
@@ -343,32 +344,32 @@ export default ({ navigation }) => {
 
   return (
     <View style={{
-      paddingRight: 15,
-      paddingLeft: 15,
-      height: height - 100
+      paddingRight: pTx(15),
+      paddingLeft: (15),
+      height: height - pTx(100)
     }}>
       <>
         {showSearch ?
           <View
             style={{
               backgroundColor: "#fff",
-              borderRadius: 10,
-              paddingLeft: 25,
+              borderRadius: pTx(10),
+              paddingLeft: pTx(25),
               flexDirection: 'row',
               alignItems: 'center',
-              marginTop: 10,
-              marginBottom: 10,
+              marginTop: pTx(10),
+              marginBottom: pTx(10),
             }} >
-            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: 10, width: '80%' }}
+            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: pTx(10), width: '80%' }}
               onChangeText={onChangeText}
               value={inputValue}
               onSubmitEditing={onSubmitEditing}>
             </TextInput>
             <TouchableOpacity onPress={handleSearchByInput}>
-              <Text style={{ color: '#0391ff', fontSize: 14 }}>搜索</Text>
+              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={goback}><Icon name="ios-close" size={15} />
+              onPress={goback}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View> :
           <View style={styles.search}>
@@ -383,7 +384,7 @@ export default ({ navigation }) => {
             </TouchableHighlight>
             <TouchableHighlight onPress={handleShowSearch}>
               <View style={styles.searchItem} >
-                <Icon name="ios-search-outline" size={12} />
+                <Icon name="ios-search-outline" size={pTx(12)} />
               </View>
             </TouchableHighlight>
           </View>
@@ -448,42 +449,42 @@ const styles = StyleSheet.create({
   },
   item: {
     backgroundColor: '#f9c2ff',
-    padding: 10,
-    marginVertical: 8,
-    marginHorizontal: 16,
+    padding: pTx(10),
+    marginVertical: pTx(8),
+    marginHorizontal: pTx(16),
   },
   title: {
-    fontSize: 32,
+    fontSize: pTx(32),
   },
   footer: {
     flexDirection: 'row',
-    height: 24,
+    height: pTx(24),
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: pTx(10),
   },
   search: {
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    marginTop: 10,
-    marginBottom: 10
+    marginTop: pTx(10),
+    marginBottom: pTx(10)
   },
   searchItem: {
-    padding: 5,
+    padding: pTx(5),
     backgroundColor: 'oldlace',
-    borderRadius: 10
+    borderRadius: pTx(10)
   },
   tagItem: {
     // backgroundColor: 'yellow',
-    padding: 5,
-    width: 100,
-    marginRight: 10,
+    padding: pTx(5),
+    width: pTx(100),
+    marginRight: pTx(10),
     flexWrap: 'nowrap',
     flexDirection: 'row',
   },
   tagsty: {
-    fontSize: 5,
+    fontSize: pTx(5),
     flexWrap: 'nowrap',
     flexDirection: 'row',
   }

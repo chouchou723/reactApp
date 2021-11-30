@@ -16,7 +16,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
 import { getFetch } from '../../../../utils'
-
+import { pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
 const warnTypeObj = {
@@ -56,7 +56,9 @@ const getList = (arr, arrList = []) => {
   })
   return arrList
 }
-export default ({ navigation }) => {
+export default (props) => {
+  const { navigation } = props
+
   const [showSearch, setShowSearch] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [state, setState] = useState('untreated') //untreated待处理 processe已处理 masked已屏蔽
@@ -154,8 +156,8 @@ export default ({ navigation }) => {
   const renderFooter = () => {
     if (searchResult.showFoot === 1) {
       return (
-        <View style={{ height: 30, alignItems: 'center', justifyContent: 'flex-start', }}>
-          <Text style={{ color: '#999999', fontSize: 14, marginTop: 5, marginBottom: 5, }}>
+        <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', }}>
+          <Text style={{ color: '#999999', fontSize: pTx(14), marginTop: pTx(5), marginBottom: pTx(5), }}>
             没有更多数据了
           </Text>
         </View>
@@ -214,6 +216,13 @@ export default ({ navigation }) => {
     getData()
   }
 
+  const opt = props?.route?.params?.opt //详情处理跳转刷新页面
+
+  useEffect(() => {
+    if (opt) {
+      handleSearch(true)
+    }
+  }, [opt])
 
   useEffect(() => {
     handleSearch(false)
@@ -239,12 +248,13 @@ export default ({ navigation }) => {
     return <TouchableOpacity onPress={() => goDetail(renderProps.item)}>
       <View style={{
         flexDirection: 'row',
-        margin: 5,
-        padding: 5,
-        backgroundColor: 'white'
+        margin: pTx(5),
+        padding: pTx(5),
+        backgroundColor: 'white',
+        borderRadius: pTx(10),
       }}>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Icon name="ios-megaphone" size={20} color={colors[severity]} />
+          <Icon name="ios-megaphone" size={pTx(20)} color={colors[severity]} />
           <Text>{warnTypeObj[severity]}告警</Text>
         </View>
         <View style={{ flex: 4 }}>
@@ -271,9 +281,9 @@ export default ({ navigation }) => {
   return (
     <View
       style={{
-        paddingRight: 15,
-        paddingLeft: 15,
-        height: height - 100
+        paddingRight: pTx(15),
+        paddingLeft: pTx(15),
+        height: height - pTx(100)
       }}
     >
       {
@@ -281,11 +291,11 @@ export default ({ navigation }) => {
           <View
             style={{
               backgroundColor: "#fff",
-              borderRadius: 10,
-              paddingLeft: 25,
+              borderRadius: pTx(10),
+              paddingLeft: pTx(25),
               flexDirection: 'row',
               alignItems: 'center',
-              marginTop: 10,
+              marginTop: pTx(10),
             }} >
             {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
             <TextInput underlineColorAndroid="transparent" placeholder="流水号/告警设备/设备IP/序列号" style={{ marginLeft: 10, width: '80%' }}
@@ -294,10 +304,10 @@ export default ({ navigation }) => {
               onSubmitEditing={onSubmitEditing}>
             </TextInput>
             <TouchableOpacity onPress={handleSearchByInput}>
-              <Text style={{ color: '#0391ff', fontSize: 14 }}>搜索</Text>
+              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={goback}><Icon name="ios-close" size={15} />
+              onPress={goback}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View> :
           <>
@@ -324,7 +334,7 @@ export default ({ navigation }) => {
               </TouchableOpacity>
               <TouchableOpacity onPress={handleShowSearch}>
                 <View style={styles.searchItem}>
-                  <Icon name="ios-search-outline" size={12} />
+                  <Icon name="ios-search-outline" size={pTx(12)} />
                 </View>
               </TouchableOpacity>
             </View></>
@@ -333,18 +343,18 @@ export default ({ navigation }) => {
         <View style={styles.tagsty}>
           {(startTime || endTime) ?
             <TouchableOpacity onPress={() => { setstartTime(''), setEndTime('') }}>
-              <View style={styles.tagItem}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+              <View style={styles.tagItem}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
             </TouchableOpacity> : null}
           {
             condition2.length > 0 ?
               <TouchableOpacity onPress={() => { setCondition2([]) }}>
-                <View style={styles.tagItem}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+                <View style={styles.tagItem}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
               </TouchableOpacity> : null
           }
           {
             condition3.length > 0 ?
               <TouchableOpacity onPress={() => { setCondition3([]) }}>
-                <View style={styles.tagItem}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={15} /></View>
+                <View style={styles.tagItem}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
               </TouchableOpacity> : null
           }
         </View>
@@ -371,10 +381,10 @@ export default ({ navigation }) => {
         <View style={{ backgroundColor: 'blue' }}>
           {conditionIndex === 1 ?
             <>
-              <Text style={{ color: 'white', margin: 5 }}>开始时间</Text>
+              <Text style={{ color: 'white', margin: pTx(5) }}>开始时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
-                  style={{ width: 200 }}
+                  style={{ width: pTx(200) }}
                   date={startTime}
                   mode="date"
                   placeholder="请选择"
@@ -401,7 +411,7 @@ export default ({ navigation }) => {
               <Text style={{ color: 'white', margin: 5 }}>结束时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
-                  style={{ width: 200 }}
+                  style={{ width: pTx(200) }}
                   date={endTime}
                   mode="date"
                   placeholder="请选择"
@@ -425,7 +435,7 @@ export default ({ navigation }) => {
                   onDateChange={(date) => { setEndTime(date) }}
                 />
               </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: 10 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: pTx(10) }}>
                 <Button
                   onPress={() => onPressLearnMore(1)}
                   title="确定"
@@ -454,7 +464,7 @@ const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    margin: 5
+    margin: pTx(5)
   },
   selected: {
     color: 'green',
@@ -474,27 +484,27 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    height: 24,
+    height: pTx(24),
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: pTx(10),
   },
   tagItem: {
     // backgroundColor: 'yellow',
-    padding: 5,
-    width: 100,
-    marginRight: 10,
+    padding: pTx(5),
+    width: pTx(100),
+    marginRight: pTx(10),
     flexWrap: 'nowrap',
     flexDirection: 'row',
   },
   tagsty: {
-    fontSize: 5,
+    fontSize: pTx(5),
     flexWrap: 'nowrap',
     flexDirection: 'row',
   },
   searchItem: {
-    padding: 5,
+    padding: pTx(5),
     backgroundColor: 'oldlace',
-    borderRadius: 10
+    borderRadius: pTx(10)
   },
 })

@@ -10,7 +10,7 @@ const warnType = {
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [value, onChangeText] = React.useState('');
-  const { route } = props
+  const { route, navigation } = props
   console.log('props', props)
   const item = route.params.item
   ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
@@ -37,6 +37,7 @@ export default (props) => {
             const res = await postFetch('/warning/addUpdateShieldingRules', formdata)
             if (res?.resultDesc === 'success') {
               Alert.alert('屏蔽成功！')
+              navigation.navigate('warnnings', { opt: +new Date() })
             } else {
               Alert.alert(res?.resultDesc)
             }
@@ -126,6 +127,7 @@ export default (props) => {
                     setModalVisible(false);
                     onChangeText('')
                     Alert.alert('处理成功！')
+                    navigation.navigate('warnnings', { opt: +new Date() })
                     setV
                   } else {
                     Alert.alert(res?.resultDesc)

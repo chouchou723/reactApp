@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet, ScrollView, Image } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
-
+import { pTx } from '../../../../size';
 import { getFetch } from '../../../../utils'
 import img1 from './imgs/1.png'
 import img2 from './imgs/2.png'
@@ -131,10 +131,24 @@ export default () => {
                   {item.name}
                 </Text>
                 <View style={styles.item3text}>
-                  <Text style={{ color: 'white', backgroundColor: 'green', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
+                  <Text style={{
+                    color: 'white',
+                    backgroundColor: 'green',
+                    padding: pTx(5),
+                    borderRadius: pTx(25),
+                    fontSize: pTx(10),
+                    margin: pTx(2),
+                  }}>
                     正常：12
                   </Text>
-                  <Text style={{ color: 'white', backgroundColor: 'red', padding: 5, borderRadius: 25, fontSize: 10, margin: 5 }}>
+                  <Text style={{
+                    color: 'white',
+                    backgroundColor: 'red',
+                    padding: pTx(5),
+                    borderRadius: pTx(25),
+                    fontSize: pTx(10),
+                    margin: pTx(2),
+                  }}>
                     异常：1
                   </Text>
                 </View>
@@ -154,7 +168,7 @@ const styles = StyleSheet.create({
   },
   title: {
     flexDirection: "row",
-    paddingLeft: 15,
+    paddingLeft: pTx(15),
   },
   row1: {
     flexDirection: "row",
@@ -164,41 +178,41 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-around',
-    padding: 10,
+    padding: pTx(10),
   },
   item2: {
     width: '30%',
-    height: 75,
-    margin: 5,
+    height: pTx(100),
+    margin: pTx(5),
     backgroundColor: "white",
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 15,
-    borderRadius: 15
+    padding: pTx(15),
+    borderRadius: pTx(15)
   },
   row3: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-around',
-    padding: 10,
+    padding: pTx(10),
   },
   item3: {
     width: '47%',
-    height: 70,
-    margin: 5,
+    height: pTx(70),
+    margin: pTx(5),
     backgroundColor: "white",
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 15,
-    padding: 5
+    borderRadius: pTx(15),
+    padding: pTx(15)
   },
   item3text: {
     flexDirection: "row",
-    padding: 5,
+    padding: pTx(5),
   },
   imgSty: {
-    width: 25,
-    height: 25
+    width: pTx(25),
+    height: pTx(25)
   }
 });
 

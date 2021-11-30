@@ -7,10 +7,10 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '' }) 
   console.log('userName', userName)
   console.log('baseUrl', baseUrl)
   let formdata = new FormData();
-  formdata.append("userName", userName);
-  formdata.append("password", password);
-  // formdata.append("userName", 'app');
-  // formdata.append("password", 'App123321');
+  // formdata.append("userName", userName);
+  // formdata.append("password", password);
+  formdata.append("userName", 'app');
+  formdata.append("password", 'App123321');
   return fetch(baseUrl, {
     method: 'POST',
     headers: {

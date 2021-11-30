@@ -1,12 +1,13 @@
 import React from 'react';
 import { Echarts, echarts } from 'react-native-secharts';
-
+import { pTx } from '../../../../../size';
 export default ({ data }) => {
   console.log('data', data)
   const option = {
     legend: {
       orient: 'vertical',
-      left: 'bottom'
+      left: 'bottom',
+      selectedMode: false
     },
     series: [
       {
@@ -24,7 +25,7 @@ export default ({ data }) => {
 
 
   return (
-    <Echarts option={option} height={300} width={400} />
+    <Echarts option={option} height={pTx(270)} width={pTx(400)} />
   );
 }
 
