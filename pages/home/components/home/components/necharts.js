@@ -1,6 +1,24 @@
 import React from 'react';
-import { Echarts, echarts } from 'react-native-secharts';
+// import { Echarts, echarts } from 'react-native-secharts';
 import { pTx } from '../../../../../size';
+
+import { Echarts } from 'react-native-secharts';
+
+// 继承图表组件并覆盖 _handleMessage 方法
+class MyEcharts extends Echarts {
+  constructor(props) {
+    super(props)
+
+    const super_handleMessage = this._handleMessage
+
+    this._handleMessage = (event) => {
+      // 伪造 persist 并转发给父类方法  防止手机端报错
+      event.persist = () => { }
+      super_handleMessage(event)
+    }
+  }
+}
+
 export default ({ data }) => {
   console.log('data', data)
   const option = {
@@ -25,7 +43,7 @@ export default ({ data }) => {
 
 
   return (
-    <Echarts option={option} height={pTx(270)} width={pTx(400)} />
+    <MyEcharts option={option} height={pTx(270)} width={pTx(400)} />
   );
 }
 
