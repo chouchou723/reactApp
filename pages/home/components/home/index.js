@@ -34,7 +34,7 @@ export default () => {
   }, [])
 
   return (
-    <ScrollView style={{ flex: 1 }}>
+    <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={[styles.container]}>
         <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />

@@ -58,7 +58,7 @@ const getList = (arr, arrList = []) => {
 }
 export default (props) => {
   const { navigation } = props
-
+  const opt = props?.route?.params?.opt //详情处理跳转刷新页面
   const [showSearch, setShowSearch] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [state, setState] = useState('untreated') //untreated待处理 processe已处理 masked已屏蔽
@@ -70,14 +70,12 @@ export default (props) => {
   const [condition2, setCondition2] = useState([])
   const [condition3, setCondition3] = useState([])
   const [inputValue, setInputValue] = useState('')
-  const [searchResult, setSearchResult] = useState({
-    count: 0,
-    page: 1,
-    data: [],
-    code: 0,
-    //网络请求状态
-    showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
-  })
+
+  const [count, setCount] = useState(0)
+  const [page, setPage] = useState(1)
+  const [data, setData] = useState([])
+  const [showFoot, setShowFoot] = useState(0)
+
 
   const handleClick = (t) => {
     setState(t)
@@ -136,25 +134,25 @@ export default (props) => {
     3: getList(warnList)
   }[conditionIndex]
 
-  console.log('condition', condition2, condition3)
 
   const onEndReached = (num) => {
-    console.log('onEndReached======')
+    console.log('onEndReached', onEndReached)
     //如果是正在加载中或没有更多数据了，则返回
-    if (searchResult.showFoot != 0) {
+    if (showFoot != 0) {
       return;
     }
     //如果当前页大于或等于总页数，那就是到最后一页了，返回
-    if (searchResult.page >= Math.ceil(searchResult.count / 10)) {
-      setSearchResult({ ...searchResult, showFoot: 1 })
+    if (page >= Math.ceil(count / 10)) {
+      setShowFoot(1)
     } else {
-      const page = searchResult.page + 1
-      setSearchResult({ ...searchResult, page: page, showFoot: 2 })
+      console.log('page+1', page)
+      setPage(page + 1)
+      setShowFoot(2)
     }
   }
 
   const renderFooter = () => {
-    if (searchResult.showFoot === 1) {
+    if (showFoot === 1) {
       return (
         <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', }}>
           <Text style={{ color: '#999999', fontSize: pTx(14), marginTop: pTx(5), marginBottom: pTx(5), }}>
@@ -162,13 +160,13 @@ export default (props) => {
           </Text>
         </View>
       );
-    } else if (searchResult.showFoot === 2) {
+    } else if (showFoot === 2) {
       return (
         <View style={styles.footer}>
           <Text>正在加载更多数据...</Text>
         </View>
       );
-    } else if (searchResult.showFoot === 0) {
+    } else if (showFoot === 0) {
       return (
         <View style={styles.footer}>
           <Text></Text>
@@ -181,70 +179,70 @@ export default (props) => {
   const type = condition3[0]?.id
   const deviceType = condition3[condition3.length - 1]?.id
 
-  const handleSearch = (init) => {
-    const getData = async () => {
-      let url = `/warning/queryAllWarning?page=${searchResult.page}`
-      if (state) {
-        url += `&state=${state}`
-      }
-      if (startTime && endTime) {
-        url += `&startTime=${startTime}&endTime=${endTime}`
-      }
-      if (severity) {
-        url += `&severity=${severity}`
-      }
-      if (type) {
-        url += `&type=${type}`
-      }
-      if (deviceType) {
-        url += `&deviceType=${deviceType}`
-      }
+  const handleSearch = async (init) => {
 
-      if (inputValue) {
-        url += `&warnContent=${inputValue}`
-      }
-
-      const res = await getFetch(url)
-
-      setSearchResult({
-        ...res,
-        data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
-        showFoot: 0,
-        page: init ? 1 : searchResult.page
-      })
-
+    let url = `/warning/queryAllWarning?page=${page}`
+    if (state) {
+      url += `&state=${state}`
     }
-    getData()
+    if (startTime && endTime) {
+      url += `&startTime=${startTime}&endTime=${endTime}`
+    }
+    if (severity) {
+      url += `&severity=${severity}`
+    }
+    if (type) {
+      url += `&type=${type}`
+    }
+    if (deviceType) {
+      url += `&deviceType=${deviceType}`
+    }
+
+    if (inputValue) {
+      url += `&warnContent=${inputValue}`
+    }
+
+    const res = await getFetch(url)
+    console.log('res======================================')
+    setCount(res.count)
+    setData(page === 1 ? res.data : [...data, ...res.data])
+    setShowFoot(0)
+    console.log('init', init)
+    console.log('page', page)
+    setPage(init ? 1 : page)
   }
 
-  const opt = props?.route?.params?.opt //详情处理跳转刷新页面
-
+  console.log(opt)
   useEffect(() => {
     if (opt) {
-      handleSearch(true)
+      if (page !== 1) {
+        setPage(1)
+      }
+      if (page === 1) {
+        handleSearch(true)
+      }
     }
   }, [opt])
 
   useEffect(() => {
+    console.log('33333')
     handleSearch(false)
-  }, [searchResult.page])
+  }, [page])
 
   useEffect(() => {
+    console.log('6555')
     handleSearch(true)
   }, [state, startTime, endTime, severity, inputValue, type, deviceType])
 
   const onChangeText = (value) => {
-    console.log(value)
     setInputValue(value)
   }
 
   const goDetail = (item) => {
     navigation.navigate('warnDetails', { item: item })
-    // 
   }
 
   const renderItem = (renderProps) => {
-    console.log('renderProps', renderProps)
     const { deviceName, ip, message, createTime, severity } = renderProps.item
     return <TouchableOpacity onPress={() => goDetail(renderProps.item)}>
       <View style={{
@@ -253,6 +251,7 @@ export default (props) => {
         padding: pTx(5),
         backgroundColor: 'white',
         borderRadius: pTx(10),
+        color: 'black'
       }}>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
           <Icon name="ios-megaphone" size={pTx(20)} color={colors[severity]} />
@@ -268,6 +267,7 @@ export default (props) => {
   }
 
   const handleSearchByInput = () => {
+    console.log('1111111')
     handleSearch(true)
   }
 
@@ -284,7 +284,8 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(100)
+        height: height - pTx(100),
+        color: 'black'
       }}
     >
       {
@@ -297,6 +298,7 @@ export default (props) => {
               flexDirection: 'row',
               alignItems: 'center',
               marginTop: pTx(10),
+              color: 'black'
             }} >
             {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
             <TextInput underlineColorAndroid="transparent" placeholder="流水号/告警设备/设备IP/序列号" style={{ marginLeft: 10, width: '80%' }}
@@ -311,7 +313,7 @@ export default (props) => {
               onPress={goback}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View> :
-          <>
+          <View style={{ color: 'black' }}>
             <View style={styles.selects}>
               <TouchableOpacity onPress={() => handleClick('untreated')}>
                 <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
@@ -338,7 +340,7 @@ export default (props) => {
                   <Icon name="ios-search-outline" size={pTx(12)} />
                 </View>
               </TouchableOpacity>
-            </View></>
+            </View></View>
       }
       <>
         <View style={styles.tagsty}>
@@ -364,7 +366,7 @@ export default (props) => {
           <FlatList
             onEndReached={onEndReached}
             onEndReachedThreshold={0.08}
-            data={searchResult?.data}
+            data={data}
             renderItem={renderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
@@ -406,7 +408,7 @@ export default (props) => {
                   //   }
                   //   // ... You can check the source to find the other keys.
                   // }}
-                  onDateChange={(date) => { setstartTime(date) }}
+                  onDateChange={(date) => setstartTime(date)}
                 />
               </View>
               <Text style={{ color: 'white', margin: 5 }}>结束时间</Text>
@@ -433,7 +435,7 @@ export default (props) => {
                   //   }
                   //   // ... You can check the source to find the other keys.
                   // }}
-                  onDateChange={(date) => { setEndTime(date) }}
+                  onDateChange={(date) => setEndTime(date)}
                 />
               </View>
               <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: pTx(10) }}>
@@ -502,6 +504,7 @@ const styles = StyleSheet.create({
     fontSize: pTx(5),
     flexWrap: 'nowrap',
     flexDirection: 'row',
+    color: 'black'
   },
   searchItem: {
     padding: pTx(5),

@@ -191,8 +191,7 @@ export default ({ navigation }) => {
 
   useEffect(() => {
     handleSearch(true)
-    // setSearchResult({ ...searchResult, page: 1 })
-  }, [healthStatus, productName, gid, fid, pid])
+  }, [healthStatus, productName, gid, fid, pid, inputValue])
 
   const handleGoDetail = (guid) => {
     navigation.navigate('deviceDetails', { id: guid })
@@ -216,9 +215,8 @@ export default ({ navigation }) => {
             width: pTx(200),
             justifyContent: 'space-between',
             alignItems: 'center',
-            marginBottom: pTx(5)
           }}>
-            <View style={{ justifyContent: 'flex-start', flexDirection: 'row' }}>
+            <View style={{ justifyContent: 'flex-start', flexDirection: 'row', alignItems: 'center' }}>
               <Icon name="flash" size={pTx(15)} color={healthStatus === 'OK' ? 'green' : 'red'} />
               <Text>{deviceName}</Text>
             </View>
@@ -283,7 +281,7 @@ export default ({ navigation }) => {
   const renderFooter = () => {
     if (searchResult.showFoot === 1) {
       return (
-        <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', }}>
+        <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', color: 'black' }}>
           <Text style={{ color: '#999999', fontSize: pTx(14), marginTop: pTx(5), marginBottom: pTx(5) }}>
             没有更多数据了
           </Text>
@@ -348,7 +346,7 @@ export default ({ navigation }) => {
       paddingLeft: (15),
       height: height - pTx(100)
     }}>
-      <>
+      <View style={{ color: 'black' }}>
         {showSearch ?
           <View
             style={{
@@ -389,7 +387,7 @@ export default ({ navigation }) => {
             </TouchableHighlight>
           </View>
         }
-      </>
+      </View>
       <View style={styles.tagsty}>
 
         <ConditionCom
@@ -418,7 +416,7 @@ export default ({ navigation }) => {
           setModalVisible(!modalVisible);
         }}
       >
-        <View style={{ backgroundColor: 'blue' }}>
+        <View style={{ backgroundColor: 'blue', color: 'black' }}>
           {cascadesData && cascadesData.length > 0 ?
             <CascadePicker
               dataSource={cascadesData}
@@ -487,5 +485,6 @@ const styles = StyleSheet.create({
     fontSize: pTx(5),
     flexWrap: 'nowrap',
     flexDirection: 'row',
+    color: 'black'
   }
 });

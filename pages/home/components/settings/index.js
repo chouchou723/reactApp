@@ -13,7 +13,8 @@ export default ({ navigation }) => {
   return (
     <View style={[styles.container, {
       // Try setting `flexDirection` to `"row"`.
-      flexDirection: "column"
+      flexDirection: "column",
+      color: 'black'
     }]}>
       <View style={{ flex: 2, backgroundColor: "#E0FFFF", justifyContent: 'center', alignItems: 'center' }} >
         <View style={{ backgroundColor: "green", width: 50, height: 50, borderRadius: 50 }} >

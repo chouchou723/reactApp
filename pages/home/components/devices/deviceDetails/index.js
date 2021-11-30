@@ -58,7 +58,7 @@ export default (props) => {
   const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
 
   return (
-    <ScrollView style={{ flex: 1 }}>
+    <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={styles.container}>
         <View style={styles.row1}>
           <Text style={styles.title}>设备信息</Text>
