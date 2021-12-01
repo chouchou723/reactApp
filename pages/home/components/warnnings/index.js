@@ -311,7 +311,7 @@ export default (props) => {
               onPress={goback}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View> :
-          <View style={{ color: 'black' }}>
+          <View style={{ color: 'black', marginTop: 10 }}>
             <View style={styles.selects}>
               <TouchableOpacity onPress={() => handleClick('untreated')}>
                 <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
@@ -338,7 +338,8 @@ export default (props) => {
                   <Icon name="ios-search-outline" size={pTx(12)} />
                 </View>
               </TouchableOpacity>
-            </View></View>
+            </View>
+          </View>
       }
       <>
         <View style={styles.tagsty}>
