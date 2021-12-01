@@ -6,13 +6,18 @@ import Home from '../home/components/home'
 import Devices from '../home/components/devices'
 import Warnnings from '../home/components/warnnings'
 import Settings from '../home/components/settings'
+import { pTx } from '../../size';
 
 const Tab = createBottomTabNavigator();
 
 function MyTabs() {
+
   return (
     <Tab.Navigator
       initialRouteName="Home"
+      screenOptions={{
+        tabBarStyle: { height: pTx(50) },
+      }}
     >
       <Tab.Screen
         name="home"

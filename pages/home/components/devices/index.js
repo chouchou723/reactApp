@@ -280,10 +280,8 @@ export default ({ navigation }) => {
   const renderFooter = () => {
     if (searchResult.showFoot === 1) {
       return (
-        <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', color: 'black' }}>
-          <Text style={{ color: '#999999', fontSize: pTx(14), marginTop: pTx(5), marginBottom: pTx(5) }}>
-            没有更多数据了
-          </Text>
+        <View style={styles.footer}>
+          <Text>没有更多数据了</Text>
         </View>
       );
     } else if (searchResult.showFoot === 2) {
@@ -455,17 +453,18 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    height: pTx(24),
+    height: pTx(30),
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: pTx(10),
+    marginBottom: pTx(50),
   },
   search: {
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    marginTop: pTx(10),
-    marginBottom: pTx(10)
+    // marginTop: pTx(10),
+    // marginBottom: pTx(10)
+    height: pTx(50)
   },
   searchItem: {
     padding: pTx(5),

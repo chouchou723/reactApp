@@ -154,10 +154,8 @@ export default (props) => {
   const renderFooter = () => {
     if (showFoot === 1) {
       return (
-        <View style={{ height: pTx(30), alignItems: 'center', justifyContent: 'flex-start', }}>
-          <Text style={{ color: '#999999', fontSize: pTx(14), marginTop: pTx(5), marginBottom: pTx(5), }}>
-            没有更多数据了
-          </Text>
+        <View style={styles.footer}>
+          <Text>没有更多数据了</Text>
         </View>
       );
     } else if (showFoot === 2) {
@@ -467,7 +465,7 @@ const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    margin: pTx(5)
+    height: pTx(20)
   },
   selected: {
     color: 'green',
@@ -479,7 +477,8 @@ const styles = StyleSheet.create({
   coditions: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    alignItems: 'center'
+    alignItems: 'center',
+    height: pTx(30),
   },
   safecontainer: {
     // marginTop: StatusBar.currentHeight || 0,
@@ -487,10 +486,10 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    height: pTx(24),
+    height: pTx(50),
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: pTx(10),
+    marginBottom: pTx(30),
   },
   tagItem: {
     // backgroundColor: 'yellow',
