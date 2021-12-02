@@ -122,7 +122,7 @@ export default (props) => {
 
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch('/assetManagement/queryDeviceCabinetClassify')
+      const res = await getFetch('/assetManagement/queryDeviceCabinetClassify', navigation)
       console.log('res', res)
       setWarnList(res)
     }
@@ -198,7 +198,7 @@ export default (props) => {
       url += `&warnContent=${inputValue}`
     }
 
-    const res = await getFetch(url)
+    const res = await getFetch(url, navigation)
     setCount(res.count)
     setData(page === 1 ? res.data : [...data, ...res.data])
     setShowFoot(0)

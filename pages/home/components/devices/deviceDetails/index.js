@@ -42,14 +42,14 @@ const fuwuqi = [
 ]
 
 export default (props) => {
-  const { route } = props
+  const { route, navigation } = props
   console.log('props', props)
   const id = route.params.id
   ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
   const [info, setInfo] = useState({})
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${id}`)
+      const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${id}`, navigation)
       console.log('details', res)
       setInfo(res.data[0])
     }

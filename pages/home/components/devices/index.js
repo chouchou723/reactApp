@@ -97,7 +97,7 @@ export default ({ navigation }) => {
 
   useEffect(() => {
     const getApi1 = async () => {
-      const res = await getFetch(`/assetManagement/queryManufacturerTree`)
+      const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
       console.log('queryManufacturerTree', res)
       const cs = getList(res)
       setCascade1(cs)
@@ -111,7 +111,7 @@ export default ({ navigation }) => {
     // }
 
     const getApi3 = async () => {
-      const res = await getFetch(`/dataCenter/queryDataCenterTreeByRole`)
+      const res = await getFetch(`/dataCenter/queryDataCenterTreeByRole`, navigation)
       console.log('queryDataCenterTreeByRole', res[0].children)
       const cs = getList(res[0].children)
       setCascade3(cs)
@@ -172,7 +172,7 @@ export default ({ navigation }) => {
         url += `&serialNum=${searchText}`
       }
       console.log('url', url)
-      const res = await getFetch(url)
+      const res = await getFetch(url, navigation)
       setSearchResult({
         ...res,
         data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新

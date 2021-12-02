@@ -1,4 +1,5 @@
 let token = ''
+
 // url = 'dcmLogin/login',
 // userName = 'app',
 // password = 'App123321'
@@ -34,7 +35,7 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '' }) 
     });
 }
 
-export const getFetch = (url = '') => {
+export const getFetch = (url = '', navigation) => {
   const baseUrl = 'http://172.16.5.241:8080/' + url
   return fetch(baseUrl, {
     headers: {
@@ -43,9 +44,9 @@ export const getFetch = (url = '') => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
-      // if (responseJson?.resultCode === 401) {
-      //   navigation.navigate('Login')
-      // }
+      if (responseJson?.resultCode === 401) {
+        navigation.navigate('Login')
+      }
       return responseJson;
     })
     .catch((error) => {
@@ -53,7 +54,7 @@ export const getFetch = (url = '') => {
     });
 }
 
-export const postFetch = (url = '', formdata) => {
+export const postFetch = (url = '', formdata, navigation) => {
   const baseUrl = 'http://172.16.5.241:8080/' + url
   return fetch(baseUrl, {
     method: 'POST',
@@ -64,9 +65,9 @@ export const postFetch = (url = '', formdata) => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
-      // if (responseJson?.resultCode === 401) {
-      //   navigation.navigate('Login')
-      // }
+      if (responseJson?.resultCode === 401) {
+        navigation.navigate('Login')
+      }
       return responseJson;
     })
     .catch((error) => {

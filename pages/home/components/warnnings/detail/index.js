@@ -33,7 +33,7 @@ export default (props) => {
             formdata.append("warnId", id);
             formdata.append("effectiveDateType", 'allDay');
             formdata.append("effectiveTimeType", 'byDay');
-            const res = await postFetch('/warning/addUpdateShieldingRules', formdata)
+            const res = await postFetch('/warning/addUpdateShieldingRules', formdata, navigation)
             if (res?.resultDesc === 'success') {
               Alert.alert('屏蔽成功！')
               navigation.navigate('warnnings', { opt: String(+new Date()) })
@@ -60,7 +60,7 @@ export default (props) => {
             let formdata = new FormData();
 
             formdata.append("id", id);
-            const res = await postFetch('/warning/cancelMasked', formdata)
+            const res = await postFetch('/warning/cancelMasked', formdata, navigation)
             if (res?.resultDesc === 'success') {
               Alert.alert('取消屏蔽成功！')
               navigation.navigate('warnnings', { opt: String(+new Date()) })
@@ -159,7 +159,7 @@ export default (props) => {
                   let formdata = new FormData();
                   formdata.append("TreatmentPlan", value);
                   formdata.append("id", id);
-                  const res = await postFetch('/warning/addTreatmentPlan', formdata)
+                  const res = await postFetch('/warning/addTreatmentPlan', formdata, navigation)
                   if (res?.resultDesc === 'success') {
                     setModalVisible(false);
                     onChangeText('')

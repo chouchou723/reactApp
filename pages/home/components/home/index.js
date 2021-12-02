@@ -12,14 +12,14 @@ import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 
-export default () => {
+export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
   console.log('info', info)
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch('/statisticalReport/statisticalHeader')
+      const res = await getFetch('/statisticalReport/statisticalHeader', navigation)
       setInfo(res)
     }
     getApi()
@@ -27,7 +27,7 @@ export default () => {
 
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch('/statisticalReport/countServerHealth')
+      const res = await getFetch('/statisticalReport/countServerHealth', navigation)
       console.log('res', res)
       setnaguantotal(res)
     }
