@@ -73,7 +73,7 @@ export default (props) => {
           </View>
           <View style={styles.row}>
             <Text>设备型号</Text>
-            <Text>123</Text>
+            <Text>{info?.productName}</Text>
           </View>
           <View style={styles.row}>
             <Text>设备IP</Text>
