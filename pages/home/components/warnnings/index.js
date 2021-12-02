@@ -383,23 +383,9 @@ export default (props) => {
                   mode="date"
                   placeholder="请选择"
                   format="YYYY-MM-DD"
-                  // minDate="2016-05-01"
-                  // maxDate="2016-06-01"
+                  onDateChange={(date) => setstartTime(date)}
                   confirmBtnText="确定"
                   cancelBtnText="取消"
-                  // customStyles={{
-                  //   dateIcon: {
-                  //     position: 'absolute',
-                  //     left: 0,
-                  //     top: 4,
-                  //     marginLeft: 0
-                  //   },
-                  //   dateInput: {
-                  //     marginLeft: 36
-                  //   }
-                  //   // ... You can check the source to find the other keys.
-                  // }}
-                  onDateChange={(date) => setstartTime(date)}
                 />
               </View>
               <Text style={{ color: 'white', margin: 5 }}>结束时间</Text>
@@ -410,23 +396,9 @@ export default (props) => {
                   mode="date"
                   placeholder="请选择"
                   format="YYYY-MM-DD"
-                  // minDate="2016-05-01"
-                  // maxDate="2016-06-01"
+                  onDateChange={(date) => setEndTime(date)}
                   confirmBtnText="确定"
                   cancelBtnText="取消"
-                  // customStyles={{
-                  //   dateIcon: {
-                  //     position: 'absolute',
-                  //     left: 0,
-                  //     top: 4,
-                  //     marginLeft: 0
-                  //   },
-                  //   dateInput: {
-                  //     marginLeft: 36
-                  //   }
-                  //   // ... You can check the source to find the other keys.
-                  // }}
-                  onDateChange={(date) => setEndTime(date)}
                 />
               </View>
               <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: pTx(10) }}>
@@ -445,6 +417,8 @@ export default (props) => {
               cancel={handleCancel}
               confirm={handleConfirm}
               pickerDeep={menuLevel}
+              confirmText='确定'
+              cancelText='取消'
             />
           }
         </View>

@@ -420,6 +420,8 @@ export default ({ navigation }) => {
               cancel={handleCancel}
               confirm={handleConfirm}
               pickerDeep={menuLevel}
+              confirmText='确定'
+              cancelText='取消'
             /> : null}
         </View>
       </Modal>

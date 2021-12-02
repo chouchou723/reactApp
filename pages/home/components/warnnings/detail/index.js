@@ -22,12 +22,12 @@ export default (props) => {
       "确定要屏蔽吗?",
       [
         {
-          text: "Cancel",
+          text: "取消",
           onPress: () => console.log("Cancel Pressed"),
           style: "cancel"
         },
         {
-          text: "OK", onPress: async () => {
+          text: "确定", onPress: async () => {
             let formdata = new FormData();
             formdata.append("ruleName", '默认');
             formdata.append("warnId", id);
@@ -51,12 +51,12 @@ export default (props) => {
       "确定要取消屏蔽吗?",
       [
         {
-          text: "Cancel",
+          text: "取消",
           onPress: () => console.log("Cancel Pressed"),
           style: "cancel"
         },
         {
-          text: "OK", onPress: async () => {
+          text: "确定", onPress: async () => {
             let formdata = new FormData();
 
             formdata.append("id", id);
