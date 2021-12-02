@@ -136,7 +136,6 @@ export default (props) => {
 
 
   const onEndReached = (num) => {
-    console.log('onEndReached', onEndReached)
     //如果是正在加载中或没有更多数据了，则返回
     if (showFoot != 0) {
       return;
@@ -145,7 +144,6 @@ export default (props) => {
     if (page >= Math.ceil(count / 10)) {
       setShowFoot(1)
     } else {
-      console.log('page+1', page)
       setPage(page + 1)
       setShowFoot(2)
     }
@@ -201,12 +199,9 @@ export default (props) => {
     }
 
     const res = await getFetch(url)
-    console.log('res======================================')
     setCount(res.count)
     setData(page === 1 ? res.data : [...data, ...res.data])
     setShowFoot(0)
-    console.log('init', init)
-    console.log('page', page)
     setPage(init ? 1 : page)
   }
 
@@ -223,12 +218,10 @@ export default (props) => {
   }, [opt])
 
   useEffect(() => {
-    console.log('33333')
     handleSearch(false)
   }, [page])
 
   useEffect(() => {
-    console.log('6555')
     handleSearch(true)
   }, [state, startTime, endTime, severity, inputValue, type, deviceType])
 
@@ -237,7 +230,7 @@ export default (props) => {
   }
 
   const goDetail = (item) => {
-    navigation.navigate('warnDetails', { item: item })
+    navigation.navigate('warnDetails', { item: item, state: state })
   }
 
   const renderItem = (renderProps) => {
@@ -265,7 +258,6 @@ export default (props) => {
   }
 
   const handleSearchByInput = () => {
-    console.log('1111111')
     handleSearch(true)
   }
 

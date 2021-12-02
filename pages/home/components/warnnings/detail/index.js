@@ -13,6 +13,7 @@ export default (props) => {
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
   const item = route.params.item
+  const state = route.params.state //untreated待处理 processe已处理 masked已屏蔽
   const { severity, message, handlingSuggestion, createTime, id } = item
 
   const onPressLearnMore = () => {
@@ -44,11 +45,41 @@ export default (props) => {
       ]
     );
   }
+  const jiepingbi = () => {
+    Alert.alert(
+      "提示",
+      "确定要取消屏蔽吗?",
+      [
+        {
+          text: "Cancel",
+          onPress: () => console.log("Cancel Pressed"),
+          style: "cancel"
+        },
+        {
+          text: "OK", onPress: async () => {
+            let formdata = new FormData();
 
+            formdata.append("id", id);
+            const res = await postFetch('/warning/cancelMasked', formdata)
+            if (res?.resultDesc === 'success') {
+              Alert.alert('取消屏蔽成功！')
+              navigation.navigate('warnnings', { opt: String(+new Date()) })
+            } else {
+              Alert.alert(res?.resultDesc)
+            }
+          }
+        }
+      ]
+    );
+  }
   return (
     <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={styles.container}>
         <View>
+          <View style={styles.row}>
+            <Text style={styles.textFont}>流水号</Text>
+            <Text>{id}</Text>
+          </View>
           <View style={styles.row}>
             <Text style={styles.textFont}>告警等级</Text>
             <Text>{warnType[severity]}</Text>
@@ -75,16 +106,24 @@ export default (props) => {
           </View>
 
           <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-            <Button
-              onPress={() => {
-                setModalVisible(true);
-              }}
-              title="处理"
-            />
-            <Button
-              onPress={onPressLearnMore}
-              title="屏蔽"
-            />
+            {state === 'untreated' ? <>
+              <Button
+                onPress={() => {
+                  setModalVisible(true);
+                }}
+                title="处理"
+              />
+              <Button
+                onPress={onPressLearnMore}
+                title="屏蔽"
+              />
+            </> : null}
+            {state === 'masked' ? <>
+              <Button
+                onPress={jiepingbi}
+                title="取消屏蔽"
+              />
+            </> : null}
           </View>
         </View>
       </View>
