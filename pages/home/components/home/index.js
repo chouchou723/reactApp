@@ -170,7 +170,8 @@ const styles = StyleSheet.create({
   title: {
     flexDirection: "row",
     paddingLeft: pTx(15),
-    fontWeight: 700
+    fontWeight: 'bold',
+
   },
   row1: {
     flexDirection: "row",

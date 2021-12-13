@@ -404,12 +404,12 @@ export default (props) => {
               </View>
               <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: pTx(10) }}>
                 <Button
-                  onPress={() => onPressLearnMore(1)}
-                  title="确定"
-                />
-                <Button
                   onPress={() => onPressLearnMore(0)}
                   title="取消"
+                />
+                <Button
+                  onPress={() => onPressLearnMore(1)}
+                  title="确定"
                 />
               </View>
             </> :

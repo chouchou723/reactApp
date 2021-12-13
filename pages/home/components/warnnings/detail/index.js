@@ -155,10 +155,17 @@ export default (props) => {
               marginBottom: 10
             }}>
               <Button
+                onPress={() => {
+                  setModalVisible(false);
+                }}
+                title="取消"
+              />
+              <Button
                 onPress={async () => {
                   let formdata = new FormData();
                   formdata.append("TreatmentPlan", value);
                   formdata.append("id", id);
+                  formdata.append("type", 'add');
                   const res = await postFetch('/warning/addTreatmentPlan', formdata, navigation)
                   if (res?.resultDesc === 'success') {
                     setModalVisible(false);
@@ -171,12 +178,6 @@ export default (props) => {
                   }
                 }}
                 title="确定"
-              />
-              <Button
-                onPress={() => {
-                  setModalVisible(false);
-                }}
-                title="取消"
               />
             </View>
 
