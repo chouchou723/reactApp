@@ -281,7 +281,7 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(125),
+        height: height - pTx(160),
         color: 'black'
       }}
     >
@@ -335,7 +335,7 @@ export default (props) => {
               </TouchableOpacity>
               <TouchableOpacity onPress={handleShowSearch}>
                 <View>
-                  <Icon name="ios-search-outline" size={pTx(18)} />
+                  <Icon name="ios-search-outline" size={pTx(20)} />
                 </View>
               </TouchableOpacity>
             </View>
@@ -382,32 +382,36 @@ export default (props) => {
       >
         <View style={{ backgroundColor: '#F5F5F5' }}>
           {conditionIndex === 1 ?
-            <>
-              <Text style={{ color: 'black', margin: pTx(5) }}>开始时间</Text>
-              <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
-                <DatePicker
-                  style={{ width: pTx(200) }}
-                  date={startTime}
-                  mode="date"
-                  placeholder="请选择"
-                  format="YYYY-MM-DD"
-                  onDateChange={(date) => setstartTime(date)}
-                  confirmBtnText="确定"
-                  cancelBtnText="取消"
-                />
+            <View style={{ margin: 20 }}>
+              <View style={{ alignSelf: 'center' }}>
+                <Text>开始时间</Text>
+                <View>
+                  <DatePicker
+                    style={{ width: pTx(200) }}
+                    date={startTime}
+                    mode="date"
+                    placeholder="请选择"
+                    format="YYYY-MM-DD"
+                    onDateChange={(date) => setstartTime(date)}
+                    confirmBtnText="确定"
+                    cancelBtnText="取消"
+                  />
+                </View>
               </View>
-              <Text style={{ color: 'black', margin: 5 }}>结束时间</Text>
-              <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
-                <DatePicker
-                  style={{ width: pTx(200) }}
-                  date={endTime}
-                  mode="date"
-                  placeholder="请选择"
-                  format="YYYY-MM-DD"
-                  onDateChange={(date) => setEndTime(date)}
-                  confirmBtnText="确定"
-                  cancelBtnText="取消"
-                />
+              <View style={{ alignSelf: 'center' }}>
+                <Text>结束时间</Text>
+                <View>
+                  <DatePicker
+                    style={{ width: pTx(200) }}
+                    date={endTime}
+                    mode="date"
+                    placeholder="请选择"
+                    format="YYYY-MM-DD"
+                    onDateChange={(date) => setEndTime(date)}
+                    confirmBtnText="确定"
+                    cancelBtnText="取消"
+                  />
+                </View>
               </View>
               <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: pTx(10) }}>
                 <Button
@@ -419,7 +423,7 @@ export default (props) => {
                   title="确定"
                 />
               </View>
-            </> :
+            </View> :
             <CascadePicker
               dataSource={dataSource}
               cancel={handleCancel}
@@ -441,25 +445,29 @@ const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    height: pTx(30),
-    marginBottom: pTx(5)
+    height: pTx(40),
+    marginBottom: pTx(5),
   },
   selected: {
     color: 'green',
     backgroundColor: 'oldlace',
-    padding: pTx(5),
-    borderRadius: pTx(10)
+    padding: pTx(10),
+    borderRadius: pTx(10),
+    borderWidth: 1,
+    borderColor: '#FFFAF0',
   },
   noselect: {
     color: 'black',
-    padding: pTx(5),
-    borderRadius: pTx(10)
+    padding: pTx(10),
+    borderRadius: pTx(10),
+    borderWidth: 1,
+    borderColor: '#FFFAF0',
   },
   coditions: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: pTx(30),
+    height: pTx(40),
   },
   safecontainer: {
     // marginTop: StatusBar.currentHeight || 0,
@@ -479,6 +487,7 @@ const styles = StyleSheet.create({
     marginRight: pTx(10),
     flexWrap: 'nowrap',
     flexDirection: 'row',
+    alignItems: 'center'
   },
   tagsty: {
     fontSize: pTx(5),
@@ -487,7 +496,7 @@ const styles = StyleSheet.create({
     color: 'black'
   },
   searchItem: {
-    padding: pTx(6),
+    padding: pTx(10),
     backgroundColor: 'oldlace',
     borderRadius: pTx(10),
     borderWidth: 1,

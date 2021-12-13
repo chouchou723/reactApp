@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   Alert,
   Modal,
-  TouchableHighlight,
   Dimensions
 } from 'react-native';
 import { Text } from 'react-native-elements';
@@ -48,12 +47,14 @@ const ConditionCom = ({ conditions, setConditions }) => {
   if (Array.isArray(conditions) && conditions.length > 0) {
     return (
       <View style={styles.tagItem}>
-        <View><Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text></View>
+        <View>
+          <Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text>
+        </View>
         <View style={{ width: pTx(15) }}>
           <TouchableOpacity
             onPress={() => setConditions([])}
           >
-            <Icon name="ios-close" size={pTx(15)} />
+            <Icon name="ios-close-circle-outline" size={pTx(15)} />
           </TouchableOpacity>
         </View>
       </View>
@@ -343,7 +344,7 @@ export default ({ navigation }) => {
     <View style={{
       paddingRight: pTx(15),
       paddingLeft: (15),
-      height: height - pTx(100)
+      height: height - pTx(120)
     }}>
       <View style={{ color: 'black' }}>
         {showSearch ?
@@ -370,20 +371,20 @@ export default ({ navigation }) => {
             </TouchableOpacity>
           </View> :
           <View style={styles.search}>
-            <TouchableHighlight onPress={() => handleSelect(1)}>
+            <TouchableOpacity onPress={() => handleSelect(1)}>
               <View style={styles.searchItem}><Text>厂商型号</Text></View>
-            </TouchableHighlight>
-            <TouchableHighlight onPress={() => handleSelect(2)}>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleSelect(2)}>
               <View style={styles.searchItem}><Text>健康状态</Text></View>
-            </TouchableHighlight>
-            <TouchableHighlight onPress={() => handleSelect(3)}>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleSelect(3)}>
               <View style={styles.searchItem}><Text>上架位置</Text></View>
-            </TouchableHighlight>
-            <TouchableHighlight onPress={handleShowSearch}>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={handleShowSearch}>
               <View>
-                <Icon name="ios-search-outline" size={pTx(18)} />
+                <Icon name="ios-search-outline" size={pTx(20)} />
               </View>
-            </TouchableHighlight>
+            </TouchableOpacity>
           </View>
         }
       </View>
@@ -467,12 +468,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    // marginTop: pTx(10),
-    // marginBottom: pTx(10)
-    height: pTx(50)
+    height: pTx(60)
   },
   searchItem: {
-    padding: pTx(6),
+    padding: pTx(10),
     backgroundColor: 'oldlace',
     borderWidth: 1,
     borderColor: '#FFFAF0',
@@ -485,6 +484,7 @@ const styles = StyleSheet.create({
     marginRight: pTx(10),
     flexWrap: 'nowrap',
     flexDirection: 'row',
+    alignItems: 'center'
   },
   tagsty: {
     fontSize: pTx(5),
