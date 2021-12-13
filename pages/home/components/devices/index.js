@@ -205,8 +205,10 @@ export default ({ navigation }) => {
             marginBottom: pTx(10),
             backgroundColor: 'white',
             padding: pTx(10),
+            height: pTx(90),
             borderRadius: pTx(10),
-            color: 'black'
+            color: 'black',
+            justifyContent: 'space-around'
           }}
         >
           <View style={{
@@ -233,15 +235,15 @@ export default ({ navigation }) => {
               <Text style={{ fontSize: pTx(12), color: 'white' }}>{warnType[healthStatus]}</Text>
             </View>
           </View>
-          <View>
-            <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-              <Text>IP:{ip}</Text>
-              <Text>类型:{joinDeviceType?.split('-')[0]}</Text>
-            </View>
-            <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-              <Text>序列号:{serialNum}</Text>
-            </View>
+
+          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+            <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
+            <Text>类型:<Text style={{ color: '#696969' }}>{joinDeviceType?.split('-')[0]}</Text></Text>
           </View>
+          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+            <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
+          </View>
+
         </View>
       </TouchableOpacity>
 
@@ -378,8 +380,8 @@ export default ({ navigation }) => {
               <View style={styles.searchItem}><Text>上架位置</Text></View>
             </TouchableHighlight>
             <TouchableHighlight onPress={handleShowSearch}>
-              <View style={styles.searchItem} >
-                <Icon name="ios-search-outline" size={pTx(12)} />
+              <View>
+                <Icon name="ios-search-outline" size={pTx(18)} />
               </View>
             </TouchableHighlight>
           </View>
@@ -422,6 +424,7 @@ export default ({ navigation }) => {
               pickerDeep={menuLevel}
               confirmText='确定'
               cancelText='取消'
+              pickerStyle={{ activeFontColor: 'green' }}
             /> : null}
         </View>
       </Modal>
@@ -469,8 +472,10 @@ const styles = StyleSheet.create({
     height: pTx(50)
   },
   searchItem: {
-    padding: pTx(5),
+    padding: pTx(6),
     backgroundColor: 'oldlace',
+    borderWidth: 1,
+    borderColor: '#FFFAF0',
     borderRadius: pTx(10)
   },
   tagItem: {

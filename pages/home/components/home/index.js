@@ -43,7 +43,7 @@ export default ({ navigation }) => {
 
         <View>
           <View style={styles.title}>
-            <Text>实时状况</Text>
+            <Text h4>实时状况</Text>
           </View>
           <View style={styles.row2}>
             <View style={styles.item2} key={1}>
@@ -123,7 +123,7 @@ export default ({ navigation }) => {
 
         <View>
           <View style={styles.title}>
-            <Text>数据中心</Text>
+            <Text h4>数据中心</Text>
           </View>
           <View style={styles.row3}>
             {[{ name: '上海数据中心' }, { name: '北京数据中心' }].map(item =>
@@ -174,6 +174,7 @@ const styles = StyleSheet.create({
 
   },
   row1: {
+    marginTop: 10,
     flexDirection: "row",
     justifyContent: 'center',
   },
@@ -185,7 +186,7 @@ const styles = StyleSheet.create({
   },
   item2: {
     width: '30%',
-    height: pTx(100),
+    height: pTx(90),
     margin: pTx(5),
     backgroundColor: "white",
     justifyContent: 'center',

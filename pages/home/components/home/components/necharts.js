@@ -22,6 +22,10 @@ class MyEcharts extends Echarts {
 export default ({ data }) => {
   console.log('data', data)
   const option = {
+    title: {
+      text: '设备状态',
+      left: 'center',
+    },
     legend: {
       orient: 'vertical',
       left: 'bottom',
@@ -43,7 +47,7 @@ export default ({ data }) => {
 
 
   return (
-    <MyEcharts option={option} height={pTx(270)} width={pTx(400)} />
+    <MyEcharts option={option} height={pTx(250)} width={pTx(400)} />
   );
 }
 

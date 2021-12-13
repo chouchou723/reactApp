@@ -18,7 +18,7 @@ export default ({ navigation }) => {
       color: 'black'
     }]}>
       <View style={{ flex: 2, backgroundColor: "#E0FFFF", justifyContent: 'center', alignItems: 'center' }} >
-        <View style={{ backgroundColor: "green", width: 50, height: 50, borderRadius: 50 }} >
+        <View style={{ backgroundColor: "green", width: 100, height: 100, borderRadius: 50 }} >
           <Image
             style={styles.tinyLogo}
             source={pimg}
@@ -54,14 +54,16 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: 'space-between',
-    marginBottom: 10
+    margin: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F5F5F5'
   },
   container: {
     flex: 1,
   },
   tinyLogo: {
-    width: 50,
-    height: 50,
+    width: 100,
+    height: 100,
   },
   logo: {
     width: 66,
@@ -80,6 +82,6 @@ const styles = StyleSheet.create({
   textfont: {
     fontSize: 12,
     fontWeight: "500",
-    color: "coral",
+    color: "green",
   }
 });

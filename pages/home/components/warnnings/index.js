@@ -239,19 +239,26 @@ export default (props) => {
       <View style={{
         flexDirection: 'row',
         margin: pTx(5),
-        padding: pTx(5),
+        padding: pTx(10),
+        height: pTx(90),
         backgroundColor: 'white',
         borderRadius: pTx(10),
         color: 'black'
       }}>
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          borderRightColor: '#DCDCDC',
+          borderRightWidth: 1
+        }}>
           <Icon name="ios-megaphone" size={pTx(20)} color={colors[severity]} />
           <Text>{warnTypeObj[severity]}告警</Text>
         </View>
-        <View style={{ flex: 4 }}>
+        <View style={{ flex: 4, justifyContent: 'space-around', paddingLeft: 5 }}>
           <Text>{`${deviceName}(IP:${ip})`}</Text>
-          <Text numberOfLines={1}>{message}</Text>
-          <Text>{createTime}</Text>
+          <Text numberOfLines={1}><Text style={{ color: '#696969' }}>{message}</Text></Text>
+          <Text><Text style={{ color: '#696969' }}>{createTime}</Text></Text>
         </View>
       </View>
     </TouchableOpacity>
@@ -327,8 +334,8 @@ export default (props) => {
                 <Text style={styles.searchItem}>设备类型</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={handleShowSearch}>
-                <View style={styles.searchItem}>
-                  <Icon name="ios-search-outline" size={pTx(12)} />
+                <View>
+                  <Icon name="ios-search-outline" size={pTx(18)} />
                 </View>
               </TouchableOpacity>
             </View>
@@ -420,6 +427,7 @@ export default (props) => {
               pickerDeep={menuLevel}
               confirmText='确定'
               cancelText='取消'
+              pickerStyle={{ activeFontColor: 'green' }}
             />
           }
         </View>
@@ -432,7 +440,7 @@ export default (props) => {
 const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
     height: pTx(30),
     marginBottom: pTx(5)
   },
@@ -479,8 +487,10 @@ const styles = StyleSheet.create({
     color: 'black'
   },
   searchItem: {
-    padding: pTx(5),
+    padding: pTx(6),
     backgroundColor: 'oldlace',
-    borderRadius: pTx(10)
+    borderRadius: pTx(10),
+    borderWidth: 1,
+    borderColor: '#FFFAF0',
   },
 })

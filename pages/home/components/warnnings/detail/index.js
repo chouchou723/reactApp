@@ -105,7 +105,7 @@ export default (props) => {
             <Text>{1}</Text>
           </View>
 
-          <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: 50 }}>
             {state === 'untreated' ? <>
               <Button
                 onPress={() => {
