@@ -1,0 +1,198 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 524288 bytes for AllocateHeap
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (./src/hotspot/share/memory/allocation.cpp:46), pid=82880, tid=86296
+#
+# JRE version:  (11.0.10) (build )
+# Java VM: OpenJDK 64-Bit Server VM (11.0.10+0-b96-7249189, mixed mode, tiered, compressed oops, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -Xallow-no-source-files -classpath D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\build\intermediates\compile_r_class_jar\debug\R.jar;C:\Users\admin\.gradle\caches\transforms-3\fec9360aaa2dece0030367fbab3a4011\transformed\jetified-react-native-0.66.2-api.jar;C:\Users\admin\.gradle\caches\transforms-3\34e79221eba819de30a180883c4dc7dc\transformed\jetified-infer-annotation-0.18.0.jar;C:\Users\admin\.gradle\caches\transforms-3\daf0bd560c80dc5be08e7114bd8c3bfd\transformed\jetified-jsr305-3.0.2.jar;C:\Users\admin\.gradle\caches\transforms-3\6480454a38159380e2659aa3d3ecdf1f\transformed\jetified-kotlin-annotations-jvm-1.3.72.jar;C:\Users\admin\.gradle\caches\transforms-3\43b1bfa68bd24368c380c916a9c1a878\transformed\jetified-proguard-annotations-1.19.0.jar;C:\Users\admin\.gradle\caches\transforms-3\76213ecfe53a1a4e93b2e898202f0b6b\transformed\jetified-javax.inject-1.jar;C:\Users\admin\.gradle\caches\transforms-3\f62656c4fd2646810e354dff2a8cb90f\transformed\appcompat-1.0.2-api.jar;C:\Users\admin\.gradle\caches\transforms-3\0422136636bf1ad2d0a4fec8db7eb07f\transformed\webkit-1.4.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\0ddcbf38c84aa811e2cb6ba1e7cb131e\transformed\fragment-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\30ef2e0dcd820a7a8d96fa63774eb1f1\transformed\vectordrawable-animated-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\8b4993d8799e70abbb4258f8be769946\transformed\legacy-support-core-ui-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\dcfbac4036338918b1a38107f45b718f\transformed\swiperefreshlayout-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\cffa20a58ba11dc3d15422d34ea3031d\transformed\legacy-support-core-utils-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\64f178654de1de26bb13b2641cd6fc5d\transformed\vectordrawable-1.0.1-api.jar;C:\Users\admin\.gradle\caches\transforms-3\9edfbdd82fc04990fbd4f24d218a1f25\transformed\loader-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\a4637f856eecdd476da04afb94fbdfa5\transformed\viewpager-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\b4faf94c6e26ccb72cc8b123609df5b3\transformed\coordinatorlayout-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\f865c01566a83b86e5eeaf1bb584e2be\transformed\drawerlayout-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\c616a7bc9f9285f394fa4c4275ed6e6d\transformed\slidingpanelayout-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\2d1a8cb910d1223d9f5c2af8b0b98f42\transformed\customview-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\05d821e4f0d1b4806860f6055bed2133\transformed\asynclayoutinflater-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\8756c3044609488c3dfedb982a32f5f6\transformed\core-1.1.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\b2a918178bb8ce882585cefac465b77a\transformed\versionedparcelable-1.1.0-api.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\androidx.collection\collection\1.0.0\42858b26cafdaa69b6149f45dfc2894007bc2c7a\collection-1.0.0.jar;C:\Users\admin\.gradle\caches\transforms-3\06ba4f3e9d8f49e07cbf07848e3d8a5b\transformed\cursoradapter-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\0e3d8f25657c6c252fe9e4277059c23c\transformed\interpolator-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\71ccdc0b9fe5210e5d0cdd6b5c258381\transformed\documentfile-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\6135b7188a356889b50ff960d630c27d\transformed\localbroadcastmanager-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\49fecf5a6a619ade3d99766f7b827af7\transformed\print-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\31ae212ba03e6903d88681d6be4c090d\transformed\lifecycle-viewmodel-2.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\434e2d44cb75741d67b9028fb2d3572a\transformed\lifecycle-runtime-2.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\da55cabfeb76fc4943e8e7d7d029eb4b\transformed\lifecycle-livedata-2.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\07fc15b346624aabce657f0d11242a5d\transformed\lifecycle-livedata-core-2.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\56578dbfc072a535c5dc25129f583c49\transformed\core-runtime-2.0.0-api.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\androidx.arch.core\core-common\2.0.0\bb21b9a11761451b51624ac428d1f1bb5deeac38\core-common-2.0.0.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\androidx.lifecycle\lifecycle-common\2.0.0\e070ffae07452331bc5684734fce6831d531785c\lifecycle-common-2.0.0.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\androidx.annotation\annotation\1.1.0\e3a6fb2f40e3a3842e6b7472628ba4ce416ea4c8\annotation-1.1.0.jar;C:\Users\admin\.gradle\caches\transforms-3\3ec9d32458532da8eba88cd2ecf5bae2\transformed\jetified-autofill-1.1.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\9c4f887a5d8566afab1136b91d908df7\transformed\jetified-fresco-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\5699c8bb9f178bbf7f4201bb67e1e285\transformed\jetified-fbcore-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\cba0f8031605eb15790f15d4268d5c5e\transformed\jetified-soloader-0.10.1-api.jar;C:\Users\admin\.gradle\caches\transforms-3\254ea7faf9ddfa6e49167302d3f42ac9\transformed\jetified-annotation-0.10.1.jar;C:\Users\admin\.gradle\caches\transforms-3\d7b769c59348b5c539d1a60acbefc6ac\transformed\jetified-nativeloader-0.10.1.jar;C:\Users\admin\.gradle\caches\transforms-3\f2e1943cef8c9e1ef4dc2cf0e28c4b6e\transformed\jetified-ui-common-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\7ae7422a2f960517d9abacf90207c4c6\transformed\jetified-drawee-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\621d05cf47578a0ea88e93e34190eabe\transformed\jetified-imagepipeline-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\c5251653f618034189ffbff364e70f5b\transformed\jetified-imagepipeline-base-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\9e8f7dd01b28378cd23198a23f89f98b\transformed\jetified-imagepipeline-native-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\ee0409ab6d154f294bb2fbf37ef52f04\transformed\jetified-memory-type-ashmem-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\77ce741ebd09a38daedc8c46ce563e5d\transformed\jetified-memory-type-native-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\580447a9db546f321766c6853225848c\transformed\jetified-memory-type-java-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\bb9ae750a8b9c78741dad4be94626e86\transformed\jetified-nativeimagefilters-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\c03f081c70a9cfcbb28b919e0f9c5a26\transformed\jetified-nativeimagetranscoder-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\83fbd404ba428afbe030031c3cba3abb\transformed\jetified-imagepipeline-okhttp3-2.5.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\11bafb2afe5fec7fb25693937d299f12\transformed\jetified-okhttp-urlconnection-4.9.1.jar;C:\Users\admin\.gradle\caches\transforms-3\7b1b4f1e42189af6b2882edf30d4d8a9\transformed\jetified-okhttp-4.9.1.jar;C:\Users\admin\.gradle\caches\transforms-3\626dee74503044a1c291bd9e19dbac72\transformed\jetified-okio-jvm-2.9.0.jar;C:\Users\admin\.gradle\caches\transforms-3\f28135687ec29fd0a9846d3bbfa908d2\transformed\jetified-kotlin-stdlib-jdk8-1.4.10.jar;C:\Users\admin\.gradle\caches\transforms-3\91321da7bd0dc1f16cd547b731b3e152\transformed\jetified-kotlin-stdlib-jdk7-1.4.10.jar;C:\Users\admin\.gradle\caches\transforms-3\57c12ede711882490d17a850ab29a2d2\transformed\jetified-kotlin-stdlib-1.4.10.jar;C:\Users\admin\.gradle\caches\transforms-3\54b155a22813f59edf6bf346698bc475\transformed\jetified-kotlin-stdlib-common-1.4.10.jar;C:\Users\admin\.gradle\caches\transforms-3\e802af90ee8f75b7a1f3ddeb2ea7a5f3\transformed\jetified-annotations-13.0.jar;C:\Users\admin\.gradle\caches\transforms-3\4a5a3900622c2eb4c5f0f268ec29c93e\transformed\jetified-fbjni-java-only-0.2.2.jar;C:\Users\admin\AppData\Local\Android\Sdk\platforms\android-30\android.jar;C:\Users\admin\AppData\Local\Android\Sdk\build-tools\30.0.2\core-lambda-stubs.jar -d D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\build\tmp\kotlin-classes\debug -Xjava-source-roots=D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\build\generated\source\buildConfig\debug -module-name react-native-webview_debug -no-jdk -no-reflect -no-stdlib -Xcommon-sources=D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopHttpErrorEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingErrorEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingFinishEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingProgressEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingStartEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopMessageEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopRenderProcessGoneEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopShouldStartLoadWithRequestEvent.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\RNCWebViewFileProvider.java,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\RNCWebViewManager.java,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\RNCWebViewModule.java,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\RNCWebViewPackage.kt,D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\WebViewConfig.java D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopHttpErrorEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingErrorEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingFinishEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingProgressEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopLoadingStartEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopMessageEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopRenderProcessGoneEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\events\TopShouldStartLoadWithRequestEvent.kt D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\src\main\java\com\reactnativecommunity\webview\RNCWebViewPackage.kt
+
+Host: AMD Ryzen 5 PRO 4650U with Radeon Graphics, 12 cores, 15G,  Windows 10 , 64 bit Build 19041 (10.0.19041.1151)
+Time: Mon Dec 13 10:18:14 2021 中国标准时间 elapsed time: 0.026862 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000127d3202000):  JavaThread "Unknown thread" [_thread_in_vm, id=86296, stack(0x00000005ad100000,0x00000005ad200000)]
+
+Stack: [0x00000005ad100000,0x00000005ad200000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x5ecfaa]
+V  [jvm.dll+0x722bd5]
+V  [jvm.dll+0x72412d]
+V  [jvm.dll+0x7247e3]
+V  [jvm.dll+0x242928]
+V  [jvm.dll+0xb39a4]
+V  [jvm.dll+0x67c88f]
+V  [jvm.dll+0x67c827]
+V  [jvm.dll+0x67c9aa]
+V  [jvm.dll+0x700c62]
+V  [jvm.dll+0x703087]
+V  [jvm.dll+0x3587d9]
+V  [jvm.dll+0x6e4fae]
+V  [jvm.dll+0x3c0be3]
+V  [jvm.dll+0x3c2e91]
+C  [jli.dll+0x5373]
+C  [ucrtbase.dll+0x21bb2]
+C  [KERNEL32.DLL+0x17034]
+C  [ntdll.dll+0x52651]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00000127d2f34d70, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x00000127d321a000 GCTaskThread "GC Thread#0" [stack: 0x00000005ad200000,0x00000005ad300000] [id=88348]
+  0x00000127d3272800 ConcurrentGCThread "G1 Main Marker" [stack: 0x00000005ad300000,0x00000005ad400000] [id=82152]
+  0x00000127d3274000 ConcurrentGCThread "G1 Conc#0" [stack: 0x00000005ad400000,0x00000005ad500000] [id=71936]
+  0x00000127f3e5f000 ConcurrentGCThread "G1 Refine#0" [stack: 0x00000005ad500000,0x00000005ad600000] [id=77836]
+  0x00000127f3e60000 ConcurrentGCThread "G1 Young RemSet Sampling" [stack: 0x00000005ad600000,0x00000005ad700000] [id=87340]
+
+=>0x00000127d3202000 (exited) JavaThread "Unknown thread" [_thread_in_vm, id=86296, stack(0x00000005ad100000,0x00000005ad200000)]
+
+Threads with active compile tasks:
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x000000070c600000, size: 3898 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+Narrow klass base: 0x0000000800000000, Narrow klass shift: 0
+Compressed class space size: 1073741824 Address: 0x0000000800000000
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (1 events):
+Event: 0.010 Loaded shared library C:\Program Files\Android\Android Studio\jre\bin\zip.dll
+
+
+Dynamic libraries:
+0x00007ff607c80000 - 0x00007ff607c8a000 	C:\Program Files\Android\Android Studio\jre\bin\java.exe
+0x00007ffb617b0000 - 0x00007ffb619a5000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ffb5fd10000 - 0x00007ffb5fdcd000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ffb5f540000 - 0x00007ffb5f809000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ffb5ef80000 - 0x00007ffb5f080000 	C:\Windows\System32\ucrtbase.dll
+0x00007ffb3ad20000 - 0x00007ffb3ad39000 	C:\Program Files\Android\Android Studio\jre\bin\jli.dll
+0x00007ffb5f810000 - 0x00007ffb5f9b0000 	C:\Windows\System32\USER32.dll
+0x00007ffb5f080000 - 0x00007ffb5f0a2000 	C:\Windows\System32\win32u.dll
+0x00007ffb3a940000 - 0x00007ffb3a957000 	C:\Program Files\Android\Android Studio\jre\bin\VCRUNTIME140.dll
+0x00007ffb5fa80000 - 0x00007ffb5faaa000 	C:\Windows\System32\GDI32.dll
+0x00007ffb4eb30000 - 0x00007ffb4edca000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_60b5254171f9507e\COMCTL32.dll
+0x00007ffb5f220000 - 0x00007ffb5f32b000 	C:\Windows\System32\gdi32full.dll
+0x00007ffb60910000 - 0x00007ffb609ae000 	C:\Windows\System32\msvcrt.dll
+0x00007ffb5eee0000 - 0x00007ffb5ef7d000 	C:\Windows\System32\msvcp_win.dll
+0x00007ffb60db0000 - 0x00007ffb60de0000 	C:\Windows\System32\IMM32.DLL
+0x00007ffb38a50000 - 0x00007ffb38aed000 	C:\Program Files\Android\Android Studio\jre\bin\msvcp140.dll
+0x00007ffb00630000 - 0x00007ffb010ff000 	C:\Program Files\Android\Android Studio\jre\bin\server\jvm.dll
+0x00007ffb5fbd0000 - 0x00007ffb5fc7c000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ffb60be0000 - 0x00007ffb60c7b000 	C:\Windows\System32\sechost.dll
+0x00007ffb60f00000 - 0x00007ffb6102a000 	C:\Windows\System32\RPCRT4.dll
+0x00007ffb5fc80000 - 0x00007ffb5fc88000 	C:\Windows\System32\PSAPI.DLL
+0x00007ffb523d0000 - 0x00007ffb523d9000 	C:\Windows\SYSTEM32\WSOCK32.dll
+0x00007ffb577b0000 - 0x00007ffb577ba000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ffb55b90000 - 0x00007ffb55bb7000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ffb60420000 - 0x00007ffb6048b000 	C:\Windows\System32\WS2_32.dll
+0x00007ffb5d770000 - 0x00007ffb5d782000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ffb471c0000 - 0x00007ffb471d1000 	C:\Program Files\Android\Android Studio\jre\bin\verify.dll
+0x00007ffb5cb00000 - 0x00007ffb5cce4000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ffb4d3c0000 - 0x00007ffb4d3ec000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ffb5f190000 - 0x00007ffb5f213000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ffb43860000 - 0x00007ffb43889000 	C:\Program Files\Android\Android Studio\jre\bin\java.dll
+0x00007ffb4a9b0000 - 0x00007ffb4a9bb000 	C:\Program Files\Android\Android Studio\jre\bin\jimage.dll
+0x00007ffb471a0000 - 0x00007ffb471b8000 	C:\Program Files\Android\Android Studio\jre\bin\zip.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Android\Android Studio\jre\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.1110_none_60b5254171f9507e;C:\Program Files\Android\Android Studio\jre\bin\server
+
+VM Arguments:
+java_command: org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -Xallow-no-source-files -classpath D:\workspace\rn\dcm-reactapp\node_modules\react-native-webview\android\build\intermediates\compile_r_class_jar\debug\R.jar;C:\Users\admin\.gradle\caches\transforms-3\fec9360aaa2dece0030367fbab3a4011\transformed\jetified-react-native-0.66.2-api.jar;C:\Users\admin\.gradle\caches\transforms-3\34e79221eba819de30a180883c4dc7dc\transformed\jetified-infer-annotation-0.18.0.jar;C:\Users\admin\.gradle\caches\transforms-3\daf0bd560c80dc5be08e7114bd8c3bfd\transformed\jetified-jsr305-3.0.2.jar;C:\Users\admin\.gradle\caches\transforms-3\6480454a38159380e2659aa3d3ecdf1f\transformed\jetified-kotlin-annotations-jvm-1.3.72.jar;C:\Users\admin\.gradle\caches\transforms-3\43b1bfa68bd24368c380c916a9c1a878\transformed\jetified-proguard-annotations-1.19.0.jar;C:\Users\admin\.gradle\caches\transforms-3\76213ecfe53a1a4e93b2e898202f0b6b\transformed\jetified-javax.inject-1.jar;C:\Users\admin\.gradle\caches\transforms-3\f62656c4fd2646810e354dff2a8cb90f\transformed\appcompat-1.0.2-api.jar;C:\Users\admin\.gradle\caches\transforms-3\0422136636bf1ad2d0a4fec8db7eb07f\transformed\webkit-1.4.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\0ddcbf38c84aa811e2cb6ba1e7cb131e\transformed\fragment-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\30ef2e0dcd820a7a8d96fa63774eb1f1\transformed\vectordrawable-animated-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\8b4993d8799e70abbb4258f8be769946\transformed\legacy-support-core-ui-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\dcfbac4036338918b1a38107f45b718f\transformed\swiperefreshlayout-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\cffa20a58ba11dc3d15422d34ea3031d\transformed\legacy-support-core-utils-1.0.0-api.jar;C:\Users\admin\.gradle\caches\transforms-3\64f178654de1de26bb13b2641cd6fc5d\transformed\vectordrawable-1.0.1-api.jar;C:\Users\admin\.gradle\caches\transforms-3\9edfbdd82fc04990fbd4f24d218a1f25\transformed\loader
+java_class_path (initial): C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-compiler-embeddable\1.3.50\1251c1768e5769b06c2487d6f6cf8acf6efb8960\kotlin-compiler-embeddable-1.3.50.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-reflect\1.3.50\b499f22fd7c3e9c2e5b6c4005221fa47fc7f9a7a\kotlin-reflect-1.3.50.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib\1.3.50\b529d1738c7e98bbfa36a4134039528f2ce78ebf\kotlin-stdlib-1.3.50.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-script-runtime\1.3.50\59492b8dfb92522ba0ddb5dd1c4d0ef0a4fca1af\kotlin-script-runtime-1.3.50.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-daemon-embeddable\1.3.50\5cb93bb33f4c6f833ead0beca4c831668e00cf52\kotlin-daemon-embeddable-1.3.50.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.intellij.deps\trove4j\1.0.20181211\216c2e14b070f334479d800987affe4054cd563f\trove4j-1.0.20181211.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-common\1.3.50\3d9cd3e1bc7b92e95f43d45be3bfbcf38e36ab87\kotlin-stdlib-common-1.3.50.jar;C:\Users\admin\.gradle\caches\modules-2\files-2.1\org.jetbrains\annotations\13.0\919f0dfe192fb4e063e7dacadee7f8bb9a2672a9\annotations-13.0.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 255852544                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 4087349248                                {product} {ergonomic}
+   size_t MaxNewSize                               = 2451570688                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5836300                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122910970                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122910970                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+     bool UseCompressedClassPointers               = true                                 {lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                                 {lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk1.8.0_291
+CLASSPATH=.;C:\Program Files\Java\jdk1.8.0_291\lib\dt.jar;C:\Program Files\Java\jdk1.8.0_291\lib\tools.jar;
+PATH=C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\NetSarang\Xftp 6\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\admin\AppData\Roaming\nvm;C:\Program Files\nodejs;D:\tools\Tesseract-OCR;C:\Program Files\Java\jdk1.8.0_291\bin;C:\Program Files (x86)\NetSarang\Xshell 7\;C:\Program Files\nodejs\;D:\tools\python\Scripts\;D:\tools\python\;C:\Users\admin\AppData\Local\Microsoft\WindowsApps;C:\Users\admin\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\admin\AppData\Roaming\nvm;C:\Program Files\nodejs;D:\tools\IntelliJ IDEA 2020.3.2\bin;;D:\tools\pycharm\PyCharm 2020.1\bin;;C:\Users\admin\AppData\Roaming\npm;C:\Program Files\Java\jdk1.8.0_291\bin;C:\Program Files\Java\jdk1.8.0_291\jre\bin;C:\Users\admin\AppData\Local\Android\Sdk\platform-tools;C:\Users\admin\AppData\Local\Android\Sdk\emulator;C:\Users\admin\AppData\Local\Android\Sdk\tools;C:\Users\admin\AppData\Local\Android\Sdk\tools\bin;
+USERNAME=Admin
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10 , 64 bit Build 19041 (10.0.19041.1151)
+OS uptime: 4 days 21:26 hours
+
+CPU:total 12 (initial active 12) (12 cores per cpu, 2 threads per core) family 23 model 96 stepping 1 microcode 0x0, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, mmxext, 3dnowpref, lzcnt, sse4a, ht, tsc, tscinvbit, tscinv, bmi1, bmi2, adx, 
+
+Memory: 4k page, system-wide physical 15591M (251M free)
+TotalPageFile size 62695M (AvailPageFile size 5M)
+current process WorkingSet (physical memory assigned to process): 21M, peak: 21M
+current process commit charge ("private bytes"): 320M, peak: 320M
+
+vm_info: OpenJDK 64-Bit Server VM (11.0.10+0-b96-7249189) for windows-amd64 JRE (11.0.10+0-b96-7249189), built on Mar 31 2021 21:44:00 by "builder" with MS VC++ 14.0 (VS2015)
+
+END.

@@ -202,7 +202,7 @@ export default ({ navigation }) => {
       <TouchableOpacity onPress={() => handleGoDetail(guid)}>
         <View
           style={{
-            marginBottom: pTx(5),
+            marginBottom: pTx(10),
             backgroundColor: 'white',
             padding: pTx(10),
             borderRadius: pTx(10),

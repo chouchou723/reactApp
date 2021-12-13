@@ -432,7 +432,8 @@ const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    height: pTx(20)
+    height: pTx(20),
+    marginBottom: pTx(5)
   },
   selected: {
     color: 'green',

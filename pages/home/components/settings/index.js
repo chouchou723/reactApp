@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: 'space-between',
+    marginBottom: 10
   },
   container: {
     flex: 1,
