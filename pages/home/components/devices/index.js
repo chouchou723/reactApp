@@ -413,7 +413,7 @@ export default ({ navigation }) => {
           setModalVisible(!modalVisible);
         }}
       >
-        <View style={{ backgroundColor: 'blue', color: 'black' }}>
+        <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
           {cascadesData && cascadesData.length > 0 ?
             <CascadePicker
               dataSource={cascadesData}

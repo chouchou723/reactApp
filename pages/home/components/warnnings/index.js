@@ -274,7 +274,7 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(100),
+        height: height - pTx(125),
         color: 'black'
       }}
     >
@@ -288,6 +288,7 @@ export default (props) => {
               flexDirection: 'row',
               alignItems: 'center',
               marginTop: pTx(10),
+              marginBottom: pTx(5),
               color: 'black'
             }} >
             {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
@@ -303,7 +304,7 @@ export default (props) => {
               onPress={goback}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View> :
-          <View style={{ color: 'black', marginTop: 10 }}>
+          <View style={{ color: 'black', marginTop: pTx(10), marginBottom: pTx(5) }}>
             <View style={styles.selects}>
               <TouchableOpacity onPress={() => handleClick('untreated')}>
                 <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
@@ -372,10 +373,10 @@ export default (props) => {
           setModalVisible(!modalVisible);
         }}
       >
-        <View style={{ backgroundColor: 'blue' }}>
+        <View style={{ backgroundColor: '#F5F5F5' }}>
           {conditionIndex === 1 ?
             <>
-              <Text style={{ color: 'white', margin: pTx(5) }}>开始时间</Text>
+              <Text style={{ color: 'black', margin: pTx(5) }}>开始时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
                   style={{ width: pTx(200) }}
@@ -388,7 +389,7 @@ export default (props) => {
                   cancelBtnText="取消"
                 />
               </View>
-              <Text style={{ color: 'white', margin: 5 }}>结束时间</Text>
+              <Text style={{ color: 'black', margin: 5 }}>结束时间</Text>
               <View style={{ justifyContent: 'center', flexDirection: 'row' }}>
                 <DatePicker
                   style={{ width: pTx(200) }}
@@ -431,20 +432,24 @@ export default (props) => {
 const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    height: pTx(20),
+    justifyContent: 'space-between',
+    height: pTx(30),
     marginBottom: pTx(5)
   },
   selected: {
     color: 'green',
     backgroundColor: 'oldlace',
+    padding: pTx(5),
+    borderRadius: pTx(10)
   },
   noselect: {
-    color: 'black'
+    color: 'black',
+    padding: pTx(5),
+    borderRadius: pTx(10)
   },
   coditions: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
     alignItems: 'center',
     height: pTx(30),
   },
