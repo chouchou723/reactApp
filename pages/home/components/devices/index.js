@@ -224,7 +224,7 @@ export default ({ navigation }) => {
             </View>
 
             <View style={{
-              backgroundColor: colors[healthStatus],
+              backgroundColor: healthStatus === 'OK' ? 'green' : 'red',
               borderRadius: pTx(5),
               padding: pTx(2),
               width: pTx(50),
@@ -233,7 +233,7 @@ export default ({ navigation }) => {
               justifyContent: 'center',
               marginLeft: pTx(5)
             }}>
-              <Text style={{ fontSize: pTx(12), color: 'white' }}>{warnType[healthStatus]}</Text>
+              <Text style={{ fontSize: pTx(12), color: 'white' }}>{healthStatus === 'OK' ? '正常' : '异常'}</Text>
             </View>
           </View>
 

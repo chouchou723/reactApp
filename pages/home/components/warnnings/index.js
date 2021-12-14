@@ -234,7 +234,7 @@ export default (props) => {
   }
 
   const renderItem = (renderProps) => {
-    const { deviceName, ip, message, createTime, severity } = renderProps.item
+    const { deviceName, ip, message, createTime, severity, objectName } = renderProps.item
     return <TouchableOpacity onPress={() => goDetail(renderProps.item)}>
       <View style={{
         flexDirection: 'row',
@@ -256,7 +256,7 @@ export default (props) => {
           <Text>{warnTypeObj[severity]}告警</Text>
         </View>
         <View style={{ flex: 4, justifyContent: 'space-around', paddingLeft: 5 }}>
-          <Text>{`${deviceName}(IP:${ip})`}</Text>
+          <Text>{`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
           <Text numberOfLines={1}><Text style={{ color: '#696969' }}>{message}</Text></Text>
           <Text><Text style={{ color: '#696969' }}>{createTime}</Text></Text>
         </View>
