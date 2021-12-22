@@ -10,10 +10,15 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 function Login({ navigation }) {
   const [userName, onChangeUserName] = React.useState('');
   const [password, onChangePassWord] = React.useState('');
+  const [ipValue, onChangeIpValue] = React.useState('');
   // const [value, onChangeText] = React.useState('Useless Placeholder');
 
   const login = async () => {
-    const res = await getLoginFetch({ url: 'dcmLogin/login', userName, password })
+    if (!ipValue) {
+      Alert.alert('IP不能为空!')
+      return
+    }
+    const res = await getLoginFetch({ url: 'dcmLogin/login', userName, password, ip: ipValue })
     console.log('res++', res)
     allInfo.userInfo = res
     if (res?.resultCode === 0) {
@@ -56,7 +61,19 @@ function Login({ navigation }) {
           />
         }
       />
-
+      <Input
+        style={styles.text_input}
+        placeholder={'请输入IP'}
+        onChangeText={value => onChangeIpValue(value)}
+        value={ipValue}
+        leftIcon={
+          <Icon
+            name='leaf'
+            size={24}
+            color='black'
+          />
+        }
+      />
       <View>
         <Button
           buttonStyle={{ margin: 10 }}

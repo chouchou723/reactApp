@@ -1,10 +1,11 @@
 let token = ''
-
+let curip = ''
 // url = 'dcmLogin/login',
 // userName = 'app',
 // password = 'App123321'
-export const getLoginFetch = async ({ url = '', userName = '', password = '' }) => {
-  const baseUrl = 'http://172.16.5.241:8080/' + url
+export const getLoginFetch = async ({ url = '', userName = '', password = '', ip = '' }) => {
+  curip = ip
+  const baseUrl = `http://${curip}:8080/` + url
   console.log('userName', userName)
   console.log('baseUrl', baseUrl)
   let formdata = new FormData();
@@ -36,7 +37,7 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '' }) 
 }
 
 export const getFetch = (url = '', navigation) => {
-  const baseUrl = 'http://172.16.5.241:8080/' + url
+  const baseUrl = `http://${curip}:8080/` + url
   return fetch(baseUrl, {
     headers: {
       'X-Auth-Token': token
@@ -55,7 +56,7 @@ export const getFetch = (url = '', navigation) => {
 }
 
 export const postFetch = (url = '', formdata, navigation) => {
-  const baseUrl = 'http://172.16.5.241:8080/' + url
+  const baseUrl = `http://${curip}:8080/` + url
   return fetch(baseUrl, {
     method: 'POST',
     headers: {
