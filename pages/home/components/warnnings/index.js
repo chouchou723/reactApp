@@ -324,15 +324,20 @@ export default (props) => {
               </TouchableOpacity>
             </View>
             <View style={styles.coditions}>
-              <TouchableOpacity onPress={() => handleClickBtn(1)}>
-                <Text style={styles.searchItem}>发生时间</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleClickBtn(2)}>
-                <Text style={styles.searchItem}>告警级别</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleClickBtn(3)}>
-                <Text style={styles.searchItem}>设备类型</Text>
-              </TouchableOpacity>
+              {[{ name: '发生时间', key: 1 }, { name: '告警级别', key: 2 }, { name: '设备类型', key: 3 }]
+                .map(item => <TouchableOpacity onPress={() => handleClickBtn(item.key)}>
+                  <View style={{
+                    flexDirection: 'row',
+                    alignItems: 'center'
+                  }}>
+                    <Text style={styles.searchItem}>{item.name}</Text>
+                    <Icon
+                      name='chevron-down-outline'
+                      size={18}
+                      color='black'
+                    />
+                  </View>
+                </TouchableOpacity>)}
               <TouchableOpacity onPress={handleShowSearch}>
                 <View>
                   <Icon name="ios-search-outline" size={pTx(20)} />
@@ -450,18 +455,13 @@ const styles = StyleSheet.create({
   },
   selected: {
     color: 'green',
-    backgroundColor: 'oldlace',
     padding: pTx(10),
-    borderRadius: pTx(10),
-    borderWidth: 1,
-    borderColor: '#FFFAF0',
+    borderBottomWidth: 1,
+    borderBottomColor: 'green',
   },
   noselect: {
     color: 'black',
     padding: pTx(10),
-    borderRadius: pTx(10),
-    borderWidth: 1,
-    borderColor: '#FFFAF0',
   },
   coditions: {
     flexDirection: 'row',
@@ -496,10 +496,5 @@ const styles = StyleSheet.create({
     color: 'black'
   },
   searchItem: {
-    padding: pTx(10),
-    backgroundColor: 'oldlace',
-    borderRadius: pTx(10),
-    borderWidth: 1,
-    borderColor: '#FFFAF0',
   },
 })

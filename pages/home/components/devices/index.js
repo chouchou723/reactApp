@@ -371,15 +371,22 @@ export default ({ navigation }) => {
             </TouchableOpacity>
           </View> :
           <View style={styles.search}>
-            <TouchableOpacity onPress={() => handleSelect(1)}>
-              <View style={styles.searchItem}><Text>厂商型号</Text></View>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleSelect(2)}>
-              <View style={styles.searchItem}><Text>健康状态</Text></View>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleSelect(3)}>
-              <View style={styles.searchItem}><Text>上架位置</Text></View>
-            </TouchableOpacity>
+
+
+            {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
+              .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
+                <View style={{
+                  flexDirection: 'row',
+                  alignItems: 'center'
+                }}>
+                  <Text>{item.name}</Text>
+                  <Icon
+                    name='chevron-down-outline'
+                    size={18}
+                    color='black'
+                  />
+                </View>
+              </TouchableOpacity>)}
             <TouchableOpacity onPress={handleShowSearch}>
               <View>
                 <Icon name="ios-search-outline" size={pTx(20)} />

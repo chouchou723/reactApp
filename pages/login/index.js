@@ -1,17 +1,47 @@
-import * as React from 'react';
-import { View, Image, StyleSheet, Alert } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Image, StyleSheet, Alert, Modal, TouchableOpacity } from 'react-native';
 import { getLoginFetch } from '../../utils'
-
+import AsyncStorage from '@react-native-community/async-storage';
 const allInfo = require('../../global');
 import people from './p.png'
-import { Input, Button } from 'react-native-elements';
+import { Input, Button, CheckBox, Overlay } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
+
 function Login({ navigation }) {
-  const [userName, onChangeUserName] = React.useState('');
-  const [password, onChangePassWord] = React.useState('');
-  const [ipValue, onChangeIpValue] = React.useState('');
-  // const [value, onChangeText] = React.useState('Useless Placeholder');
+  const [userName, setUserName] = useState('');
+  const [password, setPassWord] = useState('');
+  const [ipValue, setIpValue] = useState('');
+  const [ischecked, setIschecked] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  // const [value, onChangeText] = useState('Useless Placeholder');
+
+  useEffect(() => {
+    const init = async () => {
+      const userName = await AsyncStorage.getItem('userName')
+      const password = await AsyncStorage.getItem('password')
+      const ipValue = await AsyncStorage.getItem('ipValue')
+      const ischecked = await AsyncStorage.getItem('ischecked')
+      setUserName(userName)
+      setPassWord(password)
+      setIpValue(ipValue)
+      setIschecked(ischecked)
+    }
+    init()
+  }, [])
+
+  const saveNameAndPasswordAndIP = () => {
+    AsyncStorage.setItem('userName', userName)
+    AsyncStorage.setItem('password', password)
+    AsyncStorage.setItem('ischecked', ischecked)
+  }
+
+  const cleanNameAndPasswordAndIP = () => {
+    AsyncStorage.setItem('userName', '')
+    AsyncStorage.setItem('password', '')
+    AsyncStorage.setItem('ipValue', '')
+    AsyncStorage.setItem('ischecked', false)
+  }
 
   const login = async () => {
     if (!ipValue) {
@@ -22,20 +52,40 @@ function Login({ navigation }) {
     console.log('res++', res)
     allInfo.userInfo = res
     if (res?.resultCode === 0) {
+      console.log('ischecked', ischecked)
+      if (ischecked) {
+        saveNameAndPasswordAndIP()
+      } else {
+        cleanNameAndPasswordAndIP()
+      }
+
       navigation.navigate('Home')
     } else {
       Alert.alert('用户名或者密码错误!')
     }
 
   }
-
+  const toggleOverlay = () => {
+    setIsVisible(!isVisible);
+  };
   return (
     <View style={styles.container}>
+      <View style={{
+        alignSelf: "flex-end",
+      }}>
+        <Icon
+          name="list"
+          size={24}
+          color='#fff'
+          onPress={() => setIsVisible(true)}
+        />
+      </View>
+
       <Image source={people} style={styles.style_image} />
       <Input
         style={styles.text_input}
         placeholder={'请输入账号'}
-        onChangeText={userName => onChangeUserName(userName)}
+        onChangeText={userName => setUserName(userName)}
         value={userName}
         leftIcon={
           <Icon
@@ -45,12 +95,11 @@ function Login({ navigation }) {
           />
         }
       />
-
       <Input
         secureTextEntry={true}
         style={styles.text_input}
         placeholder={'请输入密码'}
-        onChangeText={password => onChangePassWord(password)}
+        onChangeText={password => setPassWord(password)}
         value={password}
         textContentType={'password'}
         leftIcon={
@@ -61,18 +110,11 @@ function Login({ navigation }) {
           />
         }
       />
-      <Input
-        style={styles.text_input}
-        placeholder={'请输入IP'}
-        onChangeText={value => onChangeIpValue(value)}
-        value={ipValue}
-        leftIcon={
-          <Icon
-            name='leaf'
-            size={24}
-            color='black'
-          />
-        }
+      <CheckBox
+        title='记住密码'
+        checked={ischecked}
+        onPress={() => setIschecked(!ischecked)}
+        containerStyle={{ backgroundColor: 'transparent' }}
       />
       <View>
         <Button
@@ -88,7 +130,42 @@ function Login({ navigation }) {
           title="登录"
         />
       </View>
+      <View>
+        <Overlay isVisible={isVisible} onBackdropPress={toggleOverlay}>
+          <View>
+            <Input
+              style={styles.text_input}
+              placeholder={'请输入IP'}
+              onChangeText={value => setIpValue(value)}
+              value={ipValue}
+            />
+            <View
+              style={{
+                width: 200,
+                flexDirection: 'row',
+                justifyContent: 'space-around',
+                margin: 10
+              }}>
+              <Button
+                title="确定"
+                onPress={() => {
+                  AsyncStorage.setItem('ipValue', ipValue)
+                  setIsVisible(false)
+                }}
+              />
+              <Button
+                title="取消"
+                type="outline"
+                onPress={() => {
+                  setIsVisible(false)
+                  setIpValue('')
+                }}
+              />
+            </View>
 
+          </View>
+        </Overlay>
+      </View>
     </View >
   );
 }
@@ -101,14 +178,7 @@ const styles = StyleSheet.create({
     color: 'black'
   },
   text_input: {
-    // height: 40,
     width: '80%',
-    // borderColor: 'gray',
-    // borderWidth: 1,
-    // marginTop: 30,
-    // textAlign: 'center',
-    // alignSelf: 'center',
-    // borderRadius: 25,
   },
   style_image: {
     marginTop: 50,
@@ -128,5 +198,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center'
-  }
+  },
 })
