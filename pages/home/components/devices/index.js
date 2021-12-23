@@ -377,13 +377,13 @@ export default ({ navigation }) => {
               .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
                 <View style={{
                   flexDirection: 'row',
-                  alignItems: 'center'
+                  alignItems: 'center',
                 }}>
-                  <Text>{item.name}</Text>
+                  <Text style={{ color: '#696969' }}>{item.name}</Text>
                   <Icon
                     name='chevron-down-outline'
                     size={18}
-                    color='black'
+                    color='#696969'
                   />
                 </View>
               </TouchableOpacity>)}

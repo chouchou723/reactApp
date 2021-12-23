@@ -334,7 +334,7 @@ export default (props) => {
                     <Icon
                       name='chevron-down-outline'
                       size={18}
-                      color='black'
+                      color='#696969'
                     />
                   </View>
                 </TouchableOpacity>)}
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
     borderBottomColor: 'green',
   },
   noselect: {
-    color: 'black',
+    color: '#696969',
     padding: pTx(10),
   },
   coditions: {
@@ -496,5 +496,6 @@ const styles = StyleSheet.create({
     color: 'black'
   },
   searchItem: {
+    color: '#696969'
   },
 })
