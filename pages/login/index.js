@@ -8,40 +8,33 @@ import { Input, Button, CheckBox, Overlay } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 
-function Login({ navigation }) {
+function Login(props) {
+  const { navigation } = props
   const [userName, setUserName] = useState('');
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
-  const [ischecked, setIschecked] = useState(false);
+  const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   // const [value, onChangeText] = useState('Useless Placeholder');
-
+  console.log('ischecked---', ischecked)
   useEffect(() => {
     const init = async () => {
-      const userName = await AsyncStorage.getItem('userName')
-      const password = await AsyncStorage.getItem('password')
-      const ipValue = await AsyncStorage.getItem('ipValue')
-      const ischecked = await AsyncStorage.getItem('ischecked')
-      setUserName(userName)
-      setPassWord(password)
-      setIpValue(ipValue)
-      setIschecked(ischecked)
+      const userNamev = await AsyncStorage.getItem('userName')
+      const passwordv = await AsyncStorage.getItem('password')
+      const ipValuev = await AsyncStorage.getItem('ipValue')
+      const ischeckedv = await AsyncStorage.getItem('ischecked')
+      console.log(userNamev, passwordv, ipValuev, ischeckedv)
+      console.log('ischeckedv', ischeckedv)
+      console.log('ischecked', ischecked)
+      setUserName(userNamev)
+      setPassWord(passwordv)
+      setIpValue(ipValuev)
+      setIschecked(!!ischeckedv)
     }
+
     init()
+
   }, [])
-
-  const saveNameAndPasswordAndIP = () => {
-    AsyncStorage.setItem('userName', userName)
-    AsyncStorage.setItem('password', password)
-    AsyncStorage.setItem('ischecked', ischecked)
-  }
-
-  const cleanNameAndPasswordAndIP = () => {
-    AsyncStorage.setItem('userName', '')
-    AsyncStorage.setItem('password', '')
-    AsyncStorage.setItem('ipValue', '')
-    AsyncStorage.setItem('ischecked', false)
-  }
 
   const login = async () => {
     if (!ipValue) {
@@ -52,11 +45,14 @@ function Login({ navigation }) {
     console.log('res++', res)
     allInfo.userInfo = res
     if (res?.resultCode === 0) {
-      console.log('ischecked', ischecked)
-      if (ischecked) {
-        saveNameAndPasswordAndIP()
+      console.log('ischecked', !!ischecked)
+      if (!!ischecked) {
+        AsyncStorage.setItem('userName', userName)
+        AsyncStorage.setItem('password', password)
+        AsyncStorage.setItem('ischecked', '1')
       } else {
-        cleanNameAndPasswordAndIP()
+        AsyncStorage.setItem('password', '')
+        AsyncStorage.setItem('ischecked', '')
       }
 
       navigation.navigate('Home')
@@ -76,7 +72,7 @@ function Login({ navigation }) {
         <Icon
           name="list"
           size={24}
-          color='#fff'
+          color='black'
           onPress={() => setIsVisible(true)}
         />
       </View>
@@ -158,7 +154,6 @@ function Login({ navigation }) {
                 type="outline"
                 onPress={() => {
                   setIsVisible(false)
-                  setIpValue('')
                 }}
               />
             </View>
