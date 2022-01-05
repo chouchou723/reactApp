@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, Image, StyleSheet, Alert, Modal, TouchableOpacity } from 'react-native';
+import { View, Image, StyleSheet, Alert } from 'react-native';
 import { getLoginFetch } from '../../utils'
 import AsyncStorage from '@react-native-community/async-storage';
 const allInfo = require('../../global');
 import people from './p.png'
-import { Input, Button, CheckBox, Overlay } from 'react-native-elements';
+import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/FontAwesome';
-
 
 function Login(props) {
   const { navigation } = props
@@ -15,8 +14,7 @@ function Login(props) {
   const [ipValue, setIpValue] = useState('');
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
-  // const [value, onChangeText] = useState('Useless Placeholder');
-  console.log('ischecked---', ischecked)
+
   useEffect(() => {
     const init = async () => {
       const userNamev = await AsyncStorage.getItem('userName')
@@ -64,10 +62,12 @@ function Login(props) {
   const toggleOverlay = () => {
     setIsVisible(!isVisible);
   };
+
   return (
     <View style={styles.container}>
       <View style={{
         alignSelf: "flex-end",
+        margin: 15
       }}>
         <Icon
           name="list"
@@ -125,19 +125,26 @@ function Login(props) {
           }
           title="登录"
         />
+
+        <Button title="二维码"
+          onPress={() => navigation.navigate('ScanQRCode')}
+        />
+
       </View>
       <View>
         <Overlay isVisible={isVisible} onBackdropPress={toggleOverlay}>
           <View>
             <Input
               style={styles.text_input}
-              placeholder={'请输入IP'}
+              placeholder={'请输入IP和端口'}
               onChangeText={value => setIpValue(value)}
               value={ipValue}
             />
+
+            <Text style={{ alignSelf: 'center' }}>格式为：http(s)://192.168.5.241:8080</Text>
             <View
               style={{
-                width: 200,
+                width: 300,
                 flexDirection: 'row',
                 justifyContent: 'space-around',
                 margin: 10

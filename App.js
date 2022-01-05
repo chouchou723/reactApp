@@ -6,17 +6,8 @@ import Login from './pages/login'
 import Home from './pages/home'
 import deviceDetails from './pages/home/components/devices/deviceDetails'
 import warnDetails from './pages/home/components/warnnings/detail'
+import ScanQRCode from './pages/ScanQRCode'
 
-function HomeScreen({ navigation }) {
-  return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Button
-        title="Go1"
-        onPress={() => navigation.push('Details')}
-      />
-    </View>
-  );
-}
 function DetailsScreen() {
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -34,6 +25,11 @@ function App() {
           name="Login"
           options={{ headerShown: false }}
           component={Login}
+        />
+        <Stack.Screen
+          name="ScanQRCode"
+          options={{ headerShown: false }}
+          component={ScanQRCode}
         />
         <Stack.Screen
           name="Home"

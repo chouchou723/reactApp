@@ -5,7 +5,7 @@ let curip = ''
 // password = 'App123321'
 export const getLoginFetch = async ({ url = '', userName = '', password = '', ip = '' }) => {
   curip = ip
-  const baseUrl = `http://${curip}:8080/` + url
+  const baseUrl = `${curip}/` + url
   console.log('userName', userName)
   console.log('baseUrl', baseUrl)
   let formdata = new FormData();
@@ -37,7 +37,7 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '', ip
 }
 
 export const getFetch = (url = '', navigation) => {
-  const baseUrl = `http://${curip}:8080/` + url
+  const baseUrl = `${curip}/` + url
   return fetch(baseUrl, {
     headers: {
       'X-Auth-Token': token
@@ -56,7 +56,7 @@ export const getFetch = (url = '', navigation) => {
 }
 
 export const postFetch = (url = '', formdata, navigation) => {
-  const baseUrl = `http://${curip}:8080/` + url
+  const baseUrl = `${curip}/` + url
   return fetch(baseUrl, {
     method: 'POST',
     headers: {
