@@ -127,6 +127,7 @@ function Login(props) {
         />
 
         <Button title="二维码"
+          buttonStyle={{ margin: 10 }}
           onPress={() => navigation.navigate('ScanQRCode')}
         />
 

@@ -42,6 +42,7 @@ const ScanQRCode = (props) => {
     console.log('type', type)
     console.log(data);
     alert(data);
+    navigation.goBack()
   };
 
   return (
