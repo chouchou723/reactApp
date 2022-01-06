@@ -12,13 +12,14 @@ function App() {
     <Stack.Navigator>
       <Stack.Screen
         name="zichan_search"
-        options={{ headerShown: false }}
+        // options={{ headerShown: false, title: '详情', }}
         component={ZhiChanSearch}
       />
 
       <Stack.Screen
         name="zichan_add"
         component={ZhiChanAdd}
+        options={{ headerShown: true, title: '资产新增' }}
       />
 
     </Stack.Navigator>
