@@ -21,9 +21,21 @@ const ZhiChanAdd = () => {
     <View style={styles.inputSty}>
       <Text>序列号</Text>
       <TextInput
-        style={styles.inputBorder}
+        style={{
+          height: 40,
+          width: 255,
+          borderColor: 'gray',
+          borderBottomColor: '#000000',
+          borderBottomWidth: 1,
+        }}
         placeholder='BASIC INPUT'
       // errorMessage='ENTER A VALID ERROR HERE'
+      />
+      <Icon
+        name="scan-outline"
+        size={24}
+        color='black'
+        style={{ alignSelf: 'flex-end' }}
       />
     </View>
 
@@ -38,7 +50,7 @@ const ZhiChanAdd = () => {
 
     <View style={styles.selectSty}>
       <Text>资产类型</Text>
-      <Text>请选择</Text>
+      <Text style={{ color: '#888888' }}>请选择</Text>
       <Icon
         name="chevron-forward-outline"
         size={24}
@@ -49,7 +61,7 @@ const ZhiChanAdd = () => {
 
     <View style={styles.selectSty}>
       <Text>资产厂商</Text>
-      <Text>请选择</Text>
+      <Text style={{ color: '#888888' }}>请选择</Text>
       <Icon
         name="chevron-forward-outline"
         size={24}
@@ -59,9 +71,9 @@ const ZhiChanAdd = () => {
     </View>
 
     <View style={{ marginTop: 50 }}>
-      <Text style={{ fontSize: 10 }}>说明:</Text>
-      <Text style={{ fontSize: 10 }}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-      <Text style={{ fontSize: 10 }}>2.此处添加的资产默认状态为已接收</Text>
+      <Text style={styles.fontSty}>说明:</Text>
+      <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
+      <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
     </View>
 
     <View style={{
@@ -101,4 +113,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between'
   },
+  fontSty: {
+    fontSize: 10,
+    color: '#888888'
+  }
 })
