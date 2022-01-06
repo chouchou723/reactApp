@@ -37,12 +37,17 @@ const ScanQRCode = (props) => {
   };
 
   const onBarCodeRead = (result) => {
-    const { data, type } = result; //只要拿到data就可以了
+    const { data, type, rawData } = result; //只要拿到data就可以了
     //扫码后的操作
     console.log('type', type)
+    console.log('rawData', rawData)
     console.log(data);
-    alert(data);
-    navigation.goBack()
+
+    if (rawData) {
+      alert(data);
+      navigation.goBack()
+    }
+
   };
 
   return (

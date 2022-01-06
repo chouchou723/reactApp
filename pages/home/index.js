@@ -4,8 +4,8 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
+import Zichan from '../home/components/zichan'
 import Warnnings from '../home/components/warnnings'
-import Settings from '../home/components/settings'
 import { pTx } from '../../size';
 
 const Tab = createBottomTabNavigator();
@@ -32,17 +32,32 @@ function MyTabs() {
       />
 
       <Tab.Screen
+        name="zichan"
+        options={{
+          tabBarLabel: '资产',
+          headerShown: false,
+          title: '资产',
+          tabBarIcon: ({ color, size }) => (
+            <Icon name="file-tray-stacked-outline" size={size} color={color} />
+          ),
+        }}
+        component={Zichan}
+      />
+
+      <Tab.Screen
         name="devices"
         options={{
-          tabBarLabel: '设备',
+          tabBarLabel: '监测',
           headerShown: false,
-          title: '设备',
+          title: '监测',
           tabBarIcon: ({ color, size }) => (
             <Icon name="file-tray-stacked-outline" size={size} color={color} />
           ),
         }}
         component={Devices}
       />
+
+
 
       <Tab.Screen
         name="warnnings"
@@ -56,7 +71,7 @@ function MyTabs() {
         }}
         component={Warnnings}
       />
-
+      {/* 
       <Tab.Screen
         name="settings"
         options={{
@@ -67,7 +82,7 @@ function MyTabs() {
           ),
         }}
         component={Settings}
-      />
+      /> */}
 
     </Tab.Navigator>
   );

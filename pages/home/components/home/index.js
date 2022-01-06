@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView, Image } from 'react-native';
 import { Text } from 'react-native-elements'
-
+import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
 import { pTx } from '../../../../size';
 import { getFetch } from '../../../../utils'
@@ -34,9 +34,24 @@ export default ({ navigation }) => {
     getApi()
   }, [])
 
+  const gopeople = () => {
+    console.log('gopeople')
+    navigation.navigate('settings')
+  }
+
   return (
     <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={[styles.container]}>
+
+        <View style={{ zIndex: 999, position: 'absolute', top: 15, right: 15 }}>
+          <Icon
+            name="person-outline"
+            size={12}
+            color='black'
+            onPress={gopeople}
+          />
+        </View>
+
         <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />
         </View>
@@ -58,7 +73,7 @@ export default ({ navigation }) => {
                 {asset?.total}个
               </Text>
             </View>
-            <View style={styles.item2} key={1}>
+            <View style={styles.item2} key={2}>
               <Image
                 style={styles.imgSty}
                 source={img3}
@@ -70,7 +85,7 @@ export default ({ navigation }) => {
                 {naguantotal?.total}个
               </Text>
             </View>
-            <View style={styles.item2} key={1}>
+            <View style={styles.item2} key={3}>
               <Image
                 style={styles.imgSty}
                 source={img6}
@@ -82,7 +97,7 @@ export default ({ navigation }) => {
                 {warning?.total}个
               </Text>
             </View>
-            <View style={styles.item2} key={1}>
+            <View style={styles.item2} key={4}>
               <Image
                 style={styles.imgSty}
                 source={img4}
@@ -94,7 +109,7 @@ export default ({ navigation }) => {
                 {countDateCeter?.datacenter}个
               </Text>
             </View>
-            <View style={styles.item2} key={1}>
+            <View style={styles.item2} key={5}>
               <Image
                 style={styles.imgSty}
                 source={img5}
@@ -106,7 +121,7 @@ export default ({ navigation }) => {
                 {countDateCeter?.machineroom}个
               </Text>
             </View>
-            <View style={styles.item2} key={1}>
+            <View style={styles.item2} key={6}>
               <Image
                 style={styles.imgSty}
                 source={img2}
@@ -127,7 +142,7 @@ export default ({ navigation }) => {
           </View>
           <View style={styles.row3}>
             {[{ name: '上海数据中心' }, { name: '北京数据中心' }].map(item =>
-              <View style={styles.item3} key={item}>
+              <View style={styles.item3} key={item.name}>
                 <Text>
                   {item.name}
                 </Text>
