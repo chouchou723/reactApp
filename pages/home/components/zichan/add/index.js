@@ -1,25 +1,131 @@
 import * as React from 'react';
+import { useState, useEffect } from 'react';
 import {
   View,
   StyleSheet,
-  TextInput
+  TextInput,
+  Modal,
+  TouchableOpacity
 } from 'react-native';
-import { Text, Input, Button } from 'react-native-elements'
+import { getFetch, postFetch } from '../../../../../utils'
+import { Text, BottomSheet, Button, ListItem } from 'react-native-elements'
+import { CascadePicker } from "react-native-slidepicker";
 import Icon from 'react-native-vector-icons/Ionicons';
 
-const ZhiChanAdd = () => {
+const getList = (arr, arrList = []) => {
+  arr.map(item => {
+    const obj = {}
+    obj.name = item.label
+    obj.id = item.id
+    arrList.push(obj)
+    if (item.children) {
+      obj.list = []
+      getList(item.children, obj.list)
+    }
+  })
+  return arrList
+}
+
+const ZhiChanAdd = ({ navigation }) => {
+
+  const [zcmc, setzcmc] = useState('')
+  const [xlh, setxlh] = useState('')
+  const [ip, setip] = useState('')
+  const [zclx, setzclx] = useState('')
+  const [zccs, setzccs] = useState('')
+  const [isVisible, setIsVisible] = useState(false);
+  const [zclxdata, setzclxdata] = useState([]);
+  const [zccsdata, setzccsdata] = useState([]);
+  const [menuLevel, setmenuLevel] = useState(1);
+  const [sindex, setsindex] = useState(1)
+
+  useEffect(() => {
+    const getApi1 = async () => {
+      const res = await getFetch(`/assetManagement/queryDeviceClassifyByRole`, navigation)
+      console.log('1111', res.data)
+      const cs = getList(res.data)
+      setzclxdata(cs)
+    }
+    const getApi2 = async () => {
+      const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
+      console.log('222', res)
+      const cs = getList(res)
+      setzccsdata(cs)
+    }
+    getApi1()
+    getApi2()
+  }, [])
+
+  const onselect = (index) => {
+    setsindex(index)
+    setIsVisible(true)
+    if (index === 1) {
+      setmenuLevel(3)
+    } else {
+      setmenuLevel(1)
+    }
+  }
+
+  const cascadesData = sindex === 1 ? zclxdata : zccsdata
+
+  const handleCancel = () => {
+    setIsVisible(false)
+  }
+
+  const handleConfirm = (dataArray) => {
+    if (sindex === 1) {
+      setzclx(dataArray)
+    } else {
+      setzccs(dataArray)
+    }
+    setIsVisible(false)
+  }
+
+  const onPress = async () => {
+    console.log('zclx', zclx)
+    console.log('zccs', zccs)
+
+    const deviceType = (zclx || []).map(it => it?.id)?.join('-')
+    const manufacturerId = (zccs || [])[0]?.id
+    console.log('-------------------')
+    console.log('deviceType', deviceType)
+    console.log('manufacturerId', manufacturerId)
+    let formdata = new FormData();
+
+    formdata.append('serialNum', xlh)
+    formdata.append('deviceName', zcmc)
+    formdata.append('ip', ip)
+    formdata.append('deviceType', deviceType)
+    formdata.append('manufacturerId', manufacturerId)
+    formdata.append('assetStatus', 'receive')
+    formdata.append('deviceUNumber', 1)
+    formdata.append('checked', false)
+    formdata.append('powerSupplyStatus', 0)
+    formdata.append('bussinessStatus', 0)
+    formdata.append('deploymentStatus', 0)
+
+    const res = await postFetch('/assetManagement/addOrUpdateAsset', formdata)
+    console.log('res', res)
+  }
+
   return <View style={{ margin: 10 }}>
     <View style={styles.inputSty}>
+      <Text style={{ color: 'red' }}>*</Text>
       <Text>资产名称</Text>
       <TextInput
         style={styles.inputBorder}
-        placeholder='BASIC INPUT'
-      //  errorMessage='ENTER A VALID ERROR HERE'
+        placeholder='请输入'
+        onChangeText={text => setzcmc(text)}
+        value={zcmc}
+      //errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
 
     <View style={styles.inputSty}>
-      <Text>序列号</Text>
+      <View style={{ flexDirection: 'row' }}>
+        <Text> </Text>
+        <Text>序列号</Text>
+      </View>
       <TextInput
         style={{
           height: 40,
@@ -28,7 +134,9 @@ const ZhiChanAdd = () => {
           borderBottomColor: '#000000',
           borderBottomWidth: 1,
         }}
-        placeholder='BASIC INPUT'
+        placeholder='请输入'
+        onChangeText={text => setxlh(text)}
+        value={xlh}
       // errorMessage='ENTER A VALID ERROR HERE'
       />
       <Icon
@@ -40,17 +148,29 @@ const ZhiChanAdd = () => {
     </View>
 
     <View style={styles.inputSty}>
-      <Text>资产IP</Text>
+      <View style={{ flexDirection: 'row' }}>
+        <Text> </Text>
+        <Text>资产IP</Text>
+      </View>
       <TextInput
         style={styles.inputBorder}
-        placeholder='BASIC INPUT'
+        placeholder='请输入'
+        onChangeText={text => setip(text)}
+        value={ip}
       // errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
 
     <View style={styles.selectSty}>
-      <Text>资产类型</Text>
-      <Text style={{ color: '#888888' }}>请选择</Text>
+      <View style={{ flexDirection: 'row' }}>
+        <Text style={{ color: 'red' }}>*</Text>
+        <Text>资产类型</Text>
+        <TouchableOpacity onPress={() => onselect(1)}>
+          <Text style={{ color: '#888888', marginLeft: 5 }}>
+            {(zclx || []).map(it => it?.name).join('/') || '请选择'}
+          </Text>
+        </TouchableOpacity>
+      </View>
       <Icon
         name="chevron-forward-outline"
         size={24}
@@ -60,8 +180,16 @@ const ZhiChanAdd = () => {
     </View>
 
     <View style={styles.selectSty}>
-      <Text>资产厂商</Text>
-      <Text style={{ color: '#888888' }}>请选择</Text>
+      <View style={{ flexDirection: 'row' }}>
+        <Text style={{ color: 'red' }}>*</Text>
+        <Text>资产厂商</Text>
+        <TouchableOpacity onPress={() => onselect(2)}>
+          <Text style={{ color: '#888888', marginLeft: 5 }}>
+            {(zccs || []).map(it => it?.name).join('/') || '请选择'}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
       <Icon
         name="chevron-forward-outline"
         size={24}
@@ -83,12 +211,35 @@ const ZhiChanAdd = () => {
     }}>
       <Button
         title="添加"
+        onPress={onPress}
       />
       <Button
         title="取消"
         type="outline"
       />
     </View>
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={isVisible}
+      onRequestClose={() => {
+        Alert.alert("Modal has been closed.");
+        setIsVisible(!isVisible);
+      }}
+    >
+      <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
+        {cascadesData && cascadesData.length > 0 ?
+          <CascadePicker
+            dataSource={cascadesData}
+            cancel={handleCancel}
+            confirm={handleConfirm}
+            pickerDeep={menuLevel}
+            confirmText='确定'
+            cancelText='取消'
+            pickerStyle={{ activeFontColor: 'green' }}
+          /> : null}
+      </View>
+    </Modal>
   </View >
 }
 
