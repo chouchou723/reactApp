@@ -3,44 +3,6 @@ import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, 
 import { getFetch } from '../../../../../utils'
 import { Text } from 'react-native-elements';
 
-const d = require('../../../../../imgs/d.png');
-const d1 = require('../../../../../imgs/d1.png');
-const d2 = require('../../../../../imgs/d2.png');
-const d3 = require('../../../../../imgs/d3.png');
-const d4 = require('../../../../../imgs/d4.png');
-const d5 = require('../../../../../imgs/d5.png');
-const d6 = require('../../../../../imgs/d6.png');
-const d7 = require('../../../../../imgs/d7.png');
-const d8 = require('../../../../../imgs/d8.png');
-const d9 = require('../../../../../imgs/d9.png');
-const d10 = require('../../../../../imgs/d10.png');
-const d11 = require('../../../../../imgs/d11.png');
-const d12 = require('../../../../../imgs/d12.png');
-const d13 = require('../../../../../imgs/d13.png');
-
-const cunchu = [
-  { name: '机柜', img: d },
-  { name: '控制器', img: d1 },
-  { name: '存储', img: d2 },
-  { name: '电源', img: d3 },
-  { name: 'BBU', img: d4 },
-  { name: '风扇', img: d5 },
-  { name: '接口模块', img: d6 },
-  { name: '端口', img: d7 },
-  { name: '文件系统', img: d8 },
-]
-
-const fuwuqi = [
-  { name: '处理器', img: d13 },
-  { name: '内存', img: d10 },
-  { name: '存储', img: d2 },
-  { name: '网络', img: d9 },
-  { name: '电源', img: d3 },
-  { name: '风扇', img: d5 },
-  { name: 'pCle', img: d11 },
-  { name: '其他', img: d12 },
-]
-
 export default (props) => {
   const { route, navigation } = props
   console.log('props', props)
@@ -62,70 +24,85 @@ export default (props) => {
     <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={styles.container}>
         <View style={styles.row1}>
-          <Text style={styles.title}>设备信息</Text>
+          <Text style={styles.title}>基本信息</Text>
           <View style={styles.row}>
-            <Text>设备名称</Text>
+            <Text>资产名称</Text>
             <Text>{info?.deviceName}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备厂商</Text>
+            <Text>资产厂商</Text>
             <Text>{info?.manufacturer}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备型号</Text>
+            <Text>资产型号</Text>
             <Text>{info?.productName}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备IP</Text>
+            <Text>资产IP</Text>
             <Text>{info?.ip}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备序列号</Text>
+            <Text>资产序列号</Text>
+            <Text>{info?.serialNum}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>资产U位</Text>
+            <Text>{info?.serialNum}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>资产重量(KG)</Text>
+            <Text>{info?.serialNum}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>资产额定功率(W)</Text>
+            <Text>{info?.serialNum}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>资产责任人</Text>
             <Text>{info?.serialNum}</Text>
           </View>
         </View>
 
         <View style={styles.row2}>
-          <Text style={styles.title}>位置信息</Text>
+          <Text style={styles.title}>资产状态信息</Text>
           <View style={styles.row}>
-            <Text>所在数据中心</Text>
+            <Text>资产状态</Text>
             <Text>{loaction1}</Text>
           </View>
           <View style={styles.row}>
-            <Text>所在机房</Text>
+            <Text>纳管状态</Text>
             <Text>{loaction2}</Text>
           </View>
           <View style={styles.row}>
-            <Text>所在机柜</Text>
+            <Text>业务状态</Text>
             <Text>{loaction3}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>维保信息</Text>
+            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+          </View>
+        </View>
+
+        <View style={styles.row3}>
+          <Text style={styles.title}>资产位置信息</Text>
+          <View style={styles.row}>
+            <Text>所在数据中心</Text>
+            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>所在机房</Text>
+            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>所在机柜</Text>
+            <Text>{`${info?.startU}~${info?.endU}`}</Text>
           </View>
           <View style={styles.row}>
             <Text>所在U位</Text>
             <Text>{`${info?.startU}~${info?.endU}`}</Text>
           </View>
         </View>
-
-        <View style={styles.row3}>
-          <Text style={styles.title}>监控信息</Text>
-          {false ? <>
-            <View style={styles.row}>
-              <Text>设备信息</Text>
-              <Text>设备信息</Text>
-            </View>
-          </> :
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-around',
-              flexWrap: 'wrap'
-            }}>
-              {fuwuqi.map(item =>
-                <View style={{ margin: 5, alignItems: 'center', justifyContent: 'center' }}>
-                  <Image source={item.img} style={styles.style_image} />
-                  <Text>{item.name}</Text>
-                </View>
-              )}
-            </View>}
-        </View>
+        <View><Text>更多资产信息，请登录web版本查看</Text></View>
       </View>
     </ScrollView>
   )

@@ -171,7 +171,6 @@ export default (props) => {
     }
   }
   const severity = condition2.map(item => item.id)[0]
-
   const type = condition3[0]?.id
   const deviceType = condition3[condition3.length - 1]?.id
 

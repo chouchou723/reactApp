@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import ZhiChanAdd from './add'
 import ZhiChanSearch from './search'
-
+import ZichanDetails from './deviceDetails'
 const Stack = createNativeStackNavigator();
 
 function App() {
@@ -20,6 +20,12 @@ function App() {
         name="zichan_add"
         component={ZhiChanAdd}
         options={{ headerShown: true, title: '资产新增' }}
+      />
+
+      <Stack.Screen
+        name="zichan_details"
+        component={ZichanDetails}
+        options={{ headerShown: true, title: '资产详情' }}
       />
 
     </Stack.Navigator>

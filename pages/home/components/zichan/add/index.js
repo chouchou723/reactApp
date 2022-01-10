@@ -106,6 +106,7 @@ const ZhiChanAdd = ({ navigation }) => {
 
     const res = await postFetch('/assetManagement/addOrUpdateAsset', formdata)
     console.log('res', res)
+    navigation.navigate('zichan_search', { opt: String(+new Date()) })
   }
 
   return <View style={{ margin: 10 }}>
