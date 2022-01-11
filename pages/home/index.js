@@ -38,7 +38,7 @@ function MyTabs() {
           headerShown: false,
           title: '资产',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="file-tray-stacked-outline" size={size} color={color} />
+            <Icon name="server-outline" size={size} color={color} />
           ),
         }}
         component={Zichan}

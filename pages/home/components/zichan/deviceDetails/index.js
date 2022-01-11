@@ -4,21 +4,21 @@ import { getFetch } from '../../../../../utils'
 import { Text } from 'react-native-elements';
 
 export default (props) => {
-  const { route, navigation } = props
-  console.log('props', props)
-  const id = route.params.id
-  ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
-  const [info, setInfo] = useState({})
-  useEffect(() => {
-    const getApi = async () => {
-      const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${id}`, navigation)
-      console.log('details', res)
-      setInfo(res.data[0])
-    }
-    getApi()
-  }, [])
 
-  const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
+  console.log('props-----', props.route.params.item)
+  // const id = route.params.id
+  ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
+  // const [info, setInfo] = useState({})
+  // useEffect(() => {
+  //   const getApi = async () => {
+  //     const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${id}`, navigation)
+  //     console.log('details', res)
+  //     setInfo(res.data[0])
+  //   }
+  //   getApi()
+  // }, [])
+  const info = props?.route?.params?.item
+
 
   return (
     <ScrollView style={{ flex: 1, color: 'black' }}>
@@ -35,7 +35,7 @@ export default (props) => {
           </View>
           <View style={styles.row}>
             <Text>资产型号</Text>
-            <Text>{info?.productName}</Text>
+            <Text>{info?.deviceName}</Text>
           </View>
           <View style={styles.row}>
             <Text>资产IP</Text>
@@ -46,20 +46,20 @@ export default (props) => {
             <Text>{info?.serialNum}</Text>
           </View>
           <View style={styles.row}>
-            <Text>资产U位</Text>
-            <Text>{info?.serialNum}</Text>
+            <Text>资产U数</Text>
+            <Text>{info?.deviceUNumber}</Text>
           </View>
           <View style={styles.row}>
             <Text>资产重量(KG)</Text>
-            <Text>{info?.serialNum}</Text>
+            <Text>{info?.deviceWeight}</Text>
           </View>
           <View style={styles.row}>
             <Text>资产额定功率(W)</Text>
-            <Text>{info?.serialNum}</Text>
+            <Text>{info?.deviceRatedPower}</Text>
           </View>
           <View style={styles.row}>
             <Text>资产责任人</Text>
-            <Text>{info?.serialNum}</Text>
+            <Text>{info?.restfulName}</Text>
           </View>
         </View>
 
@@ -67,19 +67,19 @@ export default (props) => {
           <Text style={styles.title}>资产状态信息</Text>
           <View style={styles.row}>
             <Text>资产状态</Text>
-            <Text>{loaction1}</Text>
+            <Text>1</Text>
           </View>
           <View style={styles.row}>
             <Text>纳管状态</Text>
-            <Text>{loaction2}</Text>
+            <Text>1</Text>
           </View>
           <View style={styles.row}>
             <Text>业务状态</Text>
-            <Text>{loaction3}</Text>
+            <Text>1</Text>
           </View>
           <View style={styles.row}>
             <Text>维保信息</Text>
-            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+            <Text>1</Text>
           </View>
         </View>
 
@@ -87,19 +87,19 @@ export default (props) => {
           <Text style={styles.title}>资产位置信息</Text>
           <View style={styles.row}>
             <Text>所在数据中心</Text>
-            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+            <Text>{info?.joinDataCenter}</Text>
           </View>
           <View style={styles.row}>
             <Text>所在机房</Text>
-            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+            <Text>1</Text>
           </View>
           <View style={styles.row}>
             <Text>所在机柜</Text>
-            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+            <Text>1</Text>
           </View>
           <View style={styles.row}>
             <Text>所在U位</Text>
-            <Text>{`${info?.startU}~${info?.endU}`}</Text>
+            <Text>{info?.startU}-{info?.endU}</Text>
           </View>
         </View>
         <View><Text>更多资产信息，请登录web版本查看</Text></View>

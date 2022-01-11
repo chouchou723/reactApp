@@ -197,21 +197,21 @@ export default (props) => {
     handleSearch(true)
   }, [assetStatus, productName, inputValue])
 
-  const handleGoDetail = (guid) => {
-    navigation.navigate('zichan_details', { id: guid })
+  const handleGoDetail = (item) => {
+    navigation.navigate('zichan_details', { item: item })
   }
 
   const renderItem = (renderProps) => {
-    console.log('renderProps.item', renderProps.item)
+
     const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
     return (
-      <TouchableOpacity onPress={() => handleGoDetail(guid)}>
+      <TouchableOpacity onPress={() => handleGoDetail(renderProps.item)}>
         <View
           style={{
             marginBottom: pTx(10),
             backgroundColor: 'white',
             padding: pTx(10),
-            height: pTx(90),
+            height: pTx(100),
             borderRadius: pTx(10),
             color: 'black',
             justifyContent: 'space-around'
