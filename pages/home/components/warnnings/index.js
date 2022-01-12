@@ -3,7 +3,6 @@ import {
   View,
   StyleSheet,
   TouchableOpacity,
-  Modal,
   Button,
   FlatList,
   SafeAreaView,
@@ -11,6 +10,7 @@ import {
   TextInput,
   Dimensions
 } from 'react-native';
+import Modal from 'react-native-modal';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
@@ -383,11 +383,27 @@ export default (props) => {
         onRequestClose={() => {
           setModalVisible(!modalVisible);
         }}
+        style={{ flex: 1, margin: 0, justifyContent: 'flex-end' }}
       >
         <View style={{ backgroundColor: '#F5F5F5' }}>
           {conditionIndex === 1 ?
-            <View style={{ margin: 20 }}>
-              <View style={{ alignSelf: 'center' }}>
+            <View style={{
+              backgroundColor: '#999',
+              height: 250
+            }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', margin: pTx(10) }}>
+                <Button
+                  onPress={() => onPressLearnMore(0)}
+                  title="取消"
+                />
+                <Button
+                  onPress={() => onPressLearnMore(1)}
+                  title="确定"
+                />
+              </View>
+              <View style={{
+                alignSelf: 'center',
+              }}>
                 <Text>开始时间</Text>
                 <View>
                   <DatePicker
@@ -417,25 +433,35 @@ export default (props) => {
                   />
                 </View>
               </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: pTx(10) }}>
-                <Button
-                  onPress={() => onPressLearnMore(0)}
-                  title="取消"
-                />
-                <Button
-                  onPress={() => onPressLearnMore(1)}
-                  title="确定"
-                />
-              </View>
+
             </View> :
             <CascadePicker
               dataSource={dataSource}
               cancel={handleCancel}
               confirm={handleConfirm}
               pickerDeep={menuLevel}
-              confirmText='确定'
-              cancelText='取消'
-              pickerStyle={{ activeFontColor: 'green' }}
+              pickerStyle={{
+                itemHeight: 50,
+                visibleNum: 5,
+                activeBgColor: '#A00',
+                activeBgOpacity: 0.5,
+                activeFontSize: 19,
+                activeFontColor: '#FFF',
+
+                normalBgColor: '#999',
+                normalBgOpacity: 1,
+                normalFontSize: 13,
+                normalFontColor: '#333',
+              }}
+              headOptions={{
+                cancelText: '取消',
+                confirmText: '确认',
+                headHeight: 50,
+                //  borderTopRadius: 10,
+                backgroundColor: '#444',
+                confirmStyle: { color: '#fff' },
+                cancelStyle: { color: '#fff' },
+              }}
             />
           }
         </View>
