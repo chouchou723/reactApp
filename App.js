@@ -6,7 +6,7 @@ import Login from './pages/login'
 import Home from './pages/home'
 import deviceDetails from './pages/home/components/devices/deviceDetails'
 import warnDetails from './pages/home/components/warnnings/detail'
-import ScanQRCode from './pages/ScanQRCode'
+import ScanQRCode from './pages/components/ScanQRCode'
 import Settings from './pages/home/components/settings'
 
 function DetailsScreen() {

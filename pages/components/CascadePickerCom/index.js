@@ -1,0 +1,63 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+} from 'react-native';
+import Modal from 'react-native-modal';
+import { CascadePicker } from "react-native-slidepicker";
+
+const CascadePickerCom = ({
+  modalVisible,
+  setModalVisible,
+  cascadesData,
+  handleCancel,
+  handleConfirm,
+  menuLevel
+}) => {
+  return (
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={modalVisible}
+      onRequestClose={() => {
+        Alert.alert("Modal has been closed.");
+        setModalVisible(!modalVisible);
+      }}
+      style={{ flex: 1, margin: 0, justifyContent: 'flex-end' }}
+    >
+
+      <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
+        {cascadesData && cascadesData.length > 0 ?
+          <CascadePicker
+            dataSource={cascadesData}
+            cancel={handleCancel}
+            confirm={handleConfirm}
+            pickerDeep={menuLevel}
+            pickerStyle={{
+              itemHeight: 50,
+              visibleNum: 5,
+              activeBgColor: '#A00',
+              activeBgOpacity: 0.5,
+              activeFontSize: 19,
+              activeFontColor: '#FFF',
+
+              normalBgColor: '#999',
+              normalBgOpacity: 1,
+              normalFontSize: 13,
+              normalFontColor: '#333',
+            }}
+            headOptions={{
+              cancelText: '取消',
+              confirmText: '确认',
+              headHeight: 50,
+              //  borderTopRadius: 10,
+              backgroundColor: '#444',
+              confirmStyle: { color: '#fff' },
+              cancelStyle: { color: '#fff' },
+            }}
+          /> : null}
+      </View>
+    </Modal>
+  )
+}
+
+export default CascadePickerCom

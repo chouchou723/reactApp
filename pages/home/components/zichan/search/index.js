@@ -6,14 +6,12 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  Alert,
-  Modal,
   Dimensions
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../../utils'
-import { CascadePicker } from "react-native-slidepicker";
+import CascadePickerCom from '../../../../components/CascadePickerCom'
 import { pTx } from '../../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
@@ -354,14 +352,19 @@ export default (props) => {
       paddingLeft: (15),
       height: height - pTx(120)
     }}>
-      <Icon
-        name="add-circle-outline"
-        size={15}
-        style={{ zIndex: 999, position: 'absolute', top: 5, right: 20 }}
-        onPress={() => navigation.navigate('zichan_add')}//
+      <View style={{
+        height: 35,
+        justifyContent: 'center',
+        alignContent: 'center',
+        alignSelf: 'flex-end',
+      }}>
 
-      // style={{ alignSelf: 'flex-end' }}
-      />
+        <Icon
+          name="add-circle-outline"
+          size={20}
+          onPress={() => navigation.navigate('zichan_add')}//
+        />
+      </View>
 
       <View style={{ color: 'black' }}>
         {showSearch ?
@@ -372,7 +375,7 @@ export default (props) => {
               paddingLeft: pTx(25),
               flexDirection: 'row',
               alignItems: 'center',
-              marginTop: pTx(10),
+              // marginTop: pTx(10),
               marginBottom: pTx(10),
             }} >
             <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: pTx(10), width: '80%' }}
@@ -390,7 +393,11 @@ export default (props) => {
           <View style={styles.search}>
 
 
-            {[{ name: '厂商型号', key: 1 }, { name: '资产类型', key: 2 }, { name: '资产状态', key: 3 }]
+            {[
+              { name: '厂商型号', key: 1 },
+              { name: '资产类型', key: 2 },
+              { name: '资产状态', key: 3 }
+            ]
               .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
                 <View style={{
                   flexDirection: 'row',
@@ -431,28 +438,14 @@ export default (props) => {
 
       </View>
 
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert("Modal has been closed.");
-          setModalVisible(!modalVisible);
-        }}
-      >
-        <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
-          {cascadesData && cascadesData.length > 0 ?
-            <CascadePicker
-              dataSource={cascadesData}
-              cancel={handleCancel}
-              confirm={handleConfirm}
-              pickerDeep={menuLevel}
-              confirmText='确定'
-              cancelText='取消'
-              pickerStyle={{ activeFontColor: 'green' }}
-            /> : null}
-        </View>
-      </Modal>
+      <CascadePickerCom
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+        cascadesData={cascadesData}
+        handleCancel={handleCancel}
+        handleConfirm={handleConfirm}
+        menuLevel={menuLevel}
+      />
 
       <SafeAreaView style={styles.safecontainer}>
         <FlatList
@@ -492,7 +485,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    height: pTx(60)
+    marginBottom: 10
   },
   searchItem: {
     padding: pTx(10),

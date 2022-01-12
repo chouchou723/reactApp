@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import ZhiChanAdd from './add'
 import ZhiChanSearch from './search'
 import ZichanDetails from './deviceDetails'
-import ScanQRCode from '../../../ScanQRCode'
+import ScanQRCode from '../../../components/ScanQRCode'
 
 const Stack = createNativeStackNavigator();
 

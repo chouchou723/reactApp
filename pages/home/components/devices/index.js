@@ -6,14 +6,12 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  Alert,
-  Modal,
   Dimensions
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
-import { CascadePicker } from "react-native-slidepicker";
+import CascadePickerCom from '../../../components/CascadePickerCom'
 import { pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
@@ -414,28 +412,14 @@ export default ({ navigation }) => {
 
       </View>
 
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert("Modal has been closed.");
-          setModalVisible(!modalVisible);
-        }}
-      >
-        <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
-          {cascadesData && cascadesData.length > 0 ?
-            <CascadePicker
-              dataSource={cascadesData}
-              cancel={handleCancel}
-              confirm={handleConfirm}
-              pickerDeep={menuLevel}
-              confirmText='确定'
-              cancelText='取消'
-              pickerStyle={{ activeFontColor: 'green' }}
-            /> : null}
-        </View>
-      </Modal>
+      <CascadePickerCom
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+        cascadesData={cascadesData}
+        handleCancel={handleCancel}
+        handleConfirm={handleConfirm}
+        menuLevel={menuLevel}
+      />
 
       <SafeAreaView style={styles.safecontainer}>
         <FlatList
@@ -475,7 +459,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    height: pTx(60)
+    height: pTx(50)
   },
   searchItem: {
     padding: pTx(10),
