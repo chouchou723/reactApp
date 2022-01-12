@@ -3,7 +3,6 @@ import {
   View,
   StyleSheet,
   TouchableOpacity,
-  Button,
   FlatList,
   SafeAreaView,
   StatusBar,
@@ -11,7 +10,7 @@ import {
   Dimensions
 } from 'react-native';
 import Modal from 'react-native-modal';
-import { Text } from 'react-native-elements';
+import { Text, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
@@ -389,20 +388,27 @@ export default (props) => {
           {conditionIndex === 1 ?
             <View style={{
               backgroundColor: '#999',
-              height: 250
+              height: 300
             }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', margin: pTx(10) }}>
-                <Button
-                  onPress={() => onPressLearnMore(0)}
-                  title="取消"
-                />
-                <Button
-                  onPress={() => onPressLearnMore(1)}
-                  title="确定"
-                />
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                backgroundColor: '#444',
+                height: 50,
+                alignItems: 'center'
+              }}>
+
+                <TouchableOpacity onPress={() => onPressLearnMore(0)}>
+                  <View><Text style={{ color: 'white', fontSize: 18, padding: 5 }}>取消</Text></View>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => onPressLearnMore(1)}>
+                  <View><Text style={{ color: 'white', fontSize: 18, padding: 5 }}>确定</Text></View>
+                </TouchableOpacity>
+
               </View>
               <View style={{
                 alignSelf: 'center',
+                marginTop: 50
               }}>
                 <Text>开始时间</Text>
                 <View>
