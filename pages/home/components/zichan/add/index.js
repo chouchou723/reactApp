@@ -4,12 +4,12 @@ import {
   View,
   StyleSheet,
   TextInput,
-  Modal,
   TouchableOpacity
 } from 'react-native';
 import { getFetch, postFetch } from '../../../../../utils'
-import { Text, BottomSheet, Button, ListItem } from 'react-native-elements'
-import { CascadePicker } from "react-native-slidepicker";
+import { Text, Button } from 'react-native-elements'
+import CascadePickerCom from '../../../../components/CascadePickerCom'
+
 import Icon from 'react-native-vector-icons/Ionicons';
 
 const getList = (arr, arrList = []) => {
@@ -120,8 +120,10 @@ const ZhiChanAdd = (props) => {
 
   return <View style={{ margin: 10 }}>
     <View style={styles.inputSty}>
-      <Text style={{ color: 'red' }}>*</Text>
-      <Text>资产名称</Text>
+      <View style={{ width: 60, flexDirection: 'row' }}>
+        <Text style={{ color: 'red' }}>*</Text>
+        <Text>资产名称</Text>
+      </View>
       <TextInput
         style={styles.inputBorder}
         placeholder='请输入'
@@ -132,7 +134,7 @@ const ZhiChanAdd = (props) => {
     </View>
 
     <View style={styles.inputSty}>
-      <View style={{ flexDirection: 'row' }}>
+      <View style={{ width: 60, flexDirection: 'row' }}>
         <Text> </Text>
         <Text>序列号</Text>
       </View>
@@ -159,7 +161,7 @@ const ZhiChanAdd = (props) => {
     </View>
 
     <View style={styles.inputSty}>
-      <View style={{ flexDirection: 'row' }}>
+      <View style={{ width: 60, flexDirection: 'row' }}>
         <Text> </Text>
         <Text>资产IP</Text>
       </View>
@@ -229,28 +231,14 @@ const ZhiChanAdd = (props) => {
         type="outline"
       />
     </View>
-    <Modal
-      animationType="slide"
-      transparent={true}
-      visible={isVisible}
-      onRequestClose={() => {
-        Alert.alert("Modal has been closed.");
-        setIsVisible(!isVisible);
-      }}
-    >
-      <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
-        {cascadesData && cascadesData.length > 0 ?
-          <CascadePicker
-            dataSource={cascadesData}
-            cancel={handleCancel}
-            confirm={handleConfirm}
-            pickerDeep={menuLevel}
-            confirmText='确定'
-            cancelText='取消'
-            pickerStyle={{ activeFontColor: 'green' }}
-          /> : null}
-      </View>
-    </Modal>
+    <CascadePickerCom
+      modalVisible={isVisible}
+      setModalVisible={setIsVisible}
+      cascadesData={cascadesData}
+      handleCancel={handleCancel}
+      handleConfirm={handleConfirm}
+      menuLevel={menuLevel}
+    />
   </View >
 }
 
@@ -260,11 +248,11 @@ const styles = StyleSheet.create({
   inputSty: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
   inputBorder: {
     height: 40,
-    width: 300,
+    width: 280,
     borderColor: 'gray',
     borderBottomColor: '#000000',
     borderBottomWidth: 1,
