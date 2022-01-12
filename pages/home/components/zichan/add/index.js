@@ -26,8 +26,9 @@ const getList = (arr, arrList = []) => {
   return arrList
 }
 
-const ZhiChanAdd = ({ navigation }) => {
+const ZhiChanAdd = (props) => {
 
+  const { navigation } = props
   const [zcmc, setzcmc] = useState('')
   const [xlh, setxlh] = useState('')
   const [ip, setip] = useState('')
@@ -38,6 +39,14 @@ const ZhiChanAdd = ({ navigation }) => {
   const [zccsdata, setzccsdata] = useState([]);
   const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1)
+
+  const erweima = props?.route?.params?.code
+
+  useEffect(() => {
+    if (erweima) {
+      setxlh(erweima)
+    }
+  }, [erweima])
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -145,6 +154,7 @@ const ZhiChanAdd = ({ navigation }) => {
         size={24}
         color='black'
         style={{ alignSelf: 'flex-end' }}
+        onPress={() => navigation.navigate('zichan_erweima')}
       />
     </View>
 

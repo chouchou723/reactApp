@@ -4,6 +4,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import ZhiChanAdd from './add'
 import ZhiChanSearch from './search'
 import ZichanDetails from './deviceDetails'
+import ScanQRCode from '../../../ScanQRCode'
+
 const Stack = createNativeStackNavigator();
 
 function App() {
@@ -28,6 +30,11 @@ function App() {
         options={{ headerShown: true, title: '资产详情' }}
       />
 
+      <Stack.Screen
+        name="zichan_erweima"
+        component={ScanQRCode}
+        options={{ headerShown: false, title: '扫描二维码' }}
+      />
     </Stack.Navigator>
 
   );

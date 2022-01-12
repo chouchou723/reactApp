@@ -45,7 +45,8 @@ const ScanQRCode = (props) => {
 
     if (rawData) {
       alert(data);
-      navigation.goBack()
+      // navigation.goBack()
+      navigation.navigate('zichan_add', { code: data })
     }
 
   };
