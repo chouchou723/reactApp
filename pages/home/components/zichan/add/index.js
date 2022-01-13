@@ -120,7 +120,7 @@ const ZhiChanAdd = (props) => {
 
   return <View style={{ margin: 10 }}>
     <View style={styles.inputSty}>
-      <View style={{ width: 60, flexDirection: 'row' }}>
+      <View style={{ width: 65, flexDirection: 'row' }}>
         <Text style={{ color: 'red' }}>*</Text>
         <Text>资产名称</Text>
       </View>
@@ -134,7 +134,7 @@ const ZhiChanAdd = (props) => {
     </View>
 
     <View style={styles.inputSty}>
-      <View style={{ width: 60, flexDirection: 'row' }}>
+      <View style={{ width: 65, flexDirection: 'row' }}>
         <Text> </Text>
         <Text>序列号</Text>
       </View>
@@ -161,7 +161,7 @@ const ZhiChanAdd = (props) => {
     </View>
 
     <View style={styles.inputSty}>
-      <View style={{ width: 60, flexDirection: 'row' }}>
+      <View style={{ width: 65, flexDirection: 'row' }}>
         <Text> </Text>
         <Text>资产IP</Text>
       </View>

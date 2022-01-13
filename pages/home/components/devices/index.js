@@ -212,13 +212,13 @@ export default ({ navigation }) => {
         >
           <View style={{
             flexDirection: 'row',
-            width: pTx(200),
+            // width: pTx(200),
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
             <View style={{ justifyContent: 'flex-start', flexDirection: 'row', alignItems: 'center' }}>
               <Icon name="flash" size={pTx(15)} color={healthStatus === 'OK' ? 'green' : 'red'} />
-              <Text>{deviceName}</Text>
+              <Text style={{ fontSize: 16 }}>{deviceName}</Text>
             </View>
 
             <View style={{

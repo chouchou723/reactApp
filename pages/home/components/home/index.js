@@ -46,7 +46,7 @@ export default ({ navigation }) => {
         <View style={{ zIndex: 999, position: 'absolute', top: 15, right: 15 }}>
           <Icon
             name="person-outline"
-            size={12}
+            size={18}
             color='black'
             onPress={gopeople}
           />
@@ -150,7 +150,7 @@ export default ({ navigation }) => {
                   <Text style={{
                     color: 'white',
                     backgroundColor: 'green',
-                    padding: pTx(5),
+                    padding: pTx(8),
                     borderRadius: pTx(25),
                     fontSize: pTx(10),
                     margin: pTx(2),
@@ -160,7 +160,7 @@ export default ({ navigation }) => {
                   <Text style={{
                     color: 'white',
                     backgroundColor: 'red',
-                    padding: pTx(5),
+                    padding: pTx(8),
                     borderRadius: pTx(25),
                     fontSize: pTx(10),
                     margin: pTx(2),
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
   },
   item3: {
     width: '47%',
-    height: pTx(70),
+    height: pTx(80),
     margin: pTx(5),
     backgroundColor: "white",
     justifyContent: 'center',

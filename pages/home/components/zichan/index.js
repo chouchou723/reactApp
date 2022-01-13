@@ -25,12 +25,6 @@ function App() {
       />
 
       <Stack.Screen
-        name="zichan_details"
-        component={ZichanDetails}
-        options={{ headerShown: true, title: '资产详情' }}
-      />
-
-      <Stack.Screen
         name="zichan_erweima"
         component={ScanQRCode}
         options={{ headerShown: false, title: '扫描二维码' }}

@@ -8,14 +8,8 @@ import deviceDetails from './pages/home/components/devices/deviceDetails'
 import warnDetails from './pages/home/components/warnnings/detail'
 import ScanQRCode from './pages/components/ScanQRCode'
 import Settings from './pages/home/components/settings'
+import zichanDetails from './pages/home/components/zichan/deviceDetails'
 
-function DetailsScreen() {
-  return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Details Screen</Text>
-    </View>
-  );
-}
 const Stack = createNativeStackNavigator();
 
 function App() {
@@ -38,19 +32,20 @@ function App() {
           options={{ headerShown: false }}
         />
         <Stack.Screen
-          name="Details"
-          component={DetailsScreen}
+          name="zichan_details"
+          component={zichanDetails}
+          options={{
+            title: '资产详情',
+          }}
+        // options={{ headerShown: false }}
         />
-
         <Stack.Screen
           name="deviceDetails"
           component={deviceDetails}
           options={{
             title: '详情',
           }}
-        // options={{ headerShown: false }}
         />
-
 
         <Stack.Screen
           name="warnDetails"

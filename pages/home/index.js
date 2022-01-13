@@ -57,8 +57,6 @@ function MyTabs() {
         component={Devices}
       />
 
-
-
       <Tab.Screen
         name="warnnings"
         options={{
@@ -71,18 +69,7 @@ function MyTabs() {
         }}
         component={Warnnings}
       />
-      {/* 
-      <Tab.Screen
-        name="settings"
-        options={{
-          tabBarLabel: '设置',
-          headerShown: false,
-          tabBarIcon: ({ color, size }) => (
-            <Icon name="settings-outline" size={size} color={color} />
-          ),
-        }}
-        component={Settings}
-      /> */}
+
 
     </Tab.Navigator>
   );

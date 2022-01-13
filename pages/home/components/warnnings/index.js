@@ -244,11 +244,11 @@ export default (props) => {
         color: 'black'
       }}>
         <View style={{
-          flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
           borderRightColor: '#DCDCDC',
-          borderRightWidth: 1
+          borderRightWidth: 1,
+          width: 70
         }}>
           <Icon name="ios-megaphone" size={pTx(20)} color={colors[severity]} />
           <Text>{warnTypeObj[severity]}告警</Text>

@@ -223,7 +223,7 @@ export default (props) => {
           }}>
             <View style={{ justifyContent: 'flex-start', flexDirection: 'row', alignItems: 'center' }}>
               {/* <Icon name="flash" size={pTx(15)} color={healthStatus === 'OK' ? 'green' : 'red'} /> */}
-              <Text style={{ color: 'blue' }}>{deviceName}</Text>
+              <Text style={{ color: 'blue', fontSize: 16 }}>{deviceName}</Text>
             </View>
 
             <View style={{
@@ -236,13 +236,19 @@ export default (props) => {
               justifyContent: 'center',
               marginLeft: pTx(5)
             }}>
-              <Text style={{ fontSize: pTx(12), color: 'white' }}>{joinDeviceType?.split('-')[0]}</Text>
+              <Text style={{
+                fontSize: pTx(12),
+                color: 'white',
+                width: 50,
+                textAlign: 'center'
+              }}>
+                {joinDeviceType?.split('-')[0]}
+              </Text>
             </View>
           </View>
 
           <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
             <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
-            {/* <Text>类型:<Text style={{ color: '#696969' }}>{joinDeviceType?.split('-')[0]}</Text></Text> */}
           </View>
           <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
             <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
