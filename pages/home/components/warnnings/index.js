@@ -330,7 +330,8 @@ export default (props) => {
                   }}>
                     <Text style={styles.searchItem}>{item.name}</Text>
                     <Icon
-                      name='chevron-down-outline'
+                      name={conditionIndex === item.key && modalVisible
+                        ? 'chevron-down-outline' : 'chevron-up-outline'}
                       size={18}
                       color='#696969'
                     />

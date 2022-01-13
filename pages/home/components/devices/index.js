@@ -379,7 +379,8 @@ export default ({ navigation }) => {
                 }}>
                   <Text style={{ color: '#696969' }}>{item.name}</Text>
                   <Icon
-                    name='chevron-down-outline'
+                    name={curCascade === item.key && modalVisible
+                      ? 'chevron-down-outline' : 'chevron-up-outline'}
                     size={18}
                     color='#696969'
                   />
