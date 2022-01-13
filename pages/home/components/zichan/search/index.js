@@ -222,8 +222,7 @@ export default (props) => {
             alignItems: 'center',
           }}>
             <View style={{ justifyContent: 'flex-start', flexDirection: 'row', alignItems: 'center' }}>
-              {/* <Icon name="flash" size={pTx(15)} color={healthStatus === 'OK' ? 'green' : 'red'} /> */}
-              <Text style={{ color: 'blue', fontSize: 16 }}>{deviceName}</Text>
+              <Text style={{ fontSize: 16 }}>{deviceName}</Text>
             </View>
 
             <View style={{
