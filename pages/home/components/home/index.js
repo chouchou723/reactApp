@@ -150,10 +150,11 @@ export default ({ navigation }) => {
                   <Text style={{
                     color: 'white',
                     backgroundColor: 'green',
+                    opacity: 0.9,
                     padding: pTx(8),
                     borderRadius: pTx(25),
                     fontSize: pTx(10),
-                    margin: pTx(2),
+                    //margin: pTx(2),
                   }}>
                     正常：12
                   </Text>
@@ -161,9 +162,10 @@ export default ({ navigation }) => {
                     color: 'white',
                     backgroundColor: 'red',
                     padding: pTx(8),
+                    opacity: 0.9,
                     borderRadius: pTx(25),
                     fontSize: pTx(10),
-                    margin: pTx(2),
+                    //margin: pTx(2),
                   }}>
                     异常：1
                   </Text>
@@ -213,7 +215,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-around',
-    padding: pTx(10),
+    padding: pTx(5),
   },
   item3: {
     width: '47%',
@@ -227,7 +229,9 @@ const styles = StyleSheet.create({
   },
   item3text: {
     flexDirection: "row",
+    justifyContent: 'space-between',
     padding: pTx(5),
+    width: '100%'
   },
   imgSty: {
     width: pTx(25),

@@ -38,7 +38,8 @@ const ZhiChanAdd = (props) => {
   const [zclxdata, setzclxdata] = useState([]);
   const [zccsdata, setzccsdata] = useState([]);
   const [menuLevel, setmenuLevel] = useState(1);
-  const [sindex, setsindex] = useState(1)
+  const [sindex, setsindex] = useState(1);
+  const [errorMessage1, seterrorMessage1] = useState('');
 
   const erweima = props?.route?.params?.code
 
@@ -91,14 +92,15 @@ const ZhiChanAdd = (props) => {
   }
 
   const onPress = async () => {
+    if (!zcmc) {
+      return
+    }
     console.log('zclx', zclx)
     console.log('zccs', zccs)
 
     const deviceType = (zclx || []).map(it => it?.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id
-    console.log('-------------------')
-    console.log('deviceType', deviceType)
-    console.log('manufacturerId', manufacturerId)
+
     let formdata = new FormData();
 
     formdata.append('serialNum', xlh)
@@ -129,7 +131,7 @@ const ZhiChanAdd = (props) => {
         placeholder='请输入'
         onChangeText={text => setzcmc(text)}
         value={zcmc}
-      //errorMessage='ENTER A VALID ERROR HERE'
+        errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
 
@@ -149,7 +151,7 @@ const ZhiChanAdd = (props) => {
         placeholder='请输入'
         onChangeText={text => setxlh(text)}
         value={xlh}
-      // errorMessage='ENTER A VALID ERROR HERE'
+        errorMessage='ENTER A VALID ERROR HERE'
       />
       <Icon
         name="scan-outline"
@@ -170,7 +172,7 @@ const ZhiChanAdd = (props) => {
         placeholder='请输入'
         onChangeText={text => setip(text)}
         value={ip}
-      // errorMessage='ENTER A VALID ERROR HERE'
+        errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
 
@@ -226,10 +228,6 @@ const ZhiChanAdd = (props) => {
         title="添加"
         onPress={onPress}
       />
-      <Button
-        title="取消"
-        type="outline"
-      />
     </View>
     <CascadePickerCom
       modalVisible={isVisible}
@@ -251,14 +249,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   inputBorder: {
-    height: 40,
-    width: 280,
+    flex: 1,
     borderColor: 'gray',
     borderBottomColor: '#000000',
     borderBottomWidth: 1,
   },
   selectSty: {
-    marginTop: 15,
+    marginTop: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
