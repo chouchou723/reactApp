@@ -39,7 +39,9 @@ const ZhiChanAdd = (props) => {
   const [zccsdata, setzccsdata] = useState([]);
   const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
-  const [errorMessage1, seterrorMessage1] = useState('');
+  const [err1, seterr1] = useState('');
+  const [err2, seterr2] = useState('');
+  const [err3, seterr3] = useState('');
 
   const erweima = props?.route?.params?.code
 
@@ -85,14 +87,25 @@ const ZhiChanAdd = (props) => {
   const handleConfirm = (dataArray) => {
     if (sindex === 1) {
       setzclx(dataArray)
+      seterr2('')
     } else {
       setzccs(dataArray)
+      seterr3('')
     }
     setIsVisible(false)
   }
 
   const onPress = async () => {
     if (!zcmc) {
+      seterr1('资产名称必填')
+      return
+    }
+    if (!zclx) {
+      seterr2('资产类型必填')
+      return
+    }
+    if (!zccs) {
+      seterr3('资产厂商必填')
       return
     }
     console.log('zclx', zclx)
@@ -129,12 +142,21 @@ const ZhiChanAdd = (props) => {
       <TextInput
         style={styles.inputBorder}
         placeholder='请输入'
-        onChangeText={text => setzcmc(text)}
+        onChangeText={text => {
+          if (text) {
+            seterr1('')
+          } else {
+            seterr1('资产名称必填')
+          }
+          setzcmc(text)
+        }}
         value={zcmc}
         errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
-
+    <View>
+      <Text style={{ color: 'red', marginLeft: 60 }}>{err1}</Text>
+    </View>
     <View style={styles.inputSty}>
       <View style={{ width: 65, flexDirection: 'row' }}>
         <Text> </Text>
@@ -151,7 +173,6 @@ const ZhiChanAdd = (props) => {
         placeholder='请输入'
         onChangeText={text => setxlh(text)}
         value={xlh}
-        errorMessage='ENTER A VALID ERROR HERE'
       />
       <Icon
         name="scan-outline"
@@ -193,7 +214,9 @@ const ZhiChanAdd = (props) => {
         style={{ alignSelf: 'flex-end' }}
       />
     </View>
-
+    <View>
+      <Text style={{ color: 'red', marginLeft: 60 }}>{err2}</Text>
+    </View>
     <View style={styles.selectSty}>
       <View style={{ flexDirection: 'row' }}>
         <Text style={{ color: 'red' }}>*</Text>
@@ -212,7 +235,9 @@ const ZhiChanAdd = (props) => {
         style={{ alignSelf: 'flex-end' }}
       />
     </View>
-
+    <View>
+      <Text style={{ color: 'red', marginLeft: 60 }}>{err3}</Text>
+    </View>
     <View style={{ marginTop: 50 }}>
       <Text style={styles.fontSty}>说明:</Text>
       <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
