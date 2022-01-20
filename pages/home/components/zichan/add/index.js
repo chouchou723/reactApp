@@ -179,7 +179,7 @@ const ZhiChanAdd = (props) => {
         size={24}
         color='black'
         style={{ alignSelf: 'flex-end' }}
-        onPress={() => navigation.navigate('zichan_erweima')}
+        onPress={() => navigation.navigate('ScanQRCode')}
       />
     </View>
 

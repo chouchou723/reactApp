@@ -279,7 +279,7 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(160),
+        height: height - pTx(140),
         color: 'black'
       }}
     >

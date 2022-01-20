@@ -342,7 +342,7 @@ export default ({ navigation }) => {
     <View style={{
       paddingRight: pTx(15),
       paddingLeft: (15),
-      height: height - pTx(120)
+      height: height - pTx(100)
     }}>
       <View style={{ color: 'black' }}>
         {showSearch ?

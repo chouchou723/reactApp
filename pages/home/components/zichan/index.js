@@ -15,11 +15,11 @@ function App() {
         component={ZhiChanSearch}
       />
 
-      <Stack.Screen
+      {/* <Stack.Screen
         name="zichan_erweima"
         component={ScanQRCode}
         options={{ headerShown: false, title: '扫描二维码' }}
-      />
+      /> */}
     </Stack.Navigator>
 
   );
