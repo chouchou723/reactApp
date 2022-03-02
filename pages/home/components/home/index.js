@@ -59,7 +59,7 @@ export default ({ navigation }) => {
     <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={[styles.container]}>
 
-        <View style={{ zIndex: 999, position: 'absolute', top: 15, right: 15 }}>
+        <View style={{ zIndex: 999, position: 'absolute', top: 8, right: 15 }}>
           <Icon
             name="person-outline"
             size={18}
@@ -67,7 +67,7 @@ export default ({ navigation }) => {
             onPress={gopeople}
           />
         </View>
-
+        <DividerCom title="设备状态" />
         <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />
         </View>
@@ -125,12 +125,13 @@ export default ({ navigation }) => {
 
 const styles = StyleSheet.create({
   container: {
-    // backgroundColor: "oldlace",
+    // backgroundColor: "white",
   },
   row1: {
     marginTop: 10,
     flexDirection: "row",
     justifyContent: 'center',
+    backgroundColor: 'oldlace'
   },
   row2: {
     flexDirection: "row",
@@ -139,16 +140,10 @@ const styles = StyleSheet.create({
     padding: pTx(5),
   },
   item2: {
-    // textAlign: "center",
-    // alignSelf: "flex-start",
     width: '30%',
-    height: pTx(60),
-    //margin: pTx(5),
-    // backgroundColor: "white",
+    height: pTx(70),
     justifyContent: 'center',
     alignItems: 'center',
-    //padding: pTx(5),
-    // borderRadius: pTx(15)
   },
   row3: {
     flexDirection: "row",
@@ -159,14 +154,13 @@ const styles = StyleSheet.create({
   item3: {
     width: '30%',
     height: pTx(60),
-    // backgroundColor: "white",
     justifyContent: 'space-around',
     alignItems: 'center',
     flexDirection: "row",
   },
   imgSty: {
-    width: pTx(25),
-    height: pTx(25)
+    width: pTx(30),
+    height: pTx(30)
   },
   imgSty1: {
     width: pTx(50),

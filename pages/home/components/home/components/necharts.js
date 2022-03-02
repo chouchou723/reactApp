@@ -1,7 +1,6 @@
 import React from 'react';
 // import { Echarts, echarts } from 'react-native-secharts';
 import { pTx } from '../../../../../size';
-
 import { Echarts } from 'react-native-secharts';
 
 // 继承图表组件并覆盖 _handleMessage 方法
@@ -20,17 +19,16 @@ class MyEcharts extends Echarts {
 }
 
 export default ({ data }) => {
-  console.log('data', data)
   const option = {
-    title: {
-      text: '设备状态',
-      left: 'center',
-      textStyle: {
-        fontSize: 15,
-        fontWeight: 600,
-        color: '#969696'
-      },
-    },
+    // title: {
+    //   text: '设备状态',
+    //   left: 'center',
+    //   textStyle: {
+    //     fontSize: 15,
+    //     fontWeight: 600,
+    //     color: '#969696'
+    //   },
+    // },
     legend: {
       orient: 'vertical',
       left: 'bottom',
@@ -52,7 +50,7 @@ export default ({ data }) => {
 
 
   return (
-    <MyEcharts option={option} height={pTx(220)} width={pTx(400)} />
+    <MyEcharts option={option} height={pTx(180)} width={pTx(400)} />
   );
 }
 
