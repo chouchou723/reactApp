@@ -35,6 +35,7 @@ function Login(props) {
   }, [])
 
   const login = async () => {
+    console.log('login')
     if (!ipValue) {
       Alert.alert('IP不能为空!')
       return
@@ -66,13 +67,14 @@ function Login(props) {
   return (
     <View style={styles.container}>
       <View style={{
-        alignSelf: "flex-end",
-        margin: 15
+        position: 'absolute',
+        right: -35,
+        top: -35
       }}>
         <Icon
           name="list"
           size={24}
-          color='black'
+          color='#696969'
           onPress={() => setIsVisible(true)}
         />
       </View>
@@ -87,7 +89,7 @@ function Login(props) {
           <Icon
             name='user'
             size={24}
-            color='black'
+            color='#696969'
           />
         }
       />
@@ -102,7 +104,7 @@ function Login(props) {
           <Icon
             name='key'
             size={24}
-            color='black'
+            color='#696969'
           />
         }
       />
@@ -114,7 +116,13 @@ function Login(props) {
       />
       <View>
         <Button
-          buttonStyle={{ margin: 10 }}
+          buttonStyle={{
+            backgroundColor: 'rgba(90, 154, 230, 1)',
+            borderColor: 'transparent',
+            borderWidth: 0,
+            borderRadius: 30,
+            margin: 10,
+          }}
           onPress={login}
           icon={
             <Icon
@@ -124,11 +132,6 @@ function Login(props) {
             />
           }
           title="登录"
-        />
-
-        <Button title="二维码"
-          buttonStyle={{ margin: 10 }}
-          onPress={() => navigation.navigate('ScanQRCode')}
         />
 
       </View>
@@ -178,7 +181,8 @@ export default Login
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    color: 'black'
+    color: 'black',
+    margin: 50
   },
   text_input: {
     width: '80%',

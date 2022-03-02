@@ -200,7 +200,7 @@ export default (props) => {
   }
 
   const renderItem = (renderProps) => {
-
+    console.log('renderProps.item', renderProps.item)
     const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
     return (
       <TouchableOpacity onPress={() => handleGoDetail(renderProps.item)}>

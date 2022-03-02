@@ -25,6 +25,11 @@ export default ({ data }) => {
     title: {
       text: '设备状态',
       left: 'center',
+      textStyle: {
+        fontSize: 15,
+        fontWeight: 600,
+        color: '#969696'
+      },
     },
     legend: {
       orient: 'vertical',
@@ -47,7 +52,7 @@ export default ({ data }) => {
 
 
   return (
-    <MyEcharts option={option} height={pTx(250)} width={pTx(400)} />
+    <MyEcharts option={option} height={pTx(220)} width={pTx(400)} />
   );
 }
 

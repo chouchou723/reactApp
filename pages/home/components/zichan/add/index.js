@@ -133,7 +133,7 @@ const ZhiChanAdd = (props) => {
     navigation.navigate('zichan_search', { opt: String(+new Date()) })
   }
 
-  return <View style={{ margin: 10 }}>
+  return <View style={{ margin: 15 }}>
     <View style={styles.inputSty}>
       <View style={{ width: 65, flexDirection: 'row' }}>
         <Text style={{ color: 'red' }}>*</Text>
@@ -154,22 +154,17 @@ const ZhiChanAdd = (props) => {
         errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
-    <View>
+    {err1 ? <View>
       <Text style={{ color: 'red', marginLeft: 60 }}>{err1}</Text>
-    </View>
+    </View> : null}
+
     <View style={styles.inputSty}>
       <View style={{ width: 65, flexDirection: 'row' }}>
         <Text> </Text>
         <Text>序列号</Text>
       </View>
       <TextInput
-        style={{
-          height: 40,
-          width: 255,
-          borderColor: 'gray',
-          borderBottomColor: '#000000',
-          borderBottomWidth: 1,
-        }}
+        style={styles.inputBorder}
         placeholder='请输入'
         onChangeText={text => setxlh(text)}
         value={xlh}
@@ -193,7 +188,6 @@ const ZhiChanAdd = (props) => {
         placeholder='请输入'
         onChangeText={text => setip(text)}
         value={ip}
-        errorMessage='ENTER A VALID ERROR HERE'
       />
     </View>
 
@@ -210,13 +204,14 @@ const ZhiChanAdd = (props) => {
       <Icon
         name="chevron-forward-outline"
         size={24}
-        color='black'
+        color='#808080'
         style={{ alignSelf: 'flex-end' }}
       />
     </View>
-    <View>
+    {err2 ? <View>
       <Text style={{ color: 'red', marginLeft: 60 }}>{err2}</Text>
-    </View>
+    </View> : null}
+
     <View style={styles.selectSty}>
       <View style={{ flexDirection: 'row' }}>
         <Text style={{ color: 'red' }}>*</Text>
@@ -231,13 +226,14 @@ const ZhiChanAdd = (props) => {
       <Icon
         name="chevron-forward-outline"
         size={24}
-        color='black'
+        color='#808080'
         style={{ alignSelf: 'flex-end' }}
       />
     </View>
-    <View>
+    {err3 ? <View>
       <Text style={{ color: 'red', marginLeft: 60 }}>{err3}</Text>
-    </View>
+    </View> : null}
+
     <View style={{ marginTop: 50 }}>
       <Text style={styles.fontSty}>说明:</Text>
       <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
