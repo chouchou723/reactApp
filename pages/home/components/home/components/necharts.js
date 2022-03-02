@@ -20,15 +20,6 @@ class MyEcharts extends Echarts {
 
 export default ({ data }) => {
   const option = {
-    // title: {
-    //   text: '设备状态',
-    //   left: 'center',
-    //   textStyle: {
-    //     fontSize: 15,
-    //     fontWeight: 600,
-    //     color: '#969696'
-    //   },
-    // },
     legend: {
       orient: 'vertical',
       left: 'bottom',
