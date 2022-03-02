@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView, Image } from 'react-native';
-import { Text } from 'react-native-elements'
+import { Text, Badge } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
@@ -12,6 +12,7 @@ import img3 from './imgs/3.png'
 import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
+import sjzx from './imgs/数据中心.png'
 
 export default ({ navigation }) => {
   const [info, setInfo] = useState({})
@@ -50,8 +51,8 @@ export default ({ navigation }) => {
   ]
 
   const dataCenters = [
-    { title: '上海数据中心', source: img1 },
-    { title: '北京数据中心', source: img3 },
+    { title: '上海数据中心', source: sjzx },
+    { title: '北京数据中心', source: sjzx },
   ]
 
   return (
@@ -91,17 +92,27 @@ export default ({ navigation }) => {
           <DividerCom title="数据中心" />
           <View style={styles.row3}>
             {dataCenters.map(({ title }) =>
-              <View style={styles.item3} key={1}>
+              <View style={styles.item3}>
                 <Image
-                  style={styles.imgSty}
-                  source={img1}
+                  style={styles.imgSty1}
+                  source={sjzx}
                 />
-                <Text style={{ fontSize: 10 }}>
-                  {title}
-                </Text>
-                <Text style={{ fontSize: 10 }}>
-                  正常12/异常2
-                </Text>
+                <View style={{
+                  flexDirection: 'column',
+                  height: 50,
+                  justifyContent: 'space-between'
+                }}>
+                  <Text style={{ fontSize: 10 }}>
+                    {title}
+                  </Text>
+                  <Text style={{ fontSize: 10 }}>
+                    <Badge status="success" />正常12
+                  </Text>
+                  <Text style={{ fontSize: 10 }}>
+                    <Badge status="error" />异常2
+                  </Text>
+                </View>
+
               </View>
             )}
           </View>
@@ -143,19 +154,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     padding: pTx(5),
-    // justifyContent: 'space-around',
+    justifyContent: 'space-around',
   },
   item3: {
-    width: '35%',
+    width: '30%',
     height: pTx(60),
     // backgroundColor: "white",
-    justifyContent: 'center',
+    justifyContent: 'space-around',
     alignItems: 'center',
+    flexDirection: "row",
   },
-
   imgSty: {
     width: pTx(25),
     height: pTx(25)
+  },
+  imgSty1: {
+    width: pTx(50),
+    height: pTx(50)
   }
 });
 
