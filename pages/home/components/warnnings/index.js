@@ -246,8 +246,8 @@ export default (props) => {
         <View style={{
           justifyContent: 'center',
           alignItems: 'center',
-          borderRightColor: '#DCDCDC',
-          borderRightWidth: 1,
+          // borderRightColor: '#DCDCDC',
+          // borderRightWidth: 1,
           width: 70
         }}>
           <Icon name="nuclear" size={pTx(40)} color={colors[severity]} />
