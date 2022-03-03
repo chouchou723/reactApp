@@ -38,12 +38,11 @@ function MyTabs() {
           headerShown: false,
           title: '资产',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="server-outline" size={size} color={color} />
+            <Icon name="layers" size={size} color={color} />
           ),
         }}
         component={Zichan}
       />
-
       <Tab.Screen
         name="devices"
         options={{
@@ -51,7 +50,7 @@ function MyTabs() {
           headerShown: false,
           title: '监测',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="file-tray-stacked-outline" size={size} color={color} />
+            <Icon name="help-buoy" size={size} color={color} />
           ),
         }}
         component={Devices}
@@ -64,13 +63,11 @@ function MyTabs() {
           title: '告警',
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <Icon name="notifications-outline" size={size} color={color} />
+            <Icon name="notifications" size={size} color={color} />
           ),
         }}
         component={Warnnings}
       />
-
-
     </Tab.Navigator>
   );
 }

@@ -16,7 +16,7 @@ import CascadePickerCom from '../../../../components/CascadePickerCom'
 import { pTx } from '../../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
-import fwq from '../../home/imgs/服务器.png'
+import fwq from '../../home/imgs/资产.png'
 
 const warnType = {
   Critical: "严重",
@@ -225,7 +225,7 @@ export default (props) => {
             <View style={{ paddingRight: 10 }}>
               <Image
                 source={fwq}
-                style={{ width: 35, height: 60 }}
+                style={{ width: 50, height: 50 }}
                 PlaceholderContent={<ActivityIndicator />}
               />
             </View>

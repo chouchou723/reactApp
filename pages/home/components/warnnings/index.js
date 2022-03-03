@@ -10,7 +10,7 @@ import {
   Dimensions
 } from 'react-native';
 import Modal from 'react-native-modal';
-import { Text, Button } from 'react-native-elements';
+import { Text, Badge } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
@@ -250,8 +250,12 @@ export default (props) => {
           borderRightWidth: 1,
           width: 70
         }}>
-          <Icon name="ios-megaphone" size={pTx(50)} color={colors[severity]} />
-          <Text style={{ fontSize: 10 }}>{warnTypeObj[severity]}告警</Text>
+          <Icon name="nuclear" size={pTx(40)} color={colors[severity]} />
+          <View>
+            <Text style={{ fontSize: 10 }}>
+              <Badge badgeStyle={{ backgroundColor: colors[severity] }} />
+              &nbsp;{warnTypeObj[severity]}告警</Text>
+          </View>
         </View>
         <View style={{ flex: 4, justifyContent: 'space-around', paddingLeft: 5 }}>
           <Text>{`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
@@ -259,7 +263,7 @@ export default (props) => {
           <Text><Text style={{ color: '#696969' }}>{createTime}</Text></Text>
         </View>
       </View>
-    </TouchableOpacity>
+    </TouchableOpacity >
   }
 
   const handleSearchByInput = () => {

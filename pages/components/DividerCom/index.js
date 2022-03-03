@@ -17,9 +17,8 @@ const DividerCom = ({ title }) => {
 const styles = StyleSheet.create({
   title: {
     flexDirection: "row",
-    paddingLeft: pTx(15),
     fontWeight: 'bold',
-    marginTop: 10
+    margin: 10
   }
 });
 

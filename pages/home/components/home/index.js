@@ -128,7 +128,6 @@ const styles = StyleSheet.create({
     // backgroundColor: "white",
   },
   row1: {
-    marginTop: 10,
     flexDirection: "row",
     justifyContent: 'center',
     backgroundColor: 'oldlace'
@@ -138,6 +137,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: 'space-around',
     padding: pTx(5),
+    // backgroundColor: 'white'
   },
   item2: {
     width: '30%',
