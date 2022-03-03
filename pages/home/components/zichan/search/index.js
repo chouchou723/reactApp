@@ -271,16 +271,8 @@ export default (props) => {
                   {manufacturer + '/' + deviceName}
                 </Text></Text>
               </View>
-
             </View>
-
-
-
-
-
           </View>
-
-
         </View>
       </TouchableOpacity>
 

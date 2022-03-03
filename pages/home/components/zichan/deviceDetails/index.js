@@ -119,7 +119,8 @@ const styles = StyleSheet.create({
   row: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    margin: 5
+    padding: 5,
+    backgroundColor: 'white'
   },
   row1: {
     //  flex: 1,
