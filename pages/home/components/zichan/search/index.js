@@ -6,14 +6,17 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  Dimensions
+  Dimensions,
+  ActivityIndicator
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text, Image, Badge } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../../utils'
 import CascadePickerCom from '../../../../components/CascadePickerCom'
 import { pTx } from '../../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
+
+import fwq from '../../home/imgs/服务器.png'
 
 const warnType = {
   Critical: "严重",
@@ -209,7 +212,7 @@ export default (props) => {
             marginBottom: pTx(10),
             backgroundColor: 'white',
             padding: pTx(10),
-            height: pTx(100),
+            // height: pTx(100),
             borderRadius: pTx(10),
             color: 'black',
             justifyContent: 'space-around'
@@ -217,46 +220,67 @@ export default (props) => {
         >
           <View style={{
             flexDirection: 'row',
-            // width: pTx(200),
-            justifyContent: 'space-between',
             alignItems: 'center',
           }}>
-            <View style={{ justifyContent: 'flex-start', flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={{ fontSize: 16 }}>{deviceName}</Text>
+            <View style={{ paddingRight: 10 }}>
+              <Image
+                source={fwq}
+                style={{ width: 35, height: 60 }}
+                PlaceholderContent={<ActivityIndicator />}
+              />
             </View>
 
-            <View style={{
-              backgroundColor: healthStatus === 'OK' ? 'green' : 'red',
-              borderRadius: pTx(5),
-              padding: pTx(2),
-              // width: pTx(50),
-              flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: 'center',
-              marginLeft: pTx(5)
-            }}>
-              <Text style={{
-                fontSize: pTx(12),
-                color: 'white',
-                width: 50,
-                textAlign: 'center'
-              }}>
-                {joinDeviceType?.split('-')[0]}
-              </Text>
+            <View style={{ flex: 1 }}>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Badge status={healthStatus === 'OK' ? "success" : "error"} />
+                  <Text style={{ fontSize: 16 }}>
+                    &nbsp;{deviceName}
+                  </Text>
+                </View>
+                <View style={{
+                  backgroundColor: '#E0FFFF',
+                  borderRadius: pTx(5),
+                  padding: pTx(2),
+                  width: pTx(50),
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  justifyContent: 'center',
+                  borderColor: '#20B2AA',
+                  borderWidth: 0.5
+                  // marginLeft: pTx(5)
+                }}>
+                  <Text style={{
+                    fontSize: pTx(10),
+                    color: '#20B2AA',
+                    // width: 50,
+                    textAlign: 'center'
+                  }}>
+                    {joinDeviceType?.split('-')[0]}
+                  </Text>
+                </View>
+              </View>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
+              </View>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
+              </View>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                <Text>厂商型号:<Text style={{ color: '#696969' }}>
+                  {manufacturer + '/' + deviceName}
+                </Text></Text>
+              </View>
+
             </View>
+
+
+
+
+
           </View>
 
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
-          </View>
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
-          </View>
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>厂商型号:<Text style={{ color: '#696969' }}>
-              {manufacturer + '/' + deviceName}
-            </Text></Text>
-          </View>
+
         </View>
       </TouchableOpacity>
 

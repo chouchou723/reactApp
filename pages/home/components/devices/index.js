@@ -6,15 +6,16 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  Dimensions
+  Dimensions,
+  ActivityIndicator
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text, Badge, Image } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import CascadePickerCom from '../../../components/CascadePickerCom'
 import { pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
-
+import fwq from '../home/imgs/服务器.png'
 const warnType = {
   Critical: "严重",
   Warning: "警告",
@@ -210,38 +211,59 @@ export default ({ navigation }) => {
             justifyContent: 'space-around'
           }}
         >
+
           <View style={{
             flexDirection: 'row',
-            // width: pTx(200),
-            justifyContent: 'space-between',
             alignItems: 'center',
           }}>
-            <View style={{ justifyContent: 'flex-start', flexDirection: 'row', alignItems: 'center' }}>
-              <Icon name="flash" size={pTx(15)} color={healthStatus === 'OK' ? 'green' : 'red'} />
-              <Text style={{ fontSize: 16 }}>{deviceName}</Text>
+
+            <View style={{ paddingRight: 10 }}>
+              <Image
+                source={fwq}
+                style={{ width: 35, height: 60 }}
+                PlaceholderContent={<ActivityIndicator />}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Badge status={healthStatus === 'OK' ? 'success' : 'error'} />
+                  <Text style={{ fontSize: 16 }}>&nbsp;{deviceName}</Text>
+                </View>
+                <View style={{
+                  backgroundColor: '#E0FFFF',
+                  borderRadius: pTx(5),
+                  padding: pTx(2),
+                  width: pTx(50),
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  justifyContent: 'center',
+                  borderColor: '#20B2AA',
+                  borderWidth: 0.5
+                  // marginLeft: pTx(5)
+                }}>
+                  <Text style={{
+                    fontSize: pTx(10),
+                    color: '#20B2AA',
+                    // width: 50,
+                    textAlign: 'center'
+                  }}>
+                    {joinDeviceType?.split('-')[0]}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
+              </View>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
+              </View>
             </View>
 
-            <View style={{
-              backgroundColor: healthStatus === 'OK' ? 'green' : 'red',
-              borderRadius: pTx(5),
-              padding: pTx(2),
-              width: pTx(50),
-              flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: 'center',
-              marginLeft: pTx(5)
-            }}>
-              <Text style={{ fontSize: pTx(12), color: 'white' }}>{healthStatus === 'OK' ? '正常' : '异常'}</Text>
-            </View>
+
           </View>
 
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
-            <Text>类型:<Text style={{ color: '#696969' }}>{joinDeviceType?.split('-')[0]}</Text></Text>
-          </View>
-          <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-            <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
-          </View>
 
         </View>
       </TouchableOpacity>

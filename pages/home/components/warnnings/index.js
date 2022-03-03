@@ -250,8 +250,8 @@ export default (props) => {
           borderRightWidth: 1,
           width: 70
         }}>
-          <Icon name="ios-megaphone" size={pTx(20)} color={colors[severity]} />
-          <Text>{warnTypeObj[severity]}告警</Text>
+          <Icon name="ios-megaphone" size={pTx(50)} color={colors[severity]} />
+          <Text style={{ fontSize: 10 }}>{warnTypeObj[severity]}告警</Text>
         </View>
         <View style={{ flex: 4, justifyContent: 'space-around', paddingLeft: 5 }}>
           <Text>{`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
