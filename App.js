@@ -1,7 +1,10 @@
+import 'react-native-gesture-handler';
 import * as React from 'react';
 import { View, Text, Button } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+
 import Login from './pages/login'
 import Home from './pages/home'
 import deviceDetails from './pages/home/components/devices/deviceDetails'
@@ -15,7 +18,14 @@ const Stack = createNativeStackNavigator();
 function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+
+
+
+      <Stack.Navigator
+      // screenOptions={{
+      //   headerTitleAlign: 'center',
+      // }}
+      >
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
@@ -54,6 +64,12 @@ function App() {
           component={Settings}
           options={{ headerShown: false }}
         />
+
+        {/* <Stack.Screen
+          name="drawLefts"
+          component={DrawLefts}
+          options={{ headerShown: false }}
+        /> */}
 
       </Stack.Navigator>
     </NavigationContainer>

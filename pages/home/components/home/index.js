@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView, Image } from 'react-native';
-import { Text, Badge } from 'react-native-elements'
+import { Text, Badge, Header } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
@@ -14,11 +14,17 @@ import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/数据中心.png'
 
+
 export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
-  console.log('info', info)
+
+  // const gopeople = () => {
+  //   console.log('gopeople')
+  //   navigation.navigate('settings')
+  // }
+
   useEffect(() => {
     const getApi = async () => {
       const res = await getFetch('/statisticalReport/statisticalHeader', navigation)
@@ -35,11 +41,6 @@ export default ({ navigation }) => {
     }
     getApi()
   }, [])
-
-  const gopeople = () => {
-    console.log('gopeople')
-    navigation.navigate('settings')
-  }
 
   const sources = [
     { title: '资产总数', source: img1, total: asset?.total },
@@ -58,15 +59,6 @@ export default ({ navigation }) => {
   return (
     <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={[styles.container]}>
-
-        <View style={{ zIndex: 999, position: 'absolute', top: 8, right: 15 }}>
-          <Icon
-            name="person-outline"
-            size={18}
-            color='black'
-            onPress={gopeople}
-          />
-        </View>
         <DividerCom title="设备状态" />
         <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />
@@ -165,6 +157,6 @@ const styles = StyleSheet.create({
   imgSty1: {
     width: pTx(50),
     height: pTx(50)
-  }
+  },
 });
 

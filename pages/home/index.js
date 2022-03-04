@@ -1,34 +1,46 @@
-import * as React from 'react';
+import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 import Icon from 'react-native-vector-icons/Ionicons';
-
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
 import Zichan from '../home/components/zichan'
 import Warnnings from '../home/components/warnnings'
-import { pTx } from '../../size';
 
+const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 
-function MyTabs() {
+const DrawLefts = () => {
+  return (
+    <Drawer.Navigator>
+      <Drawer.Screen name="drawLeft" component={Home} />
+    </Drawer.Navigator>
+  )
+}
 
+function MyTabs() {
   return (
     <Tab.Navigator
       initialRouteName="Home"
-      screenOptions={{
-        tabBarStyle: { height: pTx(50) },
-      }}
     >
       <Tab.Screen
         name="home"
+        component={DrawLefts}
         options={{
-          tabBarLabel: '首页',
+          title: '首页',
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Icon name="home" size={size} color={color} />
           ),
+          headerStyle: {
+            backgroundColor: '#f4511e',
+          },
+          headerTintColor: '#fff',
+          headerTitleStyle: {
+            // fontWeight: 'bold',
+          },
+          headerTitleAlign: 'center',
         }}
-        component={Home}
       />
 
       <Tab.Screen
@@ -38,7 +50,11 @@ function MyTabs() {
           headerShown: false,
           title: '资产',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="layers" size={size} color={color} />
+            <Icon
+              name="layers"
+              size={size}
+              color={color}
+            />
           ),
         }}
         component={Zichan}
@@ -50,7 +66,11 @@ function MyTabs() {
           headerShown: false,
           title: '监测',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="help-buoy" size={size} color={color} />
+            <Icon
+              name="help-buoy"
+              size={size}
+              color={color}
+            />
           ),
         }}
         component={Devices}
@@ -63,7 +83,11 @@ function MyTabs() {
           title: '告警',
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <Icon name="notifications" size={size} color={color} />
+            <Icon
+              name="notifications"
+              size={size}
+              color={color}
+            />
           ),
         }}
         component={Warnnings}
@@ -72,8 +96,8 @@ function MyTabs() {
   );
 }
 
-export default function App() {
+export default function App(props) {
   return (
-    <MyTabs />
+    <MyTabs {...props} />
   );
 }
