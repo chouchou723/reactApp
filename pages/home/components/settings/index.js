@@ -42,6 +42,7 @@ export default ({ navigation }) => {
       </View>
       <View style={{ marginBottom: 0 }}>
         <Button
+          color='#DCDCDC'
           onPress={onPressLearnMore}
           title="退出"
         />

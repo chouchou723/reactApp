@@ -1,15 +1,62 @@
-import * as React from 'react';
+import React, { useEffect, useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { View, StyleSheet, ScrollView, Image } from 'react-native';
+import Modal from "react-native-modal";
+import { View, StyleSheet, ScrollView, Image, Dimensions } from 'react-native';
+import { Text, Badge, Button, Avatar } from 'react-native-elements'
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
 import Zichan from '../home/components/zichan'
 import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
 
+import img1 from '../home/components/home/imgs/1.png'
 const Tab = createBottomTabNavigator();
 
+const { width, height } = Dimensions.get("window"); //第一种写法
+
+const ModalTester = () => {
+  const [isModalVisible, setModalVisible] = useState(false);
+
+  const toggleModal = () => {
+    setModalVisible(!isModalVisible);
+  };
+
+  return (
+    <View>
+      <View style={{ marginLeft: 10 }}>
+        <Icon
+          name="list-circle-outline"
+          size={20}
+          color='white'
+          onPress={toggleModal}
+        />
+      </View>
+
+      <Modal
+        style={{ marginLeft: 0 }}
+        isVisible={isModalVisible}
+        animationIn="slideInLeft"
+        animationOut="slideOutLeft"
+        deviceHeight={height}
+        onBackButtonPress={() => setModalVisible(false)}
+        onBackdropPress={() => setModalVisible(false)}
+      >
+        <View style={{ height: height, width: 200, backgroundColor: 'white' }}>
+          <View style={{ margin: 20 }}>
+            <Avatar
+              rounded
+              source={{
+                uri:
+                  'https://s3.amazonaws.com/uifaces/faces/twitter/ladylexy/128.jpg',
+              }}
+            />
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}
 
 
 function MyTabs({ navigation }) {
@@ -46,6 +93,9 @@ function MyTabs({ navigation }) {
               />
             </View>
 
+          ),
+          headerLeft: () => (
+            <ModalTester />
           )
         }}
 

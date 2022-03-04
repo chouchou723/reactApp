@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, Image } from 'react-native';
-import { Text, Badge } from 'react-native-elements'
+import { View, StyleSheet, ScrollView, Image, Dimensions } from 'react-native';
+import { Text, Badge, Button } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
@@ -13,6 +13,7 @@ import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/数据中心.png'
+
 
 export default ({ navigation }) => {
   const [info, setInfo] = useState({})
@@ -61,7 +62,6 @@ export default ({ navigation }) => {
         <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />
         </View>
-
         <View>
           <DividerCom title="实时状况" />
           <View style={styles.row2}>

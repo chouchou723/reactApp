@@ -21,7 +21,9 @@ export default (props) => {
 
 
   return (
-    <ScrollView style={{ flex: 1, color: 'black' }}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      style={{ flex: 1, color: 'black' }}>
       <View style={styles.container}>
         <View style={styles.row1}>
           <Text style={styles.title}>基本信息</Text>
