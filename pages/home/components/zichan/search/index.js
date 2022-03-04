@@ -472,6 +472,7 @@ export default (props) => {
 
       <SafeAreaView style={styles.safecontainer}>
         <FlatList
+          showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.08}
           data={data}

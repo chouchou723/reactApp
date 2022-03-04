@@ -52,7 +52,10 @@ export default ({ navigation }) => {
   ]
 
   return (
-    <ScrollView style={{ flex: 1, color: 'black' }}>
+    <ScrollView
+      style={{ flex: 1, color: 'black' }}
+      showsVerticalScrollIndicator={false}
+    >
       <View style={[styles.container]}>
         <DividerCom title="设备状态" />
         <View style={styles.row1}>

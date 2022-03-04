@@ -446,6 +446,7 @@ export default ({ navigation }) => {
 
       <SafeAreaView style={styles.safecontainer}>
         <FlatList
+          showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.08}
           data={searchResult?.data}
