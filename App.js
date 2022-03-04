@@ -18,13 +18,17 @@ const Stack = createNativeStackNavigator();
 function App() {
   return (
     <NavigationContainer>
-
-
-
       <Stack.Navigator
-      // screenOptions={{
-      //   headerTitleAlign: 'center',
-      // }}
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#f4511e',
+          },
+          headerTintColor: '#fff',
+          headerTitleStyle: {
+            // fontWeight: 'bold',
+          },
+          headerTitleAlign: 'center',
+        }}
       >
         <Stack.Screen
           name="Login"
@@ -64,12 +68,6 @@ function App() {
           component={Settings}
           options={{ headerShown: false }}
         />
-
-        {/* <Stack.Screen
-          name="drawLefts"
-          component={DrawLefts}
-          options={{ headerShown: false }}
-        /> */}
 
       </Stack.Navigator>
     </NavigationContainer>

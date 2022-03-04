@@ -6,14 +6,40 @@ import Home from '../home/components/home'
 import Devices from '../home/components/devices'
 import Zichan from '../home/components/zichan'
 import Warnnings from '../home/components/warnnings'
+import Settings from '../home/components/settings'
 
 const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 
 const DrawLefts = () => {
   return (
-    <Drawer.Navigator>
-      <Drawer.Screen name="drawLeft" component={Home} />
+    <Drawer.Navigator
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: '#f4511e',
+        },
+        headerTintColor: '#fff',
+        headerTitleStyle: {
+          // fontWeight: 'bold',
+        },
+        headerTitleAlign: 'center',
+      }}
+    >
+
+      <Drawer.Screen
+        name="首页"
+        component={Home}
+      />
+
+      <Drawer.Screen
+        name="个人中心"
+        component={Settings}
+        options={{
+          // headerShown: false
+          headerLeft: () => <></>
+        }}
+      />
+
     </Drawer.Navigator>
   )
 }
