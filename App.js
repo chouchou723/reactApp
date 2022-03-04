@@ -12,10 +12,23 @@ import Settings from './pages/home/components/settings'
 
 const Stack = createNativeStackNavigator();
 
+
+
 function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#f4511e',
+          },
+          headerTintColor: '#fff',
+          headerTitleStyle: {
+            // fontWeight: 'bold',
+          },
+          headerTitleAlign: 'center',
+        }}
+      >
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
@@ -52,7 +65,10 @@ function App() {
         <Stack.Screen
           name="settings"
           component={Settings}
-          options={{ headerShown: false }}
+          options={{
+            title: '个人信息',
+            gestureDirection: 'horizontal'
+          }}
         />
 
       </Stack.Navigator>

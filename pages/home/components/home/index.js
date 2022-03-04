@@ -36,10 +36,6 @@ export default ({ navigation }) => {
     getApi()
   }, [])
 
-  const gopeople = () => {
-    console.log('gopeople')
-    navigation.navigate('settings')
-  }
 
   const sources = [
     { title: '资产总数', source: img1, total: asset?.total },
@@ -58,15 +54,6 @@ export default ({ navigation }) => {
   return (
     <ScrollView style={{ flex: 1, color: 'black' }}>
       <View style={[styles.container]}>
-
-        <View style={{ zIndex: 999, position: 'absolute', top: 8, right: 15 }}>
-          <Icon
-            name="person-outline"
-            size={18}
-            color='black'
-            onPress={gopeople}
-          />
-        </View>
         <DividerCom title="设备状态" />
         <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-
+import { View, StyleSheet, ScrollView, Image } from 'react-native';
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
 import Zichan from '../home/components/zichan'
@@ -10,24 +10,45 @@ import { pTx } from '../../size';
 
 const Tab = createBottomTabNavigator();
 
-function MyTabs() {
+
+
+function MyTabs({ navigation }) {
 
   return (
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
-        tabBarStyle: { height: pTx(50) },
+        headerStyle: {
+          backgroundColor: '#f4511e',
+        },
+        headerTintColor: '#fff',
+        headerTitleStyle: {
+          // fontWeight: 'bold',
+        },
+        headerTitleAlign: 'center',
       }}
     >
       <Tab.Screen
         name="home"
         options={{
           tabBarLabel: '首页',
-          headerShown: false,
+          title: '首页',
           tabBarIcon: ({ color, size }) => (
             <Icon name="home" size={size} color={color} />
           ),
+          headerRight: () => (
+            <View style={{ marginRight: 10 }}>
+              <Icon
+                name="person-outline"
+                size={18}
+                color='white'
+                onPress={() => navigation.navigate('settings')}
+              />
+            </View>
+
+          )
         }}
+
         component={Home}
       />
 
@@ -72,8 +93,8 @@ function MyTabs() {
   );
 }
 
-export default function App() {
+export default function App(props) {
   return (
-    <MyTabs />
+    <MyTabs {...props} />
   );
 }
