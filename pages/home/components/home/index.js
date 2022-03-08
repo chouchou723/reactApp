@@ -19,7 +19,7 @@ export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
-  console.log('info', info)
+
   useEffect(() => {
     const getApi = async () => {
       const res = await getFetch('/statisticalReport/statisticalHeader', navigation)
@@ -50,6 +50,7 @@ export default ({ navigation }) => {
   const dataCenters = [
     { title: '上海数据中心', source: sjzx },
     { title: '北京数据中心', source: sjzx },
+    { title: '江苏数据中心', source: sjzx },
   ]
 
   return (
@@ -71,10 +72,14 @@ export default ({ navigation }) => {
                   style={styles.imgSty}
                   source={source}
                 />
-                <Text style={{ fontSize: 10, marginTop: 10 }}>
-                  {title}/{total}个
-                </Text>
-              </View>)}
+                <View>
+                  <Text>
+                    {title}
+                  </Text>
+                  <Text>{total}个</Text>
+                </View>
+              </View>
+            )}
           </View>
         </View>
 
@@ -89,16 +94,16 @@ export default ({ navigation }) => {
                 />
                 <View style={{
                   flexDirection: 'column',
-                  height: 50,
+                  height: pTx(50),
                   justifyContent: 'space-between'
                 }}>
-                  <Text style={{ fontSize: 10 }}>
+                  <Text>
                     {title}
                   </Text>
-                  <Text style={{ fontSize: 10 }}>
+                  <Text>
                     <Badge status="success" />正常12
                   </Text>
-                  <Text style={{ fontSize: 10 }}>
+                  <Text>
                     <Badge status="error" />异常2
                   </Text>
                 </View>
@@ -115,25 +120,23 @@ export default ({ navigation }) => {
 
 const styles = StyleSheet.create({
   container: {
-    // backgroundColor: "white",
+    paddingBottom: pTx(2)
   },
   row1: {
     flexDirection: "row",
     justifyContent: 'center',
-    backgroundColor: 'oldlace'
+    backgroundColor: 'oldlace',
   },
   row2: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-around',
-    padding: pTx(5),
-    // backgroundColor: 'white'
+    marginBottom: '-5%'
   },
   item2: {
-    width: '30%',
-    height: pTx(70),
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginBottom: '5%',
+    width: "30%",
+    alignItems: 'center'
   },
   row3: {
     flexDirection: "row",
@@ -143,10 +146,10 @@ const styles = StyleSheet.create({
   },
   item3: {
     width: '30%',
-    height: pTx(60),
-    justifyContent: 'space-around',
+    height: pTx(110),
+    justifyContent: 'space-between',
     alignItems: 'center',
-    flexDirection: "row",
+    // flexDirection: "row",
   },
   imgSty: {
     width: pTx(30),

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Image, StyleSheet, Alert } from 'react-native';
+import { View, StyleSheet, Alert, Image, ImageBackground } from 'react-native';
 import { getLoginFetch } from '../../utils'
 import AsyncStorage from '@react-native-community/async-storage';
 const allInfo = require('../../global');
@@ -66,112 +66,116 @@ function Login(props) {
 
   return (
     <View style={styles.container}>
-      <View style={{
-        position: 'absolute',
-        right: -35,
-        top: -35
-      }}>
-        <Icon
-          name="list"
-          size={24}
-          color='#696969'
-          onPress={() => setIsVisible(true)}
-        />
-      </View>
+      <ImageBackground source={require('./1.png')} style={styles.image}>
+        <View style={{
+          position: 'absolute',
+          right: 20,
+          top: 20
+        }}>
+          <Icon
+            name="list"
+            size={24}
+            color='#696969'
+            onPress={() => setIsVisible(true)}
+          />
+        </View>
 
-      <Image source={people} style={styles.style_image} />
-      <Input
-        style={styles.text_input}
-        placeholder={'请输入账号'}
-        onChangeText={userName => setUserName(userName)}
-        value={userName}
-        leftIcon={
-          <Icon
-            name='user'
-            size={24}
-            color='#696969'
-          />
-        }
-      />
-      <Input
-        secureTextEntry={true}
-        style={styles.text_input}
-        placeholder={'请输入密码'}
-        onChangeText={password => setPassWord(password)}
-        value={password}
-        textContentType={'password'}
-        leftIcon={
-          <Icon
-            name='key'
-            size={24}
-            color='#696969'
-          />
-        }
-      />
-      <CheckBox
-        title='记住密码'
-        checked={ischecked}
-        onPress={() => setIschecked(!ischecked)}
-        containerStyle={{ backgroundColor: 'transparent' }}
-      />
-      <View>
-        <Button
-          buttonStyle={{
-            backgroundColor: 'rgba(90, 154, 230, 1)',
-            borderColor: 'transparent',
-            borderWidth: 0,
-            borderRadius: 30,
-            margin: 10,
-          }}
-          onPress={login}
-          icon={
+        <Text h4 style={{ alignSelf: "center" }}>HALO</Text>
+        <Image source={people} style={styles.style_image} />
+        <Input
+          style={styles.text_input}
+          placeholder={'请输入账号'}
+          onChangeText={userName => setUserName(userName)}
+          value={userName}
+          leftIcon={
             <Icon
-              name="arrow-right"
-              size={15}
-              color="white"
+              name='user'
+              size={24}
+              color='#696969'
             />
           }
-          title="登录"
         />
-
-      </View>
-      <View>
-        <Overlay isVisible={isVisible} onBackdropPress={toggleOverlay}>
-          <View>
-            <Input
-              style={styles.text_input}
-              placeholder={'请输入IP和端口'}
-              onChangeText={value => setIpValue(value)}
-              value={ipValue}
+        <Input
+          secureTextEntry={true}
+          style={styles.text_input}
+          placeholder={'请输入密码'}
+          onChangeText={password => setPassWord(password)}
+          value={password}
+          textContentType={'password'}
+          leftIcon={
+            <Icon
+              name='key'
+              size={24}
+              color='#696969'
             />
+          }
+        />
+        <CheckBox
+          title='记住密码'
+          checked={ischecked}
+          onPress={() => setIschecked(!ischecked)}
+          containerStyle={{ backgroundColor: 'transparent', borderColor: 'transparent' }}
+        />
+        <View>
+          <Button
+            buttonStyle={{
+              backgroundColor: 'rgba(90, 154, 230, 1)',
+              borderColor: 'transparent',
+              borderWidth: 0,
+              borderRadius: 30,
+              margin: 10,
+            }}
+            onPress={login}
+            icon={
+              <Icon
+                name="arrow-right"
+                size={15}
+                color="white"
+              />
+            }
+            title="登录"
+          />
 
-            <Text style={{ alignSelf: 'center' }}>格式为：http(s)://192.168.5.241:8080</Text>
-            <View
-              style={{
-                width: 300,
-                flexDirection: 'row',
-                justifyContent: 'space-around',
-                margin: 10
-              }}>
-              <Button
-                title="确定"
-                onPress={() => {
-                  AsyncStorage.setItem('ipValue', ipValue)
-                  setIsVisible(false)
-                }}
+        </View>
+        <View>
+          <Overlay isVisible={isVisible} onBackdropPress={toggleOverlay}>
+            <View>
+              <Input
+                style={styles.text_input}
+                placeholder={'请输入IP和端口'}
+                onChangeText={value => setIpValue(value)}
+                value={ipValue}
               />
-              <Button
-                title="取消"
-                type="outline"
-                onPress={() => {
-                  setIsVisible(false)
-                }}
-              />
+
+              <Text style={{ alignSelf: 'center' }}>格式为：http(s)://192.168.5.241:8080</Text>
+              <View
+                style={{
+                  width: 300,
+                  flexDirection: 'row',
+                  justifyContent: 'space-around',
+                  margin: 10
+                }}>
+                <Button
+                  title="确定"
+                  onPress={() => {
+                    AsyncStorage.setItem('ipValue', ipValue)
+                    setIsVisible(false)
+                  }}
+                />
+                <Button
+                  title="取消"
+                  type="outline"
+                  onPress={() => {
+                    setIsVisible(false)
+                  }}
+                />
+              </View>
+
             </View>
+          </Overlay>
+        </View>
+      </ImageBackground>
 
-          </View>
-        </Overlay>
-      </View>
     </View >
   );
 }
@@ -182,7 +186,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     color: 'black',
-    margin: 50
+    // margin: 50
   },
   text_input: {
     width: '80%',
@@ -194,7 +198,7 @@ const styles = StyleSheet.create({
     width: 80,
     alignSelf: 'center',
     borderRadius: 50,
-    backgroundColor: '#87CEFA'
+    backgroundColor: '#F0F8FF'
   },
   style_text_login: {
     width: '80%',
@@ -205,5 +209,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center'
+  },
+  image: {
+    flex: 1,
+    resizeMode: "cover",
+    justifyContent: "center"
   },
 })

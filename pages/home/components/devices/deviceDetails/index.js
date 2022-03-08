@@ -118,7 +118,8 @@ export default (props) => {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-around',
-              flexWrap: 'wrap'
+              flexWrap: 'wrap',
+              backgroundColor: 'white'
             }}>
               {fuwuqi.map(item =>
                 <View style={{ margin: 5, alignItems: 'center', justifyContent: 'center' }}>
@@ -138,13 +139,14 @@ const styles = StyleSheet.create({
     // flex: 1
   },
   title: {
-    color: 'blue',
+    color: '#969696',
     margin: 5
   },
   row: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    margin: 5
+    padding: 5,
+    backgroundColor: 'white'
   },
   row1: {
     //  flex: 1,

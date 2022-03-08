@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     // flex: 1
   },
   title: {
-    color: 'blue',
+    color: '#969696',
     margin: 5
   },
   row: {

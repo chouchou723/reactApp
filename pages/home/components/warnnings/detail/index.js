@@ -202,7 +202,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    margin: 5
+    padding: 5,
+    backgroundColor: 'white'
   },
   textFont: {
     color: 'black'

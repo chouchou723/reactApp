@@ -9,7 +9,7 @@ const DividerCom = ({ title }) => {
       width={5}
       orientation="horizontal"
       subHeader={title}
-      subHeaderStyle={{ color: '#969696' }}
+      subHeaderStyle={{ color: '#969696', fontSize: 16 }}
     />
   </View>
 }
@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   title: {
     flexDirection: "row",
     fontWeight: 'bold',
-    margin: 10
+    margin: pTx(10)
   }
 });
 
