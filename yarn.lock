@@ -6123,6 +6123,11 @@ react-native-slidepicker@^1.1.2:
   resolved "https://registry.yarnpkg.com/react-native-slidepicker/-/react-native-slidepicker-1.1.2.tgz#bc60df1ca2f442d9fbe0e376f92d0aac8cba768c"
   integrity sha512-rSrAB4ULWWtY1KuNxhnKKCnvSuxxeGbRwI/c3AI8zYXBukixsEmnvAm2N7IWJrMbWELiEcPyaiNmxR5SGro17w==
 
+react-native-swipe-list-view@^3.2.9:
+  version "3.2.9"
+  resolved "https://registry.yarnpkg.com/react-native-swipe-list-view/-/react-native-swipe-list-view-3.2.9.tgz#d725c7cdf481dd5df12a00dbfe0120013b5f2e59"
+  integrity sha512-SjAEuHc/D6ovp+RjDUhfNmw6NYOntdT7+GFhfMGfP/BSLMuMWynpzJy9GKQeyB8sI78T6Lzip21TVbongOg1Mw==
+
 react-native-vector-icons@^9.0.0:
   version "9.0.0"
   resolved "https://registry.yarnpkg.com/react-native-vector-icons/-/react-native-vector-icons-9.0.0.tgz#ab38ec6941f3f340d39846f1e8300e59863e2fb1"

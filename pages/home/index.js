@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Modal from "react-native-modal";
-import { View, StyleSheet, ScrollView, Image, Dimensions } from 'react-native';
-import { Text, Badge, Button, Avatar } from 'react-native-elements'
+import { View, StyleSheet, ScrollView, Image, Dimensions, TouchableOpacity } from 'react-native';
+import { Text, Badge, Button, ListItem, Avatar } from 'react-native-elements'
+import { Link } from '@react-navigation/native';
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
 import Zichan from '../home/components/zichan'
@@ -15,12 +16,17 @@ const Tab = createBottomTabNavigator();
 
 const { width, height } = Dimensions.get("window"); //第一种写法
 
-const ModalTester = () => {
+const ModalTester = ({ navigation }) => {
   const [isModalVisible, setModalVisible] = useState(false);
 
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
+
+  const onPress = () => {
+    setModalVisible(false);
+    navigation.navigate('ScanQRCode')
+  }
 
   return (
     <View>
@@ -44,13 +50,15 @@ const ModalTester = () => {
       >
         <View style={{ height: height, width: 200, backgroundColor: 'white' }}>
           <View style={{ margin: 20 }}>
-            <Avatar
-              rounded
-              source={{
-                uri:
-                  'https://s3.amazonaws.com/uifaces/faces/twitter/ladylexy/128.jpg',
-              }}
-            />
+
+            <TouchableOpacity
+              onPress={onPress}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Icon name="home" size={15} color={'#888888'} />
+                <Text style={{ color: '#888888' }}>扫一扫</Text>
+              </View>
+            </TouchableOpacity>
+
           </View>
         </View>
       </Modal>
@@ -87,7 +95,7 @@ function MyTabs({ navigation }) {
             <View style={{ marginRight: 10 }}>
               <Icon
                 name="person-outline"
-                size={18}
+                size={20}
                 color='white'
                 onPress={() => navigation.navigate('settings')}
               />
@@ -95,7 +103,7 @@ function MyTabs({ navigation }) {
 
           ),
           headerLeft: () => (
-            <ModalTester />
+            <ModalTester navigation={navigation} />
           )
         }}
 

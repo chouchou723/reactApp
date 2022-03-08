@@ -10,7 +10,7 @@ import ScanQRCode from './pages/components/ScanQRCode'
 import Settings from './pages/home/components/settings'
 import zichanDetails from './pages/home/components/zichan/deviceDetails'
 import ZhiChanAdd from './pages/home/components/zichan/add'
-
+import ZcGj from './pages/pages/zcgj'
 
 const Stack = createNativeStackNavigator();
 
@@ -20,6 +20,7 @@ function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
+        initialRouteName="zcgj"
         screenOptions={{
           headerStyle: {
             backgroundColor: '#f4511e',
@@ -84,7 +85,17 @@ function App() {
           component={Settings}
           options={{
             title: '个人信息',
-            gestureDirection: 'horizontal'
+            // gestureDirection: 'horizontal'
+          }}
+        />
+
+        <Stack.Screen
+          name="zcgj"
+          component={ZcGj}
+          options={{
+            title: '资产信息',
+            // headerShown: false,
+            // gestureDirection: 'horizontal'
           }}
         />
 
