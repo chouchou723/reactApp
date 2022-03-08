@@ -20,7 +20,6 @@ function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="zcgj"
         screenOptions={{
           headerStyle: {
             backgroundColor: '#f4511e',
