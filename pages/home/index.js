@@ -114,6 +114,7 @@ function MyTabs({ navigation }) {
         }}
         component={Zichan}
       />
+
       <Tab.Screen
         name="devices"
         options={{

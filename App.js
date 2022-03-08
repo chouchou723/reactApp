@@ -8,6 +8,8 @@ import deviceDetails from './pages/home/components/devices/deviceDetails'
 import warnDetails from './pages/home/components/warnnings/detail'
 import ScanQRCode from './pages/components/ScanQRCode'
 import Settings from './pages/home/components/settings'
+import zichanDetails from './pages/home/components/zichan/deviceDetails'
+import ZhiChanAdd from './pages/home/components/zichan/add'
 
 
 const Stack = createNativeStackNavigator();
@@ -61,6 +63,21 @@ function App() {
           }}
         // options={{ headerShown: false }}
         />
+
+        <Stack.Screen
+          name="zichan_details"
+          component={zichanDetails}
+          options={{
+            title: '资产详情',
+          }}
+        />
+
+        <Stack.Screen
+          name="zichan_add"
+          component={ZhiChanAdd}
+          options={{ headerShown: true, title: '资产新增' }}
+        />
+
 
         <Stack.Screen
           name="settings"
