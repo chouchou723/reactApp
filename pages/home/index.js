@@ -38,7 +38,7 @@ const ModalTester = ({ navigation }) => {
       <View style={{ marginLeft: 10 }}>
         <Icon
           name="list-circle-outline"
-          size={20}
+          size={30}
           color='white'
           onPress={toggleModal}
         />
@@ -60,7 +60,7 @@ const ModalTester = ({ navigation }) => {
               onPress={onPress}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Icon name="home" size={15} color={'#888888'} />
-                <Text style={{ color: '#888888' }}>扫一扫</Text>
+                <Text style={{ color: '#888888' }}>&nbsp;扫一扫</Text>
               </View>
             </TouchableOpacity>
 
@@ -69,7 +69,7 @@ const ModalTester = ({ navigation }) => {
               onPress={zcxxonPress}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Icon name="home" size={15} color={'#888888'} />
-                <Text style={{ color: '#888888' }}>资产信息</Text>
+                <Text style={{ color: '#888888' }}>&nbsp;资产信息</Text>
               </View>
             </TouchableOpacity>
 
@@ -109,7 +109,7 @@ function MyTabs({ navigation }) {
             <View style={{ marginRight: 10 }}>
               <Icon
                 name="person-outline"
-                size={20}
+                size={25}
                 color='white'
                 onPress={() => navigation.navigate('settings')}
               />

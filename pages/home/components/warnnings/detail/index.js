@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Text } from 'react-native-elements';
-import { Button, TextInput, View, Image, StyleSheet, Alert, Modal, ScrollView } from 'react-native';
+import { Text, BottomSheet, ListItem, Icon } from 'react-native-elements';
+import {
+  Button,
+  TextInput,
+  View,
+  Image,
+  StyleSheet,
+  Alert,
+  Modal,
+  ScrollView
+} from 'react-native';
 import { postFetch } from '../../../../../utils'
 
 const warnType = {
@@ -11,10 +20,27 @@ const warnType = {
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [value, onChangeText] = React.useState('');
+  const [count, setCount] = React.useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const { route, navigation } = props
   const item = route.params.item
   const state = route.params.state //untreated待处理 processe已处理 masked已屏蔽
   const { severity, message, handlingSuggestion, createTime, id } = item
+
+
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <Icon
+          name="list"
+          size={24}
+          color='white'
+          onPress={() => setIsVisible(true)}
+        />
+      ),
+    });
+  }, [navigation]);
 
   const onPressLearnMore = () => {
     Alert.alert(
@@ -72,6 +98,47 @@ export default (props) => {
       ]
     );
   }
+
+  const list = []
+  if (state === 'untreated') {
+    list.push(
+      {
+        title: '处理',
+        containerStyle: { backgroundColor: '#AAAAAA' },
+        titleStyle: { color: 'white' },
+        onPress: () => setModalVisible(true),
+      },
+      {
+        title: '屏蔽',
+        containerStyle: { backgroundColor: '#AAAAAA' },
+        titleStyle: { color: 'white' },
+        onPress: () => onPressLearnMore(),
+      },
+      {
+        title: '取消',
+        containerStyle: { backgroundColor: '#DDDDDD' },
+        titleStyle: { color: 'white' },
+        onPress: () => setIsVisible(false),
+      }
+    )
+  }
+  if (state === 'masked') {
+    list.push(
+      {
+        title: '取消屏蔽',
+        containerStyle: { backgroundColor: '#AAAAAA' },
+        titleStyle: { color: 'white' },
+        onPress: () => jiepingbi(),
+      },
+      {
+        title: '取消',
+        containerStyle: { backgroundColor: '#DDDDDD' },
+        titleStyle: { color: 'white' },
+        onPress: () => setIsVisible(false),
+      },
+    )
+  }
+
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
@@ -105,27 +172,6 @@ export default (props) => {
           <View style={styles.row}>
             <Text style={styles.textFont}>持续时间</Text>
             <Text>{1}</Text>
-          </View>
-
-          <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: 50 }}>
-            {state === 'untreated' ? <>
-              <Button
-                onPress={() => {
-                  setModalVisible(true);
-                }}
-                title="处理"
-              />
-              <Button
-                onPress={onPressLearnMore}
-                title="屏蔽"
-              />
-            </> : null}
-            {state === 'masked' ? <>
-              <Button
-                onPress={jiepingbi}
-                title="取消屏蔽"
-              />
-            </> : null}
           </View>
         </View>
       </View>
@@ -186,6 +232,18 @@ export default (props) => {
           </View>
         </View>
       </Modal>
+      <BottomSheet
+        isVisible={isVisible}
+        containerStyle={{ backgroundColor: 'rgba(0.5, 0.25, 0, 0.2)' }}
+      >
+        {list.map((l, i) => (
+          <ListItem key={i} containerStyle={l.containerStyle} onPress={l.onPress}>
+            <ListItem.Content>
+              <ListItem.Title style={l.titleStyle}>{l.title}</ListItem.Title>
+            </ListItem.Content>
+          </ListItem>
+        ))}
+      </BottomSheet>
     </ScrollView >
   )
 }

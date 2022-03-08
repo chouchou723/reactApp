@@ -25,9 +25,6 @@ function App() {
             backgroundColor: '#f4511e',
           },
           headerTintColor: '#fff',
-          headerTitleStyle: {
-            // fontWeight: 'bold',
-          },
           headerTitleAlign: 'center',
         }}
       >
@@ -60,6 +57,9 @@ function App() {
           component={warnDetails}
           options={{
             title: '告警详情',
+            headerLeft: () => {
+
+            }
           }}
         // options={{ headerShown: false }}
         />
