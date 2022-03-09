@@ -412,7 +412,6 @@ export default (props) => {
       marginTop: pTx(15),
       paddingRight: pTx(15),
       paddingLeft: (15),
-      flex: 1
     }}>
       <Animated.View style={{ top: ref.current.top }}>
         <View style={styles.search}>
@@ -489,7 +488,7 @@ export default (props) => {
 
 const styles = StyleSheet.create({
   safecontainer: {
-    //  marginTop: StatusBar.currentHeight || 0,
+    // flex: 1
   },
   item: {
     backgroundColor: '#f9c2ff',
@@ -502,10 +501,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    height: pTx(30),
+    height: pTx(100),
     justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: pTx(50),
   },
   search: {
     justifyContent: 'space-between',

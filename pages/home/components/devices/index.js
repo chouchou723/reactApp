@@ -407,8 +407,6 @@ export default ({ navigation }) => {
     <View style={{
       paddingRight: pTx(15),
       paddingLeft: (15),
-      // height: height - pTx(100)
-      flex: 1
     }}>
 
       <Animated.View style={[styles.search, { top: ref.current.top }]}>
@@ -490,10 +488,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    height: pTx(30),
+    height: pTx(150),
     justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: pTx(50),
   },
   search: {
     justifyContent: 'space-between',

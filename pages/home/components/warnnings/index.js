@@ -330,8 +330,6 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        // height: height - pTx(90),
-        flex: 1
       }}
     >
       <Animated.View style={{ top: ref.current.top }}>
@@ -530,10 +528,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    height: pTx(50),
+    height: pTx(160),
     justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: pTx(30),
   },
   tagItem: {
     // backgroundColor: 'yellow',
