@@ -99,7 +99,7 @@ export default (props) => {
   useEffect(() => {
     ref.current.top = headerTop.interpolate({
       inputRange: [0, 270, 271, 280],
-      outputRange: [0, -80, -80, -80]
+      outputRange: [0, -50, -50, -50]
     })
 
     ref.current.animatedEvent = Animated.event([
@@ -412,7 +412,7 @@ export default (props) => {
       marginTop: pTx(15),
       paddingRight: pTx(15),
       paddingLeft: (15),
-      height: height - pTx(80)
+      flex: 1
     }}>
       <Animated.View style={{ top: ref.current.top }}>
         <View style={styles.search}>

@@ -90,7 +90,7 @@ export default ({ navigation }) => {
   useEffect(() => {
     ref.current.top = headerTop.interpolate({
       inputRange: [0, 270, 271, 280],
-      outputRange: [0, -80, -80, -80]
+      outputRange: [0, -50, -50, -50]
     })
 
     ref.current.animatedEvent = Animated.event([
@@ -407,7 +407,8 @@ export default ({ navigation }) => {
     <View style={{
       paddingRight: pTx(15),
       paddingLeft: (15),
-      height: height - pTx(100)
+      // height: height - pTx(100)
+      flex: 1
     }}>
 
       <Animated.View style={[styles.search, { top: ref.current.top }]}>

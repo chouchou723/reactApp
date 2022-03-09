@@ -81,7 +81,7 @@ export default (props) => {
   useEffect(() => {
     ref.current.top = headerTop.interpolate({
       inputRange: [0, 270, 271, 280],
-      outputRange: [0, -120, -120, -120]
+      outputRange: [0, -90, -90, -90]
     })
 
     ref.current.animatedEvent = Animated.event([
@@ -330,8 +330,8 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(90),
-        color: 'black'
+        // height: height - pTx(90),
+        flex: 1
       }}
     >
       <Animated.View style={{ top: ref.current.top }}>
