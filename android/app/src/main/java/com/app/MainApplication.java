@@ -10,6 +10,7 @@ import com.facebook.react.ReactPackage;
 import com.facebook.soloader.SoLoader;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
+import org.devio.rn.splashscreen.SplashScreenReactPackage;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -27,9 +28,12 @@ public class MainApplication extends Application implements ReactApplication {
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MyReactNativePackage());
           //packages.add(new RNCameraPackage());
+            new SplashScreenReactPackage();
             new RNCameraPackage();
           return packages;
         }
+
+ 
 
         @Override
         protected String getJSMainModuleName() {
@@ -80,3 +84,4 @@ public class MainApplication extends Application implements ReactApplication {
     }
   }
 }
+

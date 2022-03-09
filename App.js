@@ -11,12 +11,18 @@ import Settings from './pages/home/components/settings'
 import zichanDetails from './pages/home/components/zichan/deviceDetails'
 import ZhiChanAdd from './pages/home/components/zichan/add'
 import ZcGj from './pages/pages/zcgj'
+import SplashScreen from 'react-native-splash-screen'
 
 const Stack = createNativeStackNavigator();
 
 
 
 function App() {
+
+  React.useEffect(() => {
+    SplashScreen.hide()
+  }, [])
+
   return (
     <NavigationContainer>
       <Stack.Navigator
