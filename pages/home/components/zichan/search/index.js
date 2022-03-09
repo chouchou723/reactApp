@@ -9,7 +9,7 @@ import {
   Dimensions,
   ActivityIndicator
 } from 'react-native';
-import { Text, Image, Badge } from 'react-native-elements';
+import { Text, Image, Badge, SearchBar } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../../utils'
 import CascadePickerCom from '../../../../components/CascadePickerCom'
@@ -17,18 +17,6 @@ import { pTx } from '../../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
 import fwq from '../../home/imgs/资产.png'
-
-const warnType = {
-  Critical: "严重",
-  Warning: "警告",
-  Minor: "轻微",
-  OK: '正常'
-}
-const colors = {
-  Critical: "red",
-  Warning: "#DAA520",
-  OK: "green",
-}
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -67,9 +55,8 @@ const ConditionCom = ({ conditions, setConditions }) => {
 export default (props) => {
   const { navigation } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
-  const [open, setOpen] = React.useState(false);
-  const [inputValue, setInputValue] = useState('')
 
+  const [inputValue, setInputValue] = useState('')
   const [cascade1, setCascade1] = useState([])
   const [cascade2, setCascade2] = useState([])
   const [cascade3, setCascade3] = useState([
@@ -98,10 +85,8 @@ export default (props) => {
   const [condition2, setCondition2] = useState([])
   const [condition3, setCondition3] = useState([])
   const [modalVisible, setModalVisible] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
   const [curCascade, setCurCascade] = useState(1);
   const [menuLevel, setMenuLevel] = useState(0);
-
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
   const [data, setData] = useState([])
@@ -203,7 +188,6 @@ export default (props) => {
   }
 
   const renderItem = (renderProps) => {
-    console.log('renderProps.item', renderProps.item)
     const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
     return (
       <TouchableOpacity onPress={() => handleGoDetail(renderProps.item)}>
@@ -275,7 +259,6 @@ export default (props) => {
           </View>
         </View>
       </TouchableOpacity>
-
     );
   }
 
@@ -346,13 +329,6 @@ export default (props) => {
     setModalVisible(false)
   }
 
-  const handleShowSearch = () => {
-    setShowSearch(true)
-  }
-
-  const goback = () => {
-    setShowSearch(false)
-  }
   const handleSelect = (num) => {
     setCurCascade(num)
     setModalVisible(true)
@@ -367,80 +343,82 @@ export default (props) => {
     }
   }
 
-  return (
-    <View style={{
-      paddingRight: pTx(15),
-      paddingLeft: (15),
-      height: height - pTx(120)
-    }}>
-      <View style={{
-        height: 35,
-        justifyContent: 'center',
-        alignContent: 'center',
-        alignSelf: 'flex-end',
-      }}>
 
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
         <Icon
           name="add-circle-outline"
-          size={20}
-          onPress={() => navigation.navigate('zichan_add')}//
+          size={24}
+          color='white'
+          onPress={() => navigation.navigate('zichan_add')}
         />
-      </View>
-
-      <View style={{ color: 'black' }}>
-        {showSearch ?
-          <View
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: pTx(10),
-              paddingLeft: pTx(25),
-              flexDirection: 'row',
-              alignItems: 'center',
-              // marginTop: pTx(10),
-              marginBottom: pTx(10),
-            }} >
-            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: pTx(10), width: '80%' }}
-              onChangeText={onChangeText}
-              value={inputValue}
-              onSubmitEditing={onSubmitEditing}>
-            </TextInput>
+      ),
+      headerTitle: () =>
+        <View
+          style={{
+            height: 30,
+            backgroundColor: "#fff",
+            borderRadius: pTx(10),
+            paddingLeft: pTx(25),
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between'
+          }} >
+          <TextInput
+            underlineColorAndroid="transparent"
+            placeholder="资产名称/IP/序列号"
+            style={{ width: '70%', height: 50 }}
+            onChangeText={onChangeText}
+            value={inputValue}
+            onSubmitEditing={onSubmitEditing}
+          >
+          </TextInput>
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
             <TouchableOpacity onPress={handleSearchByInput}>
               <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={goback}><Icon name="ios-close" size={pTx(15)} />
-            </TouchableOpacity>
-          </View> :
-          <View style={styles.search}>
-
-
-            {[
-              { name: '厂商型号', key: 1 },
-              { name: '资产类型', key: 2 },
-              { name: '资产状态', key: 3 }
-            ]
-              .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
-                <View style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                }}>
-                  <Text style={{ color: '#696969' }}>{item.name}</Text>
-                  <Icon
-                    name={
-                      curCascade === item.key && modalVisible
-                        ? 'chevron-down-outline' : 'chevron-up-outline'}
-                    size={18}
-                    color='#696969'
-                  />
-                </View>
-              </TouchableOpacity>)}
-            <TouchableOpacity onPress={handleShowSearch}>
-              <View>
-                <Icon name="ios-search-outline" size={pTx(20)} />
-              </View>
+              onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View>
-        }
+        </View>
+
+    });
+  }, [navigation, inputValue]);
+
+  return (
+    <View style={{
+      marginTop: pTx(15),
+      paddingRight: pTx(15),
+      paddingLeft: (15),
+      height: height - pTx(120)
+    }}>
+      <View style={{ color: 'black' }}>
+        <View style={styles.search}>
+
+          {[
+            { name: '厂商型号', key: 1 },
+            { name: '资产类型', key: 2 },
+            { name: '资产状态', key: 3 }
+          ]
+            .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
+              <View style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}>
+                <Text style={{ color: '#696969' }}>{item.name}</Text>
+                <Icon
+                  name={
+                    curCascade === item.key && modalVisible
+                      ? 'chevron-down-outline' : 'chevron-up-outline'}
+                  size={18}
+                  color='#696969'
+                />
+              </View>
+            </TouchableOpacity>)}
+        </View>
+
       </View>
       <View style={styles.tagsty}>
 

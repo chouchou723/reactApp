@@ -141,7 +141,7 @@ function MyTabs({ navigation }) {
         name="devices"
         options={{
           tabBarLabel: '监测',
-          headerShown: false,
+          headerShown: true,
           title: '监测',
           tabBarIcon: ({ color, size }) => (
             <Icon name="help-buoy" size={size} color={color} />
@@ -155,7 +155,7 @@ function MyTabs({ navigation }) {
         options={{
           tabBarLabel: '告警',
           title: '告警',
-          headerShown: false,
+          headerShown: true,
           tabBarIcon: ({ color, size }) => (
             <Icon name="notifications" size={size} color={color} />
           ),

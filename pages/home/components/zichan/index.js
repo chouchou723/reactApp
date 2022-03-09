@@ -23,7 +23,7 @@ function App() {
     >
       <Stack.Screen
         name="zichan_search"
-        options={{ headerShown: false, title: '详情', }}
+        options={{ headerShown: true, title: '资产', }}
         component={ZhiChanSearch}
       />
     </Stack.Navigator>

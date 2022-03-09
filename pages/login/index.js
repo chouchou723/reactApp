@@ -70,7 +70,7 @@ function Login(props) {
         <View style={{
           position: 'absolute',
           right: 20,
-          top: 20
+          top: 30
         }}>
           <Icon
             name="list"

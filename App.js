@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { View, Text, Button } from 'react-native';
+import { View, Text, Button, StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from './pages/login'
@@ -12,6 +12,7 @@ import zichanDetails from './pages/home/components/zichan/deviceDetails'
 import ZhiChanAdd from './pages/home/components/zichan/add'
 import ZcGj from './pages/pages/zcgj'
 import SplashScreen from 'react-native-splash-screen'
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,88 +25,92 @@ function App() {
   }, [])
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: '#f4511e',
-          },
-          headerTintColor: '#fff',
-          headerTitleAlign: 'center',
-        }}
-      >
-        <Stack.Screen
-          name="Login"
-          options={{ headerShown: false }}
-          component={Login}
-        />
-        <Stack.Screen
-          name="ScanQRCode"
-          options={{ headerShown: false }}
-          component={ScanQRCode}
-        />
-        <Stack.Screen
-          name="Home"
-          component={Home}
-          options={{ headerShown: false }}
-        />
-
-        <Stack.Screen
-          name="deviceDetails"
-          component={deviceDetails}
-          options={{
-            title: '监控详情',
+    <SafeAreaProvider>
+      {/* 沉浸式 */}
+      <StatusBar barStyle='light-content' backgroundColor='rgba(0,0,0,0)' translucent={true}></StatusBar>
+      <NavigationContainer>
+        <Stack.Navigator
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#f4511e',
+            },
+            headerTintColor: '#fff',
+            headerTitleAlign: 'center',
           }}
-        />
+        >
+          <Stack.Screen
+            name="Login"
+            options={{ headerShown: false }}
+            component={Login}
+          />
+          <Stack.Screen
+            name="ScanQRCode"
+            options={{ headerShown: false }}
+            component={ScanQRCode}
+          />
+          <Stack.Screen
+            name="Home"
+            component={Home}
+            options={{ headerShown: false }}
+          />
 
-        <Stack.Screen
-          name="warnDetails"
-          component={warnDetails}
-          options={{
-            title: '告警详情',
-            headerLeft: () => {
+          <Stack.Screen
+            name="deviceDetails"
+            component={deviceDetails}
+            options={{
+              title: '监控详情',
+            }}
+          />
 
-            }
-          }}
-        // options={{ headerShown: false }}
-        />
+          <Stack.Screen
+            name="warnDetails"
+            component={warnDetails}
+            options={{
+              title: '告警详情',
+              headerLeft: () => {
 
-        <Stack.Screen
-          name="zichan_details"
-          component={zichanDetails}
-          options={{
-            title: '资产详情',
-          }}
-        />
+              }
+            }}
+          // options={{ headerShown: false }}
+          />
 
-        <Stack.Screen
-          name="zichan_add"
-          component={ZhiChanAdd}
-          options={{ headerShown: true, title: '资产新增' }}
-        />
+          <Stack.Screen
+            name="zichan_details"
+            component={zichanDetails}
+            options={{
+              title: '资产详情',
+            }}
+          />
+
+          <Stack.Screen
+            name="zichan_add"
+            component={ZhiChanAdd}
+            options={{ headerShown: true, title: '资产新增' }}
+          />
 
 
-        <Stack.Screen
-          name="settings"
-          component={Settings}
-          options={{
-            title: '个人信息',
-            // gestureDirection: 'horizontal'
-          }}
-        />
+          <Stack.Screen
+            name="settings"
+            component={Settings}
+            options={{
+              title: '个人信息',
+              // gestureDirection: 'horizontal'
+            }}
+          />
 
-        <Stack.Screen
-          name="zcgj"
-          component={ZcGj}
-          options={{
-            title: '资产信息',
-            // headerShown: false,
-            // gestureDirection: 'horizontal'
-          }}
-        />
+          <Stack.Screen
+            name="zcgj"
+            component={ZcGj}
+            options={{
+              title: '资产信息',
+              // headerShown: false,
+              // gestureDirection: 'horizontal'
+            }}
+          />
 
-      </Stack.Navigator>
-    </NavigationContainer>
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
 

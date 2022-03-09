@@ -277,78 +277,81 @@ export default (props) => {
   const onSubmitEditing = () => {
 
   }
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerTitle: () =>
+        <View
+          style={{
+            height: 30,
+            backgroundColor: "#fff",
+            borderRadius: pTx(10),
+            paddingLeft: pTx(25),
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between'
+          }} >
+          <TextInput
+            underlineColorAndroid="transparent"
+            placeholder="流水号/告警设备/设备IP/序列号"
+            style={{ width: '75%', height: 50 }}
+            onChangeText={onChangeText}
+            value={inputValue}
+            onSubmitEditing={onSubmitEditing}
+          >
+          </TextInput>
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
+            <TouchableOpacity onPress={handleSearchByInput}>
+              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+    });
+  }, [navigation, inputValue]);
 
   return (
     <View
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(140),
+        height: height - pTx(180),
         color: 'black'
       }}
     >
-      {
-        showSearch ?
-          <View
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: pTx(10),
-              paddingLeft: pTx(25),
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: pTx(10),
-              marginBottom: pTx(5),
-              color: 'black'
-            }} >
-            {/* <Image source={require('../images/search/magnifier.png')} style={{ width: 15, height: 15 }}></Image> */}
-            <TextInput underlineColorAndroid="transparent" placeholder="流水号/告警设备/设备IP/序列号" style={{ marginLeft: 10, width: '80%' }}
-              onChangeText={onChangeText}
-              value={inputValue}
-              onSubmitEditing={onSubmitEditing}>
-            </TextInput>
-            <TouchableOpacity onPress={handleSearchByInput}>
-              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={goback}><Icon name="ios-close" size={pTx(15)} />
-            </TouchableOpacity>
-          </View> :
-          <View style={{ color: 'black', marginTop: pTx(10), marginBottom: pTx(5) }}>
-            <View style={styles.selects}>
-              <TouchableOpacity onPress={() => handleClick('untreated')}>
-                <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleClick('processe')}>
-                <Text style={state === 'processe' ? styles.selected : styles.noselect}>已处理</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => handleClick('masked')}>
-                <Text style={state === 'masked' ? styles.selected : styles.noselect}>已屏蔽</Text>
-              </TouchableOpacity>
-            </View>
-            <View style={styles.coditions}>
-              {[{ name: '发生时间', key: 1 }, { name: '告警级别', key: 2 }, { name: '设备类型', key: 3 }]
-                .map(item => <TouchableOpacity onPress={() => handleClickBtn(item.key)}>
-                  <View style={{
-                    flexDirection: 'row',
-                    alignItems: 'center'
-                  }}>
-                    <Text style={styles.searchItem}>{item.name}</Text>
-                    <Icon
-                      name={conditionIndex === item.key && modalVisible
-                        ? 'chevron-down-outline' : 'chevron-up-outline'}
-                      size={18}
-                      color='#696969'
-                    />
-                  </View>
-                </TouchableOpacity>)}
-              <TouchableOpacity onPress={handleShowSearch}>
-                <View>
-                  <Icon name="ios-search-outline" size={pTx(20)} />
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-      }
+
+      <View style={{ color: 'black', marginTop: pTx(10), marginBottom: pTx(5) }}>
+        <View style={styles.selects}>
+          <TouchableOpacity onPress={() => handleClick('untreated')}>
+            <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => handleClick('processe')}>
+            <Text style={state === 'processe' ? styles.selected : styles.noselect}>已处理</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => handleClick('masked')}>
+            <Text style={state === 'masked' ? styles.selected : styles.noselect}>已屏蔽</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.coditions}>
+          {[{ name: '发生时间', key: 1 }, { name: '告警级别', key: 2 }, { name: '设备类型', key: 3 }]
+            .map(item => <TouchableOpacity onPress={() => handleClickBtn(item.key)}>
+              <View style={{
+                flexDirection: 'row',
+                alignItems: 'center'
+              }}>
+                <Text style={styles.searchItem}>{item.name}</Text>
+                <Icon
+                  name={conditionIndex === item.key && modalVisible
+                    ? 'chevron-down-outline' : 'chevron-up-outline'}
+                  size={18}
+                  color='#696969'
+                />
+              </View>
+            </TouchableOpacity>)}
+        </View>
+      </View>
       <>
         <View style={styles.tagsty}>
           {(startTime || endTime) ?

@@ -360,61 +360,67 @@ export default ({ navigation }) => {
     }
   }
 
-  return (
-    <View style={{
-      paddingRight: pTx(15),
-      paddingLeft: (15),
-      height: height - pTx(100)
-    }}>
-      <View style={{ color: 'black' }}>
-        {showSearch ?
-          <View
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: pTx(10),
-              paddingLeft: pTx(25),
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: pTx(10),
-              marginBottom: pTx(10),
-            }} >
-            <TextInput underlineColorAndroid="transparent" placeholder="资产名称/IP/序列号" style={{ marginLeft: pTx(10), width: '80%' }}
-              onChangeText={onChangeText}
-              value={inputValue}
-              onSubmitEditing={onSubmitEditing}>
-            </TextInput>
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerTitle: () =>
+        <View
+          style={{
+            height: 30,
+            backgroundColor: "#fff",
+            borderRadius: pTx(10),
+            paddingLeft: pTx(25),
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between'
+          }} >
+          <TextInput
+            underlineColorAndroid="transparent"
+            placeholder="资产名称/IP/序列号"
+            style={{ width: '70%', height: 50 }}
+            onChangeText={onChangeText}
+            value={inputValue}
+            onSubmitEditing={onSubmitEditing}
+          >
+          </TextInput>
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
             <TouchableOpacity onPress={handleSearchByInput}>
               <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={goback}><Icon name="ios-close" size={pTx(15)} />
-            </TouchableOpacity>
-          </View> :
-          <View style={styles.search}>
-
-
-            {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
-              .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
-                <View style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                }}>
-                  <Text style={{ color: '#696969' }}>{item.name}</Text>
-                  <Icon
-                    name={curCascade === item.key && modalVisible
-                      ? 'chevron-down-outline' : 'chevron-up-outline'}
-                    size={18}
-                    color='#696969'
-                  />
-                </View>
-              </TouchableOpacity>)}
-            <TouchableOpacity onPress={handleShowSearch}>
-              <View>
-                <Icon name="ios-search-outline" size={pTx(20)} />
-              </View>
+              onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
             </TouchableOpacity>
           </View>
-        }
+        </View>
+
+    });
+  }, [navigation, inputValue]);
+
+
+  return (
+    <View style={{
+      paddingRight: pTx(15),
+      paddingLeft: (15),
+      height: height - pTx(120)
+    }}>
+      <View style={{ color: 'black' }}>
+        <View style={styles.search}>
+          {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
+            .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
+              <View style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}>
+                <Text style={{ color: '#696969' }}>{item.name}</Text>
+                <Icon
+                  name={curCascade === item.key && modalVisible
+                    ? 'chevron-down-outline' : 'chevron-up-outline'}
+                  size={18}
+                  color='#696969'
+                />
+              </View>
+            </TouchableOpacity>)}
+        </View>
+
       </View>
       <View style={styles.tagsty}>
 
