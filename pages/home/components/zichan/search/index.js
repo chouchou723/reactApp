@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   SafeAreaView,
   View,
@@ -7,7 +7,8 @@ import {
   TextInput,
   TouchableOpacity,
   Dimensions,
-  ActivityIndicator
+  ActivityIndicator,
+  Animated
 } from 'react-native';
 import { Text, Image, Badge, SearchBar } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -91,6 +92,25 @@ export default (props) => {
   const [page, setPage] = useState(1)
   const [data, setData] = useState([])
   const [showFoot, setShowFoot] = useState(0)
+
+  const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
+  const ref = useRef({})
+
+  useEffect(() => {
+    ref.current.top = headerTop.interpolate({
+      inputRange: [0, 270, 271, 280],
+      outputRange: [0, -80, -80, -80]
+    })
+
+    ref.current.animatedEvent = Animated.event([
+      {
+        nativeEvent: {
+          contentOffset: { y: headerTop }
+        }
+      }
+    ])
+  }, [])
+
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -392,9 +412,9 @@ export default (props) => {
       marginTop: pTx(15),
       paddingRight: pTx(15),
       paddingLeft: (15),
-      height: height - pTx(120)
+      height: height - pTx(80)
     }}>
-      <View style={{ color: 'black' }}>
+      <Animated.View style={{ top: ref.current.top }}>
         <View style={styles.search}>
 
           {[
@@ -419,8 +439,8 @@ export default (props) => {
             </TouchableOpacity>)}
         </View>
 
-      </View>
-      <View style={styles.tagsty}>
+      </Animated.View>
+      <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
 
         <ConditionCom
           conditions={condition1}
@@ -437,7 +457,7 @@ export default (props) => {
           setConditions={setCondition3}
         />
 
-      </View>
+      </Animated.View>
 
       <CascadePickerCom
         modalVisible={modalVisible}
@@ -447,18 +467,22 @@ export default (props) => {
         handleConfirm={handleConfirm}
         menuLevel={menuLevel}
       />
+      <Animated.View style={{ top: ref.current.top }}>
+        <SafeAreaView style={styles.safecontainer}>
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            data={data}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+            ListFooterComponent={renderFooter}
+            onScroll={ref.current.animatedEvent}
+          />
+        </SafeAreaView>
 
-      <SafeAreaView style={styles.safecontainer}>
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.08}
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          ListFooterComponent={renderFooter}
-        />
-      </SafeAreaView>
+      </Animated.View>
+
     </View>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   SafeAreaView,
   View,
@@ -7,7 +7,8 @@ import {
   TextInput,
   TouchableOpacity,
   Dimensions,
-  ActivityIndicator
+  ActivityIndicator,
+  Animated
 } from 'react-native';
 import { Text, Badge, Image } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -16,17 +17,7 @@ import CascadePickerCom from '../../../components/CascadePickerCom'
 import { pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 import fwq from '../home/imgs/3.png'
-const warnType = {
-  Critical: "严重",
-  Warning: "警告",
-  Minor: "轻微",
-  OK: '正常'
-}
-const colors = {
-  Critical: "red",
-  Warning: "#DAA520",
-  OK: "green",
-}
+
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -93,7 +84,23 @@ export default ({ navigation }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [curCascade, setCurCascade] = useState(1);
   const [menuLevel, setMenuLevel] = useState(0);
+  const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
+  const ref = useRef({})
 
+  useEffect(() => {
+    ref.current.top = headerTop.interpolate({
+      inputRange: [0, 270, 271, 280],
+      outputRange: [0, -80, -80, -80]
+    })
+
+    ref.current.animatedEvent = Animated.event([
+      {
+        nativeEvent: {
+          contentOffset: { y: headerTop }
+        }
+      }
+    ])
+  }, [])
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -400,29 +407,27 @@ export default ({ navigation }) => {
     <View style={{
       paddingRight: pTx(15),
       paddingLeft: (15),
-      height: height - pTx(120)
+      height: height - pTx(100)
     }}>
-      <View style={{ color: 'black' }}>
-        <View style={styles.search}>
-          {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
-            .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
-              <View style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-              }}>
-                <Text style={{ color: '#696969' }}>{item.name}</Text>
-                <Icon
-                  name={curCascade === item.key && modalVisible
-                    ? 'chevron-down-outline' : 'chevron-up-outline'}
-                  size={18}
-                  color='#696969'
-                />
-              </View>
-            </TouchableOpacity>)}
-        </View>
 
-      </View>
-      <View style={styles.tagsty}>
+      <Animated.View style={[styles.search, { top: ref.current.top }]}>
+        {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
+          .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+              <Text style={{ color: '#696969' }}>{item.name}</Text>
+              <Icon
+                name={curCascade === item.key && modalVisible
+                  ? 'chevron-down-outline' : 'chevron-up-outline'}
+                size={18}
+                color='#696969'
+              />
+            </View>
+          </TouchableOpacity>)}
+      </Animated.View>
+      <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
 
         <ConditionCom
           conditions={condition1}
@@ -439,7 +444,7 @@ export default ({ navigation }) => {
           setConditions={setCondition3}
         />
 
-      </View>
+      </Animated.View>
 
       <CascadePickerCom
         modalVisible={modalVisible}
@@ -450,17 +455,21 @@ export default ({ navigation }) => {
         menuLevel={menuLevel}
       />
 
-      <SafeAreaView style={styles.safecontainer}>
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.08}
-          data={searchResult?.data}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          ListFooterComponent={renderFooter}
-        />
-      </SafeAreaView>
+
+      <Animated.View style={{ top: ref.current.top }}>
+        <SafeAreaView style={styles.safecontainer}>
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            data={searchResult?.data}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+            ListFooterComponent={renderFooter}
+            onScroll={ref.current.animatedEvent}
+          />
+        </SafeAreaView>
+      </Animated.View>
     </View>
   );
 }

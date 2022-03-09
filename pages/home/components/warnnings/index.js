@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   StyleSheet,
@@ -7,7 +7,8 @@ import {
   SafeAreaView,
   StatusBar,
   TextInput,
-  Dimensions
+  Dimensions,
+  Animated
 } from 'react-native';
 import Modal from 'react-native-modal';
 import { Text, Badge } from 'react-native-elements';
@@ -74,7 +75,23 @@ export default (props) => {
   const [page, setPage] = useState(1)
   const [data, setData] = useState([])
   const [showFoot, setShowFoot] = useState(0)
+  const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
+  const ref = useRef({})
 
+  useEffect(() => {
+    ref.current.top = headerTop.interpolate({
+      inputRange: [0, 270, 271, 280],
+      outputRange: [0, -120, -120, -120]
+    })
+
+    ref.current.animatedEvent = Animated.event([
+      {
+        nativeEvent: {
+          contentOffset: { y: headerTop }
+        }
+      }
+    ])
+  }, [])
 
   const handleClick = (t) => {
     setState(t)
@@ -270,10 +287,6 @@ export default (props) => {
     handleSearch(true)
   }
 
-  const goback = () => {
-    setShowSearch(false)
-  }
-
   const onSubmitEditing = () => {
 
   }
@@ -317,13 +330,12 @@ export default (props) => {
       style={{
         paddingRight: pTx(15),
         paddingLeft: pTx(15),
-        height: height - pTx(180),
+        height: height - pTx(90),
         color: 'black'
       }}
     >
-
-      <View style={{ color: 'black', marginTop: pTx(10), marginBottom: pTx(5) }}>
-        <View style={styles.selects}>
+      <Animated.View style={{ top: ref.current.top }}>
+        <View style={[styles.selects]}>
           <TouchableOpacity onPress={() => handleClick('untreated')}>
             <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
           </TouchableOpacity>
@@ -334,7 +346,7 @@ export default (props) => {
             <Text style={state === 'masked' ? styles.selected : styles.noselect}>已屏蔽</Text>
           </TouchableOpacity>
         </View>
-        <View style={styles.coditions}>
+        <View style={[styles.coditions]}>
           {[{ name: '发生时间', key: 1 }, { name: '告警级别', key: 2 }, { name: '设备类型', key: 3 }]
             .map(item => <TouchableOpacity onPress={() => handleClickBtn(item.key)}>
               <View style={{
@@ -351,9 +363,9 @@ export default (props) => {
               </View>
             </TouchableOpacity>)}
         </View>
-      </View>
-      <>
-        <View style={styles.tagsty}>
+
+
+        <View style={[styles.tagsty]}>
           {(startTime || endTime) ?
             <TouchableOpacity onPress={() => { setstartTime(''), setEndTime('') }}>
               <View style={styles.tagItem}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
@@ -371,7 +383,8 @@ export default (props) => {
               </TouchableOpacity> : null
           }
         </View>
-
+      </Animated.View>
+      <Animated.View style={{ top: ref.current.top }}>
         <SafeAreaView style={styles.safecontainer}>
           <FlatList
             showsVerticalScrollIndicator={false}
@@ -381,9 +394,11 @@ export default (props) => {
             renderItem={renderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
+            onScroll={ref.current.animatedEvent}
           />
         </SafeAreaView>
-      </>
+      </Animated.View>
+
       <Modal
         animationType="slide"
         transparent={true}
