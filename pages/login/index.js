@@ -190,6 +190,7 @@ const styles = StyleSheet.create({
   },
   text_input: {
     width: '80%',
+    backgroundColor: ''
   },
   style_image: {
     marginTop: 50,
