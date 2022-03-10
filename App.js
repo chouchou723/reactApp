@@ -98,7 +98,7 @@ function App() {
             }}
           />
 
-          <Stack.Screen
+          {/* <Stack.Screen
             name="zcgj"
             component={ZcGj}
             options={{
@@ -106,7 +106,7 @@ function App() {
               // headerShown: false,
               // gestureDirection: 'horizontal'
             }}
-          />
+          /> */}
 
         </Stack.Navigator>
       </NavigationContainer>

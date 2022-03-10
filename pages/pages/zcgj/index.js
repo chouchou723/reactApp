@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import Details from '../components/Details'
 import Warnnings from '../components/Warnnings'
-const ZcGj = () => {
+const ZcGj = ({ info }) => {
   const [index, setIndex] = useState(1)
   return (
     <>
@@ -27,7 +27,7 @@ const ZcGj = () => {
           </View>
         </TouchableOpacity>
       </View>
-      {index === 1 ? <Details /> : null}
+      {index === 1 ? <Details info={info} /> : null}
       {index === 2 ? <Warnnings /> : null}
     </>
   )

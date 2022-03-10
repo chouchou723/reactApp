@@ -3,13 +3,11 @@ import { Tab, TabView, Text, Badge, ListItem, Button, Icon, Header } from 'react
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 
-const Details = () => {
-  const info = {}
+const Details = ({ info = {} }) => {
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
     >
-
       <View style={styles.container}>
         <View style={styles.row1}>
           <Text style={styles.title}>基本信息</Text>
@@ -55,19 +53,42 @@ const Details = () => {
           <Text style={styles.title}>资产状态信息</Text>
           <View style={styles.row}>
             <Text>资产状态</Text>
-            <Text>1</Text>
+            <Text>{
+              [{
+                label: '已接收',
+                value: 'receive'
+              }, {
+                label: '已入库',
+                value: 'reserve'
+              }, {
+                label: '已上架',
+                value: 'onShelf'
+              }, {
+                label: '已下架',
+                value: 'offShelf'
+              }, {
+                label: '已迁出',
+                value: 'emigrate'
+              }].find(item => item.value === info?.assetStatus)?.label
+            }</Text>
           </View>
           <View style={styles.row}>
             <Text>纳管状态</Text>
-            <Text>1</Text>
+            <Text>{
+              info?.incorporateManagementStatus == 1 ? '已纳管' : '未纳管'
+            }</Text>
           </View>
           <View style={styles.row}>
             <Text>业务状态</Text>
-            <Text>1</Text>
+            <Text>{
+              info?.bussinessStatus == 1 ? '已上线' : '未上线'
+            }</Text>
           </View>
           <View style={styles.row}>
             <Text>维保信息</Text>
-            <Text>1</Text>
+            <Text>{
+              info?.maintenanceStatus == 1 ? '已填写' : '未填写'
+            }</Text>
           </View>
         </View>
 
@@ -79,15 +100,19 @@ const Details = () => {
           </View>
           <View style={styles.row}>
             <Text>所在机房</Text>
-            <Text>1</Text>
+            <Text>{info?.joinDataCenter?.split('-')[0]}</Text>
           </View>
           <View style={styles.row}>
             <Text>所在机柜</Text>
-            <Text>1</Text>
+            <Text>{info?.joinDataCenter?.split('-')[1]}</Text>
           </View>
           <View style={styles.row}>
-            <Text>所在U位</Text>
-            <Text>{info?.startU}-{info?.endU}</Text>
+            <Text>开始U位</Text>
+            <Text>{info?.startU}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text>结束U位</Text>
+            <Text>{info?.endU}</Text>
           </View>
         </View>
         <View><Text>更多资产信息，请登录web版本查看</Text></View>

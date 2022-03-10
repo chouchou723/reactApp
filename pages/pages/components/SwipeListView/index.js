@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   TouchableOpacity,
@@ -6,6 +6,7 @@ import {
   View,
   TextInput
 } from 'react-native';
+import { getFetch } from '../../../../utils'
 import { Tab, TabView, Text, Badge, Overlay, Button, Icon, Header } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 
@@ -17,6 +18,16 @@ export default function SwipeListViewCom() {
       .fill('')
       .map((_, i) => ({ key: `${i}`, text: `item #${i}` }))
   );
+
+  useEffect(() => {
+    const getData = async () => {
+      const res = await getFetch('/warning/showAllWarningByPage?page=1&limit=10&deviceGuid=45a0818d-5bc3-4c55-99cb-f169269bae4f')
+      console.log('res', res)
+      // http://172.16.5.241:8080/warning/showAllWarningByPage?page=1&limit=10&state=untreated&simpleGroup=&simpleBussiness=&machineroomId=&cabinetId=&dataceterId=&deviceGuid=65d61277-b740-44ef-baaf-62db24c80e41
+    }
+    getData()
+  }, [])
+
 
   const closeRow = (rowMap, rowKey) => {
     if (rowMap[rowKey]) {
