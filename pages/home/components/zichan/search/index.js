@@ -182,8 +182,6 @@ export default (props) => {
     getData()
   }
 
-
-  console.log(opt)
   useEffect(() => {
     if (opt) {
       if (page !== 1) {
