@@ -12,7 +12,7 @@ import img3 from './imgs/3.png'
 import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
-import sjzx from './imgs/数据中心.png'
+import sjzx from './imgs/7.png'
 
 
 export default ({ navigation }) => {

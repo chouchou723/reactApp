@@ -17,7 +17,7 @@ import CascadePickerCom from '../../../../components/CascadePickerCom'
 import { pTx } from '../../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 
-import fwq from '../../home/imgs/资产.png'
+import fwq from '../../home/imgs/7.png'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
