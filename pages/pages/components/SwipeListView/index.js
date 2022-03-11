@@ -6,43 +6,24 @@ import {
   View,
   TextInput
 } from 'react-native';
-import { getFetch } from '../../../../utils'
-import { Tab, TabView, Text, Badge, Overlay, Button, Icon, Header } from 'react-native-elements';
+import { getFetch, postFetch } from '../../../../utils'
+import { Tab, TabView, Text, Badge, Overlay, Button, Icon, Header, Avatar } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 
 export default function SwipeListViewCom() {
   const [visible, setVisible] = useState(false);
   const [value, onChangeText] = useState('')
-  const [listData, setListData] = useState(
-    Array(20)
-      .fill('')
-      .map((_, i) => ({ key: `${i}`, text: `item #${i}` }))
-  );
-
-  useEffect(() => {
-    const getData = async () => {
-      const res = await getFetch('/warning/showAllWarningByPage?page=1&limit=10&deviceGuid=45a0818d-5bc3-4c55-99cb-f169269bae4f')
-      console.log('res', res)
-      // http://172.16.5.241:8080/warning/showAllWarningByPage?page=1&limit=10&state=untreated&simpleGroup=&simpleBussiness=&machineroomId=&cabinetId=&dataceterId=&deviceGuid=65d61277-b740-44ef-baaf-62db24c80e41
-    }
-    getData()
-  }, [])
+  const [count, setCount] = useState(0)
+  const [page, setPage] = useState(1)
+  const [data, setData] = useState([])
+  const [showFoot, setShowFoot] = useState(0)
+  const [curRowMap, setcurRowMap] = useState('')
+  const [curRowKey, setcurRowKey] = useState('')
+  const opt = false
 
 
-  const closeRow = (rowMap, rowKey) => {
-    if (rowMap[rowKey]) {
-      rowMap[rowKey].closeRow();
-    }
-  };
 
-  const deleteRow = (rowMap, rowKey) => {
-    setVisible(true)
-    closeRow(rowMap, rowKey);
-    const newData = [...listData];
-    const prevIndex = listData.findIndex(item => item.key === rowKey);
-    newData.splice(prevIndex, 1);
-    setListData(newData);
-  };
+
 
   const onRowDidOpen = rowKey => {
     console.log('This row opened', rowKey);
@@ -52,16 +33,12 @@ export default function SwipeListViewCom() {
     setVisible(!visible);
   };
 
-  const handleCancle = () => {
-    onChangeText('')
-    setVisible(false);
-  }
 
-  const handleOk = () => {
-    setVisible(false);
-    onChangeText('')
+  const colors = {
+    Critical: "red",
+    Warning: "#DAA520",
+    Minor: "#FFDAB9",
   }
-
   const renderItem = data => (
     <TouchableHighlight
       onPress={() => console.log('You touched me')}
@@ -70,13 +47,29 @@ export default function SwipeListViewCom() {
     >
       <View style={{ justifyContent: 'space-around', height: 50 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Badge status="success" />
-          <Text>&nbsp;机柜机柜机柜机柜机柜机柜机柜</Text>
+          <View style={{
+            backgroundColor: colors[data?.item?.severity],
+            padding: 3,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: 6
+          }}>
+            <Text style={{
+              color: 'white',
+              fontSize: 12
+            }}>{
+                {
+                  Critical: "严重",
+                  Warning: "警告",
+                  Minor: "轻微",
+                }[data?.item?.severity]
+              }</Text>
+          </View>
+          <Text>&nbsp;{data?.item?.message?.slice(0, 30)}</Text>
         </View>
 
         <View>
-          <Text style={{ fontSize: 12, color: '#888888' }}>2021-1-1 23:12</Text>
-          <View></View>
+          <Text style={{ fontSize: 12, color: '#888888' }}>{data?.item?.createTime}</Text>
         </View>
       </View>
     </TouchableHighlight>
@@ -87,18 +80,146 @@ export default function SwipeListViewCom() {
       <Text>Left</Text>
       <TouchableOpacity
         style={[styles.backRightBtn, styles.backRightBtnLeft]}
-        onPress={() => closeRow(rowMap, data.item.key)}
+        onPress={() => closeRow(rowMap, data.item.id)}
       >
         <Text style={styles.backTextWhite}>屏蔽</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={[styles.backRightBtn, styles.backRightBtnRight]}
-        onPress={() => deleteRow(rowMap, data.item.key)}
+        onPress={() => deleteRow(rowMap, data.item.id)}
       >
         <Text style={styles.backTextWhite}>处理</Text>
       </TouchableOpacity>
     </View>
   );
+
+  const onEndReached = (num) => {
+    //如果是正在加载中或没有更多数据了，则返回
+    if (showFoot != 0) {
+      return;
+    }
+    //如果当前页大于或等于总页数，那就是到最后一页了，返回
+    if (page >= Math.ceil(count / 10)) {
+      setShowFoot(1)
+    } else {
+      setPage(page + 1)
+      setShowFoot(2)
+    }
+  }
+
+  const renderFooter = () => {
+    if (showFoot === 1) {
+      return (
+        <View style={styles.footer}>
+          <Text>没有更多数据了</Text>
+        </View>
+      );
+    } else if (showFoot === 2) {
+      return (
+        <View style={styles.footer}>
+          <Text>正在加载更多数据...</Text>
+        </View>
+      );
+    } else if (showFoot === 0) {
+      return (
+        <View style={styles.footer}>
+          <Text></Text>
+        </View>
+      );
+    }
+  }
+
+  const deviceGuid = '45a0818d-5bc3-4c55-99cb-f169269bae4f'
+  const handleSearch = (init) => {
+    const getData = async () => {
+      let url = `/warning/showAllWarningByPage?state=untreated&page=${page}`
+      if (deviceGuid) {
+        url += `&deviceGuid=${deviceGuid}`
+      }
+      console.log('url', url)
+
+      const res = await getFetch(url)
+      console.log('res111111', res)
+      setCount(res.count)
+      setData(page === 1 ? res.data : [...data, ...res.data])
+      setShowFoot(0)
+      setPage(init ? 1 : page)
+    }
+    getData()
+  }
+
+  // useEffect(() => {
+  //   if (opt) {
+  //     if (page !== 1) {
+  //       setPage(1)
+  //     }
+  //     if (page === 1) {
+  //       handleSearch(true)
+  //     }
+  //   }
+  // }, [opt])
+
+  useEffect(() => {
+    handleSearch(false)
+  }, [page])
+
+  const closeRow = async (rowMap, rowKey) => {
+    const url = '/warning/addUpdateShieldingRules'
+    let formdata = new FormData();
+    formdata.append("warnId", rowKey);
+    formdata.append("ruleName", '默认');
+    formdata.append("effectiveDateType", 'allDay');
+    formdata.append("effectiveTimeType", 'byDay');
+    const res = await postFetch(url, formdata)
+    if (res?.resultCode === 0) {
+      if (rowMap[rowKey]) {
+        rowMap[rowKey].closeRow();
+      }
+      const newData = [...data];
+      const prevIndex = data.findIndex(item => item.id === rowKey);
+      newData.splice(prevIndex, 1);
+      setData(newData);
+      // handleSearch(true)
+    }
+
+  };
+
+  const handleChuli = async () => {
+    const url = '/warning/addTreatmentPlan'
+    let formdata = new FormData();
+    formdata.append("TreatmentPlan", value);
+    formdata.append("type", 'add');
+    formdata.append("id", curRowKey);
+
+    const res = await postFetch(url, formdata)
+    if (res?.resultCode === 0) {
+      onChangeText('')
+      if (curRowMap[curRowKey]) {
+        curRowMap[curRowKey].closeRow();
+      }
+      const newData = [...data];
+      const prevIndex = data.findIndex(item => item.id === curRowKey);
+      newData.splice(prevIndex, 1);
+      setData(newData);
+      // handleSearch(true)
+    }
+  }
+
+  const deleteRow = (rowMap, rowKey) => {
+    setVisible(true)
+    setcurRowMap(rowMap)
+    setcurRowKey(rowKey)
+  };
+
+  const handleCancle = () => {
+    onChangeText('')
+    setVisible(false);
+  }
+
+  const handleOk = () => {
+    handleChuli()
+    setVisible(false);
+  }
 
   return (
     <View style={styles.container}>
@@ -141,7 +262,7 @@ export default function SwipeListViewCom() {
 
       </Overlay>
       <SwipeListView
-        data={listData}
+        data={data}
         renderItem={renderItem}
         renderHiddenItem={renderHiddenItem}
         leftOpenValue={75}
@@ -150,6 +271,10 @@ export default function SwipeListViewCom() {
         previewOpenValue={-40}
         previewOpenDelay={3000}
         onRowDidOpen={onRowDidOpen}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={0.08}
+        keyExtractor={item => item.id}
+        ListFooterComponent={renderFooter}
       />
     </View>
   );
@@ -196,5 +321,9 @@ const styles = StyleSheet.create({
   backRightBtnRight: {
     backgroundColor: 'red',
     right: 0,
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
 });
