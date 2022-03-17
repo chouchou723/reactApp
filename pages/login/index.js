@@ -21,9 +21,7 @@ function Login(props) {
       const passwordv = await AsyncStorage.getItem('password')
       const ipValuev = await AsyncStorage.getItem('ipValue')
       const ischeckedv = await AsyncStorage.getItem('ischecked')
-      console.log(userNamev, passwordv, ipValuev, ischeckedv)
-      console.log('ischeckedv', ischeckedv)
-      console.log('ischecked', ischecked)
+
       setUserName(userNamev)
       setPassWord(passwordv)
       setIpValue(ipValuev)
@@ -35,16 +33,16 @@ function Login(props) {
   }, [])
 
   const login = async () => {
-    console.log('login')
+
     if (!ipValue) {
       Alert.alert('IP不能为空!')
       return
     }
     const res = await getLoginFetch({ url: 'dcmLogin/login', userName, password, ip: ipValue })
-    console.log('res++', res)
+
     allInfo.userInfo = res
     if (res?.resultCode === 0) {
-      console.log('ischecked', !!ischecked)
+
       if (!!ischecked) {
         AsyncStorage.setItem('userName', userName)
         AsyncStorage.setItem('password', password)

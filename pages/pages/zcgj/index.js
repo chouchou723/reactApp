@@ -28,7 +28,7 @@ const ZcGj = ({ info }) => {
         </TouchableOpacity>
       </View>
       {index === 1 ? <Details info={info} /> : null}
-      {index === 2 ? <Warnnings /> : null}
+      {index === 2 ? <Warnnings guid={info.guid} /> : null}
     </>
   )
 }

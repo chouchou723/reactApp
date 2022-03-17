@@ -105,21 +105,12 @@ export default ({ navigation }) => {
   useEffect(() => {
     const getApi1 = async () => {
       const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
-      console.log('queryManufacturerTree', res)
       const cs = getList(res)
       setCascade1(cs)
     }
 
-    // const getApi2 = async () => {
-    //   const res = await getFetch(`/assetManagement/queryManufacturerTree`)
-    //   console.log('queryManufacturerTree', res)
-    //   const cs = getList(res)
-    //   setCascade2(cs)
-    // }
-
     const getApi3 = async () => {
       const res = await getFetch(`/dataCenter/queryDataCenterTreeByRole`, navigation)
-      console.log('queryDataCenterTreeByRole', res[0].children)
       const cs = getList(res[0].children)
       setCascade3(cs)
     }
@@ -134,20 +125,12 @@ export default ({ navigation }) => {
     3: cascade3
   }[curCascade]
 
-  console.log('cascadesData', cascadesData)
-
-  console.log('condition1', condition1)
-  console.log('condition2', condition2)
-  console.log('condition3', condition3)
   // search
 
   const healthStatus = condition2.map(item => item.id)[0]
   const productName = condition1.map(item => item.name)[1]
   const dLocation = condition3.map(item => item.id)
 
-  console.log('healthStatus', healthStatus)
-  console.log('productName', productName)
-  console.log('dLocation', dLocation)
   const [gid, fid, pid] = dLocation
 
   const handleSearch = (init, searchText = '') => {
@@ -174,11 +157,9 @@ export default ({ navigation }) => {
       if (pid !== undefined) {
         url += `&pid=${pid}`
       }
-      console.log('searchText', searchText)
       if (searchText) {
         url += `&serialNum=${searchText}`
       }
-      console.log('url', url)
       const res = await getFetch(url, navigation)
       setSearchResult({
         ...res,
@@ -186,7 +167,6 @@ export default ({ navigation }) => {
         showFoot: 0,
         page: init ? 1 : searchResult.page
       })
-      console.log('res', res)
     }
     getData()
   }
@@ -283,7 +263,6 @@ export default ({ navigation }) => {
   }
 
   const onChangeText = (value) => {
-    console.log(value)
     setInputValue(value)
   }
 
@@ -293,7 +272,6 @@ export default ({ navigation }) => {
 
 
   const onEndReached = (num) => {
-    console.log('onEndReached======')
     //如果是正在加载中或没有更多数据了，则返回
     if (searchResult.showFoot != 0) {
       return;

@@ -6,8 +6,6 @@ let curip = ''
 export const getLoginFetch = async ({ url = '', userName = '', password = '', ip = '' }) => {
   curip = ip
   const baseUrl = `${curip}/` + url
-  console.log('userName', userName)
-  console.log('baseUrl', baseUrl)
   let formdata = new FormData();
   formdata.append("userName", userName);
   formdata.append("password", password);
@@ -20,14 +18,11 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '', ip
     body: formdata
   })
     .then((response) => {
-      console.log('response', response)
       return response.json()
     })
     .then((responseJson) => {
-      console.log('responseJson', responseJson)
       if (responseJson?.resultCode === 0) {
         token = responseJson.data['X-Auth-Token']
-        console.log('token', token)
       }
       return responseJson;
     })

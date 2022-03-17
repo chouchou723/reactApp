@@ -5,21 +5,15 @@ import { Text } from 'react-native-elements';
 import ZcGj from '../../../../pages/zcgj'
 
 export default (props) => {
-
-  console.log('props-----', props.route.params.item)
-  // const id = route.params.id
-  ///assetManagement/queryAssetsByCondition?guid=1ec5affe-b8af-4627-9bdb-421d2de7aa5b
-  // const [info, setInfo] = useState({})
-  // useEffect(() => {
-  //   const getApi = async () => {
-  //     const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${id}`, navigation)
-  //     console.log('details', res)
-  //     setInfo(res.data[0])
-  //   }
-  //   getApi()
-  // }, [])
-  const info = props?.route?.params?.item
-
+  const guid = props.route.params.guid || props.route.params.code
+  const [info, setInfo] = useState({})
+  useEffect(() => {
+    const getApi = async () => {
+      const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${guid}`)
+      setInfo(res.data[0])
+    }
+    getApi()
+  }, [guid])
 
   return (
     <ZcGj info={info} />

@@ -3,10 +3,10 @@ import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import SwipeListViewCom from '../SwipeListView'
 
-const Warnnings = () => {
+const Warnnings = ({ guid }) => {
 
   return (
-    <SwipeListViewCom />
+    <SwipeListViewCom guid={guid} />
   )
 }
 

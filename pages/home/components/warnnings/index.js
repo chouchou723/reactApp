@@ -139,7 +139,6 @@ export default (props) => {
   useEffect(() => {
     const getApi = async () => {
       const res = await getFetch('/assetManagement/queryDeviceCabinetClassify', navigation)
-      console.log('res', res)
       setWarnList(res)
     }
     getApi()
@@ -220,7 +219,6 @@ export default (props) => {
     setPage(init ? 1 : page)
   }
 
-  console.log(opt)
   useEffect(() => {
     if (opt) {
       if (page !== 1) {

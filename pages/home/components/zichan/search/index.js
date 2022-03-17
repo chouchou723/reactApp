@@ -115,7 +115,6 @@ export default (props) => {
   useEffect(() => {
     const getApi1 = async () => {
       const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
-      console.log('queryManufacturerTree', res)
       const cs = getList(res)
       setCascade1(cs)
     }
@@ -126,15 +125,8 @@ export default (props) => {
       setCascade2(cs)
     }
 
-    // const getApi3 = async () => {
-    //   const res = await getFetch(`/dataCenter/queryDataCenterTreeByRole`, navigation)
-    //   console.log('queryDataCenterTreeByRole', res[0].children)
-    //   const cs = getList(res[0].children)
-    //   setCascade3(cs)
-    // }
     getApi1()
     getApi2()
-    // getApi3()
   }, [])
 
   const cascadesData = {
@@ -142,13 +134,6 @@ export default (props) => {
     2: cascade2,
     3: cascade3
   }[curCascade]
-
-  console.log('cascadesData', cascadesData)
-
-  console.log('condition1', condition1)
-  console.log('condition2', condition2)
-  console.log('condition3', condition3)
-  // search
 
   const productName = condition1.map(item => item.name)[1]
   const assetStatus = condition3.map(item => item.id)[0]
@@ -171,7 +156,6 @@ export default (props) => {
       if (searchText) {
         url += `&serialNum=${searchText}`
       }
-      console.log('url', url)
       const res = await getFetch(url, navigation)
 
       setCount(res.count)
@@ -201,14 +185,15 @@ export default (props) => {
     handleSearch(true)
   }, [assetStatus, productName, inputValue])
 
-  const handleGoDetail = (item) => {
-    navigation.navigate('zichan_details', { item: item })
+  const handleGoDetail = (gid) => {
+    navigation.navigate('zichan_details', { guid: gid })
   }
 
   const renderItem = (renderProps) => {
     const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
+
     return (
-      <TouchableOpacity onPress={() => handleGoDetail(renderProps.item)}>
+      <TouchableOpacity onPress={() => handleGoDetail(guid)}>
         <View
           style={{
             marginBottom: pTx(10),
@@ -285,7 +270,6 @@ export default (props) => {
   }
 
   const onChangeText = (value) => {
-    console.log(value)
     setInputValue(value)
   }
 

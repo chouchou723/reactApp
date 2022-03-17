@@ -12,7 +12,8 @@ import { TouchableOpacity } from "react-native";
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 const ScanQRCode = (props) => {
-  const { navigation } = props
+  const { navigation, route } = props
+  const { formPath, fromTo } = route.params
   const moveAnim = useRef(new Animated.Value(-2)).current;
   useEffect(() => {
     startAnimation();
@@ -39,14 +40,10 @@ const ScanQRCode = (props) => {
   const onBarCodeRead = (result) => {
     const { data, type, rawData } = result; //只要拿到data就可以了
     //扫码后的操作
-    console.log('type', type)
-    console.log('rawData', rawData)
-    console.log(data);
-
     if (rawData) {
       //  alert(data);
       // navigation.goBack()
-      navigation.navigate('zichan_add', { code: data })
+      navigation.replace(fromTo, { code: data })
     }
 
   };

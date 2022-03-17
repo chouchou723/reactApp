@@ -31,7 +31,6 @@ export default ({ navigation }) => {
   useEffect(() => {
     const getApi = async () => {
       const res = await getFetch('/statisticalReport/countServerHealth', navigation)
-      console.log('res', res)
       setnaguantotal(res)
     }
     getApi()

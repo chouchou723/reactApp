@@ -7,10 +7,10 @@ import {
   TextInput
 } from 'react-native';
 import { getFetch, postFetch } from '../../../../utils'
-import { Tab, TabView, Text, Badge, Overlay, Button, Icon, Header, Avatar } from 'react-native-elements';
+import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 
-export default function SwipeListViewCom() {
+export default function SwipeListViewCom({ guid }) {
   const [visible, setVisible] = useState(false);
   const [value, onChangeText] = useState('')
   const [count, setCount] = useState(0)
@@ -20,10 +20,6 @@ export default function SwipeListViewCom() {
   const [curRowMap, setcurRowMap] = useState('')
   const [curRowKey, setcurRowKey] = useState('')
   const opt = false
-
-
-
-
 
   const onRowDidOpen = rowKey => {
     console.log('This row opened', rowKey);
@@ -129,17 +125,14 @@ export default function SwipeListViewCom() {
     }
   }
 
-  const deviceGuid = '45a0818d-5bc3-4c55-99cb-f169269bae4f'
+  const deviceGuid = guid
   const handleSearch = (init) => {
     const getData = async () => {
       let url = `/warning/showAllWarningByPage?state=untreated&page=${page}`
       if (deviceGuid) {
         url += `&deviceGuid=${deviceGuid}`
       }
-      console.log('url', url)
-
       const res = await getFetch(url)
-      console.log('res111111', res)
       setCount(res.count)
       setData(page === 1 ? res.data : [...data, ...res.data])
       setShowFoot(0)
@@ -181,7 +174,6 @@ export default function SwipeListViewCom() {
       setData(newData);
       // handleSearch(true)
     }
-
   };
 
   const handleChuli = async () => {

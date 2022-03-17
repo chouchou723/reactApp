@@ -8,7 +8,6 @@ export default ({ navigation }) => {
   const onPressLearnMore = () => {
     navigation.navigate('Login')
   }
-  console.log('allInfo', allInfo)
   const userInfo = allInfo?.userInfo?.data?.user || {}
 
   return (

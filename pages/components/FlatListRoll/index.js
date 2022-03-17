@@ -37,7 +37,7 @@ const FlatListRoll = ({
       // if (searchText) {
       //   url += `&serialNum=${searchText}`
       // }
-      console.log('url', url)
+
       const res = await getFetch(url, navigation)
 
       setCount(res.count)

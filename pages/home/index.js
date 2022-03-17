@@ -25,12 +25,7 @@ const ModalTester = ({ navigation }) => {
 
   const onPress = () => {
     setModalVisible(false);
-    navigation.navigate('ScanQRCode')
-  }
-
-  const zcxxonPress = () => {
-    setModalVisible(false);
-    navigation.navigate('zcgj')
+    navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
   }
 
   return (
@@ -63,16 +58,6 @@ const ModalTester = ({ navigation }) => {
                 <Text style={{ color: '#888888' }}>&nbsp;扫一扫</Text>
               </View>
             </TouchableOpacity>
-
-            <TouchableOpacity
-              style={{ marginTop: 15 }}
-              onPress={zcxxonPress}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name="home" size={15} color={'#888888'} />
-                <Text style={{ color: '#888888' }}>&nbsp;资产信息</Text>
-              </View>
-            </TouchableOpacity>
-
           </View>
         </View>
       </Modal>

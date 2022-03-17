@@ -54,13 +54,11 @@ const ZhiChanAdd = (props) => {
   useEffect(() => {
     const getApi1 = async () => {
       const res = await getFetch(`/assetManagement/queryDeviceClassifyByRole`, navigation)
-      console.log('1111', res.data)
       const cs = getList(res.data)
       setzclxdata(cs)
     }
     const getApi2 = async () => {
       const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
-      console.log('222', res)
       const cs = getList(res)
       setzccsdata(cs)
     }
@@ -108,9 +106,6 @@ const ZhiChanAdd = (props) => {
       seterr3('资产厂商必填')
       return
     }
-    console.log('zclx', zclx)
-    console.log('zccs', zccs)
-
     const deviceType = (zclx || []).map(it => it?.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id
 
@@ -129,7 +124,6 @@ const ZhiChanAdd = (props) => {
     formdata.append('deploymentStatus', 0)
 
     const res = await postFetch('/assetManagement/addOrUpdateAsset', formdata)
-    console.log('res', res)
     navigation.navigate('zichan_search', { opt: String(+new Date()) })
   }
 
@@ -174,7 +168,7 @@ const ZhiChanAdd = (props) => {
         size={24}
         color='black'
         style={{ alignSelf: 'flex-end' }}
-        onPress={() => navigation.navigate('ScanQRCode')}
+        onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'zichan_add', fromTo: 'zichan_add' })}
       />
     </View>
 
