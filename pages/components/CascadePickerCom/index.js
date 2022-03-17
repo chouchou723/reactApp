@@ -35,22 +35,22 @@ const CascadePickerCom = ({
             pickerStyle={{
               itemHeight: 50,
               visibleNum: 5,
-              activeBgColor: '#A00',
+              activeBgColor: '#FAF0E6',
               activeBgOpacity: 0.5,
               activeFontSize: 19,
-              activeFontColor: '#FFF',
+              activeFontColor: '#f4511e',
 
-              normalBgColor: '#999',
+              normalBgColor: 'white',
               normalBgOpacity: 1,
               normalFontSize: 13,
-              normalFontColor: '#333',
+              normalFontColor: 'black',
             }}
             headOptions={{
               cancelText: '取消',
               confirmText: '确认',
               headHeight: 50,
               //  borderTopRadius: 10,
-              backgroundColor: '#444',
+              backgroundColor: '#f4511e',
               confirmStyle: { color: '#fff' },
               cancelStyle: { color: '#fff' },
             }}

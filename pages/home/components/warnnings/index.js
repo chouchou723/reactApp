@@ -407,13 +407,13 @@ export default (props) => {
         <View style={{ backgroundColor: '#F5F5F5' }}>
           {conditionIndex === 1 ?
             <View style={{
-              backgroundColor: '#999',
+              backgroundColor: 'white',
               height: 300
             }}>
               <View style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                backgroundColor: '#444',
+                backgroundColor: '#f4511e',
                 height: 50,
                 alignItems: 'center'
               }}>
@@ -456,6 +456,7 @@ export default (props) => {
                     onDateChange={(date) => setEndTime(date)}
                     confirmBtnText="确定"
                     cancelBtnText="取消"
+
                   />
                 </View>
               </View>
@@ -469,22 +470,22 @@ export default (props) => {
               pickerStyle={{
                 itemHeight: 50,
                 visibleNum: 5,
-                activeBgColor: '#A00',
+                activeBgColor: '#FAF0E6',
                 activeBgOpacity: 0.5,
                 activeFontSize: 19,
-                activeFontColor: '#FFF',
+                activeFontColor: '#f4511e',
 
-                normalBgColor: '#999',
+                normalBgColor: 'white',
                 normalBgOpacity: 1,
                 normalFontSize: 13,
-                normalFontColor: '#333',
+                normalFontColor: 'black',
               }}
               headOptions={{
                 cancelText: '取消',
                 confirmText: '确认',
                 headHeight: 50,
                 //  borderTopRadius: 10,
-                backgroundColor: '#444',
+                backgroundColor: '#f4511e',
                 confirmStyle: { color: '#fff' },
                 cancelStyle: { color: '#fff' },
               }}
