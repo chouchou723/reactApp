@@ -5,15 +5,23 @@ import { Text } from 'react-native-elements';
 import ZcGj from '../../../../pages/zcgj'
 
 export default (props) => {
-  const guid = props.route.params.guid || props.route.params.code
+  const guid = props.route.params.guid
+  const code = props.route.params.code  // 序列号
   const [info, setInfo] = useState({})
+
+  const getApi = async (label, value) => {
+    const res = await getFetch(`/assetManagement/queryAssetsByCondition?${[label]}=${value}`)
+    setInfo(res.data[0])
+  }
+
   useEffect(() => {
-    const getApi = async () => {
-      const res = await getFetch(`/assetManagement/queryAssetsByCondition?guid=${guid}`)
-      setInfo(res.data[0])
+    if (guid) {
+      getApi('guid', guid)
     }
-    getApi()
-  }, [guid])
+    if (code) {
+      getApi('serialNum', code)
+    }
+  }, [guid, code])
 
   return (
     <ZcGj info={info} />
