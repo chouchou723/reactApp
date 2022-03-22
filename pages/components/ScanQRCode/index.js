@@ -38,14 +38,18 @@ const ScanQRCode = (props) => {
   };
 
   const onBarCodeRead = (result) => {
+    console.log('result', result)
     const { data, type, rawData } = result; //只要拿到data就可以了
     //扫码后的操作
     if (rawData) {
-      //  alert(data);
-      // navigation.goBack()
-      navigation.replace(fromTo, { code: data })
+      console.log('data', data)
+      console.log('fromTo', fromTo)
+      if (fromTo === 'zichan_details') { // object
+        navigation.replace(fromTo, { code: data })
+      } else {
+        navigation.replace(fromTo, { code: data })
+      }
     }
-
   };
 
   return (

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, Modal, ScrollView } from 'react-native';
-import { getFetch } from '../../../../../utils'
+import { getFetch, getFetchByUrl } from '../../../../../utils'
 import { Text } from 'react-native-elements';
 import ZcGj from '../../../../pages/zcgj'
 
@@ -13,13 +13,17 @@ export default (props) => {
     const res = await getFetch(`/assetManagement/queryAssetsByCondition?${[label]}=${value}`)
     setInfo(res.data[0])
   }
+  const getUrl = async (url) => {
+    const res = await getFetchByUrl(url)
+    setInfo(res.data[0])
+  }
 
   useEffect(() => {
     if (guid) {
       getApi('guid', guid)
     }
     if (code) {
-      getApi('serialNum', code)
+      getUrl(code)
     }
   }, [guid, code])
 

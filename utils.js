@@ -50,6 +50,24 @@ export const getFetch = (url = '', navigation) => {
     });
 }
 
+export const getFetchByUrl = (url = '', navigation) => {
+  return fetch(url, {
+    headers: {
+      'X-Auth-Token': token
+    }
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      if (responseJson?.resultCode === 401) {
+        navigation.navigate('Login')
+      }
+      return responseJson;
+    })
+    .catch((error) => {
+      console.error(error);
+    });
+}
+
 export const postFetch = (url = '', formdata, navigation) => {
   const baseUrl = `${curip}/` + url
   return fetch(baseUrl, {
