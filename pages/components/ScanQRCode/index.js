@@ -55,7 +55,7 @@ const ScanQRCode = (props) => {
   return (
     <View style={styles.container}>
 
-      <View style={{ zIndex: 1000, position: 'absolute', top: 15, left: 15 }}>
+      <View style={{ zIndex: 1000, position: 'absolute', top: 25, left: 15 }}>
         <Icon
           name="arrow-circle-left"
           size={24}
