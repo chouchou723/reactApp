@@ -10,7 +10,8 @@ import { getFetch, postFetch } from '../../../../utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 
-export default function SwipeListViewCom({ guid }) {
+export default function SwipeListViewCom(props) {
+  const { navigation, guid } = props
   const [visible, setVisible] = useState(false);
   const [value, onChangeText] = useState('')
   const [count, setCount] = useState(0)
@@ -132,7 +133,7 @@ export default function SwipeListViewCom({ guid }) {
       if (deviceGuid) {
         url += `&deviceGuid=${deviceGuid}`
       }
-      const res = await getFetch(url)
+      const res = await getFetch(url, navigation)
       setCount(res.count)
       setData(page === 1 ? res.data : [...data, ...res.data])
       setShowFoot(0)
@@ -163,7 +164,7 @@ export default function SwipeListViewCom({ guid }) {
     formdata.append("ruleName", '默认');
     formdata.append("effectiveDateType", 'allDay');
     formdata.append("effectiveTimeType", 'byDay');
-    const res = await postFetch(url, formdata)
+    const res = await postFetch(url, formdata, navigation)
     if (res?.resultCode === 0) {
       if (rowMap[rowKey]) {
         rowMap[rowKey].closeRow();
@@ -183,7 +184,7 @@ export default function SwipeListViewCom({ guid }) {
     formdata.append("type", 'add');
     formdata.append("id", curRowKey);
 
-    const res = await postFetch(url, formdata)
+    const res = await postFetch(url, formdata, navigation)
     if (res?.resultCode === 0) {
       onChangeText('')
       if (curRowMap[curRowKey]) {

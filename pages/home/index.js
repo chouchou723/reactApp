@@ -54,7 +54,7 @@ const ModalTester = ({ navigation }) => {
             <TouchableOpacity
               onPress={onPress}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name="home" size={15} color={'#888888'} />
+                <Icon name="scan-outline" size={15} color={'#888888'} />
                 <Text style={{ color: '#888888' }}>&nbsp;扫一扫</Text>
               </View>
             </TouchableOpacity>
@@ -102,7 +102,15 @@ function MyTabs({ navigation }) {
 
           ),
           headerLeft: () => (
-            <ModalTester navigation={navigation} />
+            <View style={{ marginLeft: 10 }}>
+              <Icon
+                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
+                name="scan-outline"
+                size={25}
+                color='white'
+              />
+            </View>
+            // <ModalTester navigation={navigation} />
           )
         }}
 

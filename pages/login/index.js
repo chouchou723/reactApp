@@ -39,7 +39,7 @@ function Login(props) {
       return
     }
     const res = await getLoginFetch({ url: 'dcmLogin/login', userName, password, ip: ipValue })
-
+    console.log('res+++', res)
     allInfo.userInfo = res
     if (res?.resultCode === 0) {
 

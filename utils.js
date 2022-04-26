@@ -1,3 +1,28 @@
+import _ from 'lodash'
+import {
+  Alert,
+  Modal,
+  StyleSheet,
+  Text,
+  TouchableHighlight,
+  View
+} from "react-native";
+
+const alertInfo = _.debounce((info) => {
+  Alert.alert(
+    '提示',
+    info,
+    [
+      { text: '确定', onPress: () => console.log('OK Pressed') },
+    ],
+    { cancelable: false },
+  )
+}, 2000, {
+  leading: true,
+  trailing: false
+})
+
+
 let token = ''
 let curip = ''
 // url = 'dcmLogin/login',
@@ -40,7 +65,9 @@ export const getFetch = (url = '', navigation) => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
+      console.log('responseJson1', responseJson)
       if (responseJson?.resultCode === 401) {
+        alertInfo(responseJson?.resultDesc)
         navigation.navigate('Login')
       }
       return responseJson;
@@ -58,7 +85,9 @@ export const getFetchByUrl = (url = '', navigation) => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
+      console.log('responseJson2', responseJson)
       if (responseJson?.resultCode === 401) {
+        alertInfo(responseJson?.resultDesc)
         navigation.navigate('Login')
       }
       return responseJson;
@@ -79,7 +108,9 @@ export const postFetch = (url = '', formdata, navigation) => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
+      console.log('responseJson3', responseJson)
       if (responseJson?.resultCode === 401) {
+        alertInfo(responseJson?.resultDesc)
         navigation.navigate('Login')
       }
       return responseJson;
