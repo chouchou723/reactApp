@@ -2,7 +2,7 @@ import * as React from 'react';
 import { View, Text, Button, StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import Login from './pages/login'
+import Login from './pages/views/login'
 import Home from './pages/home'
 import deviceDetails from './pages/home/components/devices/deviceDetails'
 import warnDetails from './pages/home/components/warnnings/detail'

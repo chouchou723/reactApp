@@ -34,6 +34,7 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '', ip
   let formdata = new FormData();
   formdata.append("userName", userName);
   formdata.append("password", password);
+  console.log('baseUrl', baseUrl)
 
   return fetch(baseUrl, {
     method: 'POST',
@@ -43,6 +44,7 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '', ip
     body: formdata
   })
     .then((response) => {
+      console.log('response', response)
       return response.json()
     })
     .then((responseJson) => {
