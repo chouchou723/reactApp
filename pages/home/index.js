@@ -10,63 +10,71 @@ import Devices from '../home/components/devices'
 import Zichan from '../home/components/zichan'
 import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
-
+import { getFetch } from '../../utils'
 import img1 from '../home/components/home/imgs/1.png'
 const Tab = createBottomTabNavigator();
 
 const { width, height } = Dimensions.get("window"); //第一种写法
 
-const ModalTester = ({ navigation }) => {
-  const [isModalVisible, setModalVisible] = useState(false);
+// const ModalTester = ({ navigation }) => {
+//   const [isModalVisible, setModalVisible] = useState(false);
 
-  const toggleModal = () => {
-    setModalVisible(!isModalVisible);
-  };
+//   const toggleModal = () => {
+//     setModalVisible(!isModalVisible);
+//   };
 
-  const onPress = () => {
-    setModalVisible(false);
-    navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
-  }
+//   const onPress = () => {
+//     setModalVisible(false);
+//     navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
+//   }
 
-  return (
-    <View>
-      <View style={{ marginLeft: 10 }}>
-        <Icon
-          name="list-circle-outline"
-          size={30}
-          color='white'
-          onPress={toggleModal}
-        />
-      </View>
+//   return (
+//     <View>
+//       <View style={{ marginLeft: 10 }}>
+//         <Icon
+//           name="list-circle-outline"
+//           size={30}
+//           color='white'
+//           onPress={toggleModal}
+//         />
+//       </View>
 
-      <Modal
-        style={{ marginLeft: 0 }}
-        isVisible={isModalVisible}
-        animationIn="slideInLeft"
-        animationOut="slideOutLeft"
-        deviceHeight={height}
-        onBackButtonPress={() => setModalVisible(false)}
-        onBackdropPress={() => setModalVisible(false)}
-      >
-        <View style={{ height: height, width: 200, backgroundColor: 'white' }}>
-          <View style={{ margin: 20 }}>
+//       <Modal
+//         style={{ marginLeft: 0 }}
+//         isVisible={isModalVisible}
+//         animationIn="slideInLeft"
+//         animationOut="slideOutLeft"
+//         deviceHeight={height}
+//         onBackButtonPress={() => setModalVisible(false)}
+//         onBackdropPress={() => setModalVisible(false)}
+//       >
+//         <View style={{ height: height, width: 200, backgroundColor: 'white' }}>
+//           <View style={{ margin: 20 }}>
 
-            <TouchableOpacity
-              onPress={onPress}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name="scan-outline" size={15} color={'#888888'} />
-                <Text style={{ color: '#888888' }}>&nbsp;扫一扫</Text>
-              </View>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
-    </View>
-  );
-}
+//             <TouchableOpacity
+//               onPress={onPress}>
+//               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+//                 <Icon name="scan-outline" size={15} color={'#888888'} />
+//                 <Text style={{ color: '#888888' }}>&nbsp;扫一扫</Text>
+//               </View>
+//             </TouchableOpacity>
+//           </View>
+//         </View>
+//       </Modal>
+//     </View>
+//   );
+// }
 
 
 function MyTabs({ navigation }) {
+
+  useEffect(() => {
+    const getIsLogin = async () => {
+      const res = await getFetch('/assetManagement/showDeviceStatus', navigation)
+      console.log('getIsLogin', res)
+    }
+    getIsLogin()
+  }, [])
 
   return (
     <Tab.Navigator

@@ -1,12 +1,8 @@
 import _ from 'lodash'
 import {
-  Alert,
-  Modal,
-  StyleSheet,
-  Text,
-  TouchableHighlight,
-  View
+  Alert
 } from "react-native";
+import AsyncStorage from '@react-native-community/async-storage';
 
 const alertInfo = _.debounce((info) => {
   Alert.alert(
@@ -23,14 +19,26 @@ const alertInfo = _.debounce((info) => {
 })
 
 
-let token = ''
-let curip = ''
+
+const getToken = async () => {
+  const token = await AsyncStorage.getItem('token')
+  console.log('token', token)
+  return token
+}
+const getIp = async () => {
+  const ip = await AsyncStorage.getItem('ip')
+  console.log('ip', ip)
+  return ip
+}
 // url = 'dcmLogin/login',
 // userName = 'app',
 // password = 'App123321'
-export const getLoginFetch = async ({ url = '', userName = '', password = '', ip = '' }) => {
-  curip = ip
-  const baseUrl = `${curip}/` + url
+export const getLoginFetch = async ({
+  url = '',
+  userName = '',
+  password = '',
+  ip = '' }) => {
+  const baseUrl = `${ip}/` + url
   console.log('baseUrl', baseUrl)
   let formdata = new FormData();
   formdata.append("userName", userName);
@@ -50,7 +58,9 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '', ip
     })
     .then((responseJson) => {
       if (responseJson?.resultCode === 0) {
-        token = responseJson.data['X-Auth-Token']
+        const token = responseJson.data['X-Auth-Token']
+        AsyncStorage.setItem('token', token)
+        AsyncStorage.setItem('ip', ip)
       }
       return responseJson;
     })
@@ -59,8 +69,11 @@ export const getLoginFetch = async ({ url = '', userName = '', password = '', ip
     });
 }
 
-export const getFetch = (url = '', navigation) => {
-  const baseUrl = `${curip}/` + url
+export const getFetch = async (url = '', navigation) => {
+  const curip = await AsyncStorage.getItem('ip')
+  const token = await AsyncStorage.getItem('token')
+  const baseUrl = curip + url
+  console.log('baseUrl11', baseUrl)
   return fetch(baseUrl, {
     headers: {
       'X-Auth-Token': token
@@ -80,7 +93,9 @@ export const getFetch = (url = '', navigation) => {
     });
 }
 
-export const getFetchByUrl = (url = '', navigation) => {
+export const getFetchByUrl = async (url = '', navigation) => {
+  const token = await AsyncStorage.getItem('token')
+  console.log('baseUrl11222', url)
   return fetch(url, {
     headers: {
       'X-Auth-Token': token
@@ -100,8 +115,11 @@ export const getFetchByUrl = (url = '', navigation) => {
     });
 }
 
-export const postFetch = (url = '', formdata, navigation) => {
-  const baseUrl = `${curip}/` + url
+export const postFetch = async (url = '', formdata, navigation) => {
+  const curip = await AsyncStorage.getItem('ip')
+  const token = await AsyncStorage.getItem('token')
+  console.log('baseUrl1122233', curip)
+  const baseUrl = curip + url
   return fetch(baseUrl, {
     method: 'POST',
     headers: {

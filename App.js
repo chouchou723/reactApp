@@ -44,14 +44,16 @@ function App() {
             component={Login}
           />
           <Stack.Screen
-            name="ScanQRCode"
-            options={{ headerShown: false }}
-            component={ScanQRCode}
-          />
-          <Stack.Screen
             name="Home"
             component={Home}
             options={{ headerShown: false }}
+          />
+
+
+          <Stack.Screen
+            name="ScanQRCode"
+            options={{ headerShown: false }}
+            component={ScanQRCode}
           />
 
           <Stack.Screen

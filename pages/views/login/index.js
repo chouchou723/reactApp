@@ -18,6 +18,21 @@ const Toast = (info = '') => {
     50
   );
 }
+const validateIP = ip => {
+  const regexIP = /^((25[0-5]|2[0-4]\d|((1\d{2})|([1-9]?\d)))\.){3}(25[0-5]|2[0-4]\d|((1\d{2})|([1-9]?\d)))$/g;
+  if (regexIP.test(ip)) {
+    return true;
+  }
+  return false
+}
+
+const validatePort = port => {
+  const regexPort = /^([0-9]|[1-9]\d{1,3}|[1-5]\d{4}|6[0-5]{2}[0-3][0-5])$/;
+  if (regexPort.test(port)) {
+    return true;
+  }
+  return false
+}
 
 function Login(props) {
   const { navigation } = props
@@ -32,8 +47,12 @@ function Login(props) {
   const [isPassWordValid, setIsPassWordValid] = useState(true);
   const [isUserNameValidMsg, setIsUserNameValidMsg] = useState('');
   const [isPassWordValidMsg, setIsPassWordValidMsg] = useState('');
+  const [isIpValid, setIsIpValid] = useState(true);
+  const [isPortValid, setIsPortValid] = useState(true);
   const userNameInput = useRef(null);
   const passwordInput = useRef(null);
+  const ipInput = useRef(null);
+  const portInput = useRef(null);
   const [selectedHttp, setSelectedHttp] = useState('http');
 
   useEffect(() => {
@@ -121,7 +140,10 @@ function Login(props) {
         AsyncStorage.setItem('password', '')
         AsyncStorage.setItem('ischecked', '')
       }
-      navigation.navigate('Home')
+      setTimeout(() => {
+        navigation.navigate('Home')
+      }, 500)
+
     }
     setLoading(false)
   }
@@ -203,7 +225,7 @@ function Login(props) {
       >
         <View style={styles.modalSty}>
           <View
-            style={[styles.box, { margin: 10 }]}
+            style={[styles.box, { margin: 10, padding: 5 }]}
           >
             <Text>代理服务器</Text>
           </View>
@@ -214,37 +236,61 @@ function Login(props) {
             <View style={{
               width: '100%',
               flexDirection: 'row',
-              justifyContent: 'space-around',
+              padding: 5
+              //  alignItems: 'center',
+
             }}>
-              <View style={{ width: '35%' }}>
-                <Picker
-                  selectedValue={selectedHttp}
-                  onValueChange={(itemValue, itemIndex) =>
-                    setSelectedHttp(itemValue)
-                  }>
-                  <Picker.Item label="http" value="http" />
-                  <Picker.Item label="https" value="https" />
-                </Picker>
+              <View style={{ height: 40, marginTop: 5 }}>
+                <Text>代理地址</Text>
               </View>
-              <View style={{ width: '40%' }}>
+
+
+              <Picker
+                style={{ width: '35%', marginTop: -28 }}
+                selectedValue={selectedHttp}
+                onValueChange={(itemValue, itemIndex) =>
+                  setSelectedHttp(itemValue)
+                }>
+                <Picker.Item label="http" value="http" />
+                <Picker.Item label="https" value="https" />
+              </Picker>
+
+              <View style={{ width: '35%', }}>
                 <Input
-                  style={{
-                    width: '100%',
+                  containerStyle={{
+
+                  }}
+                  inputContainerStyle={{
+                    height: 30,
+                    // paddingLeft: -10,
+                    // paddingRight: -10,
+                  }}
+                  labelStyle={{
+
+                  }}
+                  inputStyle={{
 
                   }}
                   // style={styles.text_input}  http://172.16.5.27:5001
-                  placeholder={'IP'}
+                  placeholder={'请输入IP'}
                   onChangeText={value => setIpValue(value)}
                   value={ipValue}
+                  errorMessage={isIpValid ? '' : '格式错误'}
+                  ref={ipInput}
                 />
               </View>
-              <View style={{ width: '20%' }}>
+              <View style={{ width: '18%' }}>
                 <Input
-                  style={{ width: '100%' }}
+                  style={{}}
+                  inputContainerStyle={{
+                    height: 30,
+                  }}
                   // style={styles.text_input}  http://172.16.5.27:5001
                   placeholder={'端口'}
                   onChangeText={value => setPortValue(value)}
                   value={portValue}
+                  errorMessage={isPortValid ? '' : '格式错误'}
+                  ref={portInput}
                 />
               </View>
             </View>
@@ -272,6 +318,19 @@ function Login(props) {
                 type="clear"
                 title="确定"
                 onPress={() => {
+
+                  const isIpValidFlag =
+                    validateIP(ipValue) || ipInput.current.shake();
+                  const isPortValidFlag =
+                    validatePort(portValue) || portInput.current.shake();
+
+                  setIsIpValid(isIpValidFlag)
+                  setIsPortValid(isPortValidFlag)
+
+                  if (!isIpValidFlag || !isPortValidFlag) {
+                    return
+                  }
+
                   AsyncStorage.setItem('ipValue', ipValue)
                   AsyncStorage.setItem('portValue', portValue)
                   AsyncStorage.setItem('selectedHttp', selectedHttp)
