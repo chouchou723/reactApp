@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from 'react';
 import { View, StyleSheet, Alert, Image, ToastAndroid } from 'react-native';
 import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
 import Modal from "react-native-modal";
-import { Picker } from '@react-native-picker/picker';
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
@@ -271,17 +270,8 @@ function Login(props) {
                 }}
               />
 
-              {/* <Picker
-                style={{ width: '35%', marginTop: -28 }}
-                selectedValue={selectedHttp}
-                onValueChange={(itemValue, itemIndex) =>
-                  setSelectedHttp(itemValue)
-                }>
-                <Picker.Item label="http" value="http" />
-                <Picker.Item label="https" value="https" />
-              </Picker> */}
 
-              <View style={{ width: '30%' }}>
+              <View style={{ width: '35%' }}>
                 <Input
                   containerStyle={{
 
@@ -413,7 +403,8 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     borderRadius: 10,
     margin: 10,
-    marginTop: 100
+    marginTop: 100,
+    height: 50,
   },
   loginTextButton: {
     fontSize: 16,

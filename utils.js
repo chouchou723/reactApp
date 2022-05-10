@@ -2,7 +2,6 @@ import _ from 'lodash'
 import {
   Alert
 } from "react-native";
-import AsyncStorage from '@react-native-community/async-storage';
 
 const alertInfo = _.debounce((info) => {
   Alert.alert(
@@ -55,7 +54,7 @@ export const getLoginFetch = async ({
     });
 }
 
-export const getFetch = async (url = '', navigation) => {
+export const getFetch = async (url = '', navigation = null) => {
   const curip = await AsyncStorage.getItem('ip')
   const token = await AsyncStorage.getItem('token') || ''
   const baseUrl = curip + url
@@ -70,12 +69,13 @@ export const getFetch = async (url = '', navigation) => {
       console.log('responseJson1', responseJson)
       if (responseJson?.resultCode === 401) {
         alertInfo(responseJson?.resultDesc)
-        navigation.navigate('Login')
+        navigation && navigation.navigate('Login')
       }
       return responseJson;
     })
     .catch((error) => {
-      console.error(error);
+      alertInfo(error)
+      navigation && navigation.navigate('Login')
     });
 }
 
@@ -97,7 +97,8 @@ export const getFetchByUrl = async (url = '', navigation) => {
       return responseJson;
     })
     .catch((error) => {
-      console.error(error);
+      alertInfo(error)
+      navigation && navigation.navigate('Login')
     });
 }
 
@@ -123,6 +124,7 @@ export const postFetch = async (url = '', formdata, navigation) => {
       return responseJson;
     })
     .catch((error) => {
-      console.error(error);
+      alertInfo(error)
+      navigation && navigation.navigate('Login')
     });
 }

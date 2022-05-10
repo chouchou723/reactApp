@@ -1,11 +1,13 @@
 import React from "react";
 import { StyleSheet, View, Image, Button } from "react-native";
+import AsyncStorage from '@react-native-community/async-storage';
 import { Text } from 'react-native-elements';
 import allInfo from '../../../../global';
 import pimg from './p.png'
 
 export default ({ navigation }) => {
   const onPressLearnMore = () => {
+    AsyncStorage.setItem('token', '')
     navigation.navigate('Login')
   }
   const userInfo = allInfo?.userInfo?.data?.user || {}
