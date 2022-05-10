@@ -3,6 +3,7 @@ import { View, StyleSheet, Alert, Image, ToastAndroid } from 'react-native';
 import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
 import Modal from "react-native-modal";
 import { Picker } from '@react-native-picker/picker';
+import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 const allInfo = require('../../../global');
@@ -33,6 +34,18 @@ const validatePort = port => {
   }
   return false
 }
+const local_data = [
+  {
+    value: 'http',
+    lable: 'http',
+
+  },
+  {
+    value: 'https',
+    lable: 'https',
+
+  },
+];
 
 function Login(props) {
   const { navigation } = props
@@ -225,27 +238,40 @@ function Login(props) {
       >
         <View style={styles.modalSty}>
           <View
-            style={[styles.box, { margin: 10, padding: 5 }]}
+            style={[styles.box, { marginTop: 10 }]}
           >
             <Text>代理服务器</Text>
           </View>
           <View
-            style={[styles.box, {}]}
+            style={[styles.box, { marginTop: 30 }]}
           >
 
             <View style={{
               width: '100%',
               flexDirection: 'row',
-              padding: 5
+              justifyContent: 'space-around'
               //  alignItems: 'center',
 
             }}>
-              <View style={{ height: 40, marginTop: 5 }}>
-                <Text>代理地址</Text>
+              <View style={{ height: 40, padding: 3 }}>
+                <Text style={{ color: colors.grey2 }}>代理地址</Text>
               </View>
 
+              <SelectCountry
+                style={styles.dropdown}
+                imageStyle={styles.imageStyle}
+                maxHeight={80}
+                value={selectedHttp}
+                data={local_data}
+                valueField="value"
+                labelField="lable"
+                imageField="image"
+                onChange={e => {
+                  setSelectedHttp(e.value);
+                }}
+              />
 
-              <Picker
+              {/* <Picker
                 style={{ width: '35%', marginTop: -28 }}
                 selectedValue={selectedHttp}
                 onValueChange={(itemValue, itemIndex) =>
@@ -253,23 +279,22 @@ function Login(props) {
                 }>
                 <Picker.Item label="http" value="http" />
                 <Picker.Item label="https" value="https" />
-              </Picker>
+              </Picker> */}
 
-              <View style={{ width: '35%', }}>
+              <View style={{ width: '30%' }}>
                 <Input
                   containerStyle={{
 
                   }}
                   inputContainerStyle={{
                     height: 30,
-                    // paddingLeft: -10,
-                    // paddingRight: -10,
                   }}
                   labelStyle={{
 
                   }}
                   inputStyle={{
-
+                    fontSize: 15,
+                    color: colors.grey2
                   }}
                   // style={styles.text_input}  http://172.16.5.27:5001
                   placeholder={'请输入IP'}
@@ -279,9 +304,12 @@ function Login(props) {
                   ref={ipInput}
                 />
               </View>
-              <View style={{ width: '18%' }}>
+              <View style={{ width: '20%' }}>
                 <Input
-                  style={{}}
+                  inputStyle={{
+                    fontSize: 15,
+                    color: colors.grey2
+                  }}
                   inputContainerStyle={{
                     height: 30,
                   }}
@@ -436,5 +464,15 @@ const styles = StyleSheet.create({
     resizeMode: "cover",
     justifyContent: "center"
   },
-
+  dropdown: {
+    height: 25,
+    width: 70,
+    // backgroundColor: '#EEEEEE',
+    // borderRadius: 22,
+    // paddingHorizontal: 8,
+  },
+  imageStyle: {
+    width: 1,
+    height: 1,
+  },
 })
