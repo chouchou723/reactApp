@@ -13,26 +13,19 @@ import ZhiChanAdd from './pages/home/components/zichan/add'
 import ZcGj from './pages/pages/zcgj'
 import SplashScreen from 'react-native-splash-screen'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { getFetch } from './utils'
+
 
 
 const Stack = createNativeStackNavigator();
 
 function App() {
 
-  const [isLogin, setIsLogin] = React.useState(true)
+
 
   React.useEffect(() => {
     SplashScreen.hide()
   }, [])
 
-  React.useEffect(() => {
-    const getIsLogin = async () => {
-      const res = await getFetch('/assetManagement/showDeviceStatus')
-      setIsLogin(!res?.resultCode)
-    }
-    getIsLogin()
-  }, [])
 
   return (
     <SafeAreaProvider>
@@ -49,74 +42,69 @@ function App() {
           }}
         >
 
-          {!isLogin ?
-            <Stack.Screen
-              name="Login"
-              options={{ headerShown: false }}
-              component={Login}
-            /> :
-            <>
-              <Stack.Screen
-                name="Home"
-                component={Home}
-                options={{ headerShown: false }}
-              />
-              <Stack.Screen
-                name="Login"
-                options={{ headerShown: false }}
-                component={Login}
-              />
-              <Stack.Screen
-                name="ScanQRCode"
-                options={{ headerShown: false }}
-                component={ScanQRCode}
-              />
+          <Stack.Screen
+            name="Home"
+            component={Home}
+            options={{ headerShown: false }}
+          />
 
-              <Stack.Screen
-                name="deviceDetails"
-                component={deviceDetails}
-                options={{
-                  title: '监控详情',
-                }}
-              />
+          <Stack.Screen
+            name="Login"
+            options={{ headerShown: false }}
+            component={Login}
+          />
 
-              <Stack.Screen
-                name="warnDetails"
-                component={warnDetails}
-                options={{
-                  title: '告警详情',
-                  headerLeft: () => {
+          <Stack.Screen
+            name="ScanQRCode"
+            options={{ headerShown: false }}
+            component={ScanQRCode}
+          />
 
-                  }
-                }}
-              // options={{ headerShown: false }}
-              />
+          <Stack.Screen
+            name="deviceDetails"
+            component={deviceDetails}
+            options={{
+              title: '监控详情',
+            }}
+          />
 
-              <Stack.Screen
-                name="zichan_details"
-                component={zichanDetails}
-                options={{
-                  title: '资产详情',
-                }}
-              />
+          <Stack.Screen
+            name="warnDetails"
+            component={warnDetails}
+            options={{
+              title: '告警详情',
+              headerLeft: () => {
 
-              <Stack.Screen
-                name="zichan_add"
-                component={ZhiChanAdd}
-                options={{ headerShown: true, title: '资产新增' }}
-              />
+              }
+            }}
+          // options={{ headerShown: false }}
+          />
+
+          <Stack.Screen
+            name="zichan_details"
+            component={zichanDetails}
+            options={{
+              title: '资产详情',
+            }}
+          />
+
+          <Stack.Screen
+            name="zichan_add"
+            component={ZhiChanAdd}
+            options={{ headerShown: true, title: '资产新增' }}
+          />
 
 
-              <Stack.Screen
-                name="settings"
-                component={Settings}
-                options={{
-                  title: '个人信息',
-                  // gestureDirection: 'horizontal'
-                }}
-              />
-            </>
-          }
+          <Stack.Screen
+            name="settings"
+            component={Settings}
+            options={{
+              title: '个人信息',
+              // gestureDirection: 'horizontal'
+            }}
+          />
+
+
 
         </Stack.Navigator>
       </NavigationContainer>

@@ -2,7 +2,7 @@ import _ from 'lodash'
 import {
   Alert
 } from "react-native";
-
+import AsyncStorage from '@react-native-community/async-storage';
 const alertInfo = _.debounce((info) => {
   Alert.alert(
     '提示',
