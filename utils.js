@@ -31,10 +31,11 @@ let curip = ''
 export const getLoginFetch = async ({ url = '', userName = '', password = '', ip = '' }) => {
   curip = ip
   const baseUrl = `${curip}/` + url
+  console.log('baseUrl', baseUrl)
   let formdata = new FormData();
   formdata.append("userName", userName);
   formdata.append("password", password);
-  console.log('baseUrl', baseUrl)
+  console.log('baseUrl', userName, password)
 
   return fetch(baseUrl, {
     method: 'POST',

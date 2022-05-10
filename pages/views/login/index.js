@@ -1,11 +1,23 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, StyleSheet, Alert, Image, ImageBackground } from 'react-native';
+import { View, StyleSheet, Alert, Image, ToastAndroid } from 'react-native';
 import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
+import Modal from "react-native-modal";
+import { Picker } from '@react-native-picker/picker';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 const allInfo = require('../../../global');
 import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
+
+const Toast = (info = '') => {
+  ToastAndroid.showWithGravityAndOffset(
+    info,
+    ToastAndroid.SHORT,
+    ToastAndroid.CENTER,
+    25,
+    50
+  );
+}
 
 function Login(props) {
   const { navigation } = props
@@ -13,6 +25,7 @@ function Login(props) {
   const [userName, setUserName] = useState('');
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
+  const [portValue, setPortValue] = useState('');
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   const [isUserNameValid, setIsUserNameValid] = useState(true);
@@ -21,17 +34,21 @@ function Login(props) {
   const [isPassWordValidMsg, setIsPassWordValidMsg] = useState('');
   const userNameInput = useRef(null);
   const passwordInput = useRef(null);
+  const [selectedHttp, setSelectedHttp] = useState('http');
 
   useEffect(() => {
     const init = async () => {
       const userNamev = await AsyncStorage.getItem('userName')
       const passwordv = await AsyncStorage.getItem('password')
       const ipValuev = await AsyncStorage.getItem('ipValue')
+      const portValuev = await AsyncStorage.getItem('portValue')
       const ischeckedv = await AsyncStorage.getItem('ischecked')
-
+      const selectedHttpv = await AsyncStorage.getItem('selectedHttp')
       setUserName(userNamev)
       setPassWord(passwordv)
       setIpValue(ipValuev)
+      setPortValue(portValuev)
+      setSelectedHttp(selectedHttpv)
       setIschecked(!!ischeckedv)
 
       if (passwordv) {
@@ -48,6 +65,7 @@ function Login(props) {
   }, [])
 
   const login = async () => {
+
     setIsUserNameValidMsg(userName ? '' : '用户名不能为空')
     setIsPassWordValidMsg(password ? '' : '密码不能为空')
     const isUseNameValidFlag =
@@ -55,19 +73,32 @@ function Login(props) {
     const isPasswordValidFlag =
       password?.length || passwordInput.current.shake();
 
+
     setIsUserNameValid(isUseNameValidFlag)
     setIsPassWordValid(isPasswordValidFlag)
 
-    if (!isUserNameValid || !isPassWordValid) {
+
+    if (!isUseNameValidFlag || !isPasswordValidFlag) {
       return
     }
 
     if (!ipValue) {
-      Alert.alert('IP不能为空!')
+      Toast("IP不能为空")
       return
     }
+    if (!portValue) {
+      Toast("端口不能为空")
+      return
+    }
+
     setLoading(true)
-    const res = await getLoginFetch({ url: 'dcmLogin/appLogin', userName, password, ip: ipValue })
+    const res = await getLoginFetch({
+      url: 'dcmLogin/appLogin',
+      userName,
+      password,
+      // http://172.16.5.27:5001
+      ip: selectedHttp + '://' + ipValue + ':' + portValue
+    })
     console.log('res+++', res)
 
     if (res?.resultCode === -2) {
@@ -79,9 +110,6 @@ function Login(props) {
       setIsPassWordValid(false)
     }
 
-    if (!isUserNameValid || !isPassWordValid) {
-      return
-    }
 
     if (res?.resultCode === 0) {
       allInfo.userInfo = res
@@ -98,9 +126,7 @@ function Login(props) {
     setLoading(false)
   }
 
-  const toggleOverlay = () => {
-    setIsVisible(!isVisible);
-  };
+
 
   return (
     <View style={styles.container}>
@@ -164,154 +190,102 @@ function Login(props) {
           />
         </View>
       </View>
-      <Overlay isVisible={isVisible} onBackdropPress={toggleOverlay}>
-        <View>
-          <Input
-            style={styles.text_input}
-            placeholder={'请输入IP和端口'}
-            onChangeText={value => setIpValue(value)}
-            value={ipValue}
-          />
-
-          <Text style={{ alignSelf: 'center' }}>格式为：http(s)://192.168.5.241:8080</Text>
+      <Modal
+        testID={'modal'}
+        isVisible={isVisible}
+        backdropOpacity={0.8}
+        animationIn="zoomInDown"
+        animationOut="zoomOutUp"
+        animationInTiming={1000}
+        animationOutTiming={1000}
+        backdropTransitionInTiming={1000}
+        backdropTransitionOutTiming={1000}
+      >
+        <View style={styles.modalSty}>
           <View
-            style={{
-              width: 300,
+            style={[styles.box, { margin: 10 }]}
+          >
+            <Text>代理服务器</Text>
+          </View>
+          <View
+            style={[styles.box, {}]}
+          >
+
+            <View style={{
+              width: '100%',
               flexDirection: 'row',
               justifyContent: 'space-around',
-              margin: 10
             }}>
-            <Button
-              title="确定"
-              onPress={() => {
-                AsyncStorage.setItem('ipValue', ipValue)
-                setIsVisible(false)
-              }}
-            />
-            <Button
-              title="取消"
-              type="outline"
-              onPress={() => {
-                setIsVisible(false)
-              }}
-            />
+              <View style={{ width: '35%' }}>
+                <Picker
+                  selectedValue={selectedHttp}
+                  onValueChange={(itemValue, itemIndex) =>
+                    setSelectedHttp(itemValue)
+                  }>
+                  <Picker.Item label="http" value="http" />
+                  <Picker.Item label="https" value="https" />
+                </Picker>
+              </View>
+              <View style={{ width: '40%' }}>
+                <Input
+                  style={{
+                    width: '100%',
+
+                  }}
+                  // style={styles.text_input}  http://172.16.5.27:5001
+                  placeholder={'IP'}
+                  onChangeText={value => setIpValue(value)}
+                  value={ipValue}
+                />
+              </View>
+              <View style={{ width: '20%' }}>
+                <Input
+                  style={{ width: '100%' }}
+                  // style={styles.text_input}  http://172.16.5.27:5001
+                  placeholder={'端口'}
+                  onChangeText={value => setPortValue(value)}
+                  value={portValue}
+                />
+              </View>
+            </View>
+            {/* <Text>格式为：http(s)://192.168.5.241:8080</Text> */}
           </View>
-
-        </View>
-      </Overlay>
-
-      <View style={{ flex: 1 }} />
-
-      {/* <ImageBackground source={require('./1.png')} style={styles.image}> */}
-      {/* <View style={{
-        position: 'absolute',
-        right: 20,
-        top: 30
-      }}>
-        <Icon
-          name="list"
-          size={24}
-          color='#696969'
-          onPress={() => setIsVisible(true)}
-        />
-      </View>
-
-      <Text h4 style={{ alignSelf: "center" }}>HALO</Text>
-      <Image source={people} style={styles.style_image} />
-      <Input
-        style={styles.text_input}
-        placeholder={'请输入账号'}
-        onChangeText={userName => setUserName(userName)}
-        value={userName}
-        leftIcon={
-          <Icon
-            name='user'
-            size={24}
-            color='#696969'
-          />
-        }
-      />
-      <Input
-        secureTextEntry={true}
-        style={styles.text_input}
-        placeholder={'请输入密码'}
-        onChangeText={password => setPassWord(password)}
-        value={password}
-        textContentType={'password'}
-        leftIcon={
-          <Icon
-            name='key'
-            size={24}
-            color='#696969'
-          />
-        }
-      />
-      <CheckBox
-        title='记住密码'
-        checked={ischecked}
-        onPress={() => setIschecked(!ischecked)}
-        containerStyle={{ backgroundColor: 'transparent', borderColor: 'transparent' }}
-      />
-      <View>
-        <Button
-          buttonStyle={{
-            backgroundColor: 'rgba(90, 154, 230, 1)',
-            borderColor: 'transparent',
-            borderWidth: 0,
-            borderRadius: 30,
-            margin: 10,
-          }}
-          onPress={login}
-          icon={
-            <Icon
-              name="arrow-right"
-              size={15}
-              color="white"
-            />
-          }
-          title="登录"
-        />
-
-      </View>
-      <View>
-        <Overlay isVisible={isVisible} onBackdropPress={toggleOverlay}>
-          <View>
-            <Input
-              style={styles.text_input}
-              placeholder={'请输入IP和端口'}
-              onChangeText={value => setIpValue(value)}
-              value={ipValue}
-            />
-
-            <Text style={{ alignSelf: 'center' }}>格式为：http(s)://192.168.5.241:8080</Text>
+          <View
+            style={[styles.box]}
+          >
             <View
               style={{
-                width: 300,
+                width: '100%',
                 flexDirection: 'row',
                 justifyContent: 'space-around',
-                margin: 10
+                backgroundColor: colors.grey4
               }}>
+
               <Button
-                title="确定"
+                title="取消"
+                type="clear"
                 onPress={() => {
-                  AsyncStorage.setItem('ipValue', ipValue)
                   setIsVisible(false)
                 }}
               />
               <Button
-                title="取消"
-                type="outline"
+                type="clear"
+                title="确定"
                 onPress={() => {
+                  AsyncStorage.setItem('ipValue', ipValue)
+                  AsyncStorage.setItem('portValue', portValue)
+                  AsyncStorage.setItem('selectedHttp', selectedHttp)
                   setIsVisible(false)
                 }}
               />
             </View>
-
           </View>
-        </Overlay>
-      </View> */}
 
 
+        </View>
+      </Modal >
+
+      <View style={{ flex: 1 }} />
     </View >
   );
 }
@@ -373,6 +347,17 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 40
   },
+  modalSty: {
+    backgroundColor: 'white',
+    justifyContent: 'center',
+    alignContent: 'center'
+  },
+  box: {
+    // width: '100%',
+    // height: 100,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
   text_input: {
     width: '80%',
     height: 40,
@@ -392,4 +377,5 @@ const styles = StyleSheet.create({
     resizeMode: "cover",
     justifyContent: "center"
   },
+
 })
