@@ -19,20 +19,6 @@ const alertInfo = _.debounce((info) => {
 })
 
 
-
-const getToken = async () => {
-  const token = await AsyncStorage.getItem('token')
-  console.log('token', token)
-  return token
-}
-const getIp = async () => {
-  const ip = await AsyncStorage.getItem('ip')
-  console.log('ip', ip)
-  return ip
-}
-// url = 'dcmLogin/login',
-// userName = 'app',
-// password = 'App123321'
 export const getLoginFetch = async ({
   url = '',
   userName = '',
@@ -71,7 +57,7 @@ export const getLoginFetch = async ({
 
 export const getFetch = async (url = '', navigation) => {
   const curip = await AsyncStorage.getItem('ip')
-  const token = await AsyncStorage.getItem('token')
+  const token = await AsyncStorage.getItem('token') || ''
   const baseUrl = curip + url
   console.log('baseUrl11', baseUrl)
   return fetch(baseUrl, {
@@ -94,7 +80,7 @@ export const getFetch = async (url = '', navigation) => {
 }
 
 export const getFetchByUrl = async (url = '', navigation) => {
-  const token = await AsyncStorage.getItem('token')
+  const token = await AsyncStorage.getItem('token') || ''
   console.log('baseUrl11222', url)
   return fetch(url, {
     headers: {
@@ -117,7 +103,7 @@ export const getFetchByUrl = async (url = '', navigation) => {
 
 export const postFetch = async (url = '', formdata, navigation) => {
   const curip = await AsyncStorage.getItem('ip')
-  const token = await AsyncStorage.getItem('token')
+  const token = await AsyncStorage.getItem('token') || ''
   console.log('baseUrl1122233', curip)
   const baseUrl = curip + url
   return fetch(baseUrl, {

@@ -24,6 +24,7 @@
     "lodash": "^4.17.21",
     "native-echarts": "^0.5.0",
     "react": "17.0.2",
+    "react-hook-form": "^7.30.0",
     "react-native": "0.66.2",
     "react-native-camera": "^4.2.1",
     "react-native-datepicker": "^1.7.2",

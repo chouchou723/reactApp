@@ -68,13 +68,13 @@ const { width, height } = Dimensions.get("window"); //第一种写法
 
 function MyTabs({ navigation }) {
 
-  useEffect(() => {
-    const getIsLogin = async () => {
-      const res = await getFetch('/assetManagement/showDeviceStatus', navigation)
-      console.log('getIsLogin', res)
-    }
-    getIsLogin()
-  }, [])
+  // useEffect(() => {
+  //   const getIsLogin = async () => {
+  //     const res = await getFetch('/assetManagement/showDeviceStatus', navigation)
+  //     console.log('getIsLogin', res)
+  //   }
+  //   getIsLogin()
+  // }, [])
 
   return (
     <Tab.Navigator

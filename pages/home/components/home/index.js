@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, Image, Dimensions } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Image,
+  BackHandler,
+  Alert
+} from 'react-native';
 import { Text, Badge, Button } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
 import Necharts from './components/necharts'
@@ -13,12 +20,33 @@ import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
-
+import AsyncStorage from '@react-native-community/async-storage';
 
 export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
+
+  useEffect(() => {
+    const backAction = () => {
+      Alert.alert("提示", "确定要退出？", [
+        {
+          text: "取消",
+          onPress: () => null,
+          style: "cancel"
+        },
+        { text: "确定", onPress: () => BackHandler.exitApp() }
+      ]);
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, []);
 
   useEffect(() => {
     const getApi = async () => {
