@@ -260,7 +260,7 @@ function Login(props) {
               <SelectCountry
                 style={styles.dropdown}
                 imageStyle={styles.imageStyle}
-                maxHeight={80}
+                maxHeight={60}
                 value={selectedHttp}
                 data={local_data}
                 valueField="value"
@@ -435,6 +435,7 @@ const styles = StyleSheet.create({
     fontSize: 40
   },
   modalSty: {
+    padding: 5,
     backgroundColor: 'white',
     justifyContent: 'center',
     alignContent: 'center'
@@ -466,7 +467,7 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     height: 25,
-    width: 70,
+    width: 60,
     // backgroundColor: '#EEEEEE',
     // borderRadius: 22,
     // paddingHorizontal: 8,
