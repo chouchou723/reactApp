@@ -108,7 +108,7 @@ export default (props) => {
           contentOffset: { y: headerTop }
         }
       }
-    ])
+    ], { useNativeDriver: false })
   }, [])
 
 
@@ -403,7 +403,7 @@ export default (props) => {
             { name: '资产类型', key: 2 },
             { name: '资产状态', key: 3 }
           ]
-            .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
+            .map((item, index) => <TouchableOpacity key={index} onPress={() => handleSelect(item.key)}>
               <View style={{
                 flexDirection: 'row',
                 alignItems: 'center',

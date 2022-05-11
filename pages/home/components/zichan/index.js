@@ -1,8 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import ZhiChanSearch from './search'
-import ScanQRCode from '../../../components/ScanQRCode'
-
 
 const Stack = createNativeStackNavigator();
 

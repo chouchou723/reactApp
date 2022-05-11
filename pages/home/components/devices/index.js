@@ -99,7 +99,7 @@ export default ({ navigation }) => {
           contentOffset: { y: headerTop }
         }
       }
-    ])
+    ], { useNativeDriver: false })
   }, [])
 
   useEffect(() => {
@@ -389,7 +389,7 @@ export default ({ navigation }) => {
 
       <Animated.View style={[styles.search, { top: ref.current.top }]}>
         {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
-          .map(item => <TouchableOpacity onPress={() => handleSelect(item.key)}>
+          .map((item, index) => <TouchableOpacity key={index} onPress={() => handleSelect(item.key)}>
             <View style={{
               flexDirection: 'row',
               alignItems: 'center',

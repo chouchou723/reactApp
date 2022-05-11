@@ -90,7 +90,7 @@ export default (props) => {
           contentOffset: { y: headerTop }
         }
       }
-    ])
+    ], { useNativeDriver: false })
   }, [])
 
   const handleClick = (t) => {
@@ -344,7 +344,7 @@ export default (props) => {
         </View>
         <View style={[styles.coditions]}>
           {[{ name: '发生时间', key: 1 }, { name: '告警级别', key: 2 }, { name: '设备类型', key: 3 }]
-            .map(item => <TouchableOpacity onPress={() => handleClickBtn(item.key)}>
+            .map((item, index) => <TouchableOpacity key={index} onPress={() => handleClickBtn(item.key)}>
               <View style={{
                 flexDirection: 'row',
                 alignItems: 'center'
