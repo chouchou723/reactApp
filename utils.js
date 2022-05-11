@@ -63,7 +63,7 @@ export const getLoginFetch = async ({
     });
 }
 
-export const getFetch = async (url = '', navigation = null) => {
+export const getFetch = async (url = '', isAlert = true) => {
   const curip = await AsyncStorage.getItem('ip')
   const token = await AsyncStorage.getItem('token') || ''
   const baseUrl = curip + url
@@ -77,7 +77,7 @@ export const getFetch = async (url = '', navigation = null) => {
     .then((responseJson) => {
       console.log('responseJson1', responseJson)
       if (responseJson?.resultCode === 401) {
-        alertInfo(responseJson?.resultDesc)
+        isAlert && alertInfo(responseJson?.resultDesc)
         goLogin()
       }
       return responseJson;

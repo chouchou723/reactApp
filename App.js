@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { View, Text, Button, StatusBar } from 'react-native';
+import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from './pages/views/login'
@@ -10,11 +10,9 @@ import ScanQRCode from './pages/components/ScanQRCode'
 import Settings from './pages/home/components/settings'
 import zichanDetails from './pages/home/components/zichan/deviceDetails'
 import ZhiChanAdd from './pages/home/components/zichan/add'
-import ZcGj from './pages/pages/zcgj'
 import SplashScreen from 'react-native-splash-screen'
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { navigationRef } from './RootNavigation';
-
 
 const Stack = createNativeStackNavigator();
 
@@ -30,7 +28,6 @@ function App() {
       <StatusBar barStyle='light-content' backgroundColor='rgba(0,0,0,0)' translucent={true}></StatusBar>
       <NavigationContainer
         ref={navigationRef}
-        onStateChange={(state) => console.log('New state is', state)}
       >
         <Stack.Navigator
           screenOptions={{
@@ -43,18 +40,16 @@ function App() {
         >
 
           <Stack.Screen
-            name="Home"
-            component={Home}
-            options={{ headerShown: false }}
-          />
-
-          <Stack.Screen
             name="Login"
             options={{ headerShown: false }}
             component={Login}
           />
 
-
+          <Stack.Screen
+            name="Home"
+            component={Home}
+            options={{ headerShown: false }}
+          />
 
           <Stack.Screen
             name="ScanQRCode"
@@ -105,9 +100,6 @@ function App() {
               // gestureDirection: 'horizontal'
             }}
           />
-
-
-
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

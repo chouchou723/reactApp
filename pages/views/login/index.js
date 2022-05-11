@@ -66,27 +66,21 @@ function Login(props) {
   const ipInput = useRef(null);
   const portInput = useRef(null);
   const [selectedHttp, setSelectedHttp] = useState('http');
+  const [isinit, setIsInit] = useState(false)
 
-  // useEffect(() => {
-  //   const backAction = () => {
-  //     Alert.alert("提示", "确定要退出？", [
-  //       {
-  //         text: "取消",
-  //         onPress: () => null,
-  //         style: "cancel"
-  //       },
-  //       { text: "确定", onPress: () => BackHandler.exitApp() }
-  //     ]);
-  //     return true;
-  //   };
-
-  //   const backHandler = BackHandler.addEventListener(
-  //     "hardwareBackPress",
-  //     backAction
-  //   );
-
-  //   return () => backHandler.remove();
-  // }, []);
+  useEffect(async () => {
+    console.log('login-----------')
+    try {
+      const token = await AsyncStorage.getItem('token')
+      if (token) {
+        navigation.navigate('Home')
+      }
+    } finally {
+      setTimeout(() => {
+        setIsInit(true)
+      }, 10)
+    }
+  }, [])
 
   useEffect(() => {
     const init = async () => {
@@ -179,6 +173,9 @@ function Login(props) {
     setLoading(false)
   }
 
+  if (!isinit) {
+    return null
+  }
   return (
     <View style={styles.container}>
 

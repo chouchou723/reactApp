@@ -3,19 +3,13 @@ import { StyleSheet, View, Image, Button } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
 import { Text } from 'react-native-elements';
 import allInfo from '../../../../global';
-import { navigate, reset } from '../../../../RootNavigation';
+import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
 
 export default () => {
   const loginOut = () => {
     AsyncStorage.setItem('token', '')
-    reset({
-      index: 1,
-      routes: [
-        {
-          name: 'Login',
-        }]
-    })
+    navigate('Login')
   }
 
   const userInfo = allInfo?.userInfo?.data?.user || {}

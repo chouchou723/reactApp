@@ -28,19 +28,6 @@ export default ({ navigation }) => {
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
 
-  // useFocusEffect(async () => {
-  //   const userNamev = await AsyncStorage.getItem('userName')
-  //   const passwordv = await AsyncStorage.getItem('password')
-  //   const ipValuev = await AsyncStorage.getItem('ipValue')
-  //   const portValuev = await AsyncStorage.getItem('portValue')
-  //   const selectedHttpv = await AsyncStorage.getItem('selectedHttp')
-  //   const tokenv = await AsyncStorage.getItem('token')
-  //   if ([tokenv, userNamev, passwordv, ipValuev, portValuev, selectedHttpv].some(it => !it)) {
-  //     navigation.replace('Login')
-  //   }
-  //   return () => { }
-  // }, [])
-
   useEffect(() => {
     const backAction = () => {
       Alert.alert("提示", "确定要退出？", [
