@@ -3,6 +3,12 @@ import {
   Alert
 } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
+import { navigate, reset } from './RootNavigation';
+
+
+const goLogin = () => {
+  navigate('Login', '')
+}
 const alertInfo = _.debounce((info) => {
   Alert.alert(
     '提示',
@@ -17,6 +23,9 @@ const alertInfo = _.debounce((info) => {
   trailing: false
 })
 
+// const goLogin = () => {
+//   useNavigation.replace('Login')
+// }
 
 export const getLoginFetch = async ({
   url = '',
@@ -69,13 +78,13 @@ export const getFetch = async (url = '', navigation = null) => {
       console.log('responseJson1', responseJson)
       if (responseJson?.resultCode === 401) {
         alertInfo(responseJson?.resultDesc)
-        navigation && navigation.navigate('Login')
+        goLogin()
       }
       return responseJson;
     })
     .catch((error) => {
       alertInfo(error)
-      navigation && navigation.navigate('Login')
+      goLogin()
     });
 }
 
@@ -92,13 +101,13 @@ export const getFetchByUrl = async (url = '', navigation) => {
       console.log('responseJson2', responseJson)
       if (responseJson?.resultCode === 401) {
         alertInfo(responseJson?.resultDesc)
-        navigation.navigate('Login')
+        goLogin()
       }
       return responseJson;
     })
     .catch((error) => {
       alertInfo(error)
-      navigation && navigation.navigate('Login')
+      goLogin()
     });
 }
 
@@ -119,12 +128,12 @@ export const postFetch = async (url = '', formdata, navigation) => {
       console.log('responseJson3', responseJson)
       if (responseJson?.resultCode === 401) {
         alertInfo(responseJson?.resultDesc)
-        navigation.navigate('Login')
+        goLogin()
       }
       return responseJson;
     })
     .catch((error) => {
       alertInfo(error)
-      navigation && navigation.navigate('Login')
+      goLogin()
     });
 }

@@ -21,11 +21,25 @@ import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
 import AsyncStorage from '@react-native-community/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 
 export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
+
+  // useFocusEffect(async () => {
+  //   const userNamev = await AsyncStorage.getItem('userName')
+  //   const passwordv = await AsyncStorage.getItem('password')
+  //   const ipValuev = await AsyncStorage.getItem('ipValue')
+  //   const portValuev = await AsyncStorage.getItem('portValue')
+  //   const selectedHttpv = await AsyncStorage.getItem('selectedHttp')
+  //   const tokenv = await AsyncStorage.getItem('token')
+  //   if ([tokenv, userNamev, passwordv, ipValuev, portValuev, selectedHttpv].some(it => !it)) {
+  //     navigation.replace('Login')
+  //   }
+  //   return () => { }
+  // }, [])
 
   useEffect(() => {
     const backAction = () => {

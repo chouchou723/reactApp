@@ -13,25 +13,25 @@ import ZhiChanAdd from './pages/home/components/zichan/add'
 import ZcGj from './pages/pages/zcgj'
 import SplashScreen from 'react-native-splash-screen'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-
+import { navigationRef } from './RootNavigation';
 
 
 const Stack = createNativeStackNavigator();
 
 function App() {
 
-
-
   React.useEffect(() => {
     SplashScreen.hide()
   }, [])
-
 
   return (
     <SafeAreaProvider>
       {/* 沉浸式 */}
       <StatusBar barStyle='light-content' backgroundColor='rgba(0,0,0,0)' translucent={true}></StatusBar>
-      <NavigationContainer>
+      <NavigationContainer
+        ref={navigationRef}
+        onStateChange={(state) => console.log('New state is', state)}
+      >
         <Stack.Navigator
           screenOptions={{
             headerStyle: {
@@ -53,6 +53,8 @@ function App() {
             options={{ headerShown: false }}
             component={Login}
           />
+
+
 
           <Stack.Screen
             name="ScanQRCode"

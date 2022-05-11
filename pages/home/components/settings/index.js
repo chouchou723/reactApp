@@ -3,13 +3,21 @@ import { StyleSheet, View, Image, Button } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
 import { Text } from 'react-native-elements';
 import allInfo from '../../../../global';
+import { navigate, reset } from '../../../../RootNavigation';
 import pimg from './p.png'
 
-export default ({ navigation }) => {
-  const onPressLearnMore = () => {
+export default () => {
+  const loginOut = () => {
     AsyncStorage.setItem('token', '')
-    navigation.navigate('Login')
+    reset({
+      index: 1,
+      routes: [
+        {
+          name: 'Login',
+        }]
+    })
   }
+
   const userInfo = allInfo?.userInfo?.data?.user || {}
 
   return (
@@ -44,7 +52,7 @@ export default ({ navigation }) => {
       <View style={{ marginBottom: 0 }}>
         <Button
           color='#DCDCDC'
-          onPress={onPressLearnMore}
+          onPress={loginOut}
           title="退出"
         />
       </View>

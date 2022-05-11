@@ -24,7 +24,6 @@
     "lodash": "^4.17.21",
     "native-echarts": "^0.5.0",
     "react": "17.0.2",
-    "react-hook-form": "^7.30.0",
     "react-native": "0.66.2",
     "react-native-camera": "^4.2.1",
     "react-native-datepicker": "^1.7.2",
@@ -41,8 +40,7 @@
     "react-native-swipe-list-view": "^3.2.9",
     "react-native-vector-icons": "^9.0.0",
     "react-native-webview": "^11.14.2",
-    "react-native-zy-echarts": "^1.0.0",
-    "rn-fetch-blob": "^0.12.0"
+    "react-native-zy-echarts": "^1.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.16.0",

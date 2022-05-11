@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, StyleSheet, Alert, Image, ToastAndroid } from 'react-native';
+import { View, StyleSheet, Alert, Image, ToastAndroid, BackHandler } from 'react-native';
 import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
@@ -66,6 +66,27 @@ function Login(props) {
   const ipInput = useRef(null);
   const portInput = useRef(null);
   const [selectedHttp, setSelectedHttp] = useState('http');
+
+  // useEffect(() => {
+  //   const backAction = () => {
+  //     Alert.alert("提示", "确定要退出？", [
+  //       {
+  //         text: "取消",
+  //         onPress: () => null,
+  //         style: "cancel"
+  //       },
+  //       { text: "确定", onPress: () => BackHandler.exitApp() }
+  //     ]);
+  //     return true;
+  //   };
+
+  //   const backHandler = BackHandler.addEventListener(
+  //     "hardwareBackPress",
+  //     backAction
+  //   );
+
+  //   return () => backHandler.remove();
+  // }, []);
 
   useEffect(() => {
     const init = async () => {
@@ -152,15 +173,11 @@ function Login(props) {
         AsyncStorage.setItem('password', '')
         AsyncStorage.setItem('ischecked', '')
       }
-      setTimeout(() => {
-        navigation.navigate('Home')
-      }, 500)
 
+      navigation.navigate('Home')
     }
     setLoading(false)
   }
-
-
 
   return (
     <View style={styles.container}>
