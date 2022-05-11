@@ -7,8 +7,7 @@ import {
   BackHandler,
   Alert
 } from 'react-native';
-import { Text, Badge, Button } from 'react-native-elements'
-import Icon from 'react-native-vector-icons/Ionicons';
+import { Text, Badge } from 'react-native-elements'
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
 import { pTx } from '../../../../size';
@@ -20,8 +19,6 @@ import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
-import AsyncStorage from '@react-native-community/async-storage';
-import { useFocusEffect } from '@react-navigation/native';
 
 export default ({ navigation }) => {
   const [info, setInfo] = useState({})
@@ -172,6 +169,7 @@ const styles = StyleSheet.create({
     padding: pTx(5),
     justifyContent: 'space-around',
   },
+
   item3: {
     width: '30%',
     height: pTx(110),
