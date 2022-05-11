@@ -68,18 +68,22 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
 
-  useEffect(async () => {
-    console.log('login-----------')
-    try {
-      const token = await AsyncStorage.getItem('token')
-      if (token) {
-        navigation.navigate('Home')
+
+
+  useEffect(() => {
+    const getTokenFun = async () => {
+      try {
+        const token = await AsyncStorage.getItem('token')
+        if (token) {
+          navigation.navigate('Home')
+        }
+      } finally {
+        setTimeout(() => {
+          setIsInit(true)
+        }, 10)
       }
-    } finally {
-      setTimeout(() => {
-        setIsInit(true)
-      }, 10)
     }
+    getTokenFun()
   }, [])
 
   useEffect(() => {
@@ -290,7 +294,7 @@ function Login(props) {
               />
 
 
-              <View style={{ width: '35%' }}>
+              <View style={{ width: '32%' }}>
                 <Input
                   containerStyle={{
 
@@ -303,7 +307,8 @@ function Login(props) {
                   }}
                   inputStyle={{
                     fontSize: 15,
-                    color: colors.grey2
+                    color: colors.grey2,
+                    padding: 0
                   }}
                   // style={styles.text_input}  http://172.16.5.27:5001
                   placeholder={'请输入IP'}
@@ -313,11 +318,12 @@ function Login(props) {
                   ref={ipInput}
                 />
               </View>
-              <View style={{ width: '20%' }}>
+              <View style={{ width: '23%' }}>
                 <Input
                   inputStyle={{
                     fontSize: 15,
-                    color: colors.grey2
+                    color: colors.grey2,
+                    padding: 0
                   }}
                   inputContainerStyle={{
                     height: 30,

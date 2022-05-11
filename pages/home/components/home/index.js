@@ -76,9 +76,9 @@ export default ({ navigation }) => {
   ]
 
   const dataCenters = [
-    { title: '上海数据中心', source: sjzx },
-    { title: '北京数据中心', source: sjzx },
-    { title: '江苏数据中心', source: sjzx },
+    { title: '上海数据中心', source: sjzx, key: 1 },
+    { title: '北京数据中心', source: sjzx, key: 2 },
+    { title: '江苏数据中心', source: sjzx, key: 3 },
   ]
 
   return (
@@ -94,8 +94,8 @@ export default ({ navigation }) => {
         <View>
           <DividerCom title="实时状况" />
           <View style={styles.row2}>
-            {sources.map(({ title, source, total }) =>
-              <View style={styles.item2} key={1}>
+            {sources.map(({ title, source, total }, index) =>
+              <View style={styles.item2} key={index}>
                 <Image
                   style={styles.imgSty}
                   source={source}
@@ -114,8 +114,8 @@ export default ({ navigation }) => {
         <View>
           <DividerCom title="数据中心" />
           <View style={styles.row3}>
-            {dataCenters.map(({ title }) =>
-              <View style={styles.item3}>
+            {dataCenters.map(({ title, key }) =>
+              <View style={styles.item3} key={key}>
                 <Image
                   style={styles.imgSty1}
                   source={sjzx}
