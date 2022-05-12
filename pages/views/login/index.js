@@ -416,7 +416,8 @@ const styles = StyleSheet.create({
   },
   containerBody: {
     flex: 10,
-    margin: 25,
+    marginLeft: 25,
+    marginRight: 25,
     borderRadius: 10,
     backgroundColor: 'white',
     justifyContent: 'center',
