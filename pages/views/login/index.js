@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, StyleSheet, Alert, Image, ToastAndroid, BackHandler } from 'react-native';
+import { View, StyleSheet, Alert, Image, ToastAndroid, BackHandler, } from 'react-native';
 import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
@@ -80,7 +80,7 @@ function Login(props) {
       } finally {
         setTimeout(() => {
           setIsInit(true)
-        }, 10)
+        }, 100)
       }
     }
     getTokenFun()
@@ -98,7 +98,7 @@ function Login(props) {
       setPassWord(passwordv)
       setIpValue(ipValuev)
       setPortValue(portValuev)
-      setSelectedHttp(selectedHttpv)
+      setSelectedHttp(selectedHttpv || 'http')
       setIschecked(!!ischeckedv)
 
       if (passwordv) {
@@ -149,6 +149,7 @@ function Login(props) {
       // http://172.16.5.27:5001
       ip: selectedHttp + '://' + ipValue + ':' + portValue
     })
+
     console.log('res+++', res)
 
     if (res?.resultCode === -2) {
@@ -232,11 +233,11 @@ function Login(props) {
           <Icon
             style={{
               position: 'absolute',
-              bottom: 5,
-              right: 5
+              bottom: 10,
+              right: 10
             }}
             name="gear"
-            size={24}
+            size={28}
             color='#696969'
             onPress={() => setIsVisible(true)}
           />
@@ -297,18 +298,18 @@ function Login(props) {
               <View style={{ width: '32%' }}>
                 <Input
                   containerStyle={{
-
+                    borderBottomWidth: 0
                   }}
                   inputContainerStyle={{
                     height: 30,
-                  }}
-                  labelStyle={{
-
+                    marginLeft: -8,
+                    marginRight: -8,
+                    borderBottomWidth: 0
                   }}
                   inputStyle={{
                     fontSize: 15,
                     color: colors.grey2,
-                    padding: 0
+                    border: 'none'
                   }}
                   // style={styles.text_input}  http://172.16.5.27:5001
                   placeholder={'请输入IP'}
@@ -318,15 +319,21 @@ function Login(props) {
                   ref={ipInput}
                 />
               </View>
-              <View style={{ width: '23%' }}>
+              <View style={{ width: '15%' }}>
                 <Input
-                  inputStyle={{
-                    fontSize: 15,
-                    color: colors.grey2,
-                    padding: 0
+                  containerStyle={{
+                    borderBottomWidth: 0
                   }}
                   inputContainerStyle={{
                     height: 30,
+                    marginLeft: -8,
+                    marginRight: -8,
+                    borderBottomWidth: 0
+                  }}
+                  inputStyle={{
+                    fontSize: 15,
+                    color: colors.grey2,
+                    borderBottomWidth: 0
                   }}
                   // style={styles.text_input}  http://172.16.5.27:5001
                   placeholder={'端口'}
@@ -347,19 +354,16 @@ function Login(props) {
                 width: '100%',
                 flexDirection: 'row',
                 justifyContent: 'space-around',
-                backgroundColor: colors.grey4
+                backgroundColor: colors.grey5
               }}>
 
-              <Button
-                title="取消"
-                type="clear"
-                onPress={() => {
-                  setIsVisible(false)
-                }}
-              />
+
               <Button
                 type="clear"
                 title="确定"
+                titleStyle={{
+                  color: colors.grey2
+                }}
                 onPress={() => {
 
                   const isIpValidFlag =
@@ -377,6 +381,17 @@ function Login(props) {
                   AsyncStorage.setItem('ipValue', ipValue)
                   AsyncStorage.setItem('portValue', portValue)
                   AsyncStorage.setItem('selectedHttp', selectedHttp)
+                  setIsVisible(false)
+                }}
+              />
+
+              <Button
+                title="取消"
+                type="clear"
+                titleStyle={{
+                  color: colors.grey2
+                }}
+                onPress={() => {
                   setIsVisible(false)
                 }}
               />
@@ -408,13 +423,13 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   containerMain: {
-    width: 330,
+    width: 320,
     height: 200,
     position: 'absolute',
     top: '-10%',
     left: '50%',
     marginTop: -100,
-    marginLeft: -165,
+    marginLeft: -160,
     borderRadius: 10,
     backgroundColor: 'white',
     elevation: 1.5,
@@ -429,7 +444,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     margin: 10,
     marginTop: 100,
-    height: 50,
+    height: 40,
   },
   loginTextButton: {
     fontSize: 16,
@@ -451,7 +466,7 @@ const styles = StyleSheet.create({
     fontSize: 40
   },
   modalSty: {
-    padding: 5,
+    margin: 5,
     backgroundColor: 'white',
     justifyContent: 'center',
     alignContent: 'center'
@@ -464,7 +479,7 @@ const styles = StyleSheet.create({
   },
   text_input: {
     width: '80%',
-    height: 40,
+    height: 50,
   },
   style_text_login: {
     width: '80%',
