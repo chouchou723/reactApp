@@ -5,10 +5,10 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
 
-
 const goLogin = () => {
   navigate('Login', '')
 }
+
 const alertInfo = _.debounce((info) => {
   Alert.alert(
     '提示',
@@ -51,11 +51,6 @@ export const getLoginFetch = async ({
       return response.json()
     })
     .then((responseJson) => {
-      if (responseJson?.resultCode === 0) {
-        const token = responseJson.data['X-Auth-Token']
-        AsyncStorage.setItem('token', token)
-        AsyncStorage.setItem('ip', ip)
-      }
       return responseJson;
     })
     .catch((error) => {

@@ -1,0 +1,86 @@
+import React, { useEffect, useState } from 'react';
+import {
+  StyleSheet,
+  View,
+  TouchableHighlight
+} from 'react-native'
+import { Avatar, Text, Button } from 'react-native-elements';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import AsyncStorage from '@react-native-community/async-storage';
+import colors from '../config/colors'
+import { pTx } from '../../size'
+import {
+  createDrawerNavigator,
+  DrawerContentScrollView,
+  DrawerItemList,
+  DrawerItem,
+} from '@react-navigation/drawer';
+import { useNavigation } from '@react-navigation/native';
+
+export default (props) => {
+  const navigation = useNavigation();
+  const [userInfo, setUserInfo] = useState('')
+
+  const { userName = '', roleName = '' } = userInfo
+
+  useEffect(() => {
+    const getUserInfo = async () => {
+      const res = await AsyncStorage.getItem('userInfo')
+      res && setUserInfo(JSON.parse(res))
+    }
+    getUserInfo()
+  }, [])
+
+  return <DrawerContentScrollView {...props}>
+    {/* <DrawerItemList {...props} /> */}
+
+    <Avatar
+      rounded
+      title={userName}
+      titleStyle={{ fontSize: 22 }}
+      size="large"
+      containerStyle={
+        [styles.itemLeft,
+        {
+          backgroundColor: colors.feishu8,
+        }]
+      }
+    />
+
+    <Text h4 style={[styles.itemLeft, { marginTop: pTx(25), color: colors.grey1 }]}>{userName}</Text>
+    <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
+
+    <TouchableHighlight
+      activeOpacity={0.6}
+      underlayColor="white"
+      onPress={() => {
+        navigation.navigate('Login')
+      }}
+    >
+      <View style={[styles.itemLeft, {
+        marginTop: pTx(550),
+        marginBottom: 10,
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center'
+      }]}>
+        <Icon
+          name="sign-out"
+          size={18}
+          color={colors.feishu10}
+        />
+        <Text h5 style={[{ color: colors.grey1, marginLeft: 2 }]}>退出</Text>
+      </View>
+    </TouchableHighlight>
+
+
+
+  </DrawerContentScrollView>
+
+}
+
+const styles = StyleSheet.create({
+  itemLeft: {
+    marginLeft: '6%',
+  }
+})

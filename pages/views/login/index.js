@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useContext } from 'react';
 import { View, StyleSheet, Alert, Image, ToastAndroid, BackHandler, } from 'react-native';
 import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
 import Modal from "react-native-modal";
@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 const allInfo = require('../../../global');
 import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
+import { GlobalContext } from '../../../globalContext'
 
 const Toast = (info = '') => {
   ToastAndroid.showWithGravityAndOffset(
@@ -67,7 +68,7 @@ function Login(props) {
   const portInput = useRef(null);
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
-
+  const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
 
 
   useEffect(() => {
@@ -142,12 +143,13 @@ function Login(props) {
     }
 
     setLoading(true)
+    const ip = selectedHttp + '://' + ipValue + ':' + portValue
     const res = await getLoginFetch({
       url: 'dcmLogin/appLogin',
       userName,
       password,
       // http://172.16.5.27:5001
-      ip: selectedHttp + '://' + ipValue + ':' + portValue
+      ip
     })
 
     console.log('res+++', res)
@@ -163,7 +165,18 @@ function Login(props) {
 
 
     if (res?.resultCode === 0) {
-      allInfo.userInfo = res
+
+      AsyncStorage.setItem('userInfo', JSON.stringify(
+        {
+          userName: res?.data?.user?.userName,
+          roleName: res?.data?.user?.roleName,
+          phone: res?.data?.user?.phone,
+          mail: res?.data?.user?.mail,
+        }
+      ))
+
+      AsyncStorage.setItem('token', res?.data['X-Auth-Token'])
+      AsyncStorage.setItem('ip', ip)
       if (!!ischecked) {
         AsyncStorage.setItem('userName', userName)
         AsyncStorage.setItem('password', password)

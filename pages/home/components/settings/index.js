@@ -1,18 +1,29 @@
-import React from "react";
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Image, Button } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
 import { Text } from 'react-native-elements';
-import allInfo from '../../../../global';
 import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
 
 export default () => {
+
+  const [userInfo, setUserInfo] = useState('')
+
+  useEffect(() => {
+    const getUserInfo = async () => {
+      const res = await AsyncStorage.getItem('userInfo')
+      res && setUserInfo(JSON.parse(res))
+    }
+    getUserInfo()
+  }, [])
+
+
   const loginOut = () => {
     AsyncStorage.setItem('token', '')
     navigate('Login')
   }
 
-  const userInfo = allInfo?.userInfo?.data?.user || {}
+
 
   return (
     <View style={[styles.container, {

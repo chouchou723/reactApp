@@ -5,8 +5,11 @@ import {
   ScrollView,
   Image,
   BackHandler,
-  Alert
+  Alert,
+  StatusBar
 } from 'react-native';
+import { useHeaderHeight } from '@react-navigation/elements';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Text, Badge } from 'react-native-elements'
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
@@ -20,7 +23,11 @@ import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
 
+
 export default ({ navigation }) => {
+  // const headerHeight = useHeaderHeight();
+  // const tabBarHeight = useBottomTabBarHeight();
+
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
@@ -63,6 +70,9 @@ export default ({ navigation }) => {
   }, [])
 
 
+  // console.log('indextabBarHeight', tabBarHeight)
+  // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
+
   const sources = [
     { title: '资产总数', source: img1, total: asset?.total },
     { title: '设备纳管', source: img3, total: naguantotal?.total },
@@ -83,11 +93,13 @@ export default ({ navigation }) => {
       style={{ flex: 1, color: 'black' }}
       showsVerticalScrollIndicator={false}
     >
+
       <View style={[styles.container]}>
-        <DividerCom title="设备状态" />
-        <View style={styles.row1}>
+
+        <DividerCom title="实时状况" />
+        {/* <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />
-        </View>
+        </View> */}
         <View>
           <DividerCom title="实时状况" />
           <View style={styles.row2}>

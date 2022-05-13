@@ -1,9 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
+import AsyncStorage from '@react-native-community/async-storage';
 import Modal from "react-native-modal";
-import { View, StyleSheet, ScrollView, Image, Dimensions, TouchableOpacity } from 'react-native';
-import { Text, Badge, Button, ListItem, Avatar } from 'react-native-elements'
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Image,
+  Dimensions,
+  TouchableOpacity
+} from 'react-native';
+import {
+  Text,
+  Badge,
+  Button,
+  ListItem,
+  Avatar
+} from 'react-native-elements'
 import { Link } from '@react-navigation/native';
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
@@ -12,76 +26,31 @@ import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
 import { getFetch } from '../../utils'
 import img1 from '../home/components/home/imgs/1.png'
-const Tab = createBottomTabNavigator();
+import colors from '../config/colors';
+import { GlobalContext } from '../../globalContext'
 
 const { width, height } = Dimensions.get("window"); //第一种写法
 
-// const ModalTester = ({ navigation }) => {
-//   const [isModalVisible, setModalVisible] = useState(false);
-
-//   const toggleModal = () => {
-//     setModalVisible(!isModalVisible);
-//   };
-
-//   const onPress = () => {
-//     setModalVisible(false);
-//     navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
-//   }
-
-//   return (
-//     <View>
-//       <View style={{ marginLeft: 10 }}>
-//         <Icon
-//           name="list-circle-outline"
-//           size={30}
-//           color='white'
-//           onPress={toggleModal}
-//         />
-//       </View>
-
-//       <Modal
-//         style={{ marginLeft: 0 }}
-//         isVisible={isModalVisible}
-//         animationIn="slideInLeft"
-//         animationOut="slideOutLeft"
-//         deviceHeight={height}
-//         onBackButtonPress={() => setModalVisible(false)}
-//         onBackdropPress={() => setModalVisible(false)}
-//       >
-//         <View style={{ height: height, width: 200, backgroundColor: 'white' }}>
-//           <View style={{ margin: 20 }}>
-
-//             <TouchableOpacity
-//               onPress={onPress}>
-//               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-//                 <Icon name="scan-outline" size={15} color={'#888888'} />
-//                 <Text style={{ color: '#888888' }}>&nbsp;扫一扫</Text>
-//               </View>
-//             </TouchableOpacity>
-//           </View>
-//         </View>
-//       </Modal>
-//     </View>
-//   );
-// }
-
+const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
-
-  // useEffect(() => {
-  //   const getIsLogin = async () => {
-  //     const res = await getFetch('/assetManagement/showDeviceStatus', navigation)
-  //     console.log('getIsLogin', res)
-  //   }
-  //   getIsLogin()
-  // }, [])
+  const [userInfo, setUserInfo] = useState('')
+  const { userName = '' } = userInfo
+  console.log('userInfo--', userInfo)
+  useEffect(() => {
+    const getUserInfo = async () => {
+      const res = await AsyncStorage.getItem('userInfo')
+      res && setUserInfo(JSON.parse(res))
+    }
+    getUserInfo()
+  }, [])
 
   return (
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
         headerStyle: {
-          backgroundColor: '#f4511e',
+          backgroundColor: '#fff',
         },
         headerTintColor: '#fff',
         headerTitleStyle: {
@@ -94,31 +63,41 @@ function MyTabs({ navigation }) {
         name="home"
         options={{
           tabBarLabel: '首页',
-          title: '首页',
+          title: '',
           tabBarIcon: ({ color, size }) => (
             <Icon name="home" size={size} color={color} />
           ),
           headerRight: () => (
-            <View style={{ marginRight: 10 }}>
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+              width: '50%'
+            }}>
+              <Icon
+                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
+                name="scan-outline"
+                size={25}
+                color='black'
+              />
               <Icon
                 name="person-outline"
                 size={25}
-                color='white'
+                color='black'
                 onPress={() => navigation.navigate('settings')}
               />
             </View>
 
           ),
           headerLeft: () => (
-            <View style={{ marginLeft: 10 }}>
-              <Icon
-                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
-                name="scan-outline"
-                size={25}
-                color='white'
+            <View style={{ marginLeft: '5%' }}>
+              <Avatar
+                titleStyle={{ fontSize: 12 }}
+                onPress={() => navigation.openDrawer()}
+                rounded
+                title={userName}
+                containerStyle={{ backgroundColor: colors.feishu8 }}
               />
             </View>
-            // <ModalTester navigation={navigation} />
           )
         }}
 

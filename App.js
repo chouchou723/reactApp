@@ -1,7 +1,13 @@
 import * as React from 'react';
 import { StatusBar } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { Text } from 'react-native-elements'
+import {
+  NavigationContainer,
+  DefaultTheme,
+  DarkTheme,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 import Login from './pages/views/login'
 import Home from './pages/home'
 import deviceDetails from './pages/home/components/devices/deviceDetails'
@@ -13,10 +19,13 @@ import ZhiChanAdd from './pages/home/components/zichan/add'
 import SplashScreen from 'react-native-splash-screen'
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { navigationRef } from './RootNavigation';
+import CustomDrawerContent from './pages/components/CustomDrawerContent'
+import { GlobalProvider } from './globalContext'
 
 const Stack = createNativeStackNavigator();
+const Drawer = createDrawerNavigator();
 
-function App() {
+const RootRouteScreen = () => {
 
   React.useEffect(() => {
     SplashScreen.hide()
@@ -25,85 +34,105 @@ function App() {
   return (
     <SafeAreaProvider>
       {/* 沉浸式 */}
-      <StatusBar barStyle='light-content' backgroundColor='rgba(0,0,0,0)' translucent={true}></StatusBar>
-      <NavigationContainer
-        ref={navigationRef}
+      <StatusBar
+        barStyle='dark-content'
+        backgroundColor="rgba(0, 0, 0, 0)"
+        translucent={true}
       >
-        <Stack.Navigator
-          screenOptions={{
-            headerStyle: {
-              backgroundColor: '#f4511e',
-            },
-            headerTintColor: '#fff',
-            headerTitleAlign: 'center',
+      </StatusBar>
+
+      <Stack.Navigator
+        initialRouteName="Login"
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#f4511e',
+          },
+          headerTintColor: '#fff',
+          headerTitleAlign: 'center',
+        }}
+      >
+
+        <Stack.Screen
+          name="Login"
+          options={{ headerShown: false }}
+          component={Login}
+        />
+
+        <Stack.Screen
+          name="Home"
+          component={Home}
+          options={{ headerShown: false }}
+        />
+
+        <Stack.Screen
+          name="ScanQRCode"
+          options={{ headerShown: false }}
+          component={ScanQRCode}
+        />
+
+        <Stack.Screen
+          name="deviceDetails"
+          component={deviceDetails}
+          options={{
+            title: '监控详情',
           }}
-        >
+        />
 
-          <Stack.Screen
-            name="Login"
-            options={{ headerShown: false }}
-            component={Login}
-          />
+        <Stack.Screen
+          name="warnDetails"
+          component={warnDetails}
+          options={{
+            title: '告警详情',
+            headerLeft: () => {
 
-          <Stack.Screen
-            name="Home"
-            component={Home}
-            options={{ headerShown: false }}
-          />
+            }
+          }}
+        // options={{ headerShown: false }}
+        />
 
-          <Stack.Screen
-            name="ScanQRCode"
-            options={{ headerShown: false }}
-            component={ScanQRCode}
-          />
+        <Stack.Screen
+          name="zichan_details"
+          component={zichanDetails}
+          options={{
+            title: '资产详情',
+          }}
+        />
 
-          <Stack.Screen
-            name="deviceDetails"
-            component={deviceDetails}
-            options={{
-              title: '监控详情',
-            }}
-          />
-
-          <Stack.Screen
-            name="warnDetails"
-            component={warnDetails}
-            options={{
-              title: '告警详情',
-              headerLeft: () => {
-
-              }
-            }}
-          // options={{ headerShown: false }}
-          />
-
-          <Stack.Screen
-            name="zichan_details"
-            component={zichanDetails}
-            options={{
-              title: '资产详情',
-            }}
-          />
-
-          <Stack.Screen
-            name="zichan_add"
-            component={ZhiChanAdd}
-            options={{ headerShown: true, title: '资产新增' }}
-          />
+        <Stack.Screen
+          name="zichan_add"
+          component={ZhiChanAdd}
+          options={{ headerShown: true, title: '资产新增' }}
+        />
 
 
-          <Stack.Screen
-            name="settings"
-            component={Settings}
-            options={{
-              title: '个人信息',
-              // gestureDirection: 'horizontal'
-            }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
+        <Stack.Screen
+          name="settings"
+          component={Settings}
+          options={{
+            title: '个人信息',
+            // gestureDirection: 'horizontal'
+          }}
+        />
+      </Stack.Navigator>
+
     </SafeAreaProvider>
   );
 }
-
+const App = () => {
+  return (
+    <GlobalProvider>
+      <NavigationContainer ref={navigationRef}>
+        <Drawer.Navigator
+          drawerType='slide'
+          drawerContent={(props) => <CustomDrawerContent {...props} />}
+        >
+          <Drawer.Screen name='root'
+            options={{ headerShown: false }}
+            component={RootRouteScreen} />
+          {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+        </Drawer.Navigator>
+      </NavigationContainer>
+    </GlobalProvider>
+  );
+}
 export default App;
