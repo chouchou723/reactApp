@@ -23,5 +23,6 @@ export default {
   feishu8: '#FFC60A',
   feishu9: '#14C0FF',
   feishu10: '#800080',
-  feishu11: '#4400b3'
+  feishu11: '#4400b3',
+  feishu12: '#ffaa33'
 };

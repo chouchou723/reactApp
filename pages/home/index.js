@@ -89,14 +89,21 @@ function MyTabs({ navigation }) {
 
           ),
           headerLeft: () => (
-            <View style={{ marginLeft: '5%' }}>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: "center",
+              justifyContent: 'space-around',
+              width: '50%',
+              marginLeft: 10
+            }}>
               <Avatar
                 titleStyle={{ fontSize: 12 }}
                 onPress={() => navigation.openDrawer()}
                 rounded
                 title={userName}
-                containerStyle={{ backgroundColor: colors.feishu8 }}
+                containerStyle={{ backgroundColor: colors.feishu12 }}
               />
+              <Text h4>首页</Text>
             </View>
           )
         }}

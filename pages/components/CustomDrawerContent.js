@@ -42,7 +42,7 @@ export default (props) => {
       containerStyle={
         [styles.itemLeft,
         {
-          backgroundColor: colors.feishu8,
+          backgroundColor: colors.feishu12,
         }]
       }
     />
@@ -66,10 +66,10 @@ export default (props) => {
       }]}>
         <Icon
           name="sign-out"
-          size={18}
+          size={20}
           color={colors.feishu10}
         />
-        <Text h5 style={[{ color: colors.grey1, marginLeft: 2 }]}>退出</Text>
+        <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: 5 }]}>退出</Text>
       </View>
     </TouchableHighlight>
 

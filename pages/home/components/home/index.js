@@ -93,13 +93,10 @@ export default ({ navigation }) => {
       style={{ flex: 1, color: 'black' }}
       showsVerticalScrollIndicator={false}
     >
-
       <View style={[styles.container]}>
-
-        <DividerCom title="实时状况" />
-        {/* <View style={styles.row1}>
+        <View style={styles.row1}>
           <Necharts data={naguantotal?.data} />
-        </View> */}
+        </View>
         <View>
           <DividerCom title="实时状况" />
           <View style={styles.row2}>
