@@ -1,0 +1,33 @@
+function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType) {
+  this.radius = radius;    // 圆环半径
+  this.lineWidth = lineWidth;  // 圆环边的宽度
+  this.strokeStyle = strokeStyle; //边的颜色
+  this.fillStyle = fillStyleArray;  //填充色
+  this.lineCap = capType;
+}
+Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cricley) {
+  startAngle = startAngle || 3 * Math.PI / 2;
+  percentArray = percentArray || [];
+
+  ctx.lineWidth = this.lineWidth;
+
+  // angle
+  percentArray.forEach((item, index) => {
+    ctx.beginPath();
+    var anglePerSec = 2 * Math.PI / (100 / item); //弧度
+    ctx.arc(criclex, cricley, this.radius, startAngle, startAngle + anglePerSec, false); //这里的圆心坐标要和cirle的保持一致
+    startAngle = startAngle + anglePerSec;
+    ctx.strokeStyle = this.fillStyle[index];
+    ctx.lineCap = this.lineCap;
+    ctx.stroke();
+    ctx.closePath();
+  })
+  //小圆圈覆盖
+  ctx.beginPath();
+  ctx.arc(criclex, cricley, this.radius, startAngle, startAngle, false); //这里的圆心坐标要和cirle的保持一致
+  ctx.strokeStyle = this.fillStyle[0];
+  ctx.lineCap = this.lineCap;
+  ctx.stroke();
+  ctx.closePath();
+}
+export default Ring
