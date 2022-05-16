@@ -9,9 +9,10 @@ import {
   StatusBar,
   Dimensions
 } from 'react-native';
-import { Avatar } from 'react-native-elements';
+import { Avatar, Chip } from 'react-native-elements';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import LinearGradient from 'react-native-linear-gradient';
 import { Text, Badge } from 'react-native-elements'
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
@@ -48,14 +49,14 @@ const RenderItem = ({ index, item, total, colorList }) => {
     curSty = rightSty
   }
   return (
-    <View style={{
+    <View style={[styles.yy, {
       width: '19%',
       backgroundColor: 'white',
       alignItems: 'center',
       justifyContent: 'center',
       height: hdp(65),
       ...curSty
-    }}>
+    }]}>
       <View>
         <View style={{
           flexDirection: "row",
@@ -181,7 +182,7 @@ export default ({ navigation }) => {
 
         <View style={styles.row2}>
           {sources.map(({ title, source, total }, index) =>
-            <View style={styles.item2} key={index}>
+            <View style={[styles.item2, styles.yy]} key={index}>
 
               <View style={{
                 backgroundColor: colors.grey4,
@@ -204,7 +205,12 @@ export default ({ navigation }) => {
                 <Text style={{ marginTop: hdp(20) }}>
                   {title}
                 </Text>
-                <Badge value={total + '个'} status="primary" containerStyle={{ marginTop: hdp(5) }} />
+                <Badge
+                  value={total + '个'}
+                  status="primary"
+                  badgeStyle={{ width: wdp(50) }}
+                  containerStyle={{ marginTop: hdp(5), }}
+                />
                 {/* <Text style={{ marginTop: wdp(5) }}>{total}个</Text> */}
               </View>
             </View>
@@ -215,7 +221,9 @@ export default ({ navigation }) => {
           <DividerCom title="数据中心" />
           <View style={styles.row3}>
             {dataCenters.map(({ title, key }) =>
-              <View style={styles.item3} key={key}>
+
+              <View style={[styles.item3, styles.yy]} key={key}>
+
                 <View style={{
                   backgroundColor: colors.grey4,
                   width: wdp(50),
@@ -238,14 +246,15 @@ export default ({ navigation }) => {
                     {title}
                   </Text>
                   <Text style={{ marginTop: hdp(5) }}>
-                    <Badge status="primary" value={'正常12'} />
+                    <Badge status="primary" value={'正常12'} badgeStyle={{ width: wdp(50) }} />
                   </Text>
                   <Text style={{ marginTop: hdp(5) }}>
-                    <Badge status="error" value={'异常2'} />
+                    <Badge status="error" value={'异常2'} badgeStyle={{ width: wdp(50) }} />
                   </Text>
                 </View>
 
               </View>
+
             )}
           </View>
         </View>
@@ -282,7 +291,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
-    borderRadius: 10
+    borderRadius: 10,
   },
   row3: {
     width: '90%',
@@ -300,7 +309,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
-    borderRadius: 10
+    borderRadius: 10,
+
   },
   imgSty: {
     width: wdp(30),
@@ -309,6 +319,34 @@ const styles = StyleSheet.create({
   imgSty1: {
     width: wdp(50),
     height: wdp(50)
-  }
+  },
+  yy: {
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
+  },
+  linearGradient: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 200,
+    height: 50,
+    paddingLeft: 15,
+    paddingRight: 15,
+    borderRadius: 5
+  },
+  buttonText: {
+    fontSize: 18,
+    fontFamily: 'Gill Sans',
+    textAlign: 'center',
+    margin: 10,
+    color: '#ffffff',
+    backgroundColor: 'transparent',
+  },
 });
 

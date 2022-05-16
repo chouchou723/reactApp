@@ -24,10 +24,12 @@ export default ({ arrPre, colorList }) => {
   }
 
   return (
+
     <Canvas
       // style={{ backgroundColor: 'red' }}
       ref={c => handleCanvas(c)}
     />
+
   )
 
 }
