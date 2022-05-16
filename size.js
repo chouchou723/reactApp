@@ -8,12 +8,19 @@ const deviceHeightDp = Dimensions.get('window').height;
 let uiWidth = 411.4;
 let uiHeight = 797.7;
 
-// 如果应用是横屏的用pTd
+
+export const hdp = uiEle => {
+  return (uiEle * deviceHeightDp) / uiHeight;
+};
+
+export const wdp = uiEle => {
+  return (uiEle * deviceWidthDp) / uiWidth;
+};
+
 export const pTd = uiEle => {
   return (uiEle * deviceHeightDp) / uiHeight;
 };
 
-// 如果应用是竖屏的用pTx
 export const pTx = uiEle => {
   return (uiEle * deviceWidthDp) / uiWidth;
 };

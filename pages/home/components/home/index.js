@@ -6,8 +6,10 @@ import {
   Image,
   BackHandler,
   Alert,
-  StatusBar
+  StatusBar,
+  Dimensions
 } from 'react-native';
+import { Avatar } from 'react-native-elements';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { Text, Badge } from 'react-native-elements'
@@ -22,11 +24,62 @@ import img4 from './imgs/4.png'
 import img5 from './imgs/5.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
+import colors from '../../../config/colors';
 
+const windowWidth = Dimensions.get('window').width;
+import { hdp, wdp } from '../../../../size';
+
+const RenderItem = ({ index }) => {
+
+  const leftSty = {
+    borderTopLeftRadius: 15,
+    borderBottomLeftRadius: 15,
+  }
+  const rightSty = {
+    borderTopRightRadius: 15,
+    borderBottomRightRadius: 15,
+  }
+
+  let curSty = {}
+  if (index === 0) {
+    curSty = leftSty
+  } else if (index === 4) {
+    curSty = rightSty
+  }
+  return (
+    <View style={{
+      width: '19%',
+      backgroundColor: 'white',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: hdp(65),
+      ...curSty
+    }}>
+      <View>
+        <View style={{
+          flexDirection: "row",
+          justifyContent: 'center',
+          alignItems: 'center',
+
+        }}>
+          <View style={{
+            width: wdp(10),
+            height: wdp(10),
+            backgroundColor: 'red',
+            marginRight: wdp(5)
+
+          }}></View>
+          <Text>40%</Text>
+        </View>
+        <Text style={{ textAlign: 'center' }}>xxxx</Text>
+      </View>
+    </View>
+  )
+}
 
 export default ({ navigation }) => {
-  // const headerHeight = useHeaderHeight();
-  // const tabBarHeight = useBottomTabBarHeight();
+  const headerHeight = useHeaderHeight();
+  const tabBarHeight = useBottomTabBarHeight();
 
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
@@ -90,14 +143,59 @@ export default ({ navigation }) => {
 
   return (
     <ScrollView
-      style={{ flex: 1, color: 'black' }}
+      style={{ flex: 1, backgroundColor: colors.bg1 }}
       showsVerticalScrollIndicator={false}
     >
       <View style={[styles.container]}>
-        <View style={styles.row1}>
-          <Necharts data={naguantotal?.data} />
+
+        <Necharts data={naguantotal?.data} />
+
+        <View style={{
+          flexDirection: "row",
+          justifyContent: 'space-around',
+          alignSelf: 'center',
+          width: '90%',
+        }}>
+          {[1, 2, 3, 4, 5].map((item, index) =>
+            <RenderItem key={index} index={index} />
+          )}
         </View>
-        <View>
+
+        <DividerCom title="实时状况" />
+
+        <View style={styles.row2}>
+          {sources.map(({ title, source, total }, index) =>
+            <View style={styles.item2} key={index}>
+
+              <View style={{
+                backgroundColor: 'yellow',
+                width: wdp(50),
+                height: wdp(50),
+                // backgroundColor: 'white',
+                borderRadius: 25,
+                justifyContent: 'center',
+                alignItems: 'center',
+                position: 'absolute',
+                top: -hdp(10),
+              }}>
+                <Image
+                  style={styles.imgSty}
+                  source={source}
+                />
+              </View>
+
+              <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
+                <Text style={{ marginTop: wdp(10) }}>
+                  {title}
+                </Text>
+                <Text style={{ marginTop: wdp(10) }}>{total}个</Text>
+              </View>
+            </View>
+          )}
+        </View>
+
+
+        {/* <View>
           <DividerCom title="实时状况" />
           <View style={styles.row2}>
             {sources.map(({ title, source, total }, index) =>
@@ -115,9 +213,9 @@ export default ({ navigation }) => {
               </View>
             )}
           </View>
-        </View>
+        </View> */}
 
-        <View>
+        {/* <View>
           <DividerCom title="数据中心" />
           <View style={styles.row3}>
             {dataCenters.map(({ title, key }) =>
@@ -145,54 +243,63 @@ export default ({ navigation }) => {
               </View>
             )}
           </View>
-        </View>
+        </View> */}
       </View >
-    </ScrollView>
+    </ScrollView >
 
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    paddingBottom: pTx(2)
+    backgroundColor: colors.bg1
+    // paddingBottom: pTx(2)
   },
   row1: {
     flexDirection: "row",
     justifyContent: 'center',
+    alignItems: 'center',
     backgroundColor: 'oldlace',
+    height: hdp(300)
   },
   row2: {
+    width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-around',
-    marginBottom: '-5%'
+    marginBottom: -hdp(15),
+    alignSelf: 'center'
   },
   item2: {
-    marginBottom: '5%',
-    width: "30%",
-    alignItems: 'center'
+    marginBottom: hdp(15),
+    width: windowWidth / 3.5,
+    height: hdp(100),
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'white',
+    borderRadius: 10
   },
   row3: {
     flexDirection: "row",
     flexWrap: "wrap",
-    padding: pTx(5),
+    padding: hdp(5),
     justifyContent: 'space-around',
   },
 
   item3: {
     width: '30%',
-    height: pTx(110),
+    height: hdp(110),
     justifyContent: 'space-between',
     alignItems: 'center',
     // flexDirection: "row",
   },
   imgSty: {
-    width: pTx(30),
-    height: pTx(30)
+    width: wdp(30),
+    height: wdp(30)
   },
   imgSty1: {
-    width: pTx(50),
-    height: pTx(50)
+    width: wdp(50),
+    height: wdp(50)
   }
 });
 

@@ -1,3 +1,5 @@
+import colors from "../../../../config/colors";
+
 function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType) {
   this.radius = radius;    // 圆环半径
   this.lineWidth = lineWidth;  // 圆环边的宽度
@@ -28,6 +30,21 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
   ctx.strokeStyle = this.fillStyle[0];
   ctx.lineCap = this.lineCap;
   ctx.stroke();
+  ctx.fill();
   ctx.closePath();
+
+  ctx.beginPath();
+  ctx.arc(criclex, cricley, 20, 0, 360, false); //这里的圆心坐标要和cirle的保持一致
+  ctx.strokeStyle = colors.grey4;
+  ctx.lineCap = this.lineCap;
+  ctx.stroke();
+  //ctx.fill();
+  ctx.closePath();
+
+  ctx.font = 'bold 28px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('3', criclex, cricley);
+
 }
 export default Ring
