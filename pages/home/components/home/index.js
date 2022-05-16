@@ -29,7 +29,8 @@ import colors from '../../../config/colors';
 const windowWidth = Dimensions.get('window').width;
 import { hdp, wdp } from '../../../../size';
 
-const RenderItem = ({ index }) => {
+const RenderItem = ({ index, item, total, colorList }) => {
+  console.log('item', item)
 
   const leftSty = {
     borderTopLeftRadius: 15,
@@ -65,13 +66,14 @@ const RenderItem = ({ index }) => {
           <View style={{
             width: wdp(10),
             height: wdp(10),
-            backgroundColor: 'red',
-            marginRight: wdp(5)
+            backgroundColor: colorList[index],
+            marginRight: wdp(5),
+            borderRadius: 2
 
           }}></View>
-          <Text>40%</Text>
+          <Text>{(item?.value / total) * 100}%</Text>
         </View>
-        <Text style={{ textAlign: 'center' }}>xxxx</Text>
+        <Text style={{ textAlign: 'center' }}>{item?.name}</Text>
       </View>
     </View>
   )
@@ -140,7 +142,21 @@ export default ({ navigation }) => {
     { title: '北京数据中心', source: sjzx, key: 2 },
     { title: '江苏数据中心', source: sjzx, key: 3 },
   ]
+  const { data = [] } = naguantotal
 
+  const total = data.reduce((x, y) => {
+    x = x + y.value
+    return x
+  }, 0)
+
+  const arrPre = data.map(item => (item.value / total) * 100)
+  const colorList = [
+    "#4169E1",
+    "#e7ba21",
+    "#FFD700",
+    "#e9636a",
+    "#808080"
+  ]
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.bg1 }}
@@ -148,7 +164,7 @@ export default ({ navigation }) => {
     >
       <View style={[styles.container]}>
 
-        <Necharts data={naguantotal?.data} />
+        <Necharts arrPre={arrPre} colorList={colorList} />
 
         <View style={{
           flexDirection: "row",
@@ -156,8 +172,8 @@ export default ({ navigation }) => {
           alignSelf: 'center',
           width: '90%',
         }}>
-          {[1, 2, 3, 4, 5].map((item, index) =>
-            <RenderItem key={index} index={index} />
+          {data.map((item, index) =>
+            <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
           )}
         </View>
 
@@ -168,7 +184,7 @@ export default ({ navigation }) => {
             <View style={styles.item2} key={index}>
 
               <View style={{
-                backgroundColor: 'yellow',
+                backgroundColor: colors.grey4,
                 width: wdp(50),
                 height: wdp(50),
                 // backgroundColor: 'white',
@@ -185,65 +201,54 @@ export default ({ navigation }) => {
               </View>
 
               <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
-                <Text style={{ marginTop: wdp(10) }}>
+                <Text style={{ marginTop: hdp(20) }}>
                   {title}
                 </Text>
-                <Text style={{ marginTop: wdp(10) }}>{total}个</Text>
+                <Badge value={total + '个'} status="primary" containerStyle={{ marginTop: hdp(5) }} />
+                {/* <Text style={{ marginTop: wdp(5) }}>{total}个</Text> */}
               </View>
             </View>
           )}
         </View>
 
-
-        {/* <View>
-          <DividerCom title="实时状况" />
-          <View style={styles.row2}>
-            {sources.map(({ title, source, total }, index) =>
-              <View style={styles.item2} key={index}>
-                <Image
-                  style={styles.imgSty}
-                  source={source}
-                />
-                <View>
-                  <Text>
-                    {title}
-                  </Text>
-                  <Text>{total}个</Text>
-                </View>
-              </View>
-            )}
-          </View>
-        </View> */}
-
-        {/* <View>
+        <View>
           <DividerCom title="数据中心" />
           <View style={styles.row3}>
             {dataCenters.map(({ title, key }) =>
               <View style={styles.item3} key={key}>
-                <Image
-                  style={styles.imgSty1}
-                  source={sjzx}
-                />
                 <View style={{
-                  flexDirection: 'column',
-                  height: pTx(50),
-                  justifyContent: 'space-between'
+                  backgroundColor: colors.grey4,
+                  width: wdp(50),
+                  height: wdp(50),
+                  // backgroundColor: 'white',
+                  borderRadius: 25,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  position: 'absolute',
+                  top: -hdp(10),
                 }}>
-                  <Text>
+                  <Image
+                    style={styles.imgSty1}
+                    source={sjzx}
+                  />
+                </View>
+
+                <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
+                  <Text style={{ marginTop: hdp(20) }}>
                     {title}
                   </Text>
-                  <Text>
-                    <Badge status="success" />正常12
+                  <Text style={{ marginTop: hdp(5) }}>
+                    <Badge status="primary" value={'正常12'} />
                   </Text>
-                  <Text>
-                    <Badge status="error" />异常2
+                  <Text style={{ marginTop: hdp(5) }}>
+                    <Badge status="error" value={'异常2'} />
                   </Text>
                 </View>
 
               </View>
             )}
           </View>
-        </View> */}
+        </View>
       </View >
     </ScrollView >
 
@@ -280,18 +285,22 @@ const styles = StyleSheet.create({
     borderRadius: 10
   },
   row3: {
+    width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
-    padding: hdp(5),
     justifyContent: 'space-around',
+    marginBottom: -hdp(5),
+    alignSelf: 'center',
   },
 
   item3: {
-    width: '30%',
-    height: hdp(110),
-    justifyContent: 'space-between',
+    marginBottom: hdp(15),
+    width: windowWidth / 3.5,
+    height: hdp(120),
     alignItems: 'center',
-    // flexDirection: "row",
+    justifyContent: 'center',
+    backgroundColor: 'white',
+    borderRadius: 10
   },
   imgSty: {
     width: wdp(30),
