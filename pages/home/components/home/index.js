@@ -163,6 +163,7 @@ export default ({ navigation }) => {
       style={{ flex: 1, backgroundColor: colors.bg1 }}
       showsVerticalScrollIndicator={false}
     >
+
       <View style={[styles.container]}>
 
         <Necharts arrPre={arrPre} colorList={colorList} />
@@ -259,14 +260,15 @@ export default ({ navigation }) => {
           </View>
         </View>
       </View >
-    </ScrollView >
+
+    </ScrollView>
 
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1
+    backgroundColor: colors.bg1,
     // paddingBottom: pTx(2)
   },
   row1: {
@@ -281,11 +283,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-around',
-    marginBottom: -hdp(15),
+    marginBottom: -hdp(20),
     alignSelf: 'center'
   },
   item2: {
-    marginBottom: hdp(15),
+    marginBottom: hdp(20),
     width: windowWidth / 3.5,
     height: hdp(100),
     alignItems: 'center',
@@ -303,7 +305,7 @@ const styles = StyleSheet.create({
   },
 
   item3: {
-    marginBottom: hdp(15),
+    marginBottom: hdp(20),
     width: windowWidth / 3.5,
     height: hdp(120),
     alignItems: 'center',
