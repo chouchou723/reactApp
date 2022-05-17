@@ -7,16 +7,18 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  Image,
+
   Dimensions,
-  TouchableOpacity
+  TouchableOpacity,
+
 } from 'react-native';
 import {
   Text,
   Badge,
   Button,
   ListItem,
-  Avatar
+  Avatar,
+  Image
 } from 'react-native-elements'
 import { Link } from '@react-navigation/native';
 import Home from '../home/components/home'
@@ -26,6 +28,7 @@ import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
 import { getFetch } from '../../utils'
 import img1 from '../home/components/home/imgs/1.png'
+import scan from './components/imgs/scan.png'
 import colors from '../config/colors';
 import { GlobalContext } from '../../globalContext'
 
@@ -71,20 +74,30 @@ function MyTabs({ navigation }) {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-around',
-              width: '50%'
+              width: '25%'
             }}>
-              <Icon
+              {/* <Icon
                 onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
                 name="scan-outline"
                 size={25}
                 color='black'
-              />
-              <Icon
+              /> */}
+              <TouchableOpacity
+                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
+              >
+                <Image
+                  style={{ width: 30, height: 30 }}
+                  source={scan}
+                />
+              </TouchableOpacity>
+
+
+              {/* <Icon
                 name="person-outline"
                 size={25}
                 color='black'
                 onPress={() => navigation.navigate('settings')}
-              />
+              /> */}
             </View>
 
           ),

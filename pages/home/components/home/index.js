@@ -3,13 +3,12 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  Image,
   BackHandler,
   Alert,
   StatusBar,
   Dimensions
 } from 'react-native';
-import { Avatar, Chip } from 'react-native-elements';
+import { Avatar, Chip, Image, } from 'react-native-elements';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
@@ -50,7 +49,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
   }
   return (
     <View style={[styles.yy, {
-      width: '19%',
+      width: '20%',
       backgroundColor: 'white',
       alignItems: 'center',
       justifyContent: 'center',
@@ -183,38 +182,36 @@ export default ({ navigation }) => {
 
         <View style={styles.row2}>
           {sources.map(({ title, source, total }, index) =>
-            <View style={[styles.item2, styles.yy]} key={index}>
 
+            <View key={index} style={{
+              paddingTop: '2%',
+              paddingBottom: '2%',
+              marginBottom: '4%',
+              width: "48%",
+              height: 96,
+              backgroundColor: 'white',
+              flexDirection: 'column',
+              justifyContent: 'space-evenly',
+              borderRadius: 10
+            }}>
+              <Text h3 style={{ marginLeft: "10%" }}>{total}</Text>
               <View style={{
-                backgroundColor: colors.grey4,
-                width: wdp(50),
-                height: wdp(50),
-                // backgroundColor: 'white',
-                borderRadius: 25,
-                justifyContent: 'center',
+                width: '80%',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
                 alignItems: 'center',
-                position: 'absolute',
-                top: -hdp(10),
+                alignSelf: 'center',
               }}>
+                <Text style={{ color: colors.grey2 }}>{title}</Text>
                 <Image
-                  style={styles.imgSty}
+                  style={index < 3 ? [styles.imgSty] : [styles.imgStySmall]}
                   source={source}
                 />
               </View>
-
-              <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
-                <Text style={{ marginTop: hdp(20) }}>
-                  {title}
-                </Text>
-                <Badge
-                  value={total + '个'}
-                  status="primary"
-                  badgeStyle={{ width: wdp(50) }}
-                  containerStyle={{ marginTop: hdp(5), }}
-                />
-                {/* <Text style={{ marginTop: wdp(5) }}>{total}个</Text> */}
-              </View>
             </View>
+
+
+
           )}
         </View>
 
@@ -226,10 +223,11 @@ export default ({ navigation }) => {
               <View style={[styles.item3, styles.yy]} key={key}>
 
                 <View style={{
-                  backgroundColor: colors.grey4,
+                  // backgroundColor: colors.grey4,
+                  elevation: 5,
                   width: wdp(50),
                   height: wdp(50),
-                  // backgroundColor: 'white',
+                  backgroundColor: 'white',
                   borderRadius: 25,
                   justifyContent: 'center',
                   alignItems: 'center',
@@ -261,7 +259,7 @@ export default ({ navigation }) => {
         </View>
       </View >
 
-    </ScrollView>
+    </ScrollView >
 
   );
 }
@@ -282,8 +280,8 @@ const styles = StyleSheet.create({
     width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
-    justifyContent: 'space-around',
-    marginBottom: -hdp(20),
+    justifyContent: 'space-between',
+    marginBottom: -hdp(10),
     alignSelf: 'center'
   },
   item2: {
@@ -296,17 +294,18 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   row3: {
+    marginTop: hdp(5),
     width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
-    justifyContent: 'space-around',
+    justifyContent: "space-between",
     marginBottom: -hdp(5),
     alignSelf: 'center',
   },
 
   item3: {
     marginBottom: hdp(20),
-    width: windowWidth / 3.5,
+    width: "31%",
     height: hdp(120),
     alignItems: 'center',
     justifyContent: 'center',
@@ -317,6 +316,10 @@ const styles = StyleSheet.create({
   imgSty: {
     width: wdp(30),
     height: wdp(30)
+  },
+  imgStySmall: {
+    width: wdp(25),
+    height: wdp(25)
   },
   imgSty1: {
     width: wdp(50),
@@ -332,15 +335,6 @@ const styles = StyleSheet.create({
     shadowRadius: 3.84,
 
     elevation: 5,
-  },
-  linearGradient: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 200,
-    height: 50,
-    paddingLeft: 15,
-    paddingRight: 15,
-    borderRadius: 5
   },
   buttonText: {
     fontSize: 18,
