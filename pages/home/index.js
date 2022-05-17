@@ -76,12 +76,6 @@ function MyTabs({ navigation }) {
               justifyContent: 'space-around',
               width: '25%'
             }}>
-              {/* <Icon
-                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
-                name="scan-outline"
-                size={25}
-                color='black'
-              /> */}
               <TouchableOpacity
                 onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
               >

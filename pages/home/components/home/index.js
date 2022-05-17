@@ -188,7 +188,7 @@ export default ({ navigation }) => {
               paddingBottom: '2%',
               marginBottom: '4%',
               width: "48%",
-              height: 96,
+              height: hdp(96),
               backgroundColor: 'white',
               flexDirection: 'column',
               justifyContent: 'space-evenly',
@@ -284,15 +284,6 @@ const styles = StyleSheet.create({
     marginBottom: -hdp(10),
     alignSelf: 'center'
   },
-  item2: {
-    marginBottom: hdp(20),
-    width: windowWidth / 3.5,
-    height: hdp(100),
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'white',
-    borderRadius: 10,
-  },
   row3: {
     marginTop: hdp(5),
     width: '90%',
@@ -335,14 +326,6 @@ const styles = StyleSheet.create({
     shadowRadius: 3.84,
 
     elevation: 5,
-  },
-  buttonText: {
-    fontSize: 18,
-    fontFamily: 'Gill Sans',
-    textAlign: 'center',
-    margin: 10,
-    color: '#ffffff',
-    backgroundColor: 'transparent',
-  },
+  }
 });
 
