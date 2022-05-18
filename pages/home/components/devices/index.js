@@ -10,15 +10,19 @@ import {
   ActivityIndicator,
   Animated
 } from 'react-native';
-import { Text, Badge, Image } from 'react-native-elements';
+import { Text, Badge, Image, SearchBar } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
+import colors from '../../../config/colors'
 import CascadePickerCom from '../../../components/CascadePickerCom'
 import { hdp, wdp, pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 import fwq from '../home/imgs/3.png'
 import RNCascader from '../../../components/RNCascader';
 import AnimatedView from '../../../components/AnimatedView';
+import RNSearchBar from '../../../components/SearchBar'
+import Left from '../../../components/CommonHeader/left'
+import Right from '../../../components/CommonHeader/right'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -87,9 +91,12 @@ export default ({ navigation }) => {
   const [menuLevel, setMenuLevel] = useState(0);
   const [name1, setName1] = useState('厂商型号')
   const [name2, setName2] = useState('健康状态')
+  const [name3, setName3] = useState('上架位置')
   const [isOpen1, setIsOpen1] = useState(false)
   const [isOpen2, setIsOpen2] = useState(false)
+  const [isOpen3, setIsOpen3] = useState(false)
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
+  const [isShowSearch, setIsShowSearch] = useState(false)
   const ref = useRef({})
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -133,6 +140,7 @@ export default ({ navigation }) => {
   }[curCascade]
 
   // search
+  console.log('cascade3', cascade3)
 
   const healthStatus = condition2.map(item => item.id)[0]
   const productName = condition1.map(item => item.name)[1]
@@ -265,18 +273,27 @@ export default ({ navigation }) => {
     );
   }
 
-  const handleSearchByInput = () => {
-    handleSearch(true, inputValue)
-  }
 
   const onChangeText = (value) => {
     setInputValue(value)
   }
 
   const onSubmitEditing = () => {
-
+    handleSearch(true, inputValue)
   }
 
+  const handleClearInput = () => {
+    setInputValue('')
+  }
+
+  const handleToSearch = () => {
+    setIsShowSearch(true)
+  }
+
+  const handleToHeader = () => {
+    setInputValue('')
+    setIsShowSearch(false)
+  }
 
   const onEndReached = (num) => {
     //如果是正在加载中或没有更多数据了，则返回
@@ -352,43 +369,26 @@ export default ({ navigation }) => {
     }
   }
 
+
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerTitle: () =>
-        <View
-          style={{
-            height: hdp(30),
-            backgroundColor: "#fff",
-            borderRadius: pTx(10),
-            paddingLeft: pTx(25),
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }} >
-          <TextInput
-            underlineColorAndroid="transparent"
-            placeholder="资产名称/IP/序列号"
-            style={{ width: '70%', height: 50 }}
-            onChangeText={onChangeText}
-            value={inputValue}
-            onSubmitEditing={onSubmitEditing}
-          >
-          </TextInput>
-          <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
-            <TouchableOpacity onPress={handleSearchByInput}>
-              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
-            </TouchableOpacity>
-          </View>
-        </View>
+      headerLeft: () => <>{isShowSearch ? null : <Left title='监测' />}</>,
+      headerTitle: () => <>{isShowSearch ?
+        <RNSearchBar
+          onChangeText={onChangeText}
+          inputValue={inputValue}
+          onSubmitEditing={onSubmitEditing}
+          handleToHeader={handleToHeader}
+          handleClearInput={handleClearInput}
+        />
+        : null}</>,
+      headerRight: () => <>{isShowSearch ? null : <Right handleToSearch={handleToSearch} />}</>
 
     });
-  }, [navigation, inputValue]);
+  }, [navigation, inputValue, isShowSearch]);
 
   const resetPosition = () => {
-    return { position: isOpen1 || isOpen2 ? 'absolute' : 'relative' }
+    return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }
   }
 
   const handSelectSubmit1 = (selects) => {
@@ -414,6 +414,14 @@ export default ({ navigation }) => {
   }
 
   const handleClickMenu2 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(!isOpen2)
+    }, 0)
+
+  }
+
+  const handleClickMenu3 = () => {
     setTimeout(() => {
       setIsOpen1(false)
       setIsOpen2(!isOpen2)
@@ -452,7 +460,6 @@ export default ({ navigation }) => {
         style={{
           width: '100%',
           height: hdp(20),
-          // backgroundColor: 'red',
           flexDirection: 'row',
           justifyContent: 'space-around',
           position: 'absolute',
@@ -469,6 +476,12 @@ export default ({ navigation }) => {
           name={name2}
           isOpen={isOpen2}
           handleClickMenu={handleClickMenu2}
+        />
+
+        <RNCascader
+          name={name3}
+          isOpen={isOpen3}
+          handleClickMenu={handleClickMenu3}
         />
 
       </View>

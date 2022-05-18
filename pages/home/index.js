@@ -7,10 +7,8 @@ import {
   View,
   StyleSheet,
   ScrollView,
-
   Dimensions,
   TouchableOpacity,
-
 } from 'react-native';
 import {
   Text,

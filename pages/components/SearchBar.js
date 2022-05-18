@@ -1,0 +1,75 @@
+import React from 'react';
+import {
+  View,
+  TextInput,
+  TouchableOpacity,
+  Dimensions
+} from 'react-native';
+import { Text, Button } from 'react-native-elements';
+import Icon from 'react-native-vector-icons/Ionicons';
+const { width, height } = Dimensions.get("window"); //第一种写法
+import { hdp, wdp } from '../../size'
+import colors from '../config/colors'
+
+export default ({
+  onChangeText,
+  inputValue,
+  onSubmitEditing,
+  handleToHeader,
+  handleClearInput
+}) => {
+
+  return (
+    <View style={{
+      width: wdp(380),
+      height: hdp(30),
+      alignSelf: 'center',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }}>
+      <View
+        style={{
+          width: wdp(330),
+          height: hdp(30),
+          backgroundColor: colors.grey5,
+          borderRadius: wdp(10),
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-around',
+          paddingLeft: wdp(5),
+          paddingRight: wdp(5)
+        }} >
+        <Icon
+          name="ios-search"
+          size={20}
+          color={colors.grey3}
+        // onPress={() => navigation.navigate('settings')}
+        />
+        <TextInput
+          blurOnSubmit={true}
+          underlineColorAndroid="transparent"
+          placeholder="资产名称/IP/序列号"
+          style={{ width: wdp(250), height: hdp(50) }}
+          onChangeText={onChangeText}
+          value={inputValue}
+          onSubmitEditing={onSubmitEditing}
+        >
+        </TextInput>
+        <Icon
+          name="ios-close"
+          size={20}
+          color={colors.grey3}
+          onPress={handleClearInput}
+        />
+      </View>
+      <Button
+        onPress={handleToHeader}
+        titleStyle={{ height: hdp(23), color: colors.feishu1 }}
+        title="取消"
+        type="clear"
+      />
+    </View>
+
+  )
+}
