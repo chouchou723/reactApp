@@ -84,9 +84,11 @@ export default ({ navigation }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [curCascade, setCurCascade] = useState(1);
   const [menuLevel, setMenuLevel] = useState(0);
+  const [isOpen, setIsOpen] = useState(false)
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
   const ref = useRef({})
 
+  console.log('cascade1', cascade1)
   useEffect(() => {
     ref.current.top = headerTop.interpolate({
       inputRange: [0, 270, 271, 280],
@@ -311,7 +313,7 @@ export default ({ navigation }) => {
     setModalVisible(false)
   }
   const handleConfirm = (dataArray) => {
-
+    console.log('dataArray', dataArray)
     if (curCascade === 1) {
       setCondition1(dataArray)
     }
@@ -380,6 +382,15 @@ export default ({ navigation }) => {
     });
   }, [navigation, inputValue]);
 
+  const resetPosition = () => {
+    return { position: isOpen ? 'absolute' : 'relative' }
+  }
+
+  const handSelectSubmit = (selects) => {
+    console.log('selects', selects)
+    setIsOpen(false)
+    setCondition1(selects)
+  }
 
   return (
     <View>
@@ -387,15 +398,30 @@ export default ({ navigation }) => {
         style={{
           zIndex: 1,
         }}
-      ><RNCascader /></View>
+      ><RNCascader
+          name='厂商型号'
+          label='name'
+          value='id'
+          children='list'
+          options={cascade1}
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+          handSelectSubmit={handSelectSubmit}
+          menuLevel={2}
+        />
+      </View>
 
-      <View style={{
-        zIndex: 0,
-        position: 'absolute',
-        width: '100%'
-      }}>
+      <View style={[
+        {
+          zIndex: 0,
+          width: '100%'
+        },
+        resetPosition()
+      ]
 
-        <Animated.View style={[styles.search, { top: ref.current.top }]}>
+      }>
+
+        {/* <Animated.View style={[styles.search, { top: ref.current.top }]}>
           {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
             .map((item, index) => <TouchableOpacity key={index} onPress={() => handleSelect(item.key)}>
               <View style={{
@@ -411,7 +437,7 @@ export default ({ navigation }) => {
                 />
               </View>
             </TouchableOpacity>)}
-        </Animated.View>
+        </Animated.View> */}
         <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
 
           <ConditionCom
