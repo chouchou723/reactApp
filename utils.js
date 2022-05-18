@@ -12,7 +12,7 @@ const goLogin = () => {
 const alertInfo = _.debounce((info) => {
   Alert.alert(
     '提示',
-    info,
+    info + '',
     [
       { text: '确定', onPress: () => console.log('OK Pressed') },
     ],
@@ -65,10 +65,14 @@ export const getFetch = async (url = '', isAlert = true) => {
   console.log('baseUrl11', baseUrl)
   return fetch(baseUrl, {
     headers: {
-      'X-Auth-Token': token
+      'X-Auth-Token': token,
+      // "Content-Type": "application/json"
     }
   })
-    .then((response) => response.json())
+    .then((response) => {
+      console.log('response', response)
+      return response?.json()
+    })
     .then((responseJson) => {
       console.log('responseJson1', responseJson)
       if (responseJson?.resultCode === 401) {
@@ -78,6 +82,7 @@ export const getFetch = async (url = '', isAlert = true) => {
       return responseJson;
     })
     .catch((error) => {
+      console.log('error', error)
       alertInfo(error)
       goLogin()
     });
@@ -88,7 +93,8 @@ export const getFetchByUrl = async (url = '', navigation) => {
   console.log('baseUrl11222', url)
   return fetch(url, {
     headers: {
-      'X-Auth-Token': token
+      'X-Auth-Token': token,
+      "Content-Type": "application/json"
     }
   })
     .then((response) => response.json())
@@ -114,7 +120,8 @@ export const postFetch = async (url = '', formdata, navigation) => {
   return fetch(baseUrl, {
     method: 'POST',
     headers: {
-      'X-Auth-Token': token
+      'X-Auth-Token': token,
+      "Content-Type": "application/json"
     },
     body: formdata
   })

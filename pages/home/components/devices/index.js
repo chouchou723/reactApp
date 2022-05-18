@@ -18,6 +18,7 @@ import { pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 import fwq from '../home/imgs/3.png'
 import RNCascader from '../../../components/RNCascader';
+import AnimatedView from '../../../components/AnimatedView';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -85,9 +86,12 @@ export default ({ navigation }) => {
   const [curCascade, setCurCascade] = useState(1);
   const [menuLevel, setMenuLevel] = useState(0);
   const [name1, setName1] = useState('厂商型号')
-  const [isOpen, setIsOpen] = useState(false)
+  const [name2, setName2] = useState('健康状态')
+  const [isOpen1, setIsOpen1] = useState(false)
+  const [isOpen2, setIsOpen2] = useState(false)
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
   const ref = useRef({})
+  const fadeAnim = useRef(new Animated.Value(0)).current;
 
   console.log('cascade1', cascade1)
   useEffect(() => {
@@ -384,39 +388,95 @@ export default ({ navigation }) => {
   }, [navigation, inputValue]);
 
   const resetPosition = () => {
-    return { position: isOpen ? 'absolute' : 'relative' }
+    return { position: isOpen1 || isOpen2 ? 'absolute' : 'relative' }
   }
 
-  const handSelectSubmit = (selects) => {
+  const handSelectSubmit1 = (selects) => {
     console.log('selects', selects[1]['name'])
-    setIsOpen(false)
+    setIsOpen1(false)
     setCondition1(selects)
     setName1(selects[1].name)
   }
 
+  const handSelectSubmit2 = (selects) => {
+    console.log('selects', selects[0]['name'])
+    setIsOpen2(false)
+    setCondition2(selects)
+    setName2(selects[0].name)
+  }
+
+  const handleClickMenu1 = () => {
+    setTimeout(() => {
+      setIsOpen2(false)
+      setIsOpen1(!isOpen1)
+    }, 0)
+
+  }
+
+  const handleClickMenu2 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(!isOpen2)
+    }, 0)
+
+  }
+
   return (
     <View>
+
+      <AnimatedView
+        name={name1}
+        label='name'
+        value='id'
+        children='list'
+        options={cascade1}
+        isOpen={isOpen1}
+        handSelectSubmit={handSelectSubmit1}
+        menuLevel={2}
+        fadeAnim={fadeAnim}
+      />
+
+      <AnimatedView
+        label='name'
+        value='id'
+        children='list'
+        options={cascade2}
+        isOpen={isOpen2}
+        handSelectSubmit={handSelectSubmit2}
+        menuLevel={1}
+        fadeAnim={fadeAnim}
+      />
+
+
       <View
         style={{
-          zIndex: 1,
+          width: '100%',
+          height: 20,
+          // backgroundColor: 'red',
+          flexDirection: 'row',
+          justifyContent: 'space-around',
+          position: 'absolute',
+          top: 5
         }}
-      ><RNCascader
+      >
+        <RNCascader
           name={name1}
-          label='name'
-          value='id'
-          children='list'
-          options={cascade1}
-          isOpen={isOpen}
-          setIsOpen={setIsOpen}
-          handSelectSubmit={handSelectSubmit}
-          menuLevel={2}
+          isOpen={isOpen1}
+          handleClickMenu={handleClickMenu1}
         />
+
+        <RNCascader
+          name={name2}
+          isOpen={isOpen2}
+          handleClickMenu={handleClickMenu2}
+        />
+
       </View>
 
       <View style={[
         {
-          zIndex: 0,
-          width: '100%'
+          width: '100%',
+          marginTop: 40,
         },
         resetPosition()
       ]
@@ -484,7 +544,7 @@ export default ({ navigation }) => {
           </SafeAreaView>
         </Animated.View>
       </View>
-    </View>
+    </View >
   );
 }
 
