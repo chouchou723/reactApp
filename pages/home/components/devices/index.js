@@ -84,6 +84,7 @@ export default ({ navigation }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [curCascade, setCurCascade] = useState(1);
   const [menuLevel, setMenuLevel] = useState(0);
+  const [name1, setName1] = useState('厂商型号')
   const [isOpen, setIsOpen] = useState(false)
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
   const ref = useRef({})
@@ -387,9 +388,10 @@ export default ({ navigation }) => {
   }
 
   const handSelectSubmit = (selects) => {
-    console.log('selects', selects)
+    console.log('selects', selects[1]['name'])
     setIsOpen(false)
     setCondition1(selects)
+    setName1(selects[1].name)
   }
 
   return (
@@ -399,7 +401,7 @@ export default ({ navigation }) => {
           zIndex: 1,
         }}
       ><RNCascader
-          name='厂商型号'
+          name={name1}
           label='name'
           value='id'
           children='list'
@@ -438,7 +440,7 @@ export default ({ navigation }) => {
               </View>
             </TouchableOpacity>)}
         </Animated.View> */}
-        <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
+        {/* <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
 
           <ConditionCom
             conditions={condition1}
@@ -455,7 +457,7 @@ export default ({ navigation }) => {
             setConditions={setCondition3}
           />
 
-        </Animated.View>
+        </Animated.View> */}
 
         <CascadePickerCom
           modalVisible={modalVisible}
