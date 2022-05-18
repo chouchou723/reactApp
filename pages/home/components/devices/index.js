@@ -14,7 +14,7 @@ import { Text, Badge, Image } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import CascadePickerCom from '../../../components/CascadePickerCom'
-import { pTx } from '../../../../size';
+import { hdp, wdp, pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 import fwq from '../home/imgs/3.png'
 import RNCascader from '../../../components/RNCascader';
@@ -357,7 +357,7 @@ export default ({ navigation }) => {
       headerTitle: () =>
         <View
           style={{
-            height: 30,
+            height: hdp(30),
             backgroundColor: "#fff",
             borderRadius: pTx(10),
             paddingLeft: pTx(25),
@@ -451,12 +451,12 @@ export default ({ navigation }) => {
       <View
         style={{
           width: '100%',
-          height: 20,
+          height: hdp(20),
           // backgroundColor: 'red',
           flexDirection: 'row',
           justifyContent: 'space-around',
           position: 'absolute',
-          top: 5
+          top: hdp(5)
         }}
       >
         <RNCascader
@@ -476,7 +476,7 @@ export default ({ navigation }) => {
       <View style={[
         {
           width: '100%',
-          marginTop: 40,
+          marginTop: hdp(40),
         },
         resetPosition()
       ]

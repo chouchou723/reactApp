@@ -17,7 +17,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../config/colors'
 const { width, height } = Dimensions.get('window')
-
+import { wdp, hdp } from '../../size'
 
 export default ({
   isOpen,
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   selectItem: {
-    padding: 5
+    padding: hdp(5)
   },
   selected: {
     backgroundColor: colors.grey5,
