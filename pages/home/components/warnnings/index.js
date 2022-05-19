@@ -11,20 +11,27 @@ import {
   Animated
 } from 'react-native';
 import Modal from 'react-native-modal';
-import { Text, Badge } from 'react-native-elements';
+import { Text, Badge, Card, Tab } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
 import { getFetch } from '../../../../utils'
-import { pTx } from '../../../../size';
+import { pTx, hdp, wdp } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
+import HeaderTool from '../../../components/HeaderTool';
+import AnimatedView from '../../../components/AnimatedView';
+import colors from '../../../config/colors';
+
+const NAME1 = '发生时间'
+const NAME2 = '告警级别'
+const NAME3 = '设备类型'
 
 const warnTypeObj = {
   Critical: "严重",
   Warning: "警告",
   Minor: "轻微",
 }
-const colors = {
+const wcolors = {
   Critical: "red",
   Warning: "#DAA520",
   Minor: "#FFDAB9",
@@ -77,6 +84,17 @@ export default (props) => {
   const [showFoot, setShowFoot] = useState(0)
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
   const ref = useRef({})
+
+  const [name1, setName1] = useState(NAME1)
+  const [name2, setName2] = useState(NAME2)
+  const [name3, setName3] = useState(NAME3)
+  const [isOpen1, setIsOpen1] = useState(false)
+  const [isOpen2, setIsOpen2] = useState(false)
+  const [isOpen3, setIsOpen3] = useState(false)
+  const [isShowSearch, setIsShowSearch] = useState(false)
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  const [index, setIndex] = useState(0)
 
   useEffect(() => {
     ref.current.top = headerTop.interpolate({
@@ -246,142 +264,237 @@ export default (props) => {
     navigation.navigate('warnDetails', { item: item, state: state })
   }
 
+
   const renderItem = (renderProps) => {
     const { deviceName, ip, message, createTime, severity, objectName } = renderProps.item
-    return <TouchableOpacity onPress={() => goDetail(renderProps.item)}>
-      <View style={{
-        flexDirection: 'row',
-        margin: pTx(5),
-        padding: pTx(10),
-        height: pTx(90),
-        backgroundColor: 'white',
-        borderRadius: pTx(10),
-        color: 'black'
-      }}>
-        <View style={{
-          justifyContent: 'center',
-          alignItems: 'center',
-          // borderRightColor: '#DCDCDC',
-          // borderRightWidth: 1,
-          width: 70
-        }}>
-          <Icon name="nuclear" size={pTx(40)} color={colors[severity]} />
-          <View>
-            <Text style={{ fontSize: 10 }}>
-              <Badge badgeStyle={{ backgroundColor: colors[severity] }} />
-              &nbsp;{warnTypeObj[severity]}告警</Text>
+    return (
+      <TouchableOpacity onPress={() => goDetail(renderProps)}>
+        <Card containerStyle={{ borderRadius: 10 }}>
+          <View
+            style={{
+              marginBottom: hdp(10),
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}>
+            <Text> {`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
+            <Text
+              style={{
+                fontSize: 12,
+                color: colors.grey1
+              }}
+            ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }} />{warnTypeObj[severity]}告警
+            </Text>
+
           </View>
-        </View>
-        <View style={{ flex: 4, justifyContent: 'space-around', paddingLeft: 5 }}>
-          <Text>{`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
-          <Text numberOfLines={1}><Text style={{ color: '#696969' }}>{message}</Text></Text>
-          <Text><Text style={{ color: '#696969' }}>{createTime}</Text></Text>
-        </View>
-      </View>
-    </TouchableOpacity >
+          <Card.Divider />
+          <View>
+            <Text numberOfLines={1}><Text style={{ color: '#696969' }}>{message}</Text></Text>
+            <Text><Text style={{ color: '#696969' }}>{createTime}</Text></Text>
+          </View>
+        </Card>
+      </TouchableOpacity>
+
+    );
   }
 
   const handleSearchByInput = () => {
     handleSearch(true)
   }
 
-  const onSubmitEditing = () => {
 
+  const onSubmitEditing = (input_value) => {
+    handleSearch(true, input_value.nativeEvent.text)
+  }
+
+  const handleClearInput = () => {
+    handleSearch(true, '')
+  }
+
+  const handleToSearch = () => {
+    setIsShowSearch(true)
+  }
+
+  const handleToHeader = () => {
+    setIsShowSearch(false)
+  }
+  const resetPosition = () => {
+    return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }
+  }
+
+  const handSelectSubmit1 = (selects) => {
+    console.log('selects', selects[1]['name'])
+    setIsOpen1(false)
+    setCondition1(selects)
+    setName1(selects[1].name)
+  }
+
+  const handSelectSubmit2 = (selects) => {
+    console.log('selects', selects[0]['name'])
+    setIsOpen2(false)
+    setCondition2(selects)
+    setName2(selects[0].name)
+  }
+
+  const handSelectSubmit3 = (selects) => {
+    console.log('selects', selects[2]['name'])
+    setIsOpen3(false)
+    setCondition3(selects)
+    setName3(selects[2].name)
+  }
+
+  const handleClickMenu1 = () => {
+    setTimeout(() => {
+      setIsOpen2(false)
+      setIsOpen1(!isOpen1)
+    }, 0)
+
+  }
+
+  const handleClickMenu2 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(!isOpen2)
+    }, 0)
+
+  }
+
+  const handleClickMenu3 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(false)
+      setIsOpen3(!isOpen3)
+    }, 0)
+
+  }
+
+  const clearSelectedItem1 = () => {
+    setIsOpen1(false)
+    setCondition1([])
+    setName1(NAME1)
+  }
+  const clearSelectedItem2 = () => {
+    setIsOpen2(false)
+    setCondition2([])
+    setName2(NAME2)
+  }
+  const clearSelectedItem3 = () => {
+    setIsOpen3(false)
+    setCondition3([])
+    setName3(NAME3)
   }
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerTitle: () =>
-        <View
-          style={{
-            height: 30,
-            backgroundColor: "#fff",
-            borderRadius: pTx(10),
-            paddingLeft: pTx(25),
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }} >
-          <TextInput
-            underlineColorAndroid="transparent"
-            placeholder="流水号/告警设备/设备IP/序列号"
-            style={{ width: '75%', height: 50 }}
-            onChangeText={onChangeText}
-            value={inputValue}
-            onSubmitEditing={onSubmitEditing}
-          >
-          </TextInput>
-          <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
-            <TouchableOpacity onPress={handleSearchByInput}>
-              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
-            </TouchableOpacity>
-          </View>
-        </View>
-
+      headerStyle: { height: hdp(90) },
+      headerTitle: () => <HeaderTool
+        title='告警'
+        isShowSearch={isShowSearch}
+        onSubmitEditing={onSubmitEditing}
+        handleToHeader={handleToHeader}
+        handleClearInput={handleClearInput}
+        handleToSearch={handleToSearch}
+        name1={name1}
+        name2={name2}
+        name3={name3}
+        isOpen1={isOpen1}
+        isOpen2={isOpen2}
+        isOpen3={isOpen3}
+        handleClickMenu1={handleClickMenu1}
+        handleClickMenu2={handleClickMenu2}
+        handleClickMenu3={handleClickMenu3}
+      />
     });
-  }, [navigation, inputValue]);
+  }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+
+  useEffect(() => {
+    const cur_tab = {
+      0: 'untreated',
+      1: 'processe',
+      2: 'masked'
+    }[index]
+    setState(cur_tab)
+  }, [index])
+
+  //           placeholder="流水号/告警设备/设备IP/序列号"
+  console.log('index', index)
 
   return (
     <View
       style={{
-        paddingRight: pTx(15),
-        paddingLeft: pTx(15),
+        backgroundColor: colors.bg1
       }}
     >
-      <Animated.View style={{ top: ref.current.top }}>
-        <View style={[styles.selects]}>
-          <TouchableOpacity onPress={() => handleClick('untreated')}>
-            <Text style={state === 'untreated' ? styles.selected : styles.noselect}>待处理</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => handleClick('processe')}>
-            <Text style={state === 'processe' ? styles.selected : styles.noselect}>已处理</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => handleClick('masked')}>
-            <Text style={state === 'masked' ? styles.selected : styles.noselect}>已屏蔽</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={[styles.coditions]}>
-          {[{ name: '发生时间', key: 1 }, { name: '告警级别', key: 2 }, { name: '设备类型', key: 3 }]
-            .map((item, index) => <TouchableOpacity key={index} onPress={() => handleClickBtn(item.key)}>
-              <View style={{
-                flexDirection: 'row',
-                alignItems: 'center'
-              }}>
-                <Text style={styles.searchItem}>{item.name}</Text>
-                <Icon
-                  name={conditionIndex === item.key && modalVisible
-                    ? 'chevron-down-outline' : 'chevron-up-outline'}
-                  size={18}
-                  color='#696969'
-                />
-              </View>
-            </TouchableOpacity>)}
-        </View>
+      <View>
+        {/* <AnimatedView
+          name={name1}
+          label='name'
+          value='id'
+          children='list'
+          options={cascade1}
+          isOpen={isOpen1}
+          handSelectSubmit={handSelectSubmit1}
+          menuLevel={1}
+          fadeAnim={fadeAnim}
+          clearSelectedItem={clearSelectedItem1}
+        /> */}
 
+        <AnimatedView
+          label='name'
+          value='id'
+          children='list'
+          options={warnType}
+          isOpen={isOpen2}
+          handSelectSubmit={handSelectSubmit2}
+          menuLevel={1}
+          fadeAnim={fadeAnim}
+          clearSelectedItem={clearSelectedItem2}
+        />
 
-        <View style={[styles.tagsty]}>
-          {(startTime || endTime) ?
-            <TouchableOpacity onPress={() => { setstartTime(''), setEndTime('') }}>
-              <View style={styles.tagItem}><Text numberOfLines={1}>{`${startTime}~${endTime}`}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
-            </TouchableOpacity> : null}
-          {
-            condition2.length > 0 ?
-              <TouchableOpacity onPress={() => { setCondition2([]) }}>
-                <View style={styles.tagItem}><Text numberOfLines={1}>{condition2[0]?.name}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
-              </TouchableOpacity> : null
-          }
-          {
-            condition3.length > 0 ?
-              <TouchableOpacity onPress={() => { setCondition3([]) }}>
-                <View style={styles.tagItem}><Text numberOfLines={1}>{condition3.map(item => item.name).join('/')}</Text><Icon name="ios-close-circle-outline" size={pTx(15)} /></View>
-              </TouchableOpacity> : null
-          }
-        </View>
-      </Animated.View>
-      <Animated.View style={{ top: ref.current.top }}>
-        <SafeAreaView style={styles.safecontainer}>
+        <AnimatedView
+          label='name'
+          value='id'
+          children='list'
+          options={getList(warnList)}
+          isOpen={isOpen3}
+          handSelectSubmit={handSelectSubmit3}
+          menuLevel={4}
+          fadeAnim={fadeAnim}
+          clearSelectedItem={clearSelectedItem3}
+        />
+      </View>
+      <View style={resetPosition()}>
+        <Animated.View style={{ top: ref.current.top }}>
+          <Tab
+            indicatorStyle={{
+              backgroundColor: 'white',
+              height: 3,
+            }}
+            variant="primary"
+            value={index}
+            onChange={setIndex}
+          >
+            <Tab.Item
+              title="待处理"
+              //  variant='success'
+              titleStyle={{ fontSize: 12 }}
+              icon={{ name: 'timer', type: 'ionicon', color: 'white' }}
+            />
+            <Tab.Item
+              title="已处理"
+              //   variant='success'
+              titleStyle={{ fontSize: 12 }}
+              icon={{ name: 'create', type: 'ionicon', color: 'white' }}
+            />
+            <Tab.Item
+              title="已屏蔽"
+              //variant='success'
+              titleStyle={{ fontSize: 12 }}
+              icon={{ name: 'eye-off', type: 'ionicon', color: 'white' }}
+            />
+          </Tab>
+
+        </Animated.View>
+        <Animated.View style={{ top: ref.current.top }}>
+
           <FlatList
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
@@ -392,160 +505,17 @@ export default (props) => {
             ListFooterComponent={renderFooter}
             onScroll={ref.current.animatedEvent}
           />
-        </SafeAreaView>
-      </Animated.View>
 
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          setModalVisible(!modalVisible);
-        }}
-        style={{ flex: 1, margin: 0, justifyContent: 'flex-end' }}
-      >
-        <View style={{ backgroundColor: '#F5F5F5' }}>
-          {conditionIndex === 1 ?
-            <View style={{
-              backgroundColor: 'white',
-              height: 300
-            }}>
-              <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                backgroundColor: '#f4511e',
-                height: 50,
-                alignItems: 'center'
-              }}>
-
-                <TouchableOpacity onPress={() => onPressLearnMore(0)}>
-                  <View><Text style={{ color: 'white', fontSize: 18, padding: 5 }}>取消</Text></View>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => onPressLearnMore(1)}>
-                  <View><Text style={{ color: 'white', fontSize: 18, padding: 5 }}>确定</Text></View>
-                </TouchableOpacity>
-
-              </View>
-              <View style={{
-                alignSelf: 'center',
-                marginTop: 50
-              }}>
-                <Text>开始时间</Text>
-                <View>
-                  <DatePicker
-                    style={{ width: pTx(200) }}
-                    date={startTime}
-                    mode="date"
-                    placeholder="请选择"
-                    format="YYYY-MM-DD"
-                    onDateChange={(date) => setstartTime(date)}
-                    confirmBtnText="确定"
-                    cancelBtnText="取消"
-                  />
-                </View>
-              </View>
-              <View style={{ alignSelf: 'center' }}>
-                <Text>结束时间</Text>
-                <View>
-                  <DatePicker
-                    style={{ width: pTx(200) }}
-                    date={endTime}
-                    mode="date"
-                    placeholder="请选择"
-                    format="YYYY-MM-DD"
-                    onDateChange={(date) => setEndTime(date)}
-                    confirmBtnText="确定"
-                    cancelBtnText="取消"
-
-                  />
-                </View>
-              </View>
-
-            </View> :
-            <CascadePicker
-              dataSource={dataSource}
-              cancel={handleCancel}
-              confirm={handleConfirm}
-              pickerDeep={menuLevel}
-              pickerStyle={{
-                itemHeight: 50,
-                visibleNum: 5,
-                activeBgColor: '#FAF0E6',
-                activeBgOpacity: 0.5,
-                activeFontSize: 19,
-                activeFontColor: '#f4511e',
-
-                normalBgColor: 'white',
-                normalBgOpacity: 1,
-                normalFontSize: 13,
-                normalFontColor: 'black',
-              }}
-              headOptions={{
-                cancelText: '取消',
-                confirmText: '确认',
-                headHeight: 50,
-                //  borderTopRadius: 10,
-                backgroundColor: '#f4511e',
-                confirmStyle: { color: '#fff' },
-                cancelStyle: { color: '#fff' },
-              }}
-            />
-          }
-        </View>
-      </Modal>
-
+        </Animated.View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  selects: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    height: pTx(40),
-    marginBottom: pTx(5),
-  },
-  selected: {
-    color: 'green',
-    padding: pTx(10),
-    borderBottomWidth: 1,
-    borderBottomColor: 'green',
-  },
-  noselect: {
-    color: '#696969',
-    padding: pTx(10),
-  },
-  coditions: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    height: pTx(40),
-  },
-  safecontainer: {
-    // marginTop: StatusBar.currentHeight || 0,
-    // marginBottom: 100
-  },
   footer: {
     flexDirection: 'row',
-    height: pTx(160),
+    height: hdp(100),
     justifyContent: 'center',
-  },
-  tagItem: {
-    // backgroundColor: 'yellow',
-    padding: pTx(5),
-    width: pTx(100),
-    marginRight: pTx(10),
-    flexWrap: 'nowrap',
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  tagsty: {
-    fontSize: pTx(5),
-    flexWrap: 'nowrap',
-    flexDirection: 'row',
-    color: 'black'
-  },
-  searchItem: {
-    color: '#696969'
-  },
+  }
 })
