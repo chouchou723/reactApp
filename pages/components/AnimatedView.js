@@ -28,6 +28,7 @@ export default ({
   handSelectSubmit,
   menuLevel,
   fadeAnim,
+  clearSelectedItem
 }) => {
 
   const [selectItem, setSelectItem] = useState({})
@@ -86,7 +87,14 @@ export default ({
       setSelectItem1({})
       setSelectItem2({})
       setSelectItem3({})
+    } else {
+      setSelectItem({})
+      setSelectItem1({})
+      setSelectItem2({})
+      setSelectItem3({})
+      clearSelectedItem()
     }
+
   }
   const handleClick1 = (item) => {
     setSelectItem1(item)
@@ -99,7 +107,7 @@ export default ({
     }
   }
 
-  const handleClick2 = (key) => {
+  const handleClick2 = (item) => {
     setSelectItem2(item)
     const list = list2.find(obj => obj[value] === item[value])
     setList3(list[children])
@@ -204,6 +212,17 @@ export default ({
 
           </Animated.View> : null
       }
+      {isOpen ?
+        <View
+          style={{
+            width: width,
+            height: height,
+            position: 'absolute',
+            backgroundColor: colors.grey4,
+            opacity: 0.2,
+            zIndex: 2
+          }}>
+        </View> : null}
     </>
   )
 }

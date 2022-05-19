@@ -1,23 +1,16 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  SafeAreaView,
   View,
   FlatList,
   StyleSheet,
-  TextInput,
   TouchableOpacity,
-  Dimensions,
-  ActivityIndicator,
   Animated
 } from 'react-native';
-import { Text, Badge, Image, SearchBar, Card } from 'react-native-elements';
-import Icon from 'react-native-vector-icons/Ionicons';
+import { useFocusEffect } from '@react-navigation/native';
+import { Text, Badge, Card, Overlay, dialog } from 'react-native-elements';
 import { getFetch } from '../../../../utils'
 import colors from '../../../config/colors'
-import CascadePickerCom from '../../../components/CascadePickerCom'
-import { hdp, wdp, pTx } from '../../../../size';
-const { width, height } = Dimensions.get("window"); //第一种写法
-import fwq from '../home/imgs/3.png'
+import { hdp, wdp } from '../../../../size';
 import RNCascader from '../../../components/RNCascader';
 import AnimatedView from '../../../components/AnimatedView';
 import RNSearchBar from '../../../components/SearchBar'
@@ -36,26 +29,6 @@ const getList = (arr, arrList = []) => {
     }
   })
   return arrList
-}
-
-const ConditionCom = ({ conditions, setConditions }) => {
-  if (Array.isArray(conditions) && conditions.length > 0) {
-    return (
-      <View style={styles.tagItem}>
-        <View>
-          <Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text>
-        </View>
-        <View style={{ width: wdp(15) }}>
-          <TouchableOpacity
-            onPress={() => setConditions([])}
-          >
-            <Icon name="ios-close-circle-outline" size={15} />
-          </TouchableOpacity>
-        </View>
-      </View>
-    )
-  }
-  return null
 }
 
 export default ({ navigation }) => {
@@ -85,36 +58,30 @@ export default ({ navigation }) => {
   const [condition1, setCondition1] = useState([])
   const [condition2, setCondition2] = useState([])
   const [condition3, setCondition3] = useState([])
-  const [modalVisible, setModalVisible] = useState(false);
-  const [showSearch, setShowSearch] = useState(false);
-  const [curCascade, setCurCascade] = useState(1);
-  const [menuLevel, setMenuLevel] = useState(0);
   const [name1, setName1] = useState('厂商型号')
   const [name2, setName2] = useState('健康状态')
   const [name3, setName3] = useState('上架位置')
   const [isOpen1, setIsOpen1] = useState(false)
   const [isOpen2, setIsOpen2] = useState(false)
   const [isOpen3, setIsOpen3] = useState(false)
-  const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
   const [isShowSearch, setIsShowSearch] = useState(false)
-  const ref = useRef({})
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
-
-  useEffect(() => {
-    ref.current.top = headerTop.interpolate({
-      inputRange: [0, 270, 271, 280],
-      outputRange: [0, -50, -50, -50]
-    })
-
-    ref.current.animatedEvent = Animated.event([
-      {
-        nativeEvent: {
-          contentOffset: { y: headerTop }
-        }
-      }
-    ], { useNativeDriver: false })
-  }, [])
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        setIsOpen1(false)
+        setIsOpen2(false)
+        setIsOpen3(false)
+        // setCondition1([])
+        // setCondition2([])
+        // setCondition3([])
+        // setName1('厂商型号')
+        // setName2('健康状态')
+        // setName3('上架位置')
+      };
+    }, [])
+  )
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -132,15 +99,6 @@ export default ({ navigation }) => {
     // getApi2()
     getApi3()
   }, [])
-
-  const cascadesData = {
-    1: cascade1,
-    2: cascade2,
-    3: cascade3
-  }[curCascade]
-
-  // search
-  console.log('cascade3', cascade3)
 
   const healthStatus = condition2.map(item => item.id)[0]
   const productName = condition1.map(item => item.name)[1]
@@ -232,68 +190,6 @@ export default ({ navigation }) => {
             <Text style={{ color: colors.grey3 }}>序列号:{serialNum}</Text>
           </View>
         </Card>
-        {/* <View
-          style={{
-            marginBottom: hdp(10),
-            backgroundColor: 'white',
-            padding: hdp(10),
-            height: hdp(90),
-            borderRadius: 10,
-            color: 'black',
-            justifyContent: 'space-around'
-          }}
-        >
-
-          <View style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-
-            <View style={{ paddingRight: 10 }}>
-              <Image
-                source={fwq}
-                style={{ width: 50, height: 50 }}
-                PlaceholderContent={<ActivityIndicator />}
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Badge status={healthStatus === 'OK' ? 'success' : 'error'} />
-                  <Text style={{ fontSize: 16 }}>&nbsp;{deviceName}</Text>
-                </View>
-                <View style={{
-                  backgroundColor: '#E0FFFF',
-                  borderRadius: 5,
-                  padding: hdp(2),
-                  width: wdp(50),
-                  flexDirection: "row",
-                  flexWrap: "wrap",
-                  justifyContent: 'center',
-                  borderColor: '#20B2AA',
-                  borderWidth: 0.5
-                  // marginLeft: pTx(5)
-                }}>
-                  <Text style={{
-                    fontSize: 10,
-                    color: '#20B2AA',
-                    // width: 50,
-                    textAlign: 'center'
-                  }}>
-                    {joinDeviceType?.split('-')[0]}
-                  </Text>
-                </View>
-              </View>
-
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-                <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
-              </View>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-                <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
-              </View>
-            </View>
-          </View>
-        </View> */}
       </TouchableOpacity>
 
     );
@@ -357,48 +253,11 @@ export default ({ navigation }) => {
     }
   }
 
-  const handleCancel = () => {
-    setModalVisible(false)
-  }
-  const handleConfirm = (dataArray) => {
-    console.log('dataArray', dataArray)
-    if (curCascade === 1) {
-      setCondition1(dataArray)
-    }
-    if (curCascade === 2) {
-      setCondition2(dataArray)
-    }
-    if (curCascade === 3) {
-      setCondition3(dataArray)
-    }
-    setModalVisible(false)
-  }
-
-  const handleShowSearch = () => {
-    setShowSearch(true)
-  }
-
-  const goback = () => {
-    setShowSearch(false)
-  }
-  const handleSelect = (num) => {
-    setCurCascade(num)
-    setModalVisible(true)
-    if (num === 1) { // 厂商型号是2级菜单
-      setMenuLevel(2)
-    }
-    if (num === 2) {// 健康状态是1级菜单
-      setMenuLevel(1)
-    }
-    if (num === 3) {// 上架位置是3级菜单
-      setMenuLevel(3)
-    }
-  }
 
   const HeaderTool = () => {
     return (
-      <View style={{ flexDirection: 'column', marginTop: -hdp(20) }}>
-        <View style={{}}>
+      <View style={{ flexDirection: 'column', marginTop: -hdp(15) }}>
+        <View style={{ height: hdp(50) }}>
           {isShowSearch ?
             <RNSearchBar
               onChangeText={onChangeText}
@@ -447,7 +306,6 @@ export default ({ navigation }) => {
             isOpen={isOpen3}
             handleClickMenu={handleClickMenu3}
           />
-
         </View>
       </View>
 
@@ -456,7 +314,7 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: { height: hdp(100) },
+      headerStyle: { height: hdp(90) },
       headerTitle: () => <HeaderTool />
     });
   }, [navigation, inputValue, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
@@ -479,6 +337,13 @@ export default ({ navigation }) => {
     setName2(selects[0].name)
   }
 
+  const handSelectSubmit3 = (selects) => {
+    console.log('selects', selects[2]['name'])
+    setIsOpen3(false)
+    setCondition3(selects)
+    setName3(selects[2].name)
+  }
+
   const handleClickMenu1 = () => {
     setTimeout(() => {
       setIsOpen2(false)
@@ -498,14 +363,30 @@ export default ({ navigation }) => {
   const handleClickMenu3 = () => {
     setTimeout(() => {
       setIsOpen1(false)
-      setIsOpen2(!isOpen2)
+      setIsOpen2(false)
+      setIsOpen3(!isOpen3)
     }, 0)
 
   }
 
+  const clearSelectedItem1 = () => {
+    setIsOpen1(false)
+    setCondition1([])
+    setName1('厂商型号')
+  }
+  const clearSelectedItem2 = () => {
+    setIsOpen2(false)
+    setCondition2([])
+    setName2('健康状态')
+  }
+  const clearSelectedItem3 = () => {
+    setIsOpen3(false)
+    setCondition3([])
+    setName3('上架位置')
+  }
+
   return (
     <View style={{ backgroundColor: colors.bg1 }}>
-
       <AnimatedView
         name={name1}
         label='name'
@@ -516,6 +397,7 @@ export default ({ navigation }) => {
         handSelectSubmit={handSelectSubmit1}
         menuLevel={2}
         fadeAnim={fadeAnim}
+        clearSelectedItem={clearSelectedItem1}
       />
 
       <AnimatedView
@@ -527,68 +409,26 @@ export default ({ navigation }) => {
         handSelectSubmit={handSelectSubmit2}
         menuLevel={1}
         fadeAnim={fadeAnim}
+        clearSelectedItem={clearSelectedItem2}
       />
 
-
-
-
+      <AnimatedView
+        label='name'
+        value='id'
+        children='list'
+        options={cascade3}
+        isOpen={isOpen3}
+        handSelectSubmit={handSelectSubmit3}
+        menuLevel={3}
+        fadeAnim={fadeAnim}
+        clearSelectedItem={clearSelectedItem3}
+      />
       <View style={[
-        {
-          width: '100%',
-          // marginTop: hdp(30),
-        },
+        { width: '100%', },
         resetPosition()
-      ]
-
-      }>
-
-        {/* <Animated.View style={[styles.search, { top: ref.current.top }]}>
-          {[{ name: '厂商型号', key: 1 }, { name: '健康状态', key: 2 }, { name: '上架位置', key: 3 }]
-            .map((item, index) => <TouchableOpacity key={index} onPress={() => handleSelect(item.key)}>
-              <View style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-              }}>
-                <Text style={{ color: '#696969' }}>{item.name}</Text>
-                <Icon
-                  name={curCascade === item.key && modalVisible
-                    ? 'chevron-down-outline' : 'chevron-up-outline'}
-                  size={18}
-                  color='#696969'
-                />
-              </View>
-            </TouchableOpacity>)}
-        </Animated.View> */}
-        {/* <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
-
-          <ConditionCom
-            conditions={condition1}
-            setConditions={setCondition1}
-          />
-
-          <ConditionCom
-            conditions={condition2}
-            setConditions={setCondition2}
-          />
-
-          <ConditionCom
-            conditions={condition3}
-            setConditions={setCondition3}
-          />
-
-        </Animated.View> */}
-
-        <CascadePickerCom
-          modalVisible={modalVisible}
-          setModalVisible={setModalVisible}
-          cascadesData={cascadesData}
-          handleCancel={handleCancel}
-          handleConfirm={handleConfirm}
-          menuLevel={menuLevel}
-        />
+      ]}>
 
 
-        {/* <Animated.View style={{ top: ref.current.top }}> */}
         <View style={styles.safecontainer}>
           <FlatList
             showsVerticalScrollIndicator={false}
@@ -598,10 +438,8 @@ export default ({ navigation }) => {
             renderItem={renderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
-          // onScroll={ref.current.animatedEvent}
           />
         </View>
-        {/* </Animated.View> */}
       </View>
     </View >
   );
@@ -610,8 +448,6 @@ export default ({ navigation }) => {
 const styles = StyleSheet.create({
   safecontainer: {
     height: '100%'
-    // flex: 1
-    //  marginTop: StatusBar.currentHeight || 0,
   },
   item: {
     backgroundColor: '#f9c2ff',
