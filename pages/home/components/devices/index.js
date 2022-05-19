@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import {
   View,
   FlatList,
@@ -32,8 +32,6 @@ const getList = (arr, arrList = []) => {
 }
 
 export default ({ navigation }) => {
-
-  const [inputValue, setInputValue] = useState('')
   const [searchResult, setSearchResult] = useState({
     count: 0,
     page: 1,
@@ -68,7 +66,7 @@ export default ({ navigation }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
       return () => {
         setIsOpen1(false)
         setIsOpen2(false)
@@ -151,7 +149,7 @@ export default ({ navigation }) => {
 
   useEffect(() => {
     handleSearch(true)
-  }, [healthStatus, productName, gid, fid, pid, inputValue])
+  }, [healthStatus, productName, gid, fid, pid])
 
   const handleGoDetail = (guid) => {
     navigation.navigate('deviceDetails', { id: guid })
@@ -196,16 +194,12 @@ export default ({ navigation }) => {
   }
 
 
-  const onChangeText = (value) => {
-    setInputValue(value)
-  }
-
-  const onSubmitEditing = () => {
-    handleSearch(true, inputValue)
+  const onSubmitEditing = (input_value) => {
+    handleSearch(true, input_value.nativeEvent.text)
   }
 
   const handleClearInput = () => {
-    setInputValue('')
+    handleSearch(true, '')
   }
 
   const handleToSearch = () => {
@@ -213,7 +207,6 @@ export default ({ navigation }) => {
   }
 
   const handleToHeader = () => {
-    setInputValue('')
     setIsShowSearch(false)
   }
 
@@ -260,8 +253,6 @@ export default ({ navigation }) => {
         <View style={{ height: hdp(50) }}>
           {isShowSearch ?
             <RNSearchBar
-              onChangeText={onChangeText}
-              inputValue={inputValue}
               onSubmitEditing={onSubmitEditing}
               handleToHeader={handleToHeader}
               handleClearInput={handleClearInput}
@@ -317,7 +308,7 @@ export default ({ navigation }) => {
       headerStyle: { height: hdp(90) },
       headerTitle: () => <HeaderTool />
     });
-  }, [navigation, inputValue, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
 
   const resetPosition = () => {
     return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }

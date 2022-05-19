@@ -45,9 +45,9 @@ const RootRouteScreen = () => {
         initialRouteName="Login"
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#f4511e',
+            backgroundColor: 'white',
           },
-          headerTintColor: '#fff',
+          headerTintColor: 'black',
           headerTitleAlign: 'center',
         }}
       >

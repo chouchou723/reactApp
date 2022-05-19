@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, Modal, ScrollView } from 'react-native';
 import { getFetch } from '../../../../../utils'
 import { Text } from 'react-native-elements';
+import colors from '../../../../config/colors';
 
 const d = require('../../../../../imgs/d.png');
 const d1 = require('../../../../../imgs/d1.png');
@@ -59,28 +60,28 @@ export default (props) => {
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, color: 'black' }}>
+      style={{ flex: 1, color: 'black', backgroundColor: 'white' }}>
       <View style={styles.container}>
         <View style={styles.row1}>
           <Text style={styles.title}>设备信息</Text>
           <View style={styles.row}>
-            <Text>设备名称</Text>
+            <Text style={styles.name}>设备名称</Text>
             <Text>{info?.deviceName}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备厂商</Text>
+            <Text style={styles.name}>设备厂商</Text>
             <Text>{info?.manufacturer}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备型号</Text>
+            <Text style={styles.name}>设备型号</Text>
             <Text>{info?.productName}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备IP</Text>
+            <Text style={styles.name}>设备IP</Text>
             <Text>{info?.ip}</Text>
           </View>
           <View style={styles.row}>
-            <Text>设备序列号</Text>
+            <Text style={styles.name}>设备序列号</Text>
             <Text>{info?.serialNum}</Text>
           </View>
         </View>
@@ -88,19 +89,19 @@ export default (props) => {
         <View style={styles.row2}>
           <Text style={styles.title}>位置信息</Text>
           <View style={styles.row}>
-            <Text>所在数据中心</Text>
+            <Text style={styles.name}>所在数据中心</Text>
             <Text>{loaction1}</Text>
           </View>
           <View style={styles.row}>
-            <Text>所在机房</Text>
+            <Text style={styles.name}>所在机房</Text>
             <Text>{loaction2}</Text>
           </View>
           <View style={styles.row}>
-            <Text>所在机柜</Text>
+            <Text style={styles.name}>所在机柜</Text>
             <Text>{loaction3}</Text>
           </View>
           <View style={styles.row}>
-            <Text>所在U位</Text>
+            <Text style={styles.name}>所在U位</Text>
             <Text>{`${info?.startU}~${info?.endU}`}</Text>
           </View>
         </View>
@@ -109,7 +110,6 @@ export default (props) => {
           <Text style={styles.title}>监控信息</Text>
           {false ? <>
             <View style={styles.row}>
-              <Text>设备信息</Text>
               <Text>设备信息</Text>
             </View>
           </> :
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     // flex: 1
   },
   title: {
-    color: '#969696',
+    color: colors.grey1,
     margin: 5
   },
   row: {
@@ -148,18 +148,18 @@ const styles = StyleSheet.create({
   },
   row1: {
     //  flex: 1,
-    borderBottomWidth: 2,
-    borderBottomColor: '#F0F8FF'
+    borderBottomWidth: 1,
+    borderBottomColor: colors.grey5
   },
   row2: {
     // flex: 1,
-    borderBottomWidth: 2,
-    borderBottomColor: '#F0F8FF'
+    borderBottomWidth: 1,
+    borderBottomColor: colors.grey5
   },
   row3: {
     // flex: 1,
-    borderBottomWidth: 2,
-    borderBottomColor: '#F0F8FF'
+    // borderBottomWidth: 1,
+    // borderBottomColor: colors.grey5
   },
   style_image: {
     height: 50,
@@ -167,4 +167,7 @@ const styles = StyleSheet.create({
     // alignSelf: 'center',
     margin: 5
   },
+  name: {
+    color: colors.grey3
+  }
 })

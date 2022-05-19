@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   View,
   TextInput,
@@ -12,13 +12,11 @@ import { hdp, wdp } from '../../size'
 import colors from '../config/colors'
 
 export default ({
-  onChangeText,
-  inputValue,
   onSubmitEditing,
   handleToHeader,
   handleClearInput
 }) => {
-
+  const inputRef = useRef(null)
   return (
     <View style={{
       width: wdp(380),
@@ -47,12 +45,11 @@ export default ({
         // onPress={() => navigation.navigate('settings')}
         />
         <TextInput
+          ref={inputRef}
           blurOnSubmit={true}
           underlineColorAndroid="transparent"
           placeholder="资产名称/IP/序列号"
           style={{ width: wdp(250), height: hdp(50) }}
-          onChangeText={onChangeText}
-          value={inputValue}
           onSubmitEditing={onSubmitEditing}
         >
         </TextInput>
@@ -60,7 +57,10 @@ export default ({
           name="ios-close"
           size={20}
           color={colors.grey3}
-          onPress={handleClearInput}
+          onPress={() => {
+            inputRef.current.clear()
+            handleClearInput()
+          }}
         />
       </View>
       <Button
