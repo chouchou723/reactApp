@@ -31,8 +31,8 @@ export default ({ title = '' }) => {
       flexDirection: 'row',
       alignItems: "center",
       justifyContent: 'space-around',
-      width: '50%',
-      marginLeft: 10
+      // width: '50%',
+      // marginLeft: 10
     }}>
       <Avatar
         titleStyle={{ fontSize: 12 }}
@@ -41,7 +41,7 @@ export default ({ title = '' }) => {
         title={userName}
         containerStyle={{ backgroundColor: colors.feishu12 }}
       />
-      <Text h4>{title}</Text>
+      <Text h4 style={{ marginLeft: 10 }}>{title}</Text>
     </View>
   )
 }

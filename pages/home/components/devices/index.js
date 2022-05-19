@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
   Animated
 } from 'react-native';
-import { Text, Badge, Image, SearchBar } from 'react-native-elements';
+import { Text, Badge, Image, SearchBar, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../utils'
 import colors from '../../../config/colors'
@@ -45,11 +45,11 @@ const ConditionCom = ({ conditions, setConditions }) => {
         <View>
           <Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text>
         </View>
-        <View style={{ width: pTx(15) }}>
+        <View style={{ width: wdp(15) }}>
           <TouchableOpacity
             onPress={() => setConditions([])}
           >
-            <Icon name="ios-close-circle-outline" size={pTx(15)} />
+            <Icon name="ios-close-circle-outline" size={15} />
           </TouchableOpacity>
         </View>
       </View>
@@ -100,7 +100,7 @@ export default ({ navigation }) => {
   const ref = useRef({})
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
-  console.log('cascade1', cascade1)
+
   useEffect(() => {
     ref.current.top = headerTop.interpolate({
       inputRange: [0, 270, 271, 280],
@@ -176,6 +176,7 @@ export default ({ navigation }) => {
         url += `&serialNum=${searchText}`
       }
       const res = await getFetch(url, navigation)
+      console.log('res++', res)
       setSearchResult({
         ...res,
         data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
@@ -202,13 +203,42 @@ export default ({ navigation }) => {
     const { deviceName, healthStatus, ip, serialNum, joinDeviceType, guid } = renderProps.item
     return (
       <TouchableOpacity onPress={() => handleGoDetail(guid)}>
-        <View
+        <Card containerStyle={{ borderRadius: 10 }}>
+          <View
+            style={{
+              marginBottom: hdp(10),
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}>
+            <Text>
+              <Badge
+                status={healthStatus === 'OK' ? 'success' : 'error'}
+              />
+              &nbsp;{deviceName}
+            </Text>
+
+            <Text
+              style={{
+                fontSize: 12,
+                color: colors.grey1
+              }}
+            >{joinDeviceType?.split('-')[0]}
+            </Text>
+
+          </View>
+          <Card.Divider />
+          <View>
+            <Text style={{ color: colors.grey3 }}>IP:{ip}</Text>
+            <Text style={{ color: colors.grey3 }}>序列号:{serialNum}</Text>
+          </View>
+        </Card>
+        {/* <View
           style={{
-            marginBottom: pTx(10),
+            marginBottom: hdp(10),
             backgroundColor: 'white',
-            padding: pTx(10),
-            height: pTx(90),
-            borderRadius: pTx(10),
+            padding: hdp(10),
+            height: hdp(90),
+            borderRadius: 10,
             color: 'black',
             justifyContent: 'space-around'
           }}
@@ -234,9 +264,9 @@ export default ({ navigation }) => {
                 </View>
                 <View style={{
                   backgroundColor: '#E0FFFF',
-                  borderRadius: pTx(5),
-                  padding: pTx(2),
-                  width: pTx(50),
+                  borderRadius: 5,
+                  padding: hdp(2),
+                  width: wdp(50),
                   flexDirection: "row",
                   flexWrap: "wrap",
                   justifyContent: 'center',
@@ -245,7 +275,7 @@ export default ({ navigation }) => {
                   // marginLeft: pTx(5)
                 }}>
                   <Text style={{
-                    fontSize: pTx(10),
+                    fontSize: 10,
                     color: '#20B2AA',
                     // width: 50,
                     textAlign: 'center'
@@ -262,12 +292,8 @@ export default ({ navigation }) => {
                 <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
               </View>
             </View>
-
-
           </View>
-
-
-        </View>
+        </View> */}
       </TouchableOpacity>
 
     );
@@ -369,23 +395,71 @@ export default ({ navigation }) => {
     }
   }
 
+  const HeaderTool = () => {
+    return (
+      <View style={{ flexDirection: 'column', marginTop: -hdp(20) }}>
+        <View style={{}}>
+          {isShowSearch ?
+            <RNSearchBar
+              onChangeText={onChangeText}
+              inputValue={inputValue}
+              onSubmitEditing={onSubmitEditing}
+              handleToHeader={handleToHeader}
+              handleClearInput={handleClearInput}
+            />
+            : <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                width: '100%',
+                alignItems: 'center'
+              }}>
+              <Left title='监测' />
+              <Right handleToSearch={handleToSearch} />
+            </View>
+          }
+        </View>
+        <View
+          style={{
+            width: '100%',
+            height: hdp(20),
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            position: 'absolute',
+            top: hdp(40),
+            backgroundColor: 'white'
+          }}
+        >
+          <RNCascader
+            name={name1}
+            isOpen={isOpen1}
+            handleClickMenu={handleClickMenu1}
+          />
+
+          <RNCascader
+            name={name2}
+            isOpen={isOpen2}
+            handleClickMenu={handleClickMenu2}
+          />
+
+          <RNCascader
+            name={name3}
+            isOpen={isOpen3}
+            handleClickMenu={handleClickMenu3}
+          />
+
+        </View>
+      </View>
+
+    )
+  }
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerLeft: () => <>{isShowSearch ? null : <Left title='监测' />}</>,
-      headerTitle: () => <>{isShowSearch ?
-        <RNSearchBar
-          onChangeText={onChangeText}
-          inputValue={inputValue}
-          onSubmitEditing={onSubmitEditing}
-          handleToHeader={handleToHeader}
-          handleClearInput={handleClearInput}
-        />
-        : null}</>,
-      headerRight: () => <>{isShowSearch ? null : <Right handleToSearch={handleToSearch} />}</>
-
+      headerStyle: { height: hdp(100) },
+      headerTitle: () => <HeaderTool />
     });
-  }, [navigation, inputValue, isShowSearch]);
+  }, [navigation, inputValue, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
 
   const resetPosition = () => {
     return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }
@@ -430,7 +504,7 @@ export default ({ navigation }) => {
   }
 
   return (
-    <View>
+    <View style={{ backgroundColor: colors.bg1 }}>
 
       <AnimatedView
         name={name1}
@@ -456,40 +530,12 @@ export default ({ navigation }) => {
       />
 
 
-      <View
-        style={{
-          width: '100%',
-          height: hdp(20),
-          flexDirection: 'row',
-          justifyContent: 'space-around',
-          position: 'absolute',
-          top: hdp(5)
-        }}
-      >
-        <RNCascader
-          name={name1}
-          isOpen={isOpen1}
-          handleClickMenu={handleClickMenu1}
-        />
 
-        <RNCascader
-          name={name2}
-          isOpen={isOpen2}
-          handleClickMenu={handleClickMenu2}
-        />
-
-        <RNCascader
-          name={name3}
-          isOpen={isOpen3}
-          handleClickMenu={handleClickMenu3}
-        />
-
-      </View>
 
       <View style={[
         {
           width: '100%',
-          marginTop: hdp(40),
+          // marginTop: hdp(30),
         },
         resetPosition()
       ]
@@ -542,20 +588,20 @@ export default ({ navigation }) => {
         />
 
 
-        <Animated.View style={{ top: ref.current.top }}>
-          <SafeAreaView style={styles.safecontainer}>
-            <FlatList
-              showsVerticalScrollIndicator={false}
-              onEndReached={onEndReached}
-              onEndReachedThreshold={0.08}
-              data={searchResult?.data}
-              renderItem={renderItem}
-              keyExtractor={item => item.id}
-              ListFooterComponent={renderFooter}
-              onScroll={ref.current.animatedEvent}
-            />
-          </SafeAreaView>
-        </Animated.View>
+        {/* <Animated.View style={{ top: ref.current.top }}> */}
+        <View style={styles.safecontainer}>
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            data={searchResult?.data}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+            ListFooterComponent={renderFooter}
+          // onScroll={ref.current.animatedEvent}
+          />
+        </View>
+        {/* </Animated.View> */}
       </View>
     </View >
   );
@@ -563,46 +609,48 @@ export default ({ navigation }) => {
 
 const styles = StyleSheet.create({
   safecontainer: {
+    height: '100%'
+    // flex: 1
     //  marginTop: StatusBar.currentHeight || 0,
   },
   item: {
     backgroundColor: '#f9c2ff',
-    padding: pTx(10),
-    marginVertical: pTx(8),
-    marginHorizontal: pTx(16),
+    padding: hdp(10),
+    marginVertical: hdp(8),
+    marginHorizontal: hdp(16),
   },
   title: {
-    fontSize: pTx(32),
+    fontSize: 32,
   },
   footer: {
     flexDirection: 'row',
-    height: pTx(150),
+    height: hdp(20),
     justifyContent: 'center',
   },
   search: {
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    height: pTx(50)
+    height: hdp(50)
   },
   searchItem: {
-    padding: pTx(10),
+    padding: hdp(10),
     backgroundColor: 'oldlace',
     borderWidth: 1,
     borderColor: '#FFFAF0',
-    borderRadius: pTx(10)
+    borderRadius: 10
   },
   tagItem: {
     // backgroundColor: 'yellow',
-    padding: pTx(5),
-    width: pTx(100),
-    marginRight: pTx(10),
+    padding: hdp(5),
+    width: wdp(100),
+    marginRight: wdp(10),
     flexWrap: 'nowrap',
     flexDirection: 'row',
     alignItems: 'center'
   },
   tagsty: {
-    fontSize: pTx(5),
+    fontSize: 5,
     flexWrap: 'nowrap',
     flexDirection: 'row',
     color: 'black'

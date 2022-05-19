@@ -51,7 +51,7 @@ export default ({
     }
 
     if (isOpen) {
-      fade(50, 500)
+      fade(0, 500)
     } else {
       fade(-height, 0)
       //  handleReset()
