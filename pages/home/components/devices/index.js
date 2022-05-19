@@ -16,6 +16,11 @@ import AnimatedView from '../../../components/AnimatedView';
 import RNSearchBar from '../../../components/SearchBar'
 import Left from '../../../components/CommonHeader/left'
 import Right from '../../../components/CommonHeader/right'
+import HeaderTool from '../../../components/HeaderTool';
+
+const NAME1 = '厂商型号'
+const NAME2 = '健康状态'
+const NAME3 = '上架位置'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -56,9 +61,9 @@ export default ({ navigation }) => {
   const [condition1, setCondition1] = useState([])
   const [condition2, setCondition2] = useState([])
   const [condition3, setCondition3] = useState([])
-  const [name1, setName1] = useState('厂商型号')
-  const [name2, setName2] = useState('健康状态')
-  const [name3, setName3] = useState('上架位置')
+  const [name1, setName1] = useState(NAME1)
+  const [name2, setName2] = useState(NAME2)
+  const [name3, setName3] = useState(NAME3)
   const [isOpen1, setIsOpen1] = useState(false)
   const [isOpen2, setIsOpen2] = useState(false)
   const [isOpen3, setIsOpen3] = useState(false)
@@ -74,9 +79,9 @@ export default ({ navigation }) => {
         // setCondition1([])
         // setCondition2([])
         // setCondition3([])
-        // setName1('厂商型号')
-        // setName2('健康状态')
-        // setName3('上架位置')
+        // setName1(NAME1)
+        // setName2(NAME2)
+        // setName3(NAME3)
       };
     }, [])
   )
@@ -246,67 +251,26 @@ export default ({ navigation }) => {
     }
   }
 
-
-  const HeaderTool = () => {
-    return (
-      <View style={{ flexDirection: 'column', marginTop: -hdp(15) }}>
-        <View style={{ height: hdp(50) }}>
-          {isShowSearch ?
-            <RNSearchBar
-              onSubmitEditing={onSubmitEditing}
-              handleToHeader={handleToHeader}
-              handleClearInput={handleClearInput}
-            />
-            : <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                width: '100%',
-                alignItems: 'center'
-              }}>
-              <Left title='监测' />
-              <Right handleToSearch={handleToSearch} />
-            </View>
-          }
-        </View>
-        <View
-          style={{
-            width: '100%',
-            height: hdp(20),
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            position: 'absolute',
-            top: hdp(40),
-            backgroundColor: 'white'
-          }}
-        >
-          <RNCascader
-            name={name1}
-            isOpen={isOpen1}
-            handleClickMenu={handleClickMenu1}
-          />
-
-          <RNCascader
-            name={name2}
-            isOpen={isOpen2}
-            handleClickMenu={handleClickMenu2}
-          />
-
-          <RNCascader
-            name={name3}
-            isOpen={isOpen3}
-            handleClickMenu={handleClickMenu3}
-          />
-        </View>
-      </View>
-
-    )
-  }
-
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerStyle: { height: hdp(90) },
-      headerTitle: () => <HeaderTool />
+      headerTitle: () => <HeaderTool
+        title='监测'
+        isShowSearch={isShowSearch}
+        onSubmitEditing={onSubmitEditing}
+        handleToHeader={handleToHeader}
+        handleClearInput={handleClearInput}
+        handleToSearch={handleToSearch}
+        name1={name1}
+        name2={name2}
+        name3={name3}
+        isOpen1={isOpen1}
+        isOpen2={isOpen2}
+        isOpen3={isOpen3}
+        handleClickMenu1={handleClickMenu1}
+        handleClickMenu2={handleClickMenu2}
+        handleClickMenu3={handleClickMenu3}
+      />
     });
   }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
 
@@ -363,17 +327,17 @@ export default ({ navigation }) => {
   const clearSelectedItem1 = () => {
     setIsOpen1(false)
     setCondition1([])
-    setName1('厂商型号')
+    setName1(NAME1)
   }
   const clearSelectedItem2 = () => {
     setIsOpen2(false)
     setCondition2([])
-    setName2('健康状态')
+    setName2(NAME2)
   }
   const clearSelectedItem3 = () => {
     setIsOpen3(false)
     setCondition3([])
-    setName3('上架位置')
+    setName3(NAME3)
   }
 
   return (
@@ -419,67 +383,25 @@ export default ({ navigation }) => {
         resetPosition()
       ]}>
 
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.08}
+          data={searchResult?.data}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          ListFooterComponent={renderFooter}
+        />
 
-        <View style={styles.safecontainer}>
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.08}
-            data={searchResult?.data}
-            renderItem={renderItem}
-            keyExtractor={item => item.id}
-            ListFooterComponent={renderFooter}
-          />
-        </View>
       </View>
     </View >
   );
 }
 
 const styles = StyleSheet.create({
-  safecontainer: {
-    height: '100%'
-  },
-  item: {
-    backgroundColor: '#f9c2ff',
-    padding: hdp(10),
-    marginVertical: hdp(8),
-    marginHorizontal: hdp(16),
-  },
-  title: {
-    fontSize: 32,
-  },
   footer: {
     flexDirection: 'row',
     height: hdp(20),
     justifyContent: 'center',
   },
-  search: {
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexDirection: 'row',
-    height: hdp(50)
-  },
-  searchItem: {
-    padding: hdp(10),
-    backgroundColor: 'oldlace',
-    borderWidth: 1,
-    borderColor: '#FFFAF0',
-    borderRadius: 10
-  },
-  tagItem: {
-    // backgroundColor: 'yellow',
-    padding: hdp(5),
-    width: wdp(100),
-    marginRight: wdp(10),
-    flexWrap: 'nowrap',
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  tagsty: {
-    fontSize: 5,
-    flexWrap: 'nowrap',
-    flexDirection: 'row',
-    color: 'black'
-  }
 });

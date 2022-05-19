@@ -21,7 +21,7 @@ import {
 import { Link } from '@react-navigation/native';
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
-import Zichan from '../home/components/zichan'
+import Zichan from '../home/components/zichan/search'
 import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
 import { getFetch } from '../../utils'
@@ -57,7 +57,7 @@ function MyTabs({ navigation }) {
         headerTitleStyle: {
           // fontWeight: 'bold',
         },
-        headerTitleAlign: 'center',
+        // headerTitleAlign: 'center',
       }}
     >
       <Tab.Screen
@@ -120,7 +120,7 @@ function MyTabs({ navigation }) {
         name="zichan"
         options={{
           tabBarLabel: '资产',
-          headerShown: false,
+          headerShown: true,
           title: '资产',
           tabBarIcon: ({ color, size }) => (
             <Icon name="layers" size={size} color={color} />

@@ -7,17 +7,22 @@ import {
   TextInput,
   TouchableOpacity,
   Dimensions,
-  ActivityIndicator,
+  TouchableHighlight,
   Animated
 } from 'react-native';
-import { Text, Image, Badge, SearchBar } from 'react-native-elements';
+import { Text, Badge, Card, FAB } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getFetch } from '../../../../../utils'
-import CascadePickerCom from '../../../../components/CascadePickerCom'
-import { pTx } from '../../../../../size';
+import AnimatedView from '../../../../components/AnimatedView';
+import { hdp, wdp, pTx } from '../../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
-
 import fwq from '../../home/imgs/7.png'
+import HeaderTool from '../../../../components/HeaderTool';
+import colors from '../../../../config/colors'
+
+const NAME1 = '厂商型号'
+const NAME2 = '资产类型'
+const NAME3 = '资产状态'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -31,26 +36,6 @@ const getList = (arr, arrList = []) => {
     }
   })
   return arrList
-}
-
-const ConditionCom = ({ conditions, setConditions }) => {
-  if (Array.isArray(conditions) && conditions.length > 0) {
-    return (
-      <View style={styles.tagItem}>
-        <View>
-          <Text numberOfLines={1}>{conditions.map(item => item.name).join('/')}</Text>
-        </View>
-        <View style={{ width: pTx(15) }}>
-          <TouchableOpacity
-            onPress={() => setConditions([])}
-          >
-            <Icon name="ios-close-circle-outline" size={pTx(15)} />
-          </TouchableOpacity>
-        </View>
-      </View>
-    )
-  }
-  return null
 }
 
 export default (props) => {
@@ -95,21 +80,15 @@ export default (props) => {
 
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
   const ref = useRef({})
-
-  useEffect(() => {
-    ref.current.top = headerTop.interpolate({
-      inputRange: [0, 270, 271, 280],
-      outputRange: [0, -50, -50, -50]
-    })
-
-    ref.current.animatedEvent = Animated.event([
-      {
-        nativeEvent: {
-          contentOffset: { y: headerTop }
-        }
-      }
-    ], { useNativeDriver: false })
-  }, [])
+  const [name1, setName1] = useState(NAME1)
+  const [name2, setName2] = useState(NAME2)
+  const [name3, setName3] = useState(NAME3)
+  const [isOpen1, setIsOpen1] = useState(false)
+  const [isOpen2, setIsOpen2] = useState(false)
+  const [isOpen3, setIsOpen3] = useState(false)
+  const [isShowSearch, setIsShowSearch] = useState(false)
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [openSpeedDial, setOpenSpeedDial] = useState(false)
 
 
   useEffect(() => {
@@ -189,94 +168,45 @@ export default (props) => {
     navigation.navigate('zichan_details', { guid: gid })
   }
 
+
   const renderItem = (renderProps) => {
     const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
-
     return (
       <TouchableOpacity onPress={() => handleGoDetail(guid)}>
-        <View
-          style={{
-            marginBottom: pTx(10),
-            backgroundColor: 'white',
-            padding: pTx(10),
-            // height: pTx(100),
-            borderRadius: pTx(10),
-            color: 'black',
-            justifyContent: 'space-around'
-          }}
-        >
-          <View style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-            <View style={{ paddingRight: 10 }}>
-              <Image
-                source={fwq}
-                style={{ width: 50, height: 50 }}
-                PlaceholderContent={<ActivityIndicator />}
+        <Card containerStyle={{ borderRadius: 10 }}>
+          <View
+            style={{
+              marginBottom: hdp(10),
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}>
+            <Text>
+              <Badge
+                status={healthStatus === 'OK' ? 'success' : 'error'}
               />
-            </View>
+              &nbsp;{deviceName}
+            </Text>
 
-            <View style={{ flex: 1 }}>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Badge status={healthStatus === 'OK' ? "success" : "error"} />
-                  <Text style={{ fontSize: 16 }}>
-                    &nbsp;{deviceName}
-                  </Text>
-                </View>
-                <View style={{
-                  backgroundColor: '#E0FFFF',
-                  borderRadius: pTx(5),
-                  padding: pTx(2),
-                  width: pTx(50),
-                  flexDirection: "row",
-                  flexWrap: "wrap",
-                  justifyContent: 'center',
-                  borderColor: '#20B2AA',
-                  borderWidth: 0.5
-                  // marginLeft: pTx(5)
-                }}>
-                  <Text style={{
-                    fontSize: pTx(10),
-                    color: '#20B2AA',
-                    // width: 50,
-                    textAlign: 'center'
-                  }}>
-                    {joinDeviceType?.split('-')[0]}
-                  </Text>
-                </View>
-              </View>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-                <Text>IP:<Text style={{ color: '#696969' }}>{ip}</Text></Text>
-              </View>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-                <Text>序列号:<Text style={{ color: '#696969' }}>{serialNum}</Text></Text>
-              </View>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-                <Text>厂商型号:<Text style={{ color: '#696969' }}>
-                  {manufacturer + '/' + deviceName}
-                </Text></Text>
-              </View>
-            </View>
+            <Text
+              style={{
+                fontSize: 12,
+                color: colors.grey1
+              }}
+            >{joinDeviceType?.split('-')[0]}
+            </Text>
+
           </View>
-        </View>
+          <Card.Divider />
+          <View>
+            <Text style={{ color: colors.grey3 }}>IP:{ip}</Text>
+            <Text style={{ color: colors.grey3 }}>序列号:{serialNum}</Text>
+            <Text style={{ color: colors.grey3 }}>厂商型号:{manufacturer}</Text>
+          </View>
+        </Card>
       </TouchableOpacity>
+
     );
   }
-
-  const handleSearchByInput = () => {
-    handleSearch(true, inputValue)
-  }
-
-  const onChangeText = (value) => {
-    setInputValue(value)
-  }
-
-  const onSubmitEditing = () => {
-
-  }
-
 
   const onEndReached = (num) => {
     //如果是正在加载中或没有更多数据了，则返回
@@ -314,142 +244,204 @@ export default (props) => {
     }
   }
 
-  const handleCancel = () => {
-    setModalVisible(false)
-  }
-  const handleConfirm = (dataArray) => {
 
-    if (curCascade === 1) {
-      setCondition1(dataArray)
-    }
-    if (curCascade === 2) {
-      setCondition2(dataArray)
-    }
-    if (curCascade === 3) {
-      setCondition3(dataArray)
-    }
-    setModalVisible(false)
+  const onSubmitEditing = (input_value) => {
+    handleSearch(true, input_value.nativeEvent.text)
   }
 
-  const handleSelect = (num) => {
-    setCurCascade(num)
-    setModalVisible(true)
-    if (num === 1) { // 厂商型号是2级菜单
-      setMenuLevel(2)
-    }
-    if (num === 2) {// 健康状态是1级菜单
-      setMenuLevel(3)
-    }
-    if (num === 3) {// 上架位置是3级菜单
-      setMenuLevel(1)
-    }
+  const handleClearInput = () => {
+    handleSearch(true, '')
   }
 
+  const handleToSearch = () => {
+    setIsShowSearch(true)
+  }
+
+  const handleToHeader = () => {
+    setIsShowSearch(false)
+  }
+
+  const handleClickMenu1 = () => {
+    setTimeout(() => {
+      setIsOpen2(false)
+      setIsOpen1(!isOpen1)
+    }, 0)
+
+  }
+
+  const handleClickMenu2 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(!isOpen2)
+    }, 0)
+
+  }
+
+  const handleClickMenu3 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(false)
+      setIsOpen3(!isOpen3)
+    }, 0)
+
+  }
+
+  const handSelectSubmit1 = (selects) => {
+    console.log('selects', selects[1]['name'])
+    setIsOpen1(false)
+    setCondition1(selects)
+    setName1(selects[1].name)
+  }
+
+  const handSelectSubmit2 = (selects) => {
+    console.log('selects', selects[0]['name'])
+    setIsOpen2(false)
+    setCondition2(selects)
+    setName2(selects[0].name)
+  }
+
+  const handSelectSubmit3 = (selects) => {
+    console.log('selects', selects[2]['name'])
+    setIsOpen3(false)
+    setCondition3(selects)
+    setName3(selects[2].name)
+  }
+  const clearSelectedItem1 = () => {
+    setIsOpen1(false)
+    setCondition1([])
+    setName1(NAME1)
+  }
+  const clearSelectedItem2 = () => {
+    setIsOpen2(false)
+    setCondition2([])
+    setName2(NAME2)
+  }
+  const clearSelectedItem3 = () => {
+    setIsOpen3(false)
+    setCondition3([])
+    setName3(NAME3)
+  }
+
+  const resetPosition = () => {
+    return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }
+  }
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerRight: () => (
-        <Icon
-          name="add-circle-outline"
-          size={24}
-          color='white'
-          onPress={() => navigation.navigate('zichan_add')}
-        />
-      ),
-      headerTitle: () =>
-        <View
-          style={{
-            height: 30,
-            backgroundColor: "#fff",
-            borderRadius: pTx(10),
-            paddingLeft: pTx(25),
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }} >
-          <TextInput
-            underlineColorAndroid="transparent"
-            placeholder="资产名称/IP/序列号"
-            style={{ width: '70%', height: 50 }}
-            onChangeText={onChangeText}
-            value={inputValue}
-            onSubmitEditing={onSubmitEditing}
-          >
-          </TextInput>
-          <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
-            <TouchableOpacity onPress={handleSearchByInput}>
-              <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
-            </TouchableOpacity>
-          </View>
-        </View>
-
+      headerStyle: { height: hdp(90) },
+      headerTitle: () => <HeaderTool
+        title='资产'
+        isShowSearch={isShowSearch}
+        onSubmitEditing={onSubmitEditing}
+        handleToHeader={handleToHeader}
+        handleClearInput={handleClearInput}
+        handleToSearch={handleToSearch}
+        name1={name1}
+        name2={name2}
+        name3={name3}
+        isOpen1={isOpen1}
+        isOpen2={isOpen2}
+        isOpen3={isOpen3}
+        handleClickMenu1={handleClickMenu1}
+        handleClickMenu2={handleClickMenu2}
+        handleClickMenu3={handleClickMenu3}
+      />
     });
-  }, [navigation, inputValue]);
+  }, [navigation, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  //isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3
+
+  // React.useLayoutEffect(() => {
+  //   navigation.setOptions({
+  //     headerRight: () => (
+  //       <Icon
+  //         name="add-circle-outline"
+  //         size={24}
+  //         color='white'
+  //         onPress={() => navigation.navigate('zichan_add')}
+  //       />
+  //     ),
+  //     headerTitle: () =>
+  //       <View
+  //         style={{
+  //           height: 30,
+  //           backgroundColor: "#fff",
+  //           borderRadius: pTx(10),
+  //           paddingLeft: pTx(25),
+  //           flexDirection: 'row',
+  //           alignItems: 'center',
+  //           justifyContent: 'space-between'
+  //         }} >
+  //         <TextInput
+  //           underlineColorAndroid="transparent"
+  //           placeholder="资产名称/IP/序列号"
+  //           style={{ width: '70%', height: 50 }}
+  //           onChangeText={onChangeText}
+  //           value={inputValue}
+  //           onSubmitEditing={onSubmitEditing}
+  //         >
+  //         </TextInput>
+  //         <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
+  //           <TouchableOpacity onPress={handleSearchByInput}>
+  //             <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
+  //           </TouchableOpacity>
+  //           <TouchableOpacity
+  //             onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
+  //           </TouchableOpacity>
+  //         </View>
+  //       </View>
+
+  //   });
+  // }, [navigation, inputValue]);
 
   return (
-    <View style={{
-      marginTop: pTx(15),
-      paddingRight: pTx(15),
-      paddingLeft: (15),
-    }}>
-      <Animated.View style={{ top: ref.current.top }}>
-        <View style={styles.search}>
+    <>
+      <View style={{
+        backgroundColor: colors.bg1
+      }}>
 
-          {[
-            { name: '厂商型号', key: 1 },
-            { name: '资产类型', key: 2 },
-            { name: '资产状态', key: 3 }
-          ]
-            .map((item, index) => <TouchableOpacity key={index} onPress={() => handleSelect(item.key)}>
-              <View style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-              }}>
-                <Text style={{ color: '#696969' }}>{item.name}</Text>
-                <Icon
-                  name={
-                    curCascade === item.key && modalVisible
-                      ? 'chevron-down-outline' : 'chevron-up-outline'}
-                  size={18}
-                  color='#696969'
-                />
-              </View>
-            </TouchableOpacity>)}
-        </View>
 
-      </Animated.View>
-      <Animated.View style={[styles.tagsty, { top: ref.current.top }]}>
-
-        <ConditionCom
-          conditions={condition1}
-          setConditions={setCondition1}
+        <AnimatedView
+          name={name1}
+          label='name'
+          value='id'
+          children='list'
+          options={cascade1}
+          isOpen={isOpen1}
+          handSelectSubmit={handSelectSubmit1}
+          menuLevel={2}
+          fadeAnim={fadeAnim}
+          clearSelectedItem={clearSelectedItem1}
         />
 
-        <ConditionCom
-          conditions={condition2}
-          setConditions={setCondition2}
+        <AnimatedView
+          label='name'
+          value='id'
+          children='list'
+          options={cascade2}
+          isOpen={isOpen2}
+          handSelectSubmit={handSelectSubmit2}
+          menuLevel={1}
+          fadeAnim={fadeAnim}
+          clearSelectedItem={clearSelectedItem2}
         />
 
-        <ConditionCom
-          conditions={condition3}
-          setConditions={setCondition3}
+        <AnimatedView
+          label='name'
+          value='id'
+          children='list'
+          options={cascade3}
+          isOpen={isOpen3}
+          handSelectSubmit={handSelectSubmit3}
+          menuLevel={3}
+          fadeAnim={fadeAnim}
+          clearSelectedItem={clearSelectedItem3}
         />
 
-      </Animated.View>
 
-      <CascadePickerCom
-        modalVisible={modalVisible}
-        setModalVisible={setModalVisible}
-        cascadesData={cascadesData}
-        handleCancel={handleCancel}
-        handleConfirm={handleConfirm}
-        menuLevel={menuLevel}
-      />
-      <Animated.View style={{ top: ref.current.top }}>
-        <SafeAreaView style={styles.safecontainer}>
+        <View style={[
+          { width: '100%', },
+          resetPosition()
+        ]}>
           <FlatList
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
@@ -458,60 +450,39 @@ export default (props) => {
             renderItem={renderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
-            onScroll={ref.current.animatedEvent}
           />
-        </SafeAreaView>
+        </View>
 
-      </Animated.View>
+        <TouchableHighlight
+          onPress={() => navigation.navigate('zichan_add')}
+        >
+          <View
+            style={{
+              position: 'absolute',
+              bottom: 10,
+              right: 10,
+              width: 30,
+              height: 30,
+              backgroundColor: colors.feishu12,
+              justifyContent: 'center',
+              alignItems: 'center',
+              borderRadius: 25
+            }}>
+            <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
+          </View>
+        </TouchableHighlight>
 
-    </View>
+      </View>
+
+    </>
+
   );
 }
 
 const styles = StyleSheet.create({
-  safecontainer: {
-    // flex: 1
-  },
-  item: {
-    backgroundColor: '#f9c2ff',
-    padding: pTx(10),
-    marginVertical: pTx(8),
-    marginHorizontal: pTx(16),
-  },
-  title: {
-    fontSize: pTx(32),
-  },
   footer: {
     flexDirection: 'row',
-    height: pTx(100),
+    height: hdp(20),
     justifyContent: 'center',
   },
-  search: {
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexDirection: 'row',
-    marginBottom: 10
-  },
-  searchItem: {
-    padding: pTx(10),
-    backgroundColor: 'oldlace',
-    borderWidth: 1,
-    borderColor: '#FFFAF0',
-    borderRadius: pTx(10)
-  },
-  tagItem: {
-    // backgroundColor: 'yellow',
-    padding: pTx(5),
-    width: pTx(100),
-    marginRight: pTx(10),
-    flexWrap: 'nowrap',
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  tagsty: {
-    fontSize: pTx(5),
-    flexWrap: 'nowrap',
-    flexDirection: 'row',
-    color: 'black'
-  }
 });

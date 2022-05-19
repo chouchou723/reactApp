@@ -124,7 +124,7 @@ const ZhiChanAdd = (props) => {
     formdata.append('deploymentStatus', 0)
 
     const res = await postFetch('/assetManagement/addOrUpdateAsset', formdata, navigation)
-    navigation.navigate('zichan_search', { opt: String(+new Date()) })
+    navigation.navigate('zichan', { opt: String(+new Date()) })
   }
 
   return <View style={{ margin: 15 }}>
