@@ -2,6 +2,7 @@
 import { Tab, TabView, Text, Badge, ListItem, Button, Icon, Header } from 'react-native-elements';
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
+import colors from '../../../config/colors';
 
 const Details = ({ info = {} }) => {
   return (
@@ -145,7 +146,9 @@ const Details = ({ info = {} }) => {
             <Text>{info?.endU || '无'}</Text>
           </View>
         </View>
-        <View><Text>更多资产信息，请登录web版本查看</Text></View>
+        <View
+          style={{ alignSelf: 'center' }}
+        ><Text>更多资产信息，请登录web版本查看</Text></View>
       </View>
     </ScrollView>
   )
@@ -155,9 +158,10 @@ export default Details
 const styles = StyleSheet.create({
   container: {
     // flex: 1
+    backgroundColor: 'white'
   },
   title: {
-    color: '#969696',
+    color: colors.grey1,
     margin: 5
   },
   row: {

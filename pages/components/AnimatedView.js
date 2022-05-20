@@ -116,7 +116,7 @@ export default ({
       setSelectItem3({})
     }
   }
-  const handleClick3 = (key) => {
+  const handleClick3 = (item) => {
     setSelectItem3(item)
     // const list = list2.find(obj => obj.value === key)
     // setList3(list.children)
