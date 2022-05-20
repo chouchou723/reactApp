@@ -556,7 +556,7 @@ export default (props) => {
 const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
-    height: hdp(100),
+    height: hdp(70),
     justifyContent: 'center',
   }
 })
