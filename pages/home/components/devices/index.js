@@ -189,8 +189,8 @@ export default ({ navigation }) => {
           </View>
           <Card.Divider />
           <View>
-            <Text style={{ color: colors.grey3 }}>IP:{ip}</Text>
-            <Text style={{ color: colors.grey3 }}>序列号:{serialNum}</Text>
+            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
+            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
           </View>
         </Card>
       </TouchableOpacity>

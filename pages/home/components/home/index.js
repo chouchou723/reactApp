@@ -71,7 +71,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
             borderRadius: 2
 
           }}></View>
-          <Text>{(item?.value / total) * 100}%</Text>
+          <Text>{(Math.round(item?.value / total) * 100)}%</Text>
         </View>
         <Text style={{ textAlign: 'center' }}>{item?.name}</Text>
       </View>

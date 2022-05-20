@@ -198,9 +198,9 @@ export default (props) => {
           </View>
           <Card.Divider />
           <View>
-            <Text style={{ color: colors.grey3 }}>IP:{ip}</Text>
-            <Text style={{ color: colors.grey3 }}>序列号:{serialNum}</Text>
-            <Text style={{ color: colors.grey3 }}>厂商型号:{manufacturer}</Text>
+            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
+            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
+            <Text style={{ color: colors.grey1 }}>厂商型号:&nbsp;{manufacturer}</Text>
           </View>
         </Card>
       </TouchableOpacity>
@@ -348,50 +348,6 @@ export default (props) => {
       />
     });
   }, [navigation, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
-  //isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3
-
-  // React.useLayoutEffect(() => {
-  //   navigation.setOptions({
-  //     headerRight: () => (
-  //       <Icon
-  //         name="add-circle-outline"
-  //         size={24}
-  //         color='white'
-  //         onPress={() => navigation.navigate('zichan_add')}
-  //       />
-  //     ),
-  //     headerTitle: () =>
-  //       <View
-  //         style={{
-  //           height: 30,
-  //           backgroundColor: "#fff",
-  //           borderRadius: pTx(10),
-  //           paddingLeft: pTx(25),
-  //           flexDirection: 'row',
-  //           alignItems: 'center',
-  //           justifyContent: 'space-between'
-  //         }} >
-  //         <TextInput
-  //           underlineColorAndroid="transparent"
-  //           placeholder="资产名称/IP/序列号"
-  //           style={{ width: '70%', height: 50 }}
-  //           onChangeText={onChangeText}
-  //           value={inputValue}
-  //           onSubmitEditing={onSubmitEditing}
-  //         >
-  //         </TextInput>
-  //         <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 10 }}>
-  //           <TouchableOpacity onPress={handleSearchByInput}>
-  //             <Text style={{ color: '#0391ff', fontSize: pTx(14) }}>搜索</Text>
-  //           </TouchableOpacity>
-  //           <TouchableOpacity
-  //             onPress={() => setInputValue('')}><Icon name="ios-close" size={pTx(15)} />
-  //           </TouchableOpacity>
-  //         </View>
-  //       </View>
-
-  //   });
-  // }, [navigation, inputValue]);
 
   return (
     <>

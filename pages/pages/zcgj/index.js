@@ -1,34 +1,49 @@
-import { Tab, TabView, Text, Badge, ListItem, Button, Icon, Header } from 'react-native-elements';
+import {
+  Tab,
+  TabView,
+  Text,
+  Badge,
+  ListItem,
+  Button,
+  Icon,
+  Header
+} from 'react-native-elements';
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity
+} from 'react-native';
 import Details from '../components/Details'
 import Warnnings from '../components/Warnnings'
+import colors from '../../config/colors';
+
+
 const ZcGj = ({ info }) => {
-  const [index, setIndex] = useState(1)
+  const [index, setIndex] = useState(0)
   return (
     <>
-      <View style={styles.selects}>
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => setIndex(1)}
-        >
-          <View>
-            <Text style={index === 1 ? styles.selected : styles.noselected}>资产信息</Text>
-          </View>
-
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => setIndex(2)}
-        >
-          <View>
-            <Text style={index === 2 ? styles.selected : styles.noselected}>告警信息</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-      {index === 1 ? <Details info={info} /> : null}
-      {index === 2 ? <Warnnings guid={info.guid} /> : null}
+      <Tab
+        value={index}
+        onChange={setIndex}
+        variant="primary"
+        indicatorStyle={{
+          backgroundColor: colors.secondary3,
+          opacity: 0.8
+        }}
+      >
+        <Tab.Item title="资产信息" />
+        <Tab.Item title="告警信息" />
+      </Tab>
+      <TabView value={index} onChange={setIndex} >
+        <TabView.Item style={{ backgroundColor: 'red', width: '100%' }}>
+          <Details info={info} />
+        </TabView.Item>
+        <TabView.Item style={{ backgroundColor: 'blue', width: '100%' }}>
+          <Warnnings guid={info.guid} />
+        </TabView.Item>
+      </TabView>
     </>
   )
 }
@@ -38,7 +53,8 @@ export default ZcGj
 const styles = StyleSheet.create({
   selects: {
     flexDirection: 'row',
-    justifyContent: 'space-around'
+    justifyContent: 'space-around',
+    backgroundColor: 'white'
   },
   selected: {
     color: 'red',

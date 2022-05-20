@@ -10,8 +10,13 @@ import {
   Dimensions,
   Animated
 } from 'react-native';
-import Modal from 'react-native-modal';
-import { Text, Badge, Card, Tab } from 'react-native-elements';
+import {
+  Text,
+  Badge,
+  Card,
+  Tab,
+  TabView
+} from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import DatePicker from 'react-native-datepicker'
 import { CascadePicker } from "react-native-slidepicker";
@@ -21,6 +26,7 @@ const { width, height } = Dimensions.get("window"); //第一种写法
 import HeaderTool from '../../../components/HeaderTool';
 import AnimatedView from '../../../components/AnimatedView';
 import colors from '../../../config/colors';
+import fonts from '../../../config/fonts';
 
 const NAME1 = '发生时间'
 const NAME2 = '告警级别'
@@ -288,8 +294,21 @@ export default (props) => {
           </View>
           <Card.Divider />
           <View>
-            <Text numberOfLines={1}><Text style={{ color: '#696969' }}>{message}</Text></Text>
-            <Text><Text style={{ color: '#696969' }}>{createTime}</Text></Text>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center'
+            }}>
+              <Icon name="alert-circle-outline" size={17} color={colors.primary2} />
+              <Text numberOfLines={1}
+                style={{ color: colors.grey1 }}>&nbsp;{message}</Text>
+            </View>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center'
+            }}>
+              <Icon name="alarm-outline" size={18} color={colors.primary2} />
+              <Text style={{ color: colors.grey1 }}>&nbsp;{createTime}</Text>
+            </View>
           </View>
         </Card>
       </TouchableOpacity>
@@ -462,11 +481,15 @@ export default (props) => {
         />
       </View>
       <View style={resetPosition()}>
-        <Animated.View style={{ top: ref.current.top }}>
+        <Animated.View style={{
+          top: ref.current.top,
+          height: 45,
+          // backgroundColor: 'red'
+        }}>
           <Tab
             indicatorStyle={{
-              backgroundColor: 'white',
-              height: 3,
+              backgroundColor: colors.feishu3,
+              opacity: 0.6
             }}
             variant="primary"
             value={index}
@@ -474,27 +497,46 @@ export default (props) => {
           >
             <Tab.Item
               title="待处理"
-              //  variant='success'
+              containerStyle={{
+                backgroundColor: colors.primary2,
+              }}
               titleStyle={{ fontSize: 12 }}
-              icon={{ name: 'timer', type: 'ionicon', color: 'white' }}
+              icon={{
+                name: 'timer',
+                type: 'ionicon',
+                color: 'white',
+                size: 18
+              }}
             />
             <Tab.Item
               title="已处理"
-              //   variant='success'
+              containerStyle={{
+                backgroundColor: colors.primary2,
+              }}
               titleStyle={{ fontSize: 12 }}
-              icon={{ name: 'create', type: 'ionicon', color: 'white' }}
+              icon={{
+                name: 'create',
+                type: 'ionicon',
+                color: 'white',
+                size: 18
+              }}
             />
             <Tab.Item
               title="已屏蔽"
-              //variant='success'
+              containerStyle={{
+                backgroundColor: colors.primary2,
+              }}
               titleStyle={{ fontSize: 12 }}
-              icon={{ name: 'eye-off', type: 'ionicon', color: 'white' }}
+              icon={{
+                name: 'eye-off',
+                type: 'ionicon',
+                color: 'white',
+                size: 18
+              }}
             />
           </Tab>
-
         </Animated.View>
         <Animated.View style={{ top: ref.current.top }}>
-
           <FlatList
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
@@ -505,7 +547,6 @@ export default (props) => {
             ListFooterComponent={renderFooter}
             onScroll={ref.current.animatedEvent}
           />
-
         </Animated.View>
       </View>
     </View>
@@ -515,7 +556,7 @@ export default (props) => {
 const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
-    height: hdp(100),
+    height: hdp(70),
     justifyContent: 'center',
   }
 })
