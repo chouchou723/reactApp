@@ -27,6 +27,7 @@ import HeaderTool from '../../../components/HeaderTool';
 import AnimatedView from '../../../components/AnimatedView';
 import colors from '../../../config/colors';
 import fonts from '../../../config/fonts';
+import Empty from '../../../components/Empty';
 
 const NAME1 = '发生时间'
 const NAME2 = '告警级别'
@@ -288,7 +289,7 @@ export default (props) => {
                 fontSize: 12,
                 color: colors.grey1
               }}
-            ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }} />{warnTypeObj[severity]}告警
+            ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }} />&nbsp;{warnTypeObj[severity]}告警
             </Text>
 
           </View>
@@ -439,7 +440,8 @@ export default (props) => {
   return (
     <View
       style={{
-        backgroundColor: colors.bg1
+        backgroundColor: colors.bg1,
+        flex: 1
       }}
     >
       <View>
@@ -480,7 +482,7 @@ export default (props) => {
           clearSelectedItem={clearSelectedItem3}
         />
       </View>
-      <View style={resetPosition()}>
+      <View style={[resetPosition()]}>
         <Animated.View style={{
           top: ref.current.top,
           height: 45,
@@ -536,12 +538,13 @@ export default (props) => {
             />
           </Tab>
         </Animated.View>
-        <Animated.View style={{ top: ref.current.top }}>
+        <Animated.View style={[{ top: ref.current.top }]}>
           <FlatList
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.08}
             data={data}
+            ListEmptyComponent={<Empty otherHeight={45} />}
             renderItem={renderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
@@ -549,7 +552,7 @@ export default (props) => {
           />
         </Animated.View>
       </View>
-    </View>
+    </View >
   );
 }
 

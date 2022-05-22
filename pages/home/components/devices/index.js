@@ -17,6 +17,7 @@ import RNSearchBar from '../../../components/SearchBar'
 import Left from '../../../components/CommonHeader/left'
 import Right from '../../../components/CommonHeader/right'
 import HeaderTool from '../../../components/HeaderTool';
+import Empty from '../../../components/Empty';
 
 const NAME1 = '厂商型号'
 const NAME2 = '健康状态'
@@ -341,7 +342,10 @@ export default ({ navigation }) => {
   }
 
   return (
-    <View style={{ backgroundColor: colors.bg1 }}>
+    <View style={{
+      backgroundColor: colors.bg1,
+      flex: 1
+    }}>
       <AnimatedView
         name={name1}
         label='name'
@@ -387,6 +391,7 @@ export default ({ navigation }) => {
           showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.08}
+          ListEmptyComponent={<Empty />}
           data={searchResult?.data}
           renderItem={renderItem}
           keyExtractor={item => item.id}

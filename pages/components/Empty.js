@@ -1,0 +1,32 @@
+import React from "react"
+import { View, Dimensions } from "react-native"
+import { Image, Text } from "react-native-elements"
+import colors from "../config/colors"
+import { useHeaderHeight } from '@react-navigation/elements';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+// const windowWidth = Dimensions.get('window').width;
+const windowHeight = Dimensions.get('window').height;
+
+import empty from '../images/empty.png'
+
+
+export default ({ otherHeight = 0 }) => {
+  const headerHeight = useHeaderHeight();
+  const tabBarHeight = useBottomTabBarHeight();
+  const h = windowHeight - headerHeight - tabBarHeight - otherHeight
+  return (
+    <View style={{
+      height: h,
+      flexDirection: 'column',
+      backgroundColor: colors.bg1,
+      justifyContent: 'center',
+      alignItems: 'center'
+    }}>
+      <Image
+        source={empty}
+        style={{ width: 100, height: 100 }}
+      />
+      <Text style={{ color: colors.grey1 }}>暂无数据</Text>
+    </View>
+  )
+}

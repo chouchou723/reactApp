@@ -19,6 +19,7 @@ const { width, height } = Dimensions.get("window"); //第一种写法
 import fwq from '../../home/imgs/7.png'
 import HeaderTool from '../../../../components/HeaderTool';
 import colors from '../../../../config/colors'
+import Empty from '../../../../components/Empty';
 
 const NAME1 = '厂商型号'
 const NAME2 = '资产类型'
@@ -352,7 +353,8 @@ export default (props) => {
   return (
     <>
       <View style={{
-        backgroundColor: colors.bg1
+        backgroundColor: colors.bg1,
+        flex: 1
       }}>
 
 
@@ -395,12 +397,13 @@ export default (props) => {
 
 
         <View style={[
-          { width: '100%', },
+          { width: '100%' },
           resetPosition()
         ]}>
           <FlatList
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
+            ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
             renderItem={renderItem}
@@ -409,29 +412,28 @@ export default (props) => {
           />
         </View>
 
-        <TouchableHighlight
-          onPress={() => navigation.navigate('zichan_add')}
-        >
-          <View
-            style={{
-              position: 'absolute',
-              bottom: 10,
-              right: 10,
-              width: 30,
-              height: 30,
-              backgroundColor: colors.feishu12,
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderRadius: 25
-            }}>
-            <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
-          </View>
-        </TouchableHighlight>
+
 
       </View>
-
+      <TouchableHighlight
+        onPress={() => navigation.navigate('zichan_add')}
+      >
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 10,
+            right: 10,
+            width: 30,
+            height: 30,
+            backgroundColor: colors.feishu12,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: 25
+          }}>
+          <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
+        </View>
+      </TouchableHighlight>
     </>
-
   );
 }
 
