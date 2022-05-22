@@ -297,14 +297,14 @@ export default (props) => {
     console.log('selects', selects[0]['name'])
     setIsOpen2(false)
     setCondition2(selects)
-    setName2(selects[0].name)
+    setName2(selects[2].name)
   }
 
   const handSelectSubmit3 = (selects) => {
-    console.log('selects', selects[2]['name'])
+    console.log('selects', selects[0]['name'])
     setIsOpen3(false)
     setCondition3(selects)
-    setName3(selects[2].name)
+    setName3(selects[0].name)
   }
   const clearSelectedItem1 = () => {
     setIsOpen1(false)
@@ -376,7 +376,7 @@ export default (props) => {
           options={cascade2}
           isOpen={isOpen2}
           handSelectSubmit={handSelectSubmit2}
-          menuLevel={1}
+          menuLevel={3}
           fadeAnim={fadeAnim}
           clearSelectedItem={clearSelectedItem2}
         />
@@ -388,7 +388,7 @@ export default (props) => {
           options={cascade3}
           isOpen={isOpen3}
           handSelectSubmit={handSelectSubmit3}
-          menuLevel={3}
+          menuLevel={1}
           fadeAnim={fadeAnim}
           clearSelectedItem={clearSelectedItem3}
         />

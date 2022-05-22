@@ -355,10 +355,10 @@ export default (props) => {
   }
 
   const handSelectSubmit3 = (selects) => {
-    console.log('selects', selects[2]['name'])
+    console.log('selects', selects[3]['name'])
     setIsOpen3(false)
     setCondition3(selects)
-    setName3(selects[2].name)
+    setName3(selects[3].name)
   }
 
   const handleClickMenu1 = () => {

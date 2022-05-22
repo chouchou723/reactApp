@@ -41,7 +41,10 @@ export default ({
   const [list3, setList3] = useState([])
 
   console.log('selectItem', selectItem)
-
+  console.log('selectItem1', selectItem1)
+  console.log('selectItem2', selectItem2)
+  console.log('selectItem3', selectItem3)
+  console.log('options', options)
   useEffect(() => {
     const fade = (v, t) => {
       Animated.timing(fadeAnim, {
@@ -123,11 +126,13 @@ export default ({
   }
 
   const handleSelectBgColor = (sk, v) => {
-    return sk === v ? styles.selected : {}
+    console.log('sk, v', sk, v)
+    return sk[value] === v[value] ? styles.selected : {}
   }
 
   const handleSelectTextColor = (sk, v) => {
-    return sk === v ? { color: colors.feishu4 } : {}
+
+    return sk[value] === v[value] ? { color: colors.feishu4 } : {}
   }
 
   return (
@@ -201,7 +206,7 @@ export default ({
                       onPress={() => handleClick3(it)}
                     >
                       <View
-                        style={[styles.selectItem, handleSelectBgColor(it, value)]}
+                        style={[styles.selectItem, handleSelectBgColor(selectItem3, it)]}
                       >
                         <Text style={handleSelectTextColor(selectItem3, it)}>{it[label]}</Text>
                       </View>
