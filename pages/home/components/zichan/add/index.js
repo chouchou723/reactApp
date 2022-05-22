@@ -127,6 +127,19 @@ const ZhiChanAdd = (props) => {
     navigation.navigate('zichan', { opt: String(+new Date()) })
   }
 
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => <Button
+        title="保存"
+        type="clear"
+        onPress={onPress}
+      />
+    });
+  }, []);
+
+
+
   return <View style={{ margin: 15 }}>
     <View style={styles.inputSty}>
       <View style={{ width: 65, flexDirection: 'row' }}>
@@ -234,16 +247,6 @@ const ZhiChanAdd = (props) => {
       <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
     </View>
 
-    <View style={{
-      flexDirection: 'row',
-      justifyContent: 'space-around',
-      marginTop: 10
-    }}>
-      <Button
-        title="添加"
-        onPress={onPress}
-      />
-    </View>
     <CascadePickerCom
       modalVisible={isVisible}
       setModalVisible={setIsVisible}
