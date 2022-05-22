@@ -168,6 +168,6 @@ const styles = StyleSheet.create({
     margin: 5
   },
   name: {
-    color: colors.grey3
+    color: colors.grey1
   }
 })

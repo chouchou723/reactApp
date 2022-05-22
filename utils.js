@@ -5,6 +5,21 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
 
+export const LoadingUtil = {
+  showLoading(timeOut = 10000) {
+    global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading();
+    this.timerLoading = setTimeout(() => {
+      this.dismissLoading();
+    }, timeOut);
+
+  },
+  dismissLoading() {
+    global.mLoadingComponentRef && global.mLoadingComponentRef.dismissLoading();
+    this.timerLoading && clearTimeout(this.timerLoading);
+
+  },
+};
+
 const goLogin = () => {
   navigate('Login', '')
 }
@@ -33,11 +48,11 @@ export const getLoginFetch = async ({
   password = '',
   ip = '' }) => {
   const baseUrl = `${ip}/` + url
-  console.log('baseUrl', baseUrl)
   let formdata = new FormData();
   formdata.append("userName", userName);
   formdata.append("password", password);
-  console.log('baseUrl', userName, password)
+
+  LoadingUtil.showLoading();
 
   return fetch(baseUrl, {
     method: 'POST',
@@ -47,7 +62,6 @@ export const getLoginFetch = async ({
     body: formdata
   })
     .then((response) => {
-      console.log('response', response)
       return response.json()
     })
     .then((responseJson) => {
@@ -55,14 +69,18 @@ export const getLoginFetch = async ({
     })
     .catch((error) => {
       console.error(error);
-    });
+    }).finally(() => {
+      LoadingUtil.dismissLoading();
+    })
 }
 
 export const getFetch = async (url = '', isAlert = true) => {
   const curip = await AsyncStorage.getItem('ip')
   const token = await AsyncStorage.getItem('token') || ''
   const baseUrl = curip + url
-  console.log('baseUrl11', baseUrl)
+
+  LoadingUtil.showLoading();
+
   return fetch(baseUrl, {
     headers: {
       'X-Auth-Token': token,
@@ -70,11 +88,9 @@ export const getFetch = async (url = '', isAlert = true) => {
     }
   })
     .then((response) => {
-      console.log('response', response)
       return response?.json()
     })
     .then((responseJson) => {
-      console.log('responseJson1', responseJson)
       if (responseJson?.resultCode === 401) {
         isAlert && alertInfo(responseJson?.resultDesc)
         goLogin()
@@ -82,15 +98,18 @@ export const getFetch = async (url = '', isAlert = true) => {
       return responseJson;
     })
     .catch((error) => {
-      console.log('error', error)
       alertInfo(error)
       goLogin()
-    });
+    }).finally(() => {
+      LoadingUtil.dismissLoading();
+    })
 }
 
 export const getFetchByUrl = async (url = '', navigation) => {
   const token = await AsyncStorage.getItem('token') || ''
-  console.log('baseUrl11222', url)
+
+  LoadingUtil.showLoading();
+
   return fetch(url, {
     headers: {
       'X-Auth-Token': token,
@@ -109,14 +128,19 @@ export const getFetchByUrl = async (url = '', navigation) => {
     .catch((error) => {
       alertInfo(error)
       goLogin()
-    });
+    }).finally(() => {
+      LoadingUtil.dismissLoading();
+    })
 }
 
 export const postFetch = async (url = '', formdata, navigation) => {
   const curip = await AsyncStorage.getItem('ip')
   const token = await AsyncStorage.getItem('token') || ''
-  console.log('baseUrl1122233', curip)
+
   const baseUrl = curip + url
+
+  LoadingUtil.showLoading();
+
   return fetch(baseUrl, {
     method: 'POST',
     headers: {
@@ -127,7 +151,6 @@ export const postFetch = async (url = '', formdata, navigation) => {
   })
     .then((response) => response.json())
     .then((responseJson) => {
-      console.log('responseJson3', responseJson)
       if (responseJson?.resultCode === 401) {
         alertInfo(responseJson?.resultDesc)
         goLogin()
@@ -137,5 +160,9 @@ export const postFetch = async (url = '', formdata, navigation) => {
     .catch((error) => {
       alertInfo(error)
       goLogin()
-    });
+    }).finally(() => {
+      LoadingUtil.dismissLoading();
+    })
 }
+
+

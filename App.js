@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { StatusBar } from 'react-native';
+import { StatusBar, View } from 'react-native';
 import { Text } from 'react-native-elements'
 import {
   NavigationContainer,
@@ -21,6 +21,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { navigationRef } from './RootNavigation';
 import CustomDrawerContent from './pages/components/CustomDrawerContent'
 import { GlobalProvider } from './globalContext'
+import MyLoading from './pages/components/MyLoading';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -121,17 +122,28 @@ const RootRouteScreen = () => {
 const App = () => {
   return (
     <GlobalProvider>
-      <NavigationContainer ref={navigationRef}>
-        <Drawer.Navigator
-          drawerType='slide'
-          drawerContent={(props) => <CustomDrawerContent {...props} />}
-        >
-          <Drawer.Screen name='root'
-            options={{ headerShown: false }}
-            component={RootRouteScreen} />
-          {/* <Drawer.Screen name='Setting' component={<></>} /> */}
-        </Drawer.Navigator>
-      </NavigationContainer>
+      <View
+        style={{
+          flex: 1,
+        }}
+      >
+        <NavigationContainer ref={navigationRef}>
+          <Drawer.Navigator
+            drawerType='slide'
+            drawerContent={(props) => <CustomDrawerContent {...props} />}
+          >
+            <Drawer.Screen name='root'
+              options={{ headerShown: false }}
+              component={RootRouteScreen} />
+            {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+          </Drawer.Navigator>
+        </NavigationContainer>
+        {<MyLoading
+          ref={(ref) => {
+            global.mLoadingComponentRef = ref;
+          }}
+        />}
+      </View>
     </GlobalProvider>
   );
 }
