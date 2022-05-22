@@ -41,7 +41,7 @@ export default ({ title = '' }) => {
         title={userName}
         containerStyle={{ backgroundColor: colors.feishu12 }}
       />
-      <Text h4 style={{ marginLeft: 10 }}>{title}</Text>
+      <Text h4 style={{ marginLeft: 20 }}>{title}</Text>
     </View>
   )
 }

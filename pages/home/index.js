@@ -72,7 +72,7 @@ function MyTabs({ navigation }) {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-around',
-              width: '25%'
+              width: '50%'
             }}>
               <TouchableOpacity
                 onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}

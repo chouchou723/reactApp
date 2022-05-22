@@ -10,7 +10,7 @@ export default ({ handleToSearch }) => {
     <View style={{
       flexDirection: 'row',
       justifyContent: 'space-around',
-      // width: '25%'
+      // width: '50%'
     }}>
       <Icon
         name="ios-search"

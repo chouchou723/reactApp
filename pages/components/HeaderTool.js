@@ -29,8 +29,16 @@ export default ({
 }) => {
 
   return (
-    <View style={{ flexDirection: 'column', marginTop: -hdp(15) }}>
-      <View style={{ height: hdp(50) }}>
+    <View style={{
+      flexDirection: 'column',
+      marginTop: -hdp(15),
+      // backgroundColor: 'red',
+    }}>
+      <View
+        style={{
+          height: hdp(50),
+          width: '100%',
+        }}>
         {isShowSearch ?
           <RNSearchBar
             onSubmitEditing={onSubmitEditing}
@@ -41,9 +49,8 @@ export default ({
             style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
-              width: width * 0.95,
+              width: '100%',
               alignItems: 'center',
-              alignSelf: 'center'
             }}>
             <Left title={title} />
             <Right handleToSearch={handleToSearch} />
@@ -52,13 +59,13 @@ export default ({
       </View>
       <View
         style={{
-          width: width * 0.95,
+          width: '100%',
           height: hdp(20),
           flexDirection: 'row',
           justifyContent: 'space-between',
           position: 'absolute',
           top: hdp(40),
-          backgroundColor: 'white'
+          backgroundColor: 'white',
         }}
       >
         <RNCascader
