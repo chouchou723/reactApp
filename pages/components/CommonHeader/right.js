@@ -5,7 +5,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-export default ({ pathName }) => {
+export default ({ pathName, from }) => {
   const navigation = useNavigation()
   return (
     <View style={{
@@ -18,7 +18,10 @@ export default ({ pathName }) => {
         size={25}
         color='black'
         // onPress={handleToSearch}
-        onPress={() => navigation.navigate(pathName)}
+        onPress={() => navigation.navigate({
+          name: pathName,
+          params: { from: from }
+        })}
       />
     </View>
   )

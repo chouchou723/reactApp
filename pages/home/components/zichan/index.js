@@ -19,6 +19,9 @@ const { width, height } = Dimensions.get("window"); //第一种写法
 import HeaderTool from '../../../components/HeaderTool';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
+import zcRenderItem from '../../../components/RenderItems/zcRenderItem';
+// import { useNavigation } from '@react-navigation/native';
+
 
 const NAME1 = '厂商型号'
 const NAME2 = '资产类型'
@@ -164,50 +167,6 @@ export default (props) => {
     handleSearch(true)
   }, [assetStatus, productName, inputValue])
 
-  const handleGoDetail = (gid) => {
-    navigation.navigate('zichan_details', { guid: gid })
-  }
-
-
-  const renderItem = (renderProps) => {
-    const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
-    return (
-      <TouchableOpacity onPress={() => handleGoDetail(guid)}>
-        <Card containerStyle={{ borderRadius: 10 }}>
-          <View
-            style={{
-              marginBottom: hdp(10),
-              flexDirection: 'row',
-              justifyContent: 'space-between'
-            }}>
-            <Text>
-              <Badge
-                status={healthStatus === 'OK' ? 'success' : 'error'}
-              />
-              &nbsp;{deviceName}
-            </Text>
-
-            <Text
-              style={{
-                fontSize: 12,
-                color: colors.grey1
-              }}
-            >{joinDeviceType?.split('-')[0]}
-            </Text>
-
-          </View>
-          <Card.Divider />
-          <View>
-            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
-            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
-            <Text style={{ color: colors.grey1 }}>厂商型号:&nbsp;{manufacturer}</Text>
-          </View>
-        </Card>
-      </TouchableOpacity>
-
-    );
-  }
-
   const onEndReached = (num) => {
     //如果是正在加载中或没有更多数据了，则返回
     if (showFoot != 0) {
@@ -345,10 +304,53 @@ export default (props) => {
         handleClickMenu1={handleClickMenu1}
         handleClickMenu2={handleClickMenu2}
         handleClickMenu3={handleClickMenu3}
-        pathName='zichan_search'
+        pathName='search'
+        from='zichan'
       />
     });
   }, [navigation, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+
+
+  const renderItem = (renderProps) => {
+    const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
+    // const navigation = useNavigation()
+
+    return (
+      <TouchableOpacity onPress={() => navigation.navigate('zichan_details', { guid: guid })}>
+        <Card containerStyle={{ borderRadius: 10 }}>
+          <View
+            style={{
+              marginBottom: hdp(10),
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}>
+            <Text>
+              <Badge
+                status={healthStatus === 'OK' ? 'success' : 'error'}
+              />
+              &nbsp;{deviceName}
+            </Text>
+
+            <Text
+              style={{
+                fontSize: 12,
+                color: colors.grey1
+              }}
+            >{joinDeviceType?.split('-')[0]}
+            </Text>
+
+          </View>
+          <Card.Divider />
+          <View>
+            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
+            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
+            <Text style={{ color: colors.grey1 }}>厂商型号:&nbsp;{manufacturer}</Text>
+          </View>
+        </Card>
+      </TouchableOpacity>
+
+    )
+  }
 
   return (
     <>
@@ -404,7 +406,7 @@ export default (props) => {
             ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={renderItem}
+            renderItem={zcRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
           />

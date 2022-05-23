@@ -12,25 +12,24 @@ import { hdp } from '../../../../size';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
 import SearchBar from '../../../components/SearchBar';
-import AsyncStorage from '@react-native-community/async-storage';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-const getList = (arr, arrList = []) => {
-  arr.map(item => {
-    const obj = {}
-    obj.name = item.label
-    obj.id = item.id
-    arrList.push(obj)
-    if (item.children) {
-      obj.list = []
-      getList(item.children, obj.list)
-    }
-  })
-  return arrList
+import zcRenderItem from '../../../components/RenderItems/zcRenderItem'
+import jcRenderItem from '../../../components/RenderItems/jcRenderItem'
+import gjRenderItem from '../../../components/RenderItems/gjRenderItem'
+
+
+
+const FROM = {
+  ZICHAN: 'zichan',
+  JIANCE: 'jiance',
+  GAOJING: 'gaojing'
 }
 
+// const zichan jiance gaojing
 export default (props) => {
-  const { navigation } = props
+  const { navigation, route: { params: { from } } } = props
+  console.log('from', from)
   const [inputv, setInputv] = useState('')
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -39,16 +38,30 @@ export default (props) => {
   const [historyContent, setHistoryContent] = useState([])
   const [isOpen, setIsOpen] = useState(false)
 
+
+  const renderItem = {
+    zichan: zcRenderItem,
+    jiance: jcRenderItem,
+    gaojing: gjRenderItem
+  }[from]
+
   useEffect(() => {
-    getHistorySearchContent('zichanHistorySearch').then(result => {
-      console.log('result--', result)
+    getHistorySearchContent(from).then(result => {
       setHistoryContent(result.split(','))
     })
   }, [])
 
   const handleSearch = (searchv = '') => {
     const getData = async () => {
-      let url = `/assetManagement/queryAssetsByCondition?page=${page}`
+      let url
+      if (from === FROM.ZICHAN) {
+        url = `/assetManagement/queryAssetsByCondition?page=${page}`
+      } else if (from === FROM.JIANCE) {
+
+      } else if (from === FROM.GAOJING) {
+
+      }
+
       if (searchv || inputv) {
         url += `&serialNum=${searchv || inputv}`
       }
@@ -69,50 +82,21 @@ export default (props) => {
     }
   }, [page])
 
+
   const handleGoDetail = (gid) => {
-    navigation.navigate('zichan_details', { guid: gid })
+
+    if (from === FROM.ZICHAN) {
+      navigation.navigate('zichan_details', { guid: gid })
+    } else if (from === FROM.JIANCE) {
+
+    } else if (from === FROM.GAOJING) {
+
+    }
+
   }
 
-  const renderItem = (renderProps) => {
-    const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
-    return (
-      <TouchableOpacity onPress={() => handleGoDetail(guid)}>
-        <Card containerStyle={{ borderRadius: 10 }}>
-          <View
-            style={{
-              marginBottom: hdp(10),
-              flexDirection: 'row',
-              justifyContent: 'space-between'
-            }}>
-            <Text>
-              <Badge
-                status={healthStatus === 'OK' ? 'success' : 'error'}
-              />
-              &nbsp;{deviceName}
-            </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                color: colors.grey1
-              }}
-            >{joinDeviceType?.split('-')[0]}
-            </Text>
-
-          </View>
-          <Card.Divider />
-          <View>
-            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
-            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
-            <Text style={{ color: colors.grey1 }}>厂商型号:&nbsp;{manufacturer}</Text>
-          </View>
-        </Card>
-      </TouchableOpacity>
-
-    );
-  }
-
-  const onEndReached = (num) => {
+  const onEndReached = () => {
     //如果是正在加载中或没有更多数据了，则返回
     if (showFoot != 0) {
       return;

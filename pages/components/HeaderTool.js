@@ -18,7 +18,8 @@ export default ({
   handleClickMenu1,
   handleClickMenu2,
   handleClickMenu3,
-  pathName
+  pathName,
+  from
 }) => {
 
   return (
@@ -39,7 +40,7 @@ export default ({
             alignItems: 'center',
           }}>
           <Left title={title} />
-          <Right pathName={pathName} />
+          <Right pathName={pathName} from={from} />
         </View>
 
       </View>

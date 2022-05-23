@@ -26,7 +26,7 @@ import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
 import { getFetch } from '../../utils'
 import img1 from '../home/components/home/imgs/1.png'
-import scan from './components/imgs/scan.png'
+import scan from '../images/scan.png'
 import colors from '../config/colors';
 import { GlobalContext } from '../../globalContext'
 

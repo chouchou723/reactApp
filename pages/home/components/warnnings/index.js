@@ -28,21 +28,14 @@ import AnimatedView from '../../../components/AnimatedView';
 import colors from '../../../config/colors';
 import fonts from '../../../config/fonts';
 import Empty from '../../../components/Empty';
+import gjRenderItem from '../../../components/RenderItems/gjRenderItem';
 
 const NAME1 = '发生时间'
 const NAME2 = '告警级别'
 const NAME3 = '设备类型'
 
-const warnTypeObj = {
-  Critical: "严重",
-  Warning: "警告",
-  Minor: "轻微",
-}
-const wcolors = {
-  Critical: "red",
-  Warning: "#DAA520",
-  Minor: "#FFDAB9",
-}
+
+
 const warnType = [
   {
     "name": "严重",//Critical
@@ -117,10 +110,6 @@ export default (props) => {
       }
     ], { useNativeDriver: false })
   }, [])
-
-  const handleClick = (t) => {
-    setState(t)
-  }
 
   const handleShowSearch = () => {
     setShowSearch(true)
@@ -267,56 +256,6 @@ export default (props) => {
     setInputValue(value)
   }
 
-  const goDetail = (item) => {
-    navigation.navigate('warnDetails', { item: item, state: state })
-  }
-
-
-  const renderItem = (renderProps) => {
-    const { deviceName, ip, message, createTime, severity, objectName } = renderProps.item
-    return (
-      <TouchableOpacity onPress={() => goDetail(renderProps)}>
-        <Card containerStyle={{ borderRadius: 10 }}>
-          <View
-            style={{
-              marginBottom: hdp(10),
-              flexDirection: 'row',
-              justifyContent: 'space-between'
-            }}>
-            <Text> {`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
-            <Text
-              style={{
-                fontSize: 12,
-                color: colors.grey1
-              }}
-            ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }} />&nbsp;{warnTypeObj[severity]}告警
-            </Text>
-
-          </View>
-          <Card.Divider />
-          <View>
-            <View style={{
-              flexDirection: 'row',
-              alignItems: 'center'
-            }}>
-              <Icon name="alert-circle-outline" size={17} color={colors.primary2} />
-              <Text numberOfLines={1}
-                style={{ color: colors.grey1 }}>&nbsp;{message}</Text>
-            </View>
-            <View style={{
-              flexDirection: 'row',
-              alignItems: 'center'
-            }}>
-              <Icon name="alarm-outline" size={18} color={colors.primary2} />
-              <Text style={{ color: colors.grey1 }}>&nbsp;{createTime}</Text>
-            </View>
-          </View>
-        </Card>
-      </TouchableOpacity>
-
-    );
-  }
-
   const handleSearchByInput = () => {
     handleSearch(true)
   }
@@ -421,6 +360,8 @@ export default (props) => {
         handleClickMenu1={handleClickMenu1}
         handleClickMenu2={handleClickMenu2}
         handleClickMenu3={handleClickMenu3}
+        pathName='search'
+        from='gaojing'
       />
     });
   }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
@@ -545,7 +486,7 @@ export default (props) => {
             onEndReachedThreshold={0.08}
             data={data}
             ListEmptyComponent={<Empty otherHeight={45} />}
-            renderItem={renderItem}
+            renderItem={gjRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
             onScroll={ref.current.animatedEvent}

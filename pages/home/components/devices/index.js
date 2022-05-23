@@ -19,6 +19,9 @@ import Right from '../../../components/CommonHeader/right'
 import HeaderTool from '../../../components/HeaderTool';
 import Empty from '../../../components/Empty';
 
+import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
+
+
 const NAME1 = '厂商型号'
 const NAME2 = '健康状态'
 const NAME3 = '上架位置'
@@ -157,47 +160,6 @@ export default ({ navigation }) => {
     handleSearch(true)
   }, [healthStatus, productName, gid, fid, pid])
 
-  const handleGoDetail = (guid) => {
-    navigation.navigate('deviceDetails', { id: guid })
-  }
-
-  const renderItem = (renderProps) => {
-    const { deviceName, healthStatus, ip, serialNum, joinDeviceType, guid } = renderProps.item
-    return (
-      <TouchableOpacity onPress={() => handleGoDetail(guid)}>
-        <Card containerStyle={{ borderRadius: 10 }}>
-          <View
-            style={{
-              marginBottom: hdp(10),
-              flexDirection: 'row',
-              justifyContent: 'space-between'
-            }}>
-            <Text>
-              <Badge
-                status={healthStatus === 'OK' ? 'success' : 'error'}
-              />
-              &nbsp;{deviceName}
-            </Text>
-
-            <Text
-              style={{
-                fontSize: 12,
-                color: colors.grey1
-              }}
-            >{joinDeviceType?.split('-')[0]}
-            </Text>
-
-          </View>
-          <Card.Divider />
-          <View>
-            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
-            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
-          </View>
-        </Card>
-      </TouchableOpacity>
-
-    );
-  }
 
 
   const onSubmitEditing = (input_value) => {
@@ -271,6 +233,8 @@ export default ({ navigation }) => {
         handleClickMenu1={handleClickMenu1}
         handleClickMenu2={handleClickMenu2}
         handleClickMenu3={handleClickMenu3}
+        pathName='search'
+        from='jiance'
       />
     });
   }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
@@ -393,7 +357,7 @@ export default ({ navigation }) => {
           onEndReachedThreshold={0.08}
           ListEmptyComponent={<Empty />}
           data={searchResult?.data}
-          renderItem={renderItem}
+          renderItem={jcRenderItem}
           keyExtractor={item => item.id}
           ListFooterComponent={renderFooter}
         />

@@ -23,10 +23,10 @@ export default (props) => {
   const [count, setCount] = React.useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const { route, navigation } = props
-  const item = route.params.item
-  const state = route.params.state //untreated待处理 processe已处理 masked已屏蔽
+  const { item } = route.params.item
+  const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
   const { severity, message, handlingSuggestion, createTime, id } = item
-
+  console.log('state', state)
 
 
   React.useLayoutEffect(() => {
@@ -35,7 +35,7 @@ export default (props) => {
         <Icon
           name="list"
           size={24}
-          color='white'
+          color='black'
           onPress={() => setIsVisible(true)}
         />
       ),
