@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   View,
   TextInput,
@@ -10,13 +10,28 @@ import Icon from 'react-native-vector-icons/Ionicons';
 const { width, height } = Dimensions.get("window"); //第一种写法
 import { hdp, wdp } from '../../size'
 import colors from '../config/colors'
+import { useNavigation } from '@react-navigation/native';
 
 export default ({
   onSubmitEditing,
-  handleToHeader,
-  handleClearInput
+  handleClearInput,
+  value,
+  onChangeText
 }) => {
+
+  const navigation = useNavigation()
   const inputRef = useRef(null)
+
+  const getfocus = () => {
+    if (inputRef?.current?.focus) {
+      inputRef.current.focus()
+    }
+  }
+
+  useEffect(() => {
+    getfocus()
+  }, [])
+
   return (
     <View style={{
       width: wdp(380),
@@ -42,9 +57,11 @@ export default ({
           name="ios-search"
           size={20}
           color={colors.grey3}
-        // onPress={() => navigation.navigate('settings')}
         />
         <TextInput
+          autoFocus={true}
+          value={value}
+          onChangeText={onChangeText}
           ref={inputRef}
           blurOnSubmit={true}
           underlineColorAndroid="transparent"
@@ -58,13 +75,16 @@ export default ({
           size={20}
           color={colors.grey3}
           onPress={() => {
-            inputRef.current.clear()
             handleClearInput()
+            getfocus()
           }}
         />
       </View>
       <Button
-        onPress={handleToHeader}
+        onPress={() => {
+          handleClearInput()
+          navigation.goBack()
+        }}
         titleStyle={{ height: hdp(23), color: colors.feishu1 }}
         title="取消"
         type="clear"

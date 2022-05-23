@@ -5,6 +5,32 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
 
+const maxNum = 20
+export const saveHistorySearchContent = (key, inputv) => {
+  AsyncStorage.getItem(key, (err, result) => {
+    if (result) {
+      const arr = result.split(',')
+
+      const index = arr.indexOf(inputv)
+
+      if (index !== -1) { // 去重
+        arr.splice(index, 1)
+      }
+
+      arr.unshift(inputv)
+
+      if (arr.length > maxNum) {
+        arr.pop()
+      }
+      AsyncStorage.setItem(key, arr.toString())
+    }
+  });
+}
+
+export const getHistorySearchContent = (key) => {
+  return AsyncStorage.getItem(key);
+}
+
 export const LoadingUtil = {
   showLoading(timeOut = 10000) {
     global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading();

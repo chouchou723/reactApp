@@ -2,10 +2,11 @@ import React from 'react';
 import {
   View,
 } from 'react-native';
-
+import { useNavigation } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-export default ({ handleToSearch }) => {
+export default ({ pathName }) => {
+  const navigation = useNavigation()
   return (
     <View style={{
       flexDirection: 'row',
@@ -16,7 +17,8 @@ export default ({ handleToSearch }) => {
         name="ios-search"
         size={25}
         color='black'
-        onPress={handleToSearch}
+        // onPress={handleToSearch}
+        onPress={() => navigation.navigate(pathName)}
       />
     </View>
   )

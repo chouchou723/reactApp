@@ -21,7 +21,7 @@ import {
 import { Link } from '@react-navigation/native';
 import Home from '../home/components/home'
 import Devices from '../home/components/devices'
-import Zichan from '../home/components/zichan/search'
+import Zichan from '../home/components/zichan'
 import Warnnings from '../home/components/warnnings'
 import { pTx } from '../../size';
 import { getFetch } from '../../utils'

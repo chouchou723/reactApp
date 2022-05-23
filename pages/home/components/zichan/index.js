@@ -12,14 +12,13 @@ import {
 } from 'react-native';
 import { Text, Badge, Card, FAB } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { getFetch } from '../../../../../utils'
-import AnimatedView from '../../../../components/AnimatedView';
-import { hdp, wdp, pTx } from '../../../../../size';
+import { getFetch } from '../../../../utils'
+import AnimatedView from '../../../components/AnimatedView';
+import { hdp, wdp, pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
-import fwq from '../../home/imgs/7.png'
-import HeaderTool from '../../../../components/HeaderTool';
-import colors from '../../../../config/colors'
-import Empty from '../../../../components/Empty';
+import HeaderTool from '../../../components/HeaderTool';
+import colors from '../../../config/colors'
+import Empty from '../../../components/Empty';
 
 const NAME1 = '厂商型号'
 const NAME2 = '资产类型'
@@ -346,6 +345,7 @@ export default (props) => {
         handleClickMenu1={handleClickMenu1}
         handleClickMenu2={handleClickMenu2}
         handleClickMenu3={handleClickMenu3}
+        pathName='zichan_search'
       />
     });
   }, [navigation, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
@@ -356,8 +356,6 @@ export default (props) => {
         backgroundColor: colors.bg1,
         flex: 1
       }}>
-
-
         <AnimatedView
           name={name1}
           label='name'
@@ -411,9 +409,6 @@ export default (props) => {
             ListFooterComponent={renderFooter}
           />
         </View>
-
-
-
       </View>
       <TouchableHighlight
         onPress={() => navigation.navigate('zichan_add')}

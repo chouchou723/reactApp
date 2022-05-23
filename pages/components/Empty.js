@@ -10,9 +10,9 @@ const windowHeight = Dimensions.get('window').height;
 import empty from '../images/empty.png'
 
 
-export default ({ otherHeight = 0 }) => {
+export default ({ otherHeight = 0, isBottom = true }) => {
   const headerHeight = useHeaderHeight();
-  const tabBarHeight = useBottomTabBarHeight();
+  const tabBarHeight = isBottom ? useBottomTabBarHeight() : 0;
   const h = windowHeight - headerHeight - tabBarHeight - otherHeight
   return (
     <View style={{
