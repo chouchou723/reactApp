@@ -29,7 +29,7 @@ const FROM = {
 // const zichan jiance gaojing
 export default (props) => {
   const { navigation, route: { params: { from } } } = props
-  console.log('from', from)
+
   const [inputv, setInputv] = useState('')
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -56,15 +56,24 @@ export default (props) => {
       let url
       if (from === FROM.ZICHAN) {
         url = `/assetManagement/queryAssetsByCondition?page=${page}`
+        if (searchv || inputv) {
+          url += `&serialNum=${searchv || inputv}`
+        }
       } else if (from === FROM.JIANCE) {
 
+        url = `/assetManagement/queryAssetsByCondition?page=${page}&incorporateManagementStatus=1`
+        if (searchv || inputv) {
+          url += `&serialNum=${searchv || inputv}`
+        }
       } else if (from === FROM.GAOJING) {
 
+        url = `/warning/queryAllWarning?page=${page}`
+        if (searchv || inputv) {
+          url += `&warnContent=${searchv || inputv}`
+        }
       }
 
-      if (searchv || inputv) {
-        url += `&serialNum=${searchv || inputv}`
-      }
+
       console.log('url', url)
       const res = await getFetch(url, navigation)
 
@@ -81,20 +90,6 @@ export default (props) => {
       handleSearch()
     }
   }, [page])
-
-
-  const handleGoDetail = (gid) => {
-
-    if (from === FROM.ZICHAN) {
-      navigation.navigate('zichan_details', { guid: gid })
-    } else if (from === FROM.JIANCE) {
-
-    } else if (from === FROM.GAOJING) {
-
-    }
-
-  }
-
 
   const onEndReached = () => {
     //如果是正在加载中或没有更多数据了，则返回
