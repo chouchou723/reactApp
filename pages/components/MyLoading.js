@@ -23,18 +23,18 @@ export default class MyLoading extends React.Component {
             });
           } else {
             let hasShowingTimeLong = curTimeLong - this.startTime;
-            if (hasShowingTimeLong < this.minShowingTime) {
-              setTimeout(() => {
-                this.setState({
-                  isLoading
-                });
-              }, this.minShowingTime - hasShowingTimeLong);
+            // if (hasShowingTimeLong < this.minShowingTime) {
+            //   setTimeout(() => {
+            //     this.setState({
+            //       isLoading
+            //     });
+            //   }, this.minShowingTime - hasShowingTimeLong);
 
-            } else {
-              this.setState({
-                isLoading
-              });
-            }
+            // } else {
+            this.setState({
+              isLoading
+            });
+            // }
           }
 
         }

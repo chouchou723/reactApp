@@ -25,6 +25,7 @@ import { pTx, hdp, wdp } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
 import HeaderTool from '../../../components/HeaderTool';
 import AnimatedView from '../../../components/AnimatedView';
+import AnimatedViewFilter from '../../../components/AnimatedViewFilter';
 import colors from '../../../config/colors';
 import fonts from '../../../config/fonts';
 import Empty from '../../../components/Empty';
@@ -91,6 +92,7 @@ export default (props) => {
   const [isOpen1, setIsOpen1] = useState(false)
   const [isOpen2, setIsOpen2] = useState(false)
   const [isOpen3, setIsOpen3] = useState(false)
+  const [isOpen4, setIsOpen4] = useState(false)
   const [isShowSearch, setIsShowSearch] = useState(false)
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -277,7 +279,7 @@ export default (props) => {
     setIsShowSearch(false)
   }
   const resetPosition = () => {
-    return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }
+    return { position: isOpen1 || isOpen2 || isOpen3 || isOpen4 ? 'absolute' : 'relative' }
   }
 
   const handSelectSubmit1 = (selects) => {
@@ -326,6 +328,15 @@ export default (props) => {
 
   }
 
+  const handleClickMenu4 = () => {
+    setTimeout(() => {
+      setIsOpen1(false)
+      setIsOpen2(false)
+      setIsOpen3(false)
+      setIsOpen4(!isOpen4)
+    }, 0)
+  }
+
   const clearSelectedItem1 = () => {
     setIsOpen1(false)
     setCondition1([])
@@ -341,6 +352,9 @@ export default (props) => {
     setCondition3([])
     setName3(NAME3)
   }
+
+
+
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerStyle: { height: hdp(90) },
@@ -351,20 +365,22 @@ export default (props) => {
         handleToHeader={handleToHeader}
         handleClearInput={handleClearInput}
         handleToSearch={handleToSearch}
-        name1={name1}
-        name2={name2}
-        name3={name3}
-        isOpen1={isOpen1}
-        isOpen2={isOpen2}
-        isOpen3={isOpen3}
-        handleClickMenu1={handleClickMenu1}
-        handleClickMenu2={handleClickMenu2}
-        handleClickMenu3={handleClickMenu3}
+        // name1={name1}
+        // name2={name2}
+        // name3={name3}
+        // isOpen1={isOpen1}
+        // isOpen2={isOpen2}
+        // isOpen3={isOpen3}
+        isOpen4={isOpen4}
+        // handleClickMenu1={handleClickMenu1}
+        // handleClickMenu2={handleClickMenu2}
+        // handleClickMenu3={handleClickMenu3}
+        handleClickMenu4={handleClickMenu4}
         pathName='search'
         from='gaojing'
       />
     });
-  }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3, isOpen4]);
 
   useEffect(() => {
     const cur_tab = {
@@ -399,7 +415,7 @@ export default (props) => {
           clearSelectedItem={clearSelectedItem1}
         /> */}
 
-        <AnimatedView
+        {/* <AnimatedView
           label='name'
           value='id'
           children='list'
@@ -409,9 +425,9 @@ export default (props) => {
           menuLevel={1}
           fadeAnim={fadeAnim}
           clearSelectedItem={clearSelectedItem2}
-        />
+        /> */}
 
-        <AnimatedView
+        {/* <AnimatedView
           label='name'
           value='id'
           children='list'
@@ -421,10 +437,13 @@ export default (props) => {
           menuLevel={4}
           fadeAnim={fadeAnim}
           clearSelectedItem={clearSelectedItem3}
-        />
+        /> */}
+
+        <AnimatedViewFilter isOpen={isOpen4} fadeAnim={fadeAnim} options={getList(warnList)} />
+
       </View>
       <View style={[resetPosition()]}>
-        <Animated.View style={{
+        {/* <Animated.View style={{
           top: ref.current.top,
           height: 45,
           // backgroundColor: 'red'
@@ -478,20 +497,20 @@ export default (props) => {
               }}
             />
           </Tab>
-        </Animated.View>
-        <Animated.View style={[{ top: ref.current.top }]}>
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.08}
-            data={data}
-            ListEmptyComponent={<Empty otherHeight={45} />}
-            renderItem={gjRenderItem}
-            keyExtractor={item => item.id}
-            ListFooterComponent={renderFooter}
-            onScroll={ref.current.animatedEvent}
-          />
-        </Animated.View>
+        </Animated.View> */}
+        {/* <Animated.View style={[{ top: ref.current.top }]}> */}
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.08}
+          data={data}
+          ListEmptyComponent={<Empty otherHeight={45} />}
+          renderItem={gjRenderItem}
+          keyExtractor={item => item.id}
+          ListFooterComponent={renderFooter}
+          onScroll={ref.current.animatedEvent}
+        />
+        {/* </Animated.View> */}
       </View>
     </View >
   );

@@ -15,9 +15,11 @@ export default ({
   isOpen1,
   isOpen2,
   isOpen3,
+  isOpen4,
   handleClickMenu1,
   handleClickMenu2,
   handleClickMenu3,
+  handleClickMenu4,
   pathName,
   from
 }) => {
@@ -55,23 +57,34 @@ export default ({
           backgroundColor: 'white',
         }}
       >
-        <RNCascader
-          name={name1}
-          isOpen={isOpen1}
-          handleClickMenu={handleClickMenu1}
-        />
 
-        <RNCascader
+        {name1 ?
+          <RNCascader
+            name={name1}
+            isOpen={isOpen1}
+            handleClickMenu={handleClickMenu1}
+          /> : null}
+
+        {name2 ? <RNCascader
           name={name2}
           isOpen={isOpen2}
           handleClickMenu={handleClickMenu2}
         />
+          : null}
 
-        <RNCascader
+        {name3 ? <RNCascader
           name={name3}
           isOpen={isOpen3}
           handleClickMenu={handleClickMenu3}
-        />
+        /> : null}
+
+        {title === '告警' ?
+          <RNCascader
+            name={'筛选'}
+            isOpen={isOpen4}
+            handleClickMenu={handleClickMenu4}
+          /> : null}
+
       </View>
     </View >
 
