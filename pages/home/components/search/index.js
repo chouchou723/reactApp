@@ -4,10 +4,10 @@ import {
   FlatList,
   StyleSheet,
   TouchableOpacity,
-  TouchableHighlight
+  Dimensions
 } from 'react-native';
 import { Text, Badge, Card, Header, Chip } from 'react-native-elements';
-import { getFetch, saveHistorySearchContent, getHistorySearchContent } from '../../../../utils'
+import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent } from '../../../../utils'
 import { hdp } from '../../../../size';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
@@ -18,7 +18,8 @@ import zcRenderItem from '../../../components/RenderItems/zcRenderItem'
 import jcRenderItem from '../../../components/RenderItems/jcRenderItem'
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem'
 
-
+const windowWidth = Dimensions.get('window').width;
+const windowHeight = Dimensions.get('window').height;
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -130,7 +131,7 @@ export default (props) => {
   const onSubmitEditing = () => {
     if (inputv) {
       handleSearch()
-      saveHistorySearchContent('zichanHistorySearch', inputv)
+      saveHistorySearchContent(from, inputv)
     }
   }
 
@@ -145,6 +146,11 @@ export default (props) => {
   const handleSearchByHis = (contentv) => {
     handleSearch(contentv)
     setInputv(contentv)
+  }
+
+  const handleDeleteHis = () => {
+    removeHistorySearchContent(from)
+    setHistoryContent([])
   }
 
   return (
@@ -167,14 +173,27 @@ export default (props) => {
         {count > 0 ?
           null :
           <View style={{
-            margin: 10,
+            width: '100%',
+            //  margin: 10,
             position: 'absolute',
             top: 80,
             zIndex: 2
           }}>
-            <Text style={{ marginLeft: 5 }}>搜索历史</Text>
+            <View style={{
+              width: '95%',
+              marginBottom: 5,
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+              flexDirection: "row",
+              alignItems: 'center'
+            }}>
+              <Text>搜索历史</Text>
+              <Icon onPress={handleDeleteHis} size={20} name="trash-outline" />
+            </View>
 
             <View style={{
+              width: '95%',
+              alignSelf: 'center',
               flexDirection: 'row',
               alignItems: 'center',
               flexWrap: 'wrap'
@@ -184,8 +203,8 @@ export default (props) => {
                 .map(content =>
                   <TouchableOpacity onPress={() => handleSearchByHis(content)}>
                     <View style={{
-                      margin: 5,
                       padding: 5,
+                      margin: '5%',
                       backgroundColor: colors.grey4,
                       borderRadius: 10,
                       minWidth: 30,
@@ -199,8 +218,8 @@ export default (props) => {
 
                 )}
               {isOpen ?
-                <Icon onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-up-sharp"></Icon> :
-                <Icon onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-down-sharp"></Icon>
+                <Icon style={{ marginLeft: 5 }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-up-sharp"></Icon> :
+                <Icon style={{ marginLeft: 5 }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-down-sharp"></Icon>
               }
 
             </View>

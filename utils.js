@@ -8,8 +8,10 @@ import { navigate, reset } from './RootNavigation';
 const maxNum = 20
 export const saveHistorySearchContent = (key, inputv) => {
   AsyncStorage.getItem(key, (err, result) => {
-    if (result) {
-      const arr = result.split(',')
+    console.log('err', err)
+    console.log('result', result)
+    if (!err) {
+      const arr = result ? result.split(',') : []
 
       const index = arr.indexOf(inputv)
 
@@ -31,6 +33,10 @@ export const getHistorySearchContent = (key) => {
   return AsyncStorage.getItem(key);
 }
 
+export const removeHistorySearchContent = (key) => {
+  return AsyncStorage.removeItem(key);
+}
+
 export const LoadingUtil = {
   showLoading(timeOut = 10000) {
     global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading();
@@ -42,7 +48,6 @@ export const LoadingUtil = {
   dismissLoading() {
     global.mLoadingComponentRef && global.mLoadingComponentRef.dismissLoading();
     this.timerLoading && clearTimeout(this.timerLoading);
-
   },
 };
 
