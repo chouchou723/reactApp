@@ -35,20 +35,7 @@ const NAME1 = '发生时间'
 const NAME2 = '告警级别'
 const NAME3 = '设备类型'
 
-const warnType = [
-  {
-    "name": "严重",//Critical
-    "id": 'Critical'
-  },
-  {
-    "name": "警告",//Warning
-    "id": 'Warning'
-  },
-  {
-    "name": "轻微",// Minor
-    "id": 'Minor'
-  }
-]
+
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -82,7 +69,7 @@ export default (props) => {
   const [data, setData] = useState([])
   const [showFoot, setShowFoot] = useState(0)
   const [headerTop, setHeaderTop] = useState(new Animated.Value(0))
-  const ref = useRef({})
+  const conditionsRef = useRef({})
 
   const [name1, setName1] = useState(NAME1)
   const [name2, setName2] = useState(NAME2)
@@ -98,6 +85,10 @@ export default (props) => {
 
 
 
+
+
+
+
   useEffect(() => {
     const getApi = async () => {
       const res = await getFetch('/assetManagement/queryDeviceCabinetClassify', navigation)
@@ -108,6 +99,7 @@ export default (props) => {
 
 
   const onEndReached = (num) => {
+    console.log('onEndReached---')
     //如果是正在加载中或没有更多数据了，则返回
     if (showFoot != 0) {
       return;
@@ -143,30 +135,32 @@ export default (props) => {
     }
   }
 
-  const severity = condition2.map(item => item.id)[0]
-  const type = condition3[0]?.id
-  const deviceType = condition3[condition3.length - 1]?.id
+
 
   const handleSearch = async (init) => {
 
     let url = `/warning/queryAllWarning?page=${page}`
+
+    const { state, startDate, endDate, warnType, deviceType } = conditionsRef.current
+
     if (state) {
       url += `&state=${state}`
     }
-    if (startTime && endTime) {
-      url += `&startTime=${startTime}&endTime=${endTime}`
+    if (startDate && endDate) {
+      url += `&startTime=${startDate}&endTime=${endDate}`
     }
-    if (severity) {
-      url += `&severity=${severity}`
+    if (warnType) {
+      url += `&severity=${warnType}`
     }
-    if (type) {
-      url += `&type=${type}`
+    if (Array.isArray(deviceType) && deviceType[0]) {
+      url += `&type=${deviceType[0].id}`
     }
-    if (deviceType) {
-      url += `&deviceType=${deviceType}`
+    if (Array.isArray(deviceType) && deviceType[deviceType.length - 1]) {
+      url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-
+    console.log(url)
     const res = await getFetch(url, navigation)
+    console.log(res)
     setCount(res.count)
     setData(page === 1 ? res.data : [...data, ...res.data])
     setShowFoot(0)
@@ -187,11 +181,6 @@ export default (props) => {
   useEffect(() => {
     handleSearch(false)
   }, [page])
-
-  useEffect(() => {
-    handleSearch(true)
-  }, [state, startTime, endTime, severity, type, deviceType])
-
 
 
   const onSubmitEditing = (input_value) => {
@@ -255,7 +244,17 @@ export default (props) => {
 
 
   //           placeholder="流水号/告警设备/设备IP/序列号"
-  console.log('index', index)
+
+
+  const handleSubmitSearch = (v1, v2, v3, v4, v5) => {
+    conditionsRef.current.state = v1
+    conditionsRef.current.warnType = v2
+    conditionsRef.current.deviceType = v3
+    conditionsRef.current.startDate = v4
+    conditionsRef.current.endDate = v5
+    console.log('conditionsRef', conditionsRef.current)
+    handleSearch(true)
+  }
 
   return (
     <View
@@ -267,7 +266,12 @@ export default (props) => {
       <View>
 
 
-        <AnimatedViewFilter isOpen={isOpen4} fadeAnim={fadeAnim} options={getList(warnList)} />
+        <AnimatedViewFilter
+          isOpen={isOpen4}
+          fadeAnim={fadeAnim}
+          options={getList(warnList)}
+          handleSubmitSearch={handleSubmitSearch}
+        />
 
       </View>
       <View style={resetPosition()}>
@@ -280,7 +284,6 @@ export default (props) => {
           renderItem={gjRenderItem}
           keyExtractor={item => item.id}
           ListFooterComponent={renderFooter}
-          onScroll={ref.current.animatedEvent}
         />
       </View>
     </View >
@@ -290,7 +293,7 @@ export default (props) => {
 const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
-    height: hdp(70),
+    height: hdp(20),
     justifyContent: 'center',
   }
 })

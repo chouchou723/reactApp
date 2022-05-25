@@ -34,6 +34,7 @@ export default ({
   options,
   menuLevel,
   fadeAnim,
+  handleSubmitSearch
 
 }) => {
   const baseRef = useRef();
@@ -78,10 +79,7 @@ export default ({
   }
 
   const handleSubmit = () => {
-    console.log(handleType)
-    console.log(gjType)
-    console.log(deviceType.current)
-    console.log(y1, m1, d1, y2, m2, d2)
+    handleSubmitSearch(handleType, gjType, deviceType.current, y1, y2)
   }
 
   const handleReset = () => {
@@ -119,7 +117,7 @@ export default ({
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
                   {[
                     { name: '待处理', id: 'untreated' },
-                    { name: '已处理', id: 'processe' },
+                    { name: '已处理', id: 'processed' },
                     { name: '已屏蔽', id: 'masked' }
                   ].map(({ name, id }) =>
                     <TouchableOpacity key={id} onPress={() => {
