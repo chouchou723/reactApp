@@ -75,7 +75,7 @@ export default (props) => {
   const [warnList, setWarnList] = useState([])
   const [condition2, setCondition2] = useState([])
   const [condition3, setCondition3] = useState([])
-  const [inputValue, setInputValue] = useState('')
+
 
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -96,59 +96,7 @@ export default (props) => {
 
   const [index, setIndex] = useState(0)
 
-  useEffect(() => {
-    ref.current.top = headerTop.interpolate({
-      inputRange: [0, 270, 271, 280],
-      outputRange: [0, -90, -90, -90]
-    })
 
-    ref.current.animatedEvent = Animated.event([
-      {
-        nativeEvent: {
-          contentOffset: { y: headerTop }
-        }
-      }
-    ], { useNativeDriver: false })
-  }, [])
-
-  const handleShowSearch = () => {
-    setShowSearch(true)
-  }
-
-  const handleClickBtn = (t) => {
-    setModalVisible(true)
-    setConditionIndex(t)
-    if (t === 2) {
-      setMenuLevel(1)
-    }
-    if (t === 3) {
-      setMenuLevel(4)
-    }
-  }
-
-  const onPressLearnMore = (n) => {
-    if (n === 1) {
-      setModalVisible(false)
-    }
-    if (n === 0) {
-      setModalVisible(false)
-    }
-  }
-
-  const handleCancel = () => {
-    setModalVisible(false)
-
-  }
-
-  const handleConfirm = (arr) => {
-    setModalVisible(false)
-    if (conditionIndex === 2) {
-      setCondition2(arr)
-    }
-    if (conditionIndex === 3) {
-      setCondition3(arr)
-    }
-  }
 
   useEffect(() => {
     const getApi = async () => {
@@ -157,11 +105,6 @@ export default (props) => {
     }
     getApi()
   }, [])
-
-  const dataSource = {
-    2: warnType,
-    3: getList(warnList)
-  }[conditionIndex]
 
 
   const onEndReached = (num) => {
@@ -199,6 +142,7 @@ export default (props) => {
       );
     }
   }
+
   const severity = condition2.map(item => item.id)[0]
   const type = condition3[0]?.id
   const deviceType = condition3[condition3.length - 1]?.id
@@ -220,10 +164,6 @@ export default (props) => {
     }
     if (deviceType) {
       url += `&deviceType=${deviceType}`
-    }
-
-    if (inputValue) {
-      url += `&warnContent=${inputValue}`
     }
 
     const res = await getFetch(url, navigation)
@@ -250,15 +190,8 @@ export default (props) => {
 
   useEffect(() => {
     handleSearch(true)
-  }, [state, startTime, endTime, severity, inputValue, type, deviceType])
+  }, [state, startTime, endTime, severity, type, deviceType])
 
-  const onChangeText = (value) => {
-    setInputValue(value)
-  }
-
-  const handleSearchByInput = () => {
-    handleSearch(true)
-  }
 
 
   const onSubmitEditing = (input_value) => {
@@ -280,51 +213,6 @@ export default (props) => {
     return { position: isOpen1 || isOpen2 || isOpen3 || isOpen4 ? 'absolute' : 'relative' }
   }
 
-  const handSelectSubmit1 = (selects) => {
-    console.log('selects', selects[1]['name'])
-    setIsOpen1(false)
-    setCondition1(selects)
-    setName1(selects[1].name)
-  }
-
-  const handSelectSubmit2 = (selects) => {
-    console.log('selects', selects[0]['name'])
-    setIsOpen2(false)
-    setCondition2(selects)
-    setName2(selects[0].name)
-  }
-
-  const handSelectSubmit3 = (selects) => {
-    console.log('selects', selects[3]['name'])
-    setIsOpen3(false)
-    setCondition3(selects)
-    setName3(selects[3].name)
-  }
-
-  const handleClickMenu1 = () => {
-    setTimeout(() => {
-      setIsOpen2(false)
-      setIsOpen1(!isOpen1)
-    }, 0)
-
-  }
-
-  const handleClickMenu2 = () => {
-    setTimeout(() => {
-      setIsOpen1(false)
-      setIsOpen2(!isOpen2)
-    }, 0)
-
-  }
-
-  const handleClickMenu3 = () => {
-    setTimeout(() => {
-      setIsOpen1(false)
-      setIsOpen2(false)
-      setIsOpen3(!isOpen3)
-    }, 0)
-
-  }
 
   const handleClickMenu4 = () => {
     setTimeout(() => {
@@ -333,22 +221,6 @@ export default (props) => {
       setIsOpen3(false)
       setIsOpen4(!isOpen4)
     }, 0)
-  }
-
-  const clearSelectedItem1 = () => {
-    setIsOpen1(false)
-    setCondition1([])
-    setName1(NAME1)
-  }
-  const clearSelectedItem2 = () => {
-    setIsOpen2(false)
-    setCondition2([])
-    setName2(NAME2)
-  }
-  const clearSelectedItem3 = () => {
-    setIsOpen3(false)
-    setCondition3([])
-    setName3(NAME3)
   }
 
 
@@ -380,14 +252,7 @@ export default (props) => {
     });
   }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3, isOpen4]);
 
-  useEffect(() => {
-    const cur_tab = {
-      0: 'untreated',
-      1: 'processe',
-      2: 'masked'
-    }[index]
-    setState(cur_tab)
-  }, [index])
+
 
   //           placeholder="流水号/告警设备/设备IP/序列号"
   console.log('index', index)
@@ -400,103 +265,12 @@ export default (props) => {
       }}
     >
       <View>
-        {/* <AnimatedView
-          name={name1}
-          label='name'
-          value='id'
-          children='list'
-          options={cascade1}
-          isOpen={isOpen1}
-          handSelectSubmit={handSelectSubmit1}
-          menuLevel={1}
-          fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem1}
-        /> */}
 
-        {/* <AnimatedView
-          label='name'
-          value='id'
-          children='list'
-          options={warnType}
-          isOpen={isOpen2}
-          handSelectSubmit={handSelectSubmit2}
-          menuLevel={1}
-          fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem2}
-        /> */}
-
-        {/* <AnimatedView
-          label='name'
-          value='id'
-          children='list'
-          options={getList(warnList)}
-          isOpen={isOpen3}
-          handSelectSubmit={handSelectSubmit3}
-          menuLevel={4}
-          fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem3}
-        /> */}
 
         <AnimatedViewFilter isOpen={isOpen4} fadeAnim={fadeAnim} options={getList(warnList)} />
 
       </View>
-      <View style={[resetPosition()]}>
-        {/* <Animated.View style={{
-          top: ref.current.top,
-          height: 45,
-          // backgroundColor: 'red'
-        }}>
-          <Tab
-            indicatorStyle={{
-              backgroundColor: colors.feishu3,
-              opacity: 0.6
-            }}
-            variant="primary"
-            value={index}
-            onChange={setIndex}
-          >
-            <Tab.Item
-              title="待处理"
-              containerStyle={{
-                backgroundColor: colors.primary2,
-              }}
-              titleStyle={{ fontSize: 12 }}
-              icon={{
-                name: 'timer',
-                type: 'ionicon',
-                color: 'white',
-                size: 18
-              }}
-            />
-            <Tab.Item
-              title="已处理"
-              containerStyle={{
-                backgroundColor: colors.primary2,
-              }}
-              titleStyle={{ fontSize: 12 }}
-              icon={{
-                name: 'create',
-                type: 'ionicon',
-                color: 'white',
-                size: 18
-              }}
-            />
-            <Tab.Item
-              title="已屏蔽"
-              containerStyle={{
-                backgroundColor: colors.primary2,
-              }}
-              titleStyle={{ fontSize: 12 }}
-              icon={{
-                name: 'eye-off',
-                type: 'ionicon',
-                color: 'white',
-                size: 18
-              }}
-            />
-          </Tab>
-        </Animated.View> */}
-        {/* <Animated.View style={[{ top: ref.current.top }]}> */}
+      <View style={resetPosition()}>
         <FlatList
           showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
@@ -508,7 +282,6 @@ export default (props) => {
           ListFooterComponent={renderFooter}
           onScroll={ref.current.animatedEvent}
         />
-        {/* </Animated.View> */}
       </View>
     </View >
   );
