@@ -17,13 +17,23 @@ import { wdp, hdp } from '../../size'
 import commonSty from '../config/commonSty'
 
 export default ({
+  handleClearGroup1,
+  handleClearGroup2,
   data,
   curDate,
   setCurDate
 }) => {
 
   const handleTimeClick = (v) => {
-    setCurDate(v)
+    if (v === curDate && handleClearGroup1) {
+      handleClearGroup1()
+    }
+    if (v === curDate && handleClearGroup2) {
+      handleClearGroup2()
+    }
+    if (v !== curDate) {
+      setCurDate(v)
+    }
   }
 
 

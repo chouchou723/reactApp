@@ -88,14 +88,20 @@ export default ({
     setHandleType(null)
     setgjType(null)
     baseRef.current.handleClear()
+    handleClearGroup1()
+    handleClearGroup2()
+  }
+
+  const handleClearGroup1 = () => {
     sety1(null)
     setm1(null)
     setd1(null)
+  }
+  const handleClearGroup2 = () => {
     sety2(null)
     setm2(null)
     setd2(null)
   }
-
   return (
     <>
       {
@@ -196,7 +202,7 @@ export default ({
                 }}>
 
                   <View style={styles.datepicks}>
-                    <View><DatePicker data={y} curDate={y1} setCurDate={sety1} /></View>
+                    <View><DatePicker data={y} curDate={y1} setCurDate={sety1} handleClearGroup1={handleClearGroup1} /></View>
                     <View><DatePicker data={m} curDate={m1} setCurDate={setm1} /></View>
                     <View><DatePicker data={d} curDate={d1} setCurDate={setd1} /></View>
                   </View>
@@ -211,7 +217,7 @@ export default ({
                   </View>
 
                   <View style={styles.datepicks}>
-                    <View><DatePicker data={y} curDate={y2} setCurDate={sety2} /></View>
+                    <View><DatePicker data={y} curDate={y2} setCurDate={sety2} handleClearGroup2={handleClearGroup2} /></View>
                     <View><DatePicker data={m} curDate={m2} setCurDate={setm2} /></View>
                     <View><DatePicker data={d} curDate={d2} setCurDate={setd2} /></View>
                   </View>

@@ -2,11 +2,7 @@ import colors from "./colors"
 
 
 export default {
-
-
-
-
-
+  // date
   selectbydiv1: {
     padding: 5,
     backgroundColor: '#e0ffff',
@@ -53,7 +49,7 @@ export default {
   cascadeselectbydiv: {
     padding: 5,
     backgroundColor: '#e0ffff',
-    width: 50,
+    width: 85,
     height: 30,
     borderRadius: 10,
     justifyContent: 'center',
@@ -63,7 +59,7 @@ export default {
   cascadenoselectbydiv: {
     padding: 5,
     backgroundColor: colors.grey5,
-    width: 50,
+    width: 85,
     height: 30,
     borderRadius: 10,
     justifyContent: 'center',

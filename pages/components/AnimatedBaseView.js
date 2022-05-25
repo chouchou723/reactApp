@@ -13,7 +13,6 @@ import commonSty from '../config/commonSty';
 
 export default forwardRef(({
   height,
-  selectColor = colors.feishu4,
   isOpen,
   label = 'name',
   value = 'id',
@@ -129,91 +128,98 @@ export default forwardRef(({
   }
 
   return (
-    <>
-      {
-        isOpen && Array.isArray(options) && options.length > 0 ?
-          <ScrollView style={{ height: height, width: '100%' }}>
-            {options.map((it, index) =>
-              <TouchableOpacity
-                key={index}
-                onPress={() => {
-                  handleClick(it)
-                }}
-              >
-                <View
-                  style={handleSelectBgColor(selectItem, it)}
-                >
-                  <Text style={handleSelectTextColor(selectItem, it)}>
-                    {it[label]}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            )}
-          </ScrollView>
-          : null
-      }
-
-      {
-        isOpen && Array.isArray(list1) && list1.length > 0 ?
-          <ScrollView style={{ height: height, width: '100%' }}>
-            {
-              list1.map((it, index) => {
-                return <TouchableOpacity
+    <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <View>
+        {
+          isOpen && Array.isArray(options) && options.length > 0 ?
+            <ScrollView style={{ height: height, width: '100%' }}>
+              {options.map((it, index) =>
+                <TouchableOpacity
                   key={index}
                   onPress={() => {
-                    handleClick1(it)
+                    handleClick(it)
                   }}
                 >
                   <View
-                    style={[styles.selectItem, handleSelectBgColor(selectItem1, it)]}
+                    style={handleSelectBgColor(selectItem, it)}
                   >
-                    <Text style={handleSelectTextColor(selectItem1, it)}>{it[label]}</Text>
+                    <Text style={handleSelectTextColor(selectItem, it)}>
+                      {it[label]}
+                    </Text>
                   </View>
                 </TouchableOpacity>
-              }
-
               )}
-          </ScrollView> : null
-      }
-      {
-        isOpen && Array.isArray(list2) && list2.length > 0 ?
-          <ScrollView style={{ height: height, width: '100%' }}>
-            {list2.map((it, index) =>
-              <TouchableOpacity
-                key={index}
-                onPress={() => {
-                  handleClick2(it)
-                }}
-              >
-                <View
-                  style={[styles.selectItem, handleSelectBgColor(selectItem2, it)]}
+            </ScrollView>
+            : null
+        }
+      </View>
+      <View>
+        {
+          isOpen && Array.isArray(list1) && list1.length > 0 ?
+            <ScrollView style={{ height: height, width: '100%' }}>
+              {
+                list1.map((it, index) => {
+                  return <TouchableOpacity
+                    key={index}
+                    onPress={() => {
+                      handleClick1(it)
+                    }}
+                  >
+                    <View
+                      style={[styles.selectItem, handleSelectBgColor(selectItem1, it)]}
+                    >
+                      <Text style={handleSelectTextColor(selectItem1, it)}>{it[label]}</Text>
+                    </View>
+                  </TouchableOpacity>
+                }
+
+                )}
+            </ScrollView> : null
+        }
+      </View>
+      <View>
+        {
+          isOpen && Array.isArray(list2) && list2.length > 0 ?
+            <ScrollView style={{ height: height, width: '100%' }}>
+              {list2.map((it, index) =>
+                <TouchableOpacity
+                  key={index}
+                  onPress={() => {
+                    handleClick2(it)
+                  }}
                 >
-                  <Text style={handleSelectTextColor(selectItem2, it)}>{it[label]}</Text>
-                </View>
-              </TouchableOpacity>
-            )}
-          </ScrollView> : null
-      }
-      {
-        isOpen && Array.isArray(list3) && list3.length > 0 ?
-          <ScrollView style={{ height: height, width: '100%' }}>
-            {list3.map((it, index) =>
-              <TouchableOpacity
-                key={index}
-                onPress={() => {
-                  handleClick3(it)
-                }}
-              >
-                <View
-                  style={[styles.selectItem, handleSelectBgColor(selectItem3, it)]}
+                  <View
+                    style={[styles.selectItem, handleSelectBgColor(selectItem2, it)]}
+                  >
+                    <Text style={handleSelectTextColor(selectItem2, it)}>{it[label]}</Text>
+                  </View>
+                </TouchableOpacity>
+              )}
+            </ScrollView> : null
+        }
+      </View>
+      <View>
+        {
+          isOpen && Array.isArray(list3) && list3.length > 0 ?
+            <ScrollView style={{ height: height, width: '100%' }}>
+              {list3.map((it, index) =>
+                <TouchableOpacity
+                  key={index}
+                  onPress={() => {
+                    handleClick3(it)
+                  }}
                 >
-                  <Text style={handleSelectTextColor(selectItem3, it)}>{it[label]}</Text>
-                </View>
-              </TouchableOpacity>
-            )}
-          </ScrollView> : null
-      }
-    </>
+                  <View
+                    style={[styles.selectItem, handleSelectBgColor(selectItem3, it)]}
+                  >
+                    <Text style={handleSelectTextColor(selectItem3, it)}>{it[label]}</Text>
+                  </View>
+                </TouchableOpacity>
+              )}
+            </ScrollView> : null
+        }
+      </View>
+    </View>
   )
 })
 
