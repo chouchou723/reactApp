@@ -175,8 +175,9 @@ export default ({
                 <Text style={[styles.title, { marginTop: 10 }]}>设备类型</Text>
                 <View style={{ flexDirection: 'row', marginTop: 10 }}>
                   <AnimatedBaseView
+                    screenStyle={true}
                     ref={baseRef}
-                    height={100}
+                    height={110}
                     isOpen={isOpen}
                     selectColor={''}
                     options={options}
@@ -188,17 +189,31 @@ export default ({
                 </View>
                 <Text h5 style={[styles.title, { marginTop: 10 }]}>发生时间</Text>
 
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
-                  <View style={{ flexDirection: 'row', height: 100 }}>
-                    <DatePicker data={y} curDate={y1} setCurDate={sety1} />
-                    <DatePicker data={m} curDate={m1} setCurDate={setm1} />
-                    <DatePicker data={d} curDate={d1} setCurDate={setd1} />
+                <View style={{
+                  flexDirection: 'row',
+                  // justifyContent: 'space-between',
+                  marginTop: 10
+                }}>
+
+                  <View style={styles.datepicks}>
+                    <View><DatePicker data={y} curDate={y1} setCurDate={sety1} /></View>
+                    <View><DatePicker data={m} curDate={m1} setCurDate={setm1} /></View>
+                    <View><DatePicker data={d} curDate={d1} setCurDate={setd1} /></View>
                   </View>
 
-                  <View style={{ flexDirection: 'row', height: 100 }}>
-                    <DatePicker data={y} curDate={y2} setCurDate={sety2} />
-                    <DatePicker data={m} curDate={m2} setCurDate={setm2} />
-                    <DatePicker data={d} curDate={d2} setCurDate={setd2} />
+                  <View style={{
+                    flex: 1,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: 110,
+                  }}>
+                    <Text>到</Text>
+                  </View>
+
+                  <View style={styles.datepicks}>
+                    <View><DatePicker data={y} curDate={y2} setCurDate={sety2} /></View>
+                    <View><DatePicker data={m} curDate={m2} setCurDate={setm2} /></View>
+                    <View><DatePicker data={d} curDate={d2} setCurDate={setd2} /></View>
                   </View>
                 </View>
 
@@ -206,8 +221,6 @@ export default ({
               <View style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                // height: 50,
-                //  width: "100%",
                 flex: 1
               }}>
 
@@ -279,6 +292,12 @@ const styles = StyleSheet.create({
   },
   title: {
     //  fontWeight: 700
+  },
+  datepicks: {
+    flexDirection: 'row',
+    height: 110,
+    flex: 5,
+    justifyContent: 'space-between'
   }
 
 })

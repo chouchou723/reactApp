@@ -35,8 +35,6 @@ const NAME1 = '发生时间'
 const NAME2 = '告警级别'
 const NAME3 = '设备类型'
 
-
-
 const warnType = [
   {
     "name": "严重",//Critical

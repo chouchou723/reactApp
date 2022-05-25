@@ -14,6 +14,7 @@ import {
 import { Text, Chip, Button, Card } from 'react-native-elements';
 import colors from '../config/colors'
 import { wdp, hdp } from '../../size'
+import commonSty from '../config/commonSty'
 
 export default ({
   data,
@@ -25,9 +26,6 @@ export default ({
     setCurDate(v)
   }
 
-  const handleSelectBgColor = (sk, v) => {
-    return sk === v ? styles.selected : {}
-  }
 
   return (
 
@@ -38,10 +36,8 @@ export default ({
             key={index}
             onPress={() => handleTimeClick(v)}
           >
-            <View
-              style={[styles.selectItem, handleSelectBgColor(v, curDate)]}
-            >
-              <Text>{v}</Text>
+            <View style={curDate === v ? commonSty.selectbydiv1 : commonSty.noselectbydiv1}>
+              <Text style={curDate === v ? commonSty.selectbytext1 : commonSty.noselectbytext1}>{v}</Text>
             </View>
           </TouchableOpacity>
         )}

@@ -9,6 +9,7 @@ import {
 import { Text } from 'react-native-elements';
 import colors from '../config/colors'
 import { hdp } from '../../size'
+import commonSty from '../config/commonSty';
 
 export default forwardRef(({
   height,
@@ -21,7 +22,8 @@ export default forwardRef(({
   handSelectSubmit,
   menuLevel,
   clearSelectedItem,
-  handleClickBySelectSubmit
+  handleClickBySelectSubmit,
+  screenStyle = false // 筛选样式
 }, ref) => {
 
   const [selectItem, setSelectItem] = useState({})
@@ -48,7 +50,7 @@ export default forwardRef(({
     }
     // new
     if (selectItem[label] || selectItem1[label] || selectItem2[label] || selectItem3[label]) {
-      handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
+      handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
     }
 
   }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
@@ -111,18 +113,23 @@ export default forwardRef(({
   }
 
   const handleSelectBgColor = (sk, v) => {
-    console.log('sk, v', sk, v)
-    return sk[value] === v[value] ? styles.selected : {}
+    if (screenStyle) {
+      return sk[value] === v[value] ? commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv
+    } else {
+      return sk[value] === v[value] ? commonSty.commonselectbydiv : commonSty.commonnoselectbydiv
+    }
   }
 
   const handleSelectTextColor = (sk, v) => {
-    return sk[value] === v[value] ? { color: selectColor } : {}
+    if (screenStyle) {
+      return sk[value] === v[value] ? commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText
+    } else {
+      return sk[value] === v[value] ? commonSty.commonselectbytext : commonSty.commonnoselectbytext
+    }
   }
 
-  console.log('options==', options)
   return (
     <>
-
       {
         isOpen && Array.isArray(options) && options.length > 0 ?
           <ScrollView style={{ height: height, width: '100%' }}>
@@ -134,7 +141,7 @@ export default forwardRef(({
                 }}
               >
                 <View
-                  style={[styles.selectItem, handleSelectBgColor(selectItem, it)]}
+                  style={handleSelectBgColor(selectItem, it)}
                 >
                   <Text style={handleSelectTextColor(selectItem, it)}>
                     {it[label]}
@@ -151,8 +158,6 @@ export default forwardRef(({
           <ScrollView style={{ height: height, width: '100%' }}>
             {
               list1.map((it, index) => {
-                console.log('it', it)
-                console.log('label', [label])
                 return <TouchableOpacity
                   key={index}
                   onPress={() => {
