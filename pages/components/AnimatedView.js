@@ -89,6 +89,7 @@ export default ({
 
 const styles = StyleSheet.create({
   selectView: {
+    position: 'absolute',
     width: '100%',
     backgroundColor: 'white',
     zIndex: 9,

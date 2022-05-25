@@ -11,6 +11,66 @@ import colors from '../config/colors'
 import { hdp } from '../../size'
 import commonSty from '../config/commonSty';
 
+const CommonBySty = ({ screenStyle, children }) => {
+  if (screenStyle) {
+    return <View>{children}</View>
+  }
+  return children
+}
+
+const RenderItem = ({
+  isOpen,
+  data,
+  selectItem,
+  handleClick,
+  label,
+  value,
+  height,
+  screenStyle
+}) => {
+
+  const handleSelectBgColor = (sk, v) => {
+    if (screenStyle) {
+      return sk[value] === v[value] ? commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv
+    } else {
+      return sk[value] === v[value] ? commonSty.commonselectbydiv : commonSty.commonnoselectbydiv
+    }
+  }
+
+  const handleSelectTextColor = (sk, v) => {
+    if (screenStyle) {
+      return sk[value] === v[value] ? commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText
+    } else {
+      return sk[value] === v[value] ? commonSty.commonselectbytext : commonSty.commonnoselectbytext
+    }
+  }
+  if (isOpen && Array.isArray(data) && data.length > 0) {
+    return (
+      <ScrollView style={[{ height: height, width: '100%' }]}>
+        {data.map((it, index) =>
+          <TouchableOpacity
+            key={index}
+            onPress={() => {
+              handleClick(it)
+            }}
+          >
+            <View
+              style={handleSelectBgColor(selectItem, it)}
+            >
+              <Text style={handleSelectTextColor(selectItem, it)}>
+                {it[label]}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      </ScrollView>
+    )
+  }
+  return null
+
+}
+
+
 export default forwardRef(({
   height,
   isOpen,
@@ -24,7 +84,7 @@ export default forwardRef(({
   handleClickBySelectSubmit,
   screenStyle = false // 筛选样式
 }, ref) => {
-
+  console.log('options', options)
   const [selectItem, setSelectItem] = useState({})
   const [selectItem1, setSelectItem1] = useState({})
   const [selectItem2, setSelectItem2] = useState({})
@@ -111,114 +171,59 @@ export default forwardRef(({
     // setList3(list.children)
   }
 
-  const handleSelectBgColor = (sk, v) => {
-    if (screenStyle) {
-      return sk[value] === v[value] ? commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv
-    } else {
-      return sk[value] === v[value] ? commonSty.commonselectbydiv : commonSty.commonnoselectbydiv
-    }
-  }
-
-  const handleSelectTextColor = (sk, v) => {
-    if (screenStyle) {
-      return sk[value] === v[value] ? commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText
-    } else {
-      return sk[value] === v[value] ? commonSty.commonselectbytext : commonSty.commonnoselectbytext
-    }
-  }
 
   return (
     <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between' }}>
-      <View>
-        {
-          isOpen && Array.isArray(options) && options.length > 0 ?
-            <ScrollView style={{ height: height, width: '100%' }}>
-              {options.map((it, index) =>
-                <TouchableOpacity
-                  key={index}
-                  onPress={() => {
-                    handleClick(it)
-                  }}
-                >
-                  <View
-                    style={handleSelectBgColor(selectItem, it)}
-                  >
-                    <Text style={handleSelectTextColor(selectItem, it)}>
-                      {it[label]}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              )}
-            </ScrollView>
-            : null
-        }
-      </View>
-      <View>
-        {
-          isOpen && Array.isArray(list1) && list1.length > 0 ?
-            <ScrollView style={{ height: height, width: '100%' }}>
-              {
-                list1.map((it, index) => {
-                  return <TouchableOpacity
-                    key={index}
-                    onPress={() => {
-                      handleClick1(it)
-                    }}
-                  >
-                    <View
-                      style={[styles.selectItem, handleSelectBgColor(selectItem1, it)]}
-                    >
-                      <Text style={handleSelectTextColor(selectItem1, it)}>{it[label]}</Text>
-                    </View>
-                  </TouchableOpacity>
-                }
 
-                )}
-            </ScrollView> : null
-        }
-      </View>
-      <View>
-        {
-          isOpen && Array.isArray(list2) && list2.length > 0 ?
-            <ScrollView style={{ height: height, width: '100%' }}>
-              {list2.map((it, index) =>
-                <TouchableOpacity
-                  key={index}
-                  onPress={() => {
-                    handleClick2(it)
-                  }}
-                >
-                  <View
-                    style={[styles.selectItem, handleSelectBgColor(selectItem2, it)]}
-                  >
-                    <Text style={handleSelectTextColor(selectItem2, it)}>{it[label]}</Text>
-                  </View>
-                </TouchableOpacity>
-              )}
-            </ScrollView> : null
-        }
-      </View>
-      <View>
-        {
-          isOpen && Array.isArray(list3) && list3.length > 0 ?
-            <ScrollView style={{ height: height, width: '100%' }}>
-              {list3.map((it, index) =>
-                <TouchableOpacity
-                  key={index}
-                  onPress={() => {
-                    handleClick3(it)
-                  }}
-                >
-                  <View
-                    style={[styles.selectItem, handleSelectBgColor(selectItem3, it)]}
-                  >
-                    <Text style={handleSelectTextColor(selectItem3, it)}>{it[label]}</Text>
-                  </View>
-                </TouchableOpacity>
-              )}
-            </ScrollView> : null
-        }
-      </View>
+      <CommonBySty screenStyle={screenStyle}>
+        <RenderItem
+          isOpen={isOpen}
+          selectItem={selectItem}
+          data={options}
+          handleClick={handleClick}
+          label={label}
+          value={value}
+          height={height}
+          screenStyle={screenStyle}
+        />
+      </CommonBySty>
+
+      <CommonBySty screenStyle={screenStyle}>
+        <RenderItem
+          isOpen={isOpen}
+          selectItem={selectItem1}
+          data={list1}
+          handleClick={handleClick1}
+          label={label}
+          value={value}
+          height={height}
+          screenStyle={screenStyle}
+        />
+      </CommonBySty>
+      <CommonBySty screenStyle={screenStyle}>
+        <RenderItem
+          isOpen={isOpen}
+          selectItem={selectItem2}
+          data={list2}
+          handleClick={handleClick2}
+          label={label}
+          value={value}
+          height={height}
+          screenStyle={screenStyle}
+        />
+      </CommonBySty>
+      <CommonBySty screenStyle={screenStyle}>
+        <RenderItem
+          isOpen={isOpen}
+          selectItem={selectItem3}
+          data={list3}
+          handleClick={handleClick3}
+          label={label}
+          value={value}
+          height={height}
+          screenStyle={screenStyle}
+        />
+      </CommonBySty>
     </View>
   )
 })

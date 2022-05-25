@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  SafeAreaView,
   View,
   FlatList,
   StyleSheet,
@@ -10,8 +9,7 @@ import {
   TouchableHighlight,
   Animated
 } from 'react-native';
-import { Text, Badge, Card, FAB } from 'react-native-elements';
-import Icon from 'react-native-vector-icons/Ionicons';
+import { Text, Badge, Card } from 'react-native-elements';
 import { getFetch } from '../../../../utils'
 import AnimatedView from '../../../components/AnimatedView';
 import { hdp, wdp, pTx } from '../../../../size';
@@ -20,8 +18,6 @@ import HeaderTool from '../../../components/HeaderTool';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
 import zcRenderItem from '../../../components/RenderItems/zcRenderItem';
-// import { useNavigation } from '@react-navigation/native';
-
 
 const NAME1 = '厂商型号'
 const NAME2 = '资产类型'
@@ -45,7 +41,6 @@ export default (props) => {
   const { navigation } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
 
-  const [inputValue, setInputValue] = useState('')
   const [cascade1, setCascade1] = useState([])
   const [cascade2, setCascade2] = useState([])
   const [cascade3, setCascade3] = useState([
@@ -165,7 +160,7 @@ export default (props) => {
 
   useEffect(() => {
     handleSearch(true)
-  }, [assetStatus, productName, inputValue])
+  }, [assetStatus, productName])
 
   const onEndReached = (num) => {
     //如果是正在加载中或没有更多数据了，则返回
@@ -290,11 +285,6 @@ export default (props) => {
       headerStyle: { height: hdp(90) },
       headerTitle: () => <HeaderTool
         title='资产'
-        isShowSearch={isShowSearch}
-        onSubmitEditing={onSubmitEditing}
-        handleToHeader={handleToHeader}
-        handleClearInput={handleClearInput}
-        handleToSearch={handleToSearch}
         name1={name1}
         name2={name2}
         name3={name3}
@@ -308,49 +298,8 @@ export default (props) => {
         from='zichan'
       />
     });
-  }, [navigation, isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  }, [navigation, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
 
-
-  const renderItem = (renderProps) => {
-    const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
-    // const navigation = useNavigation()
-
-    return (
-      <TouchableOpacity onPress={() => navigation.navigate('zichan_details', { guid: guid })}>
-        <Card containerStyle={{ borderRadius: 10 }}>
-          <View
-            style={{
-              marginBottom: hdp(10),
-              flexDirection: 'row',
-              justifyContent: 'space-between'
-            }}>
-            <Text>
-              <Badge
-                status={healthStatus === 'OK' ? 'success' : 'error'}
-              />
-              &nbsp;{deviceName}
-            </Text>
-
-            <Text
-              style={{
-                fontSize: 12,
-                color: colors.grey1
-              }}
-            >{joinDeviceType?.split('-')[0]}
-            </Text>
-
-          </View>
-          <Card.Divider />
-          <View>
-            <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
-            <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
-            <Text style={{ color: colors.grey1 }}>厂商型号:&nbsp;{manufacturer}</Text>
-          </View>
-        </Card>
-      </TouchableOpacity>
-
-    )
-  }
 
   return (
     <>
@@ -396,10 +345,7 @@ export default (props) => {
         />
 
 
-        <View style={[
-          { width: '100%' },
-          resetPosition()
-        ]}>
+        <View style={[{ width: '100%' }]}>
           <FlatList
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
