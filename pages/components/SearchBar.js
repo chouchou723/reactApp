@@ -16,7 +16,8 @@ export default ({
   onSubmitEditing,
   handleClearInput,
   value,
-  onChangeText
+  onChangeText,
+  placeholder
 }) => {
 
   const navigation = useNavigation()
@@ -65,7 +66,7 @@ export default ({
           ref={inputRef}
           blurOnSubmit={true}
           underlineColorAndroid="transparent"
-          placeholder="资产名称/IP/序列号"
+          placeholder={placeholder}
           style={{ width: wdp(250), height: hdp(50) }}
           onSubmitEditing={onSubmitEditing}
         >

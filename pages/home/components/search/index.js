@@ -46,6 +46,13 @@ export default (props) => {
     gaojing: gjRenderItem
   }[from]
 
+  const placeholder = {
+    zichan: '资产名称/IP/序列号',
+    jiance: '输入设备名称/序列号/IP',
+    gaojing: "流水号/告警设备/设备IP/序列号"
+  }[from]
+
+
   useEffect(() => {
     getHistorySearchContent(from).then(result => {
       setHistoryContent(result.split(','))
@@ -166,6 +173,7 @@ export default (props) => {
             <SearchBar
               value={inputv}
               onChangeText={v => setInputv(v)}
+              placeholder={placeholder}
               onSubmitEditing={onSubmitEditing}
               handleClearInput={handleClearInput}
             />}
@@ -200,8 +208,8 @@ export default (props) => {
             }}>
               {historyContent
                 .slice(0, isOpen ? historyContent.length - 1 : 5)
-                .map(content =>
-                  <TouchableOpacity onPress={() => handleSearchByHis(content)}>
+                .map((content, index) =>
+                  <TouchableOpacity key={index} onPress={() => handleSearchByHis(content)}>
                     <View style={{
                       padding: 5,
                       margin: '5%',

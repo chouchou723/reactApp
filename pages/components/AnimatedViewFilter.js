@@ -34,8 +34,8 @@ export default ({
   options,
   menuLevel,
   fadeAnim,
-  handleSubmitSearch
-
+  handleSubmitSearch,
+  handleSubmitReset
 }) => {
   const baseRef = useRef();
   const deviceType = useRef(null)
@@ -79,15 +79,19 @@ export default ({
   }
 
   const handleSubmit = () => {
-    handleSubmitSearch(handleType, gjType, deviceType.current, y1, y2)
+    const startDate = y1 && m1 && d1 ? y1 + '-' + m1 + '-' + d1 : null
+    const endDate = y2 && m2 && d2 ? y2 + '-' + m2 + '-' + d2 : null
+    handleSubmitSearch(handleType, gjType, deviceType.current, startDate, endDate)
   }
 
   const handleReset = () => {
     setHandleType(null)
     setgjType(null)
     baseRef.current.handleClear()
+    deviceType.current = null
     handleClearGroup1()
     handleClearGroup2()
+    handleSubmitReset()
   }
 
   const handleClearGroup1 = () => {
@@ -274,6 +278,7 @@ export default ({
 
 const styles = StyleSheet.create({
   selectView: {
+    position: "absolute",
     width: '100%',
     backgroundColor: 'white',
     zIndex: 9,

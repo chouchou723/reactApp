@@ -199,7 +199,7 @@ export default (props) => {
     setIsShowSearch(false)
   }
   const resetPosition = () => {
-    return { position: isOpen1 || isOpen2 || isOpen3 || isOpen4 ? 'absolute' : 'relative' }
+    // return { position: isOpen4 || true ? 'absolute' : 'relative' }
   }
 
 
@@ -219,32 +219,15 @@ export default (props) => {
       headerStyle: { height: hdp(90) },
       headerTitle: () => <HeaderTool
         title='告警'
-        isShowSearch={isShowSearch}
-        onSubmitEditing={onSubmitEditing}
-        handleToHeader={handleToHeader}
-        handleClearInput={handleClearInput}
-        handleToSearch={handleToSearch}
-        // name1={name1}
-        // name2={name2}
-        // name3={name3}
-        // isOpen1={isOpen1}
-        // isOpen2={isOpen2}
-        // isOpen3={isOpen3}
         isOpen4={isOpen4}
-        // handleClickMenu1={handleClickMenu1}
-        // handleClickMenu2={handleClickMenu2}
-        // handleClickMenu3={handleClickMenu3}
         handleClickMenu4={handleClickMenu4}
         pathName='search'
         from='gaojing'
       />
     });
-  }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3, isOpen4]);
+  }, [isOpen4]);
 
-
-
-  //           placeholder="流水号/告警设备/设备IP/序列号"
-
+  //placeholder="流水号/告警设备/设备IP/序列号"
 
   const handleSubmitSearch = (v1, v2, v3, v4, v5) => {
     conditionsRef.current.state = v1
@@ -252,8 +235,12 @@ export default (props) => {
     conditionsRef.current.deviceType = v3
     conditionsRef.current.startDate = v4
     conditionsRef.current.endDate = v5
-    console.log('conditionsRef', conditionsRef.current)
+    setIsOpen4(false)
     handleSearch(true)
+  }
+
+  const handleSubmitReset = () => {
+    conditionsRef.current = {}
   }
 
   return (
@@ -264,15 +251,13 @@ export default (props) => {
       }}
     >
       <View>
-
-
         <AnimatedViewFilter
           isOpen={isOpen4}
           fadeAnim={fadeAnim}
           options={getList(warnList)}
           handleSubmitSearch={handleSubmitSearch}
+          handleSubmitReset={handleSubmitReset}
         />
-
       </View>
       <View style={resetPosition()}>
         <FlatList
