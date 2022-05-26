@@ -165,7 +165,13 @@ export default ({ navigation }) => {
 
       <View style={[styles.container]}>
 
-        <Necharts arrPre={arrPre} colorList={colorList} />
+        <Necharts
+          // arrPre={arrPre}
+          arrPre={[0, 1, 1, 0, 0]}
+          colorList={colorList}
+          // total={total}
+          total={2}
+        />
 
         <View style={{
           flexDirection: "row",

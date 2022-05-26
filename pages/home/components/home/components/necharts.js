@@ -6,7 +6,7 @@ import { hdp, wdp } from '../../../../../size';
 
 const windowWidth = Dimensions.get('window').width;
 
-export default ({ arrPre, colorList }) => {
+export default ({ arrPre, colorList, total }) => {
   // api 之后 true
   // 0: {name: '健康', value: 1}
   // 1: {name: '轻微', value: 0}
@@ -18,7 +18,7 @@ export default ({ arrPre, colorList }) => {
     if (canvas?.getContext) {
       canvas.height = hdp(320);
       const ctx = canvas.getContext('2d');
-      const ring = new Ring(wdp(120), 40, "#ccc", colorList, "round");
+      const ring = new Ring(wdp(120), 40, "#ccc", colorList, "round", total);
       ring.drawRing(ctx, 2 * Math.PI / 3, arrPre, windowWidth / 2, hdp(160));//占据的百分比分别是20%，50%，30%
     }
   }
