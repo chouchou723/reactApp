@@ -70,6 +70,12 @@ const RenderItem = ({
 
 }
 
+const IsArr = (arr) => {
+  if (Array.isArray(arr) && arr.length > 0) {
+    return true
+  }
+  return false
+}
 
 export default forwardRef(({
   height,
@@ -95,17 +101,17 @@ export default forwardRef(({
   const [list3, setList3] = useState([])
 
   useEffect(() => {
-    if (menuLevel === 1 && selectItem[label]) {
-      handSelectSubmit([selectItem])
+    if (selectItem[label] && !IsArr(selectItem[children])) {
+      handSelectSubmit && handSelectSubmit([selectItem])
     }
-    if (menuLevel === 2 && selectItem[label] && selectItem1[label]) {
-      handSelectSubmit([selectItem, selectItem1])
+    if (selectItem[label] && selectItem1[label] && !IsArr(selectItem1[children])) {
+      handSelectSubmit && handSelectSubmit([selectItem, selectItem1])
     }
-    if (menuLevel === 3 && selectItem[label] && selectItem1[label] && selectItem2[label]) {
-      handSelectSubmit([selectItem, selectItem1, selectItem2])
+    if (selectItem[label] && selectItem1[label] && selectItem2[label] && !IsArr(selectItem2[children])) {
+      handSelectSubmit && handSelectSubmit([selectItem, selectItem1, selectItem2])
     }
-    if (menuLevel === 4 && selectItem[label] && selectItem1[label] && selectItem2[label] && selectItem3[label]) {
-      handSelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
+    if (selectItem[label] && selectItem1[label] && selectItem2[label] && selectItem3[label] && !IsArr(selectItem3[children])) {
+      handSelectSubmit && handSelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
     }
     // new
     if (selectItem[label] || selectItem1[label] || selectItem2[label] || selectItem3[label]) {
