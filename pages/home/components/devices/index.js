@@ -3,19 +3,14 @@ import {
   View,
   FlatList,
   StyleSheet,
-  TouchableOpacity,
   Animated
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Text, Badge, Card, Overlay, dialog } from 'react-native-elements';
+import { Text } from 'react-native-elements';
 import { getFetch } from '../../../../utils'
 import colors from '../../../config/colors'
 import { hdp, wdp } from '../../../../size';
-import RNCascader from '../../../components/RNCascader';
 import AnimatedView from '../../../components/AnimatedView';
-import RNSearchBar from '../../../components/SearchBar'
-import Left from '../../../components/CommonHeader/left'
-import Right from '../../../components/CommonHeader/right'
 import HeaderTool from '../../../components/HeaderTool';
 import Empty from '../../../components/Empty';
 
@@ -62,8 +57,6 @@ export default ({ navigation }) => {
     }
   ])
   const [cascade3, setCascade3] = useState([])
-  const [condition1, setCondition1] = useState([])
-  const [condition2, setCondition2] = useState([])
   const [condition3, setCondition3] = useState([])
   const [name1, setName1] = useState(NAME1)
   const [name2, setName2] = useState(NAME2)
@@ -73,6 +66,8 @@ export default ({ navigation }) => {
   const [isOpen3, setIsOpen3] = useState(false)
   const [isShowSearch, setIsShowSearch] = useState(false)
   const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  const conditionRef = useRef({})
 
   useFocusEffect(
     useCallback(() => {
@@ -107,19 +102,21 @@ export default ({ navigation }) => {
     getApi3()
   }, [])
 
-  const healthStatus = condition2.map(item => item.id)[0]
-  const productName = condition1.map(item => item.name)[1]
+
   const dLocation = condition3.map(item => item.id)
 
   const [gid, fid, pid] = dLocation
 
-  const handleSearch = (init, searchText = '') => {
+  const handleSearch = (init) => {
     const getData = async () => {
-      // condition1
-      // condition2
-      // condition3
-      // searchValue
+
       let url = `/assetManagement/queryAssetsByCondition?page=${searchResult.page}&incorporateManagementStatus=1`
+
+      const { manufacturerId, productName, healthStatus } = conditionRef.current
+
+      if (manufacturerId !== undefined) {
+        url += `&manufacturerId=${manufacturerId}`
+      }
       if (healthStatus !== undefined) {
         url += `&healthStatus=${healthStatus}`
       }
@@ -137,11 +134,9 @@ export default ({ navigation }) => {
       if (pid !== undefined) {
         url += `&pid=${pid}`
       }
-      if (searchText) {
-        url += `&serialNum=${searchText}`
-      }
+
       const res = await getFetch(url, navigation)
-      console.log('res++', res)
+
       setSearchResult({
         ...res,
         data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
@@ -156,27 +151,6 @@ export default ({ navigation }) => {
     handleSearch(false)
   }, [searchResult.page])
 
-  useEffect(() => {
-    handleSearch(true)
-  }, [healthStatus, productName, gid, fid, pid])
-
-
-
-  const onSubmitEditing = (input_value) => {
-    handleSearch(true, input_value.nativeEvent.text)
-  }
-
-  const handleClearInput = () => {
-    handleSearch(true, '')
-  }
-
-  const handleToSearch = () => {
-    setIsShowSearch(true)
-  }
-
-  const handleToHeader = () => {
-    setIsShowSearch(false)
-  }
 
   const onEndReached = (num) => {
     //如果是正在加载中或没有更多数据了，则返回
@@ -219,11 +193,6 @@ export default ({ navigation }) => {
       headerStyle: { height: hdp(90) },
       headerTitle: () => <HeaderTool
         title='监测'
-        isShowSearch={isShowSearch}
-        onSubmitEditing={onSubmitEditing}
-        handleToHeader={handleToHeader}
-        handleClearInput={handleClearInput}
-        handleToSearch={handleToSearch}
         name1={name1}
         name2={name2}
         name3={name3}
@@ -237,31 +206,36 @@ export default ({ navigation }) => {
         from='jiance'
       />
     });
-  }, [isShowSearch, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  }, [name1, name2, name3, isOpen1, isOpen2, isOpen3]);
 
-  const resetPosition = () => {
-    return { position: isOpen1 || isOpen2 || isOpen3 ? 'absolute' : 'relative' }
-  }
 
-  const handSelectSubmit1 = (selects) => {
-    console.log('selects', selects[1]['name'])
+  const handSelectSubmit1 = (selects) => { //1:manufacturerId-id  >1:productName-label
+    if (selects.length === 0) {
+      conditionRef.current.manufacturerId = selects[0].id
+      setName1(selects[0].name)
+    }
+    if (selects.length > 0) {
+      conditionRef.current.productName = selects[selects.length - 1].name
+      setName1(selects[selects.length - 1].name)
+    }
     setIsOpen1(false)
-    setCondition1(selects)
-    setName1(selects[1].name)
+    handleSearch(true)
   }
 
   const handSelectSubmit2 = (selects) => {
-    console.log('selects', selects[0]['name'])
     setIsOpen2(false)
-    setCondition2(selects)
+    conditionRef.current.healthStatus = selects[0].id
     setName2(selects[0].name)
+    handleSearch(true)
   }
 
+  // todo
   const handSelectSubmit3 = (selects) => {
     console.log('selects', selects[2]['name'])
     setIsOpen3(false)
     setCondition3(selects)
     setName3(selects[2].name)
+    handleSearch(true)
   }
 
   const handleClickMenu1 = () => {
@@ -291,17 +265,17 @@ export default ({ navigation }) => {
 
   const clearSelectedItem1 = () => {
     setIsOpen1(false)
-    setCondition1([])
+    conditionRef.current.manufacturerId = undefined
+    conditionRef.current.productName = undefined
     setName1(NAME1)
   }
   const clearSelectedItem2 = () => {
     setIsOpen2(false)
-    setCondition2([])
+    conditionRef.current.healthStatus = undefined
     setName2(NAME2)
   }
   const clearSelectedItem3 = () => {
     setIsOpen3(false)
-    setCondition3([])
     setName3(NAME3)
   }
 
@@ -347,8 +321,7 @@ export default ({ navigation }) => {
         clearSelectedItem={clearSelectedItem3}
       />
       <View style={[
-        { width: '100%', },
-        resetPosition()
+        { width: '100%', }
       ]}>
 
         <FlatList

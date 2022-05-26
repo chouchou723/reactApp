@@ -104,16 +104,16 @@ export default (props) => {
       const { manufacturerId, productName, deviceType, assetStatus } = conditionRef.current
 
       let url = `/assetManagement/queryAssetsByCondition?page=${page}`
-      if (manufacturerId) {
+      if (manufacturerId !== undefined) {
         url += `&manufacturerId=${manufacturerId}`
       }
-      if (productName) {
+      if (productName !== undefined) {
         url += `&productName=${productName}`
       }
-      if (assetStatus) {
+      if (assetStatus !== undefined) {
         url += `&assetStatus=${assetStatus}`
       }
-      if (deviceType) {
+      if (deviceType !== undefined) {
         url += `&deviceType=${deviceType}`
       }
 
@@ -232,18 +232,18 @@ export default (props) => {
 
   const clearSelectedItem1 = () => {
     setIsOpen1(false)
-    conditionRef.current.manufacturerId = null
-    conditionRef.current.productName = null
+    conditionRef.current.manufacturerId = undefined
+    conditionRef.current.productName = undefined
     setName1(NAME1)
   }
   const clearSelectedItem2 = () => {
     setIsOpen2(false)
-    conditionRef.current.deviceType = null
+    conditionRef.current.deviceType = undefined
     setName2(NAME2)
   }
   const clearSelectedItem3 = () => {
     setIsOpen3(false)
-    conditionRef.current.assetStatus = null
+    conditionRef.current.assetStatus = undefined
     setName3(NAME3)
   }
 
