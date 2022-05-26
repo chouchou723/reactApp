@@ -11,6 +11,7 @@ import { Text, Button } from 'react-native-elements'
 import CascadePickerCom from '../../../../components/CascadePickerCom'
 
 import Icon from 'react-native-vector-icons/Ionicons';
+import colors from '../../../../config/colors';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -140,122 +141,124 @@ const ZhiChanAdd = (props) => {
 
 
 
-  return <View style={{ margin: 15 }}>
-    <View style={styles.inputSty}>
-      <View style={{ width: 65, flexDirection: 'row' }}>
-        <Text style={{ color: 'red' }}>*</Text>
-        <Text>资产名称</Text>
+  return <View style={{ backgroundColor: colors.bg1, flex: 1 }} >
+    <View style={{ margin: 15 }}>
+      <View style={styles.inputSty}>
+        <View style={{ width: 65, flexDirection: 'row' }}>
+          <Text style={{ color: 'red' }}>*</Text>
+          <Text>资产名称</Text>
+        </View>
+        <TextInput
+          style={styles.inputBorder}
+          placeholder='请输入'
+          onChangeText={text => {
+            if (text) {
+              seterr1('')
+            } else {
+              seterr1('资产名称必填')
+            }
+            setzcmc(text)
+          }}
+          value={zcmc}
+          errorMessage='ENTER A VALID ERROR HERE'
+        />
       </View>
-      <TextInput
-        style={styles.inputBorder}
-        placeholder='请输入'
-        onChangeText={text => {
-          if (text) {
-            seterr1('')
-          } else {
-            seterr1('资产名称必填')
-          }
-          setzcmc(text)
-        }}
-        value={zcmc}
-        errorMessage='ENTER A VALID ERROR HERE'
-      />
-    </View>
-    {err1 ? <View>
-      <Text style={{ color: 'red', marginLeft: 60 }}>{err1}</Text>
-    </View> : null}
+      {err1 ? <View>
+        <Text style={{ color: 'red', marginLeft: 60 }}>{err1}</Text>
+      </View> : null}
 
-    <View style={styles.inputSty}>
-      <View style={{ width: 65, flexDirection: 'row' }}>
-        <Text> </Text>
-        <Text>序列号</Text>
-      </View>
-      <TextInput
-        style={styles.inputBorder}
-        placeholder='请输入'
-        onChangeText={text => setxlh(text)}
-        value={xlh}
-      />
-      <Icon
-        name="scan-outline"
-        size={24}
-        color='black'
-        style={{ alignSelf: 'flex-end' }}
-        onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'zichan_add', fromTo: 'zichan_add' })}
-      />
-    </View>
-
-    <View style={styles.inputSty}>
-      <View style={{ width: 65, flexDirection: 'row' }}>
-        <Text> </Text>
-        <Text>资产IP</Text>
-      </View>
-      <TextInput
-        style={styles.inputBorder}
-        placeholder='请输入'
-        onChangeText={text => setip(text)}
-        value={ip}
-      />
-    </View>
-
-    <View style={styles.selectSty}>
-      <View style={{ flexDirection: 'row' }}>
-        <Text style={{ color: 'red' }}>*</Text>
-        <Text>资产类型</Text>
-        <TouchableOpacity onPress={() => onselect(1)}>
-          <Text style={{ color: '#888888', marginLeft: 5 }}>
-            {(zclx || []).map(it => it?.name).join('/') || '请选择'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-      <Icon
-        name="chevron-forward-outline"
-        size={24}
-        color='#808080'
-        style={{ alignSelf: 'flex-end' }}
-      />
-    </View>
-    {err2 ? <View>
-      <Text style={{ color: 'red', marginLeft: 60 }}>{err2}</Text>
-    </View> : null}
-
-    <View style={styles.selectSty}>
-      <View style={{ flexDirection: 'row' }}>
-        <Text style={{ color: 'red' }}>*</Text>
-        <Text>资产厂商</Text>
-        <TouchableOpacity onPress={() => onselect(2)}>
-          <Text style={{ color: '#888888', marginLeft: 5 }}>
-            {(zccs || []).map(it => it?.name).join('/') || '请选择'}
-          </Text>
-        </TouchableOpacity>
+      <View style={styles.inputSty}>
+        <View style={{ width: 65, flexDirection: 'row' }}>
+          <Text> </Text>
+          <Text>序列号</Text>
+        </View>
+        <TextInput
+          style={styles.inputBorder}
+          placeholder='请输入'
+          onChangeText={text => setxlh(text)}
+          value={xlh}
+        />
+        <Icon
+          name="scan-outline"
+          size={24}
+          color='black'
+          style={{ alignSelf: 'flex-end' }}
+          onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'zichan_add', fromTo: 'zichan_add' })}
+        />
       </View>
 
-      <Icon
-        name="chevron-forward-outline"
-        size={24}
-        color='#808080'
-        style={{ alignSelf: 'flex-end' }}
+      <View style={styles.inputSty}>
+        <View style={{ width: 65, flexDirection: 'row' }}>
+          <Text> </Text>
+          <Text>资产IP</Text>
+        </View>
+        <TextInput
+          style={styles.inputBorder}
+          placeholder='请输入'
+          onChangeText={text => setip(text)}
+          value={ip}
+        />
+      </View>
+
+      <View style={styles.selectSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ color: 'red' }}>*</Text>
+          <Text>资产类型</Text>
+          <TouchableOpacity onPress={() => onselect(1)}>
+            <Text style={{ color: '#888888', marginLeft: 5 }}>
+              {(zclx || []).map(it => it?.name).join('/') || '请选择'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+        <Icon
+          name="chevron-forward-outline"
+          size={24}
+          color='#808080'
+          style={{ alignSelf: 'flex-end' }}
+        />
+      </View>
+      {err2 ? <View>
+        <Text style={{ color: 'red', marginLeft: 60 }}>{err2}</Text>
+      </View> : null}
+
+      <View style={styles.selectSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ color: 'red' }}>*</Text>
+          <Text>资产厂商</Text>
+          <TouchableOpacity onPress={() => onselect(2)}>
+            <Text style={{ color: '#888888', marginLeft: 5 }}>
+              {(zccs || []).map(it => it?.name).join('/') || '请选择'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <Icon
+          name="chevron-forward-outline"
+          size={24}
+          color='#808080'
+          style={{ alignSelf: 'flex-end' }}
+        />
+      </View>
+      {err3 ? <View>
+        <Text style={{ color: 'red', marginLeft: 60 }}>{err3}</Text>
+      </View> : null}
+
+      <View style={{ marginTop: 50 }}>
+        <Text style={styles.fontSty}>说明:</Text>
+        <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
+        <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
+      </View>
+
+      <CascadePickerCom
+        modalVisible={isVisible}
+        setModalVisible={setIsVisible}
+        cascadesData={cascadesData}
+        handleCancel={handleCancel}
+        handleConfirm={handleConfirm}
+        menuLevel={menuLevel}
       />
     </View>
-    {err3 ? <View>
-      <Text style={{ color: 'red', marginLeft: 60 }}>{err3}</Text>
-    </View> : null}
-
-    <View style={{ marginTop: 50 }}>
-      <Text style={styles.fontSty}>说明:</Text>
-      <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-      <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
-    </View>
-
-    <CascadePickerCom
-      modalVisible={isVisible}
-      setModalVisible={setIsVisible}
-      cascadesData={cascadesData}
-      handleCancel={handleCancel}
-      handleConfirm={handleConfirm}
-      menuLevel={menuLevel}
-    />
-  </View >
+  </View>
 }
 
 export default ZhiChanAdd

@@ -61,6 +61,7 @@ export default ({
           position: 'absolute',
           top: hdp(40),
           backgroundColor: 'white',
+          alignItems: 'center'
         }}
       >
 
@@ -102,7 +103,7 @@ export default ({
               }}>
                 <View>
                   <Text
-                    style={state === id ? commonSty.commonselectbytext : commonSty.commonnoselectbytext}>
+                    style={[state === id ? commonSty.commonselectbytext : commonSty.commonnoselectbytext, { color: '#696969' }]}>
                     {name}
                   </Text>
                 </View>
