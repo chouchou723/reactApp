@@ -57,14 +57,12 @@ export default ({ navigation }) => {
     }
   ])
   const [cascade3, setCascade3] = useState([])
-  const [condition3, setCondition3] = useState([])
   const [name1, setName1] = useState(NAME1)
   const [name2, setName2] = useState(NAME2)
   const [name3, setName3] = useState(NAME3)
   const [isOpen1, setIsOpen1] = useState(false)
   const [isOpen2, setIsOpen2] = useState(false)
   const [isOpen3, setIsOpen3] = useState(false)
-  const [isShowSearch, setIsShowSearch] = useState(false)
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const conditionRef = useRef({})
@@ -102,17 +100,12 @@ export default ({ navigation }) => {
     getApi3()
   }, [])
 
-
-  const dLocation = condition3.map(item => item.id)
-
-  const [gid, fid, pid] = dLocation
-
   const handleSearch = (init) => {
     const getData = async () => {
 
       let url = `/assetManagement/queryAssetsByCondition?page=${searchResult.page}&incorporateManagementStatus=1`
 
-      const { manufacturerId, productName, healthStatus } = conditionRef.current
+      const { manufacturerId, productName, healthStatus, gid, fid, pid } = conditionRef.current
 
       if (manufacturerId !== undefined) {
         url += `&manufacturerId=${manufacturerId}`
@@ -229,12 +222,13 @@ export default ({ navigation }) => {
     handleSearch(true)
   }
 
-  // todo
   const handSelectSubmit3 = (selects) => {
-    console.log('selects', selects[2]['name'])
+    const [{ id: gid }, { id: fid }, { id: pid }] = selects
+    conditionRef.current.gid = gid
+    conditionRef.current.fid = fid
+    conditionRef.current.fid = pid
     setIsOpen3(false)
-    setCondition3(selects)
-    setName3(selects[2].name)
+    setName3(selects[selects.length - 1].name)
     handleSearch(true)
   }
 
