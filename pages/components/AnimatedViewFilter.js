@@ -32,14 +32,12 @@ export default ({
   value = 'value',
   children = 'children',
   options,
-  menuLevel,
   fadeAnim,
   handleSubmitSearch,
   handleSubmitReset
 }) => {
   const baseRef = useRef();
   const deviceType = useRef(null)
-  const [handleType, setHandleType] = useState(null)
   const [gjType, setgjType] = useState(null)
 
   const [y1, sety1] = useState(null)
@@ -66,14 +64,6 @@ export default ({
     }
   }, [isOpen])
 
-  const handSelectSubmit = () => {
-
-  }
-
-  const clearSelectedItem = () => {
-
-  }
-
   const handleClickBySelectSubmit = (obj) => {
     deviceType.current = obj
   }
@@ -81,11 +71,10 @@ export default ({
   const handleSubmit = () => {
     const startDate = y1 && m1 && d1 ? y1 + '-' + m1 + '-' + d1 : null
     const endDate = y2 && m2 && d2 ? y2 + '-' + m2 + '-' + d2 : null
-    handleSubmitSearch(handleType, gjType, deviceType.current, startDate, endDate)
+    handleSubmitSearch(gjType, deviceType.current, startDate, endDate)
   }
 
   const handleReset = () => {
-    setHandleType(null)
     setgjType(null)
     baseRef.current.handleClear()
     deviceType.current = null
@@ -106,159 +95,123 @@ export default ({
   }
   return (
     <>
-      {
-        isOpen || true ?
-          <Animated.View
-            style={[
-              styles.selectView,
-              { height: isOpen ? height * 0.7 : 0 },
-              { top: fadeAnim }
-            ]}
-          >
-            <View style={{ height: height * 0.7, width: '100%' }}>
-              <View style={{ margin: 10, flex: 10 }}>
-                <Text style={styles.title}>处理级别</Text>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
-                  {[
-                    { name: '待处理', id: 'untreated' },
-                    { name: '已处理', id: 'processed' },
-                    { name: '已屏蔽', id: 'masked' }
-                  ].map(({ name, id }) =>
-                    <TouchableOpacity key={id} onPress={() => {
-                      if (id === handleType) {
-                        setHandleType(null)
-                      } else {
-                        setHandleType(id)
-                      }
-                    }}>
-                      <View style={[
-                        handleType === id ? styles.selectedbg : styles.noselectbg,
-                        {
-                          width: 100,
-                          height: 30,
-                          borderRadius: 10,
-                          justifyContent: 'center',
-                          alignItems: 'center'
-                        }]}>
-                        <Text
-                          style={handleType === id ? styles.selectText : styles.noselectText}>
-                          {name}
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
-                  )}
-                </View>
-
-                <Text style={[styles.title, { marginTop: 10 }]}>告警级别</Text>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
-                  {[{ name: "严重", id: 'Critical' },
-                  { name: "警告", id: 'Warning' },
-                  { name: "轻微", id: 'Minor' }]
-                    .map(({ name, id }) =>
-                      <TouchableOpacity key={id} onPress={() => {
-                        if (id === gjType) {
-                          setgjType(null)
-                        } else {
-                          setgjType(id)
-                        }
-                      }}>
-                        <View style={[
-                          gjType === id ? styles.selectedbg : styles.noselectbg,
-                          {
-                            width: 100,
-                            height: 30,
-                            borderRadius: 10,
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                          }]}>
-                          <Text
-                            style={gjType === id ? styles.selectText : styles.noselectText}
-                          >
-                            {name}</Text>
-                        </View>
-                      </TouchableOpacity>
-                    )}
-                </View>
-
-                <Text style={[styles.title, { marginTop: 10 }]}>设备类型</Text>
-                <View style={{ flexDirection: 'row', marginTop: 10 }}>
-                  <AnimatedBaseView
-                    screenStyle={true}
-                    ref={baseRef}
-                    height={110}
-                    isOpen={isOpen}
-                    selectColor={''}
-                    options={options}
-                    handSelectSubmit={handSelectSubmit}
-                    menuLevel={4}
-                    clearSelectedItem={clearSelectedItem}
-                    handleClickBySelectSubmit={handleClickBySelectSubmit}
-                  />
-                </View>
-                <Text h5 style={[styles.title, { marginTop: 10 }]}>发生时间</Text>
-
-                <View style={{
-                  flexDirection: 'row',
-                  // justifyContent: 'space-between',
-                  marginTop: 10
-                }}>
-
-                  <View style={styles.datepicks}>
-                    <View><DatePicker data={y} curDate={y1} setCurDate={sety1} handleClearGroup1={handleClearGroup1} /></View>
-                    <View><DatePicker data={m} curDate={m1} setCurDate={setm1} /></View>
-                    <View><DatePicker data={d} curDate={d1} setCurDate={setd1} /></View>
-                  </View>
-
-                  <View style={{
-                    flex: 1,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    height: 110,
+      <Animated.View
+        style={[
+          styles.selectView,
+          { height: isOpen ? height * 0.6 : 0 },
+          { top: fadeAnim }
+        ]}
+      >
+        <View style={{ height: height * 0.6, width: '100%' }}>
+          <View style={{ margin: 10, flex: 10 }}>
+            <Text style={[styles.title, { marginTop: 10 }]}>告警级别</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
+              {[{ name: "严重", id: 'Critical' },
+              { name: "警告", id: 'Warning' },
+              { name: "轻微", id: 'Minor' }]
+                .map(({ name, id }) =>
+                  <TouchableOpacity key={id} onPress={() => {
+                    if (id === gjType) {
+                      setgjType(null)
+                    } else {
+                      setgjType(id)
+                    }
                   }}>
-                    <Text>到</Text>
-                  </View>
+                    <View style={[
+                      gjType === id ? styles.selectedbg : styles.noselectbg,
+                      {
+                        width: 100,
+                        height: 30,
+                        borderRadius: 10,
+                        justifyContent: 'center',
+                        alignItems: 'center'
+                      }]}>
+                      <Text
+                        style={gjType === id ? styles.selectText : styles.noselectText}
+                      >
+                        {name}</Text>
+                    </View>
+                  </TouchableOpacity>
+                )}
+            </View>
 
-                  <View style={styles.datepicks}>
-                    <View><DatePicker data={y} curDate={y2} setCurDate={sety2} handleClearGroup2={handleClearGroup2} /></View>
-                    <View><DatePicker data={m} curDate={m2} setCurDate={setm2} /></View>
-                    <View><DatePicker data={d} curDate={d2} setCurDate={setd2} /></View>
-                  </View>
-                </View>
+            <Text style={[styles.title, { marginTop: 10 }]}>设备类型</Text>
+            <View style={{ flexDirection: 'row', marginTop: 10 }}>
+              <AnimatedBaseView
+                screenStyle={true}
+                ref={baseRef}
+                height={110}
+                isOpen={isOpen}
+                selectColor={''}
+                options={options}
+                menuLevel={4}
+                handleClickBySelectSubmit={handleClickBySelectSubmit}
+              />
+            </View>
+            <Text h5 style={[styles.title, { marginTop: 10 }]}>发生时间</Text>
 
+            <View style={{
+              flexDirection: 'row',
+              // justifyContent: 'space-between',
+              marginTop: 10
+            }}>
+
+              <View style={styles.datepicks}>
+                <View><DatePicker data={y} curDate={y1} setCurDate={sety1} handleClearGroup1={handleClearGroup1} /></View>
+                <View><DatePicker data={m} curDate={m1} setCurDate={setm1} /></View>
+                <View><DatePicker data={d} curDate={d1} setCurDate={setd1} /></View>
               </View>
+
               <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                flex: 1
+                flex: 1,
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: 110,
               }}>
+                <Text>到</Text>
+              </View>
 
-                <TouchableOpacity onPress={handleSubmit} style={{ flex: 1 }}>
-                  <View style={{
-                    flex: 1,
-                    backgroundColor: colors.grey4,
-                    justifyContent: 'center',
-                    alignItems: 'center'
-                  }}>
-                    <Text>确定</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
-                  <View style={{
-                    flex: 1,
-                    backgroundColor: colors.grey5,
-                    justifyContent: 'center',
-                    alignItems: 'center'
-                  }}>
-                    <Text>重置</Text>
-                  </View>
-                </TouchableOpacity>
-
+              <View style={styles.datepicks}>
+                <View><DatePicker data={y} curDate={y2} setCurDate={sety2} handleClearGroup2={handleClearGroup2} /></View>
+                <View><DatePicker data={m} curDate={m2} setCurDate={setm2} /></View>
+                <View><DatePicker data={d} curDate={d2} setCurDate={setd2} /></View>
               </View>
             </View>
 
-          </Animated.View> : null
-      }
+          </View>
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            flex: 1
+          }}>
+
+            <TouchableOpacity onPress={handleSubmit} style={{ flex: 1 }}>
+              <View style={{
+                flex: 1,
+                backgroundColor: colors.grey4,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+                <Text>确定</Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
+              <View style={{
+                flex: 1,
+                backgroundColor: colors.grey5,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+                <Text>重置</Text>
+              </View>
+            </TouchableOpacity>
+
+          </View>
+        </View>
+
+      </Animated.View>
+
       {
         isOpen ?
           <View

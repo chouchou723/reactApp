@@ -2,11 +2,14 @@
 import React from 'react';
 import {
   View,
+  TouchableOpacity
 } from 'react-native';
+import { Text } from 'react-native-elements';
 import { hdp } from '../../size';
 import RNCascader from '../components/RNCascader';
 import Left from '../components/CommonHeader/left'
 import Right from '../components/CommonHeader/right'
+import commonSty from '../config/commonSty';
 export default ({
   title,
   name1,
@@ -21,7 +24,10 @@ export default ({
   handleClickMenu3,
   handleClickMenu4,
   pathName,
-  from
+  from,
+  state,
+  setState,
+  closeModal
 }) => {
 
   return (
@@ -79,11 +85,40 @@ export default ({
         /> : null}
 
         {title === '告警' ?
-          <RNCascader
-            name={'筛选'}
-            isOpen={isOpen4}
-            handleClickMenu={handleClickMenu4}
-          /> : null}
+          <>
+
+            {[
+              { name: '待处理', id: 'untreated' },
+              { name: '已处理', id: 'processed' },
+              { name: '已屏蔽', id: 'masked' }
+            ].map(({ name, id }) =>
+              <TouchableOpacity key={id} onPress={() => {
+                closeModal()
+                if (id === state) {
+                  setState(null)
+                } else {
+                  setState(id)
+                }
+              }}>
+                <View>
+                  <Text
+                    style={state === id ? commonSty.commonselectbytext : commonSty.commonnoselectbytext}>
+                    {name}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
+
+
+            <RNCascader
+              name={'筛选'}
+              isOpen={isOpen4}
+              handleClickMenu={handleClickMenu4}
+            />
+
+          </> : null
+        }
+
 
       </View>
     </View >

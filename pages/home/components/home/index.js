@@ -166,11 +166,9 @@ export default ({ navigation }) => {
       <View style={[styles.container]}>
 
         <Necharts
-          // arrPre={arrPre}
-          arrPre={[0, 1, 1, 0, 0]}
+          arrPre={arrPre}
           colorList={colorList}
-          // total={total}
-          total={2}
+          total={total}
         />
 
         <View style={{

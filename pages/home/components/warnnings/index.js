@@ -39,7 +39,7 @@ export default (props) => {
   const [showFoot, setShowFoot] = useState(0)
 
   const conditionsRef = useRef({})
-
+  const [state, setState] = useState(null)
   const [isOpen4, setIsOpen4] = useState(false)
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -94,7 +94,7 @@ export default (props) => {
 
     let url = `/warning/queryAllWarning?page=${page}`
 
-    const { state, startDate, endDate, warnType, deviceType } = conditionsRef.current
+    const { startDate, endDate, warnType, deviceType } = conditionsRef.current
 
     if (state) {
       url += `&state=${state}`
@@ -119,6 +119,10 @@ export default (props) => {
     setShowFoot(0)
     setPage(init ? 1 : page)
   }
+
+  useEffect(() => {
+    handleSearch(true)
+  }, [state])
 
   useEffect(() => {
     if (opt) {
@@ -149,14 +153,16 @@ export default (props) => {
         title='告警'
         isOpen4={isOpen4}
         handleClickMenu4={handleClickMenu4}
+        state={state}
+        setState={setState}
         pathName='search'
         from='gaojing'
+        closeModal={() => setIsOpen4(false)}
       />
     });
-  }, [isOpen4]);
+  }, [isOpen4, state]);
 
-  const handleSubmitSearch = (v1, v2, v3, v4, v5) => {
-    conditionsRef.current.state = v1
+  const handleSubmitSearch = (v2, v3, v4, v5) => {
     conditionsRef.current.warnType = v2
     conditionsRef.current.deviceType = v3
     conditionsRef.current.startDate = v4
