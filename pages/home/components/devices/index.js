@@ -243,6 +243,7 @@ export default ({ navigation }) => {
   const handleClickMenu1 = () => {
     setTimeout(() => {
       setIsOpen2(false)
+      setIsOpen3(false)
       setIsOpen1(!isOpen1)
     }, 0)
 
@@ -251,6 +252,7 @@ export default ({ navigation }) => {
   const handleClickMenu2 = () => {
     setTimeout(() => {
       setIsOpen1(false)
+      setIsOpen3(false)
       setIsOpen2(!isOpen2)
     }, 0)
 
