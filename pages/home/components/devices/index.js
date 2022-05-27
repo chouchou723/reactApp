@@ -3,11 +3,12 @@ import {
   View,
   FlatList,
   StyleSheet,
-  Animated
+  Animated,
+  RefreshControl
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Text } from 'react-native-elements';
-import { getFetch } from '../../../../utils'
+import { getFetch, LoadingUtil } from '../../../../utils'
 import colors from '../../../config/colors'
 import { hdp, wdp } from '../../../../size';
 import AnimatedView from '../../../components/AnimatedView';
@@ -66,6 +67,8 @@ export default ({ navigation }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const conditionRef = useRef({})
+
+  const [isrefresh, setIsrefresh] = useState(false)
 
   useFocusEffect(
     useCallback(() => {
@@ -128,7 +131,9 @@ export default ({ navigation }) => {
         url += `&pid=${pid}`
       }
 
+      LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
+      LoadingUtil.dismissLoading();
 
       setSearchResult({
         ...res,
@@ -137,6 +142,7 @@ export default ({ navigation }) => {
         page: init ? 1 : searchResult.page
       })
     }
+    setIsrefresh(false)
     getData()
   }
 
@@ -327,6 +333,16 @@ export default ({ navigation }) => {
           renderItem={jcRenderItem}
           keyExtractor={item => item.id}
           ListFooterComponent={renderFooter}
+          refreshControl={
+            <RefreshControl
+              title="正在加载中……"
+              color="#ccc"
+              refreshing={isrefresh}
+              onRefresh={() => {
+                handleSearch(true)
+              }}
+            />
+          }
         />
 
       </View>

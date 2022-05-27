@@ -83,7 +83,7 @@ export const getLoginFetch = async ({
   formdata.append("userName", userName);
   formdata.append("password", password);
 
-  LoadingUtil.showLoading();
+  // LoadingUtil.showLoading();
 
   return fetch(baseUrl, {
     method: 'POST',
@@ -101,7 +101,7 @@ export const getLoginFetch = async ({
     .catch((error) => {
       console.error(error);
     }).finally(() => {
-      LoadingUtil.dismissLoading();
+      //  LoadingUtil.dismissLoading();
     })
 }
 
@@ -110,7 +110,7 @@ export const getFetch = async (url = '', isAlert = true) => {
   const token = await AsyncStorage.getItem('token') || ''
   const baseUrl = curip + url
 
-  LoadingUtil.showLoading();
+  // LoadingUtil.showLoading();
 
   return fetch(baseUrl, {
     headers: {
@@ -132,14 +132,14 @@ export const getFetch = async (url = '', isAlert = true) => {
       alertInfo(error)
       goLogin()
     }).finally(() => {
-      LoadingUtil.dismissLoading();
+      // LoadingUtil.dismissLoading();
     })
 }
 
 export const getFetchByUrl = async (url = '', navigation) => {
   const token = await AsyncStorage.getItem('token') || ''
 
-  LoadingUtil.showLoading();
+  // LoadingUtil.showLoading();
 
   return fetch(url, {
     headers: {
@@ -160,7 +160,7 @@ export const getFetchByUrl = async (url = '', navigation) => {
       alertInfo(error)
       goLogin()
     }).finally(() => {
-      LoadingUtil.dismissLoading();
+      // LoadingUtil.dismissLoading();
     })
 }
 
@@ -170,7 +170,7 @@ export const postFetch = async (url = '', formdata, navigation) => {
 
   const baseUrl = curip + url
 
-  LoadingUtil.showLoading();
+  // LoadingUtil.showLoading();
 
   return fetch(baseUrl, {
     method: 'POST',
@@ -192,7 +192,7 @@ export const postFetch = async (url = '', formdata, navigation) => {
       alertInfo(error)
       goLogin()
     }).finally(() => {
-      LoadingUtil.dismissLoading();
+      // LoadingUtil.dismissLoading();
     })
 }
 

@@ -3,12 +3,13 @@ import {
   View,
   StyleSheet,
   FlatList,
-  Animated
+  Animated,
+  RefreshControl
 } from 'react-native';
 import {
   Text,
 } from 'react-native-elements';
-import { getFetch } from '../../../../utils'
+import { getFetch, LoadingUtil } from '../../../../utils'
 import { hdp } from '../../../../size';
 import HeaderTool from '../../../components/HeaderTool';
 import AnimatedViewFilter from '../../../components/AnimatedViewFilter';
@@ -43,6 +44,8 @@ export default (props) => {
   const [isOpen4, setIsOpen4] = useState(false)
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  const [isrefresh, setIsrefresh] = useState(false)
 
   useEffect(() => {
     const getApi = async () => {
@@ -111,13 +114,16 @@ export default (props) => {
     if (Array.isArray(deviceType) && deviceType[deviceType.length - 1]) {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-    console.log(url)
+
+    LoadingUtil.showLoading()
     const res = await getFetch(url, navigation)
-    console.log(res)
+    LoadingUtil.dismissLoading();
+
     setCount(res.count)
     setData(page === 1 ? res.data : [...data, ...res.data])
     setShowFoot(0)
     setPage(init ? 1 : page)
+    setIsrefresh(false)
   }
 
   useEffect(() => {
@@ -201,6 +207,16 @@ export default (props) => {
           renderItem={gjRenderItem}
           keyExtractor={item => item.id}
           ListFooterComponent={renderFooter}
+          refreshControl={
+            <RefreshControl
+              title="正在加载中……"
+              color="#ccc"
+              refreshing={isrefresh}
+              onRefresh={() => {
+                handleSearch(true)
+              }}
+            />
+          }
         />
       </View>
     </View >

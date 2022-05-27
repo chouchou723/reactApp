@@ -7,10 +7,11 @@ import {
   TouchableOpacity,
   Dimensions,
   TouchableHighlight,
-  Animated
+  Animated,
+  RefreshControl
 } from 'react-native';
 import { Text, Badge, Card } from 'react-native-elements';
-import { getFetch } from '../../../../utils'
+import { getFetch, LoadingUtil } from '../../../../utils'
 import AnimatedView from '../../../components/AnimatedView';
 import { hdp, wdp, pTx } from '../../../../size';
 const { width, height } = Dimensions.get("window"); //第一种写法
@@ -81,6 +82,8 @@ export default (props) => {
 
   const conditionRef = useRef({})
 
+  const [isrefresh, setIsrefresh] = useState(false)
+
   useEffect(() => {
     const getApi1 = async () => {
       const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
@@ -117,12 +120,15 @@ export default (props) => {
         url += `&deviceType=${deviceType}`
       }
 
+      LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
+      LoadingUtil.dismissLoading();
 
       setCount(res.count)
       setData(page === 1 ? res.data : [...data, ...res.data])
       setShowFoot(0)
       setPage(init ? 1 : page)
+      setIsrefresh(false)
     }
     getData()
   }
@@ -319,6 +325,16 @@ export default (props) => {
             renderItem={zcRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={renderFooter}
+            refreshControl={
+              <RefreshControl
+                title="正在加载中……"
+                color="#ccc"
+                refreshing={isrefresh}
+                onRefresh={() => {
+                  handleSearch(true)
+                }}
+              />
+            }
           />
         </View>
       </View>
