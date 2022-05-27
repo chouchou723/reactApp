@@ -131,9 +131,9 @@ export default ({ navigation }) => {
         url += `&pid=${pid}`
       }
 
-      LoadingUtil.showLoading()
+      // LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
-      LoadingUtil.dismissLoading();
+      // LoadingUtil.dismissLoading();
 
       setSearchResult({
         ...res,
@@ -189,7 +189,9 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: { height: hdp(90) },
+      headerStyle: {
+        height: 100
+      },
       headerTitle: () => <HeaderTool
         title='监测'
         name1={name1}
@@ -268,15 +270,18 @@ export default ({ navigation }) => {
     conditionRef.current.manufacturerId = undefined
     conditionRef.current.productName = undefined
     setName1(NAME1)
+    handleSearch(true)
   }
   const clearSelectedItem2 = () => {
     setIsOpen2(false)
     conditionRef.current.healthStatus = undefined
     setName2(NAME2)
+    handleSearch(true)
   }
   const clearSelectedItem3 = () => {
     setIsOpen3(false)
     setName3(NAME3)
+    handleSearch(true)
   }
 
   return (

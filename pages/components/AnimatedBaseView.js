@@ -85,7 +85,6 @@ export default forwardRef(({
   children = 'list',
   options,
   handSelectSubmit,
-  menuLevel,
   clearSelectedItem,
   handleClickBySelectSubmit,
   screenStyle = false // 筛选样式
@@ -121,10 +120,10 @@ export default forwardRef(({
   }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
 
   const handleClear = () => {
-    setSelectItem({})
-    setSelectItem1({})
-    setSelectItem2({})
-    setSelectItem3({})
+    setSelectItem && setSelectItem({})
+    setSelectItem1 && setSelectItem1({})
+    setSelectItem2 && setSelectItem2({})
+    setSelectItem3 && setSelectItem3({})
   }
 
   useImperativeHandle(ref, () => ({
@@ -148,7 +147,7 @@ export default forwardRef(({
       setSelectItem1({})
       setSelectItem2({})
       setSelectItem3({})
-      clearSelectedItem()
+      clearSelectedItem && clearSelectedItem()
     }
   }
   const handleClick1 = (item) => {

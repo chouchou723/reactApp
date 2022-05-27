@@ -120,8 +120,8 @@ export default ({
                     <View style={[
                       gjType === id ? styles.selectedbg : styles.noselectbg,
                       {
-                        width: 100,
-                        height: 30,
+                        width: wdp(100),
+                        height: hdp(30),
                         borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center'
@@ -140,11 +140,10 @@ export default ({
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef}
-                height={110}
+                height={hdp(110)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={options}
-                menuLevel={4}
                 handleClickBySelectSubmit={handleClickBySelectSubmit}
               />
             </View>
@@ -166,7 +165,7 @@ export default ({
                 flex: 1,
                 justifyContent: 'center',
                 alignItems: 'center',
-                height: 110,
+                height: hdp(110),
               }}>
                 <Text>到</Text>
               </View>
@@ -257,7 +256,7 @@ const styles = StyleSheet.create({
   },
   datepicks: {
     flexDirection: 'row',
-    height: 110,
+    height: hdp(110),
     flex: 5,
     justifyContent: 'space-between'
   }

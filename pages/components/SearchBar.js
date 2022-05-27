@@ -81,7 +81,18 @@ export default ({
           }}
         />
       </View>
-      <Button
+
+      <TouchableOpacity
+        onPress={() => {
+          handleClearInput()
+          navigation.goBack()
+        }}>
+        <View>
+          <Text style={{ color: colors.feishu1 }}>取消</Text>
+        </View>
+      </TouchableOpacity>
+
+      {/* <Button
         onPress={() => {
           handleClearInput()
           navigation.goBack()
@@ -89,7 +100,7 @@ export default ({
         titleStyle={{ height: hdp(23), color: colors.feishu1 }}
         title="取消"
         type="clear"
-      />
+      /> */}
     </View>
 
   )

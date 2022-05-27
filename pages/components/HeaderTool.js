@@ -32,13 +32,13 @@ export default ({
 
   return (
     <View style={{
-      flexDirection: 'column',
-      marginTop: -hdp(15),
+      // flexDirection: 'column',
+      // height: '100%',
     }}>
       <View
         style={{
-          height: hdp(50),
           width: '100%',
+          marginTop: 5,
         }}>
         <View
           style={{
@@ -55,13 +55,11 @@ export default ({
       <View
         style={{
           width: '100%',
-          height: hdp(20),
           flexDirection: 'row',
           justifyContent: 'space-between',
-          position: 'absolute',
-          top: hdp(40),
-          backgroundColor: 'white',
-          alignItems: 'center'
+          alignItems: 'center',
+          marginTop: 10,
+          marginBottom: 10,
         }}
       >
 

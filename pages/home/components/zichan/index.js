@@ -120,12 +120,12 @@ export default (props) => {
         url += `&deviceType=${deviceType}`
       }
 
-      LoadingUtil.showLoading()
+      // LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
-      LoadingUtil.dismissLoading();
+      // LoadingUtil.dismissLoading();
 
       setCount(res.count)
-      setData(page === 1 ? res.data : [...data, ...res.data])
+      setData(init ? res.data : [...data, ...res.data])
       setShowFoot(0)
       setPage(init ? 1 : page)
       setIsrefresh(false)
@@ -241,21 +241,26 @@ export default (props) => {
     conditionRef.current.manufacturerId = undefined
     conditionRef.current.productName = undefined
     setName1(NAME1)
+    handleSearch(true)
   }
   const clearSelectedItem2 = () => {
     setIsOpen2(false)
     conditionRef.current.deviceType = undefined
     setName2(NAME2)
+    handleSearch(true)
   }
   const clearSelectedItem3 = () => {
     setIsOpen3(false)
     conditionRef.current.assetStatus = undefined
     setName3(NAME3)
+    handleSearch(true)
   }
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: { height: hdp(90) },
+      headerStyle: {
+        height: 100
+      },
       headerTitle: () => <HeaderTool
         title='资产'
         name1={name1}
@@ -366,4 +371,5 @@ const styles = StyleSheet.create({
     height: hdp(20),
     justifyContent: 'center',
   },
+
 });

@@ -115,12 +115,12 @@ export default (props) => {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
 
-    LoadingUtil.showLoading()
+    //LoadingUtil.showLoading()
     const res = await getFetch(url, navigation)
-    LoadingUtil.dismissLoading();
+    //LoadingUtil.dismissLoading();
 
     setCount(res.count)
-    setData(page === 1 ? res.data : [...data, ...res.data])
+    setData(init ? res.data : [...data, ...res.data])
     setShowFoot(0)
     setPage(init ? 1 : page)
     setIsrefresh(false)
@@ -154,7 +154,9 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: { height: hdp(90) },
+      headerStyle: {
+        height: 100
+      },
       headerTitle: () => <HeaderTool
         title='告警'
         isOpen4={isOpen4}

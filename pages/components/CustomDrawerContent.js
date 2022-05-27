@@ -14,13 +14,15 @@ import {
   DrawerContentScrollView,
   DrawerItemList,
   DrawerItem,
+  useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
+
 
 export default (props) => {
   const navigation = useNavigation();
   const [userInfo, setUserInfo] = useState('')
-
+  const isDrawerOpen = useDrawerStatus() === 'open';
   const { userName = '', roleName = '' } = userInfo
 
   useEffect(() => {
@@ -28,8 +30,10 @@ export default (props) => {
       const res = await AsyncStorage.getItem('userInfo')
       res && setUserInfo(JSON.parse(res))
     }
-    getUserInfo()
-  }, [])
+    if (isDrawerOpen) {
+      getUserInfo()
+    }
+  }, [isDrawerOpen])
 
   return <DrawerContentScrollView {...props}>
     {/* <DrawerItemList {...props} /> */}
