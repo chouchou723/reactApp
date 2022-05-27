@@ -37,7 +37,10 @@ const Tab = createBottomTabNavigator();
 function MyTabs({ navigation }) {
   const [userInfo, setUserInfo] = useState('')
   const { userName = '' } = userInfo
-  console.log('userInfo--', userInfo)
+
+
+
+
   useEffect(() => {
     const getUserInfo = async () => {
       const res = await AsyncStorage.getItem('userInfo')

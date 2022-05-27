@@ -9,6 +9,7 @@ const allInfo = require('../../../global');
 import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
 import { GlobalContext } from '../../../globalContext'
+import { wdp } from '../../../size';
 
 const Toast = (info = '') => {
   ToastAndroid.showWithGravityAndOffset(
@@ -315,8 +316,8 @@ function Login(props) {
                   }}
                   inputContainerStyle={{
                     height: 30,
-                    marginLeft: -8,
-                    marginRight: -8,
+                    marginLeft: -wdp(8),
+                    marginRight: -wdp(8),
                     borderBottomWidth: 0
                   }}
                   inputStyle={{
@@ -339,8 +340,8 @@ function Login(props) {
                   }}
                   inputContainerStyle={{
                     height: 30,
-                    marginLeft: -8,
-                    marginRight: -8,
+                    marginLeft: -wdp(8),
+                    marginRight: -wdp(8),
                     borderBottomWidth: 0
                   }}
                   inputStyle={{
@@ -429,21 +430,21 @@ const styles = StyleSheet.create({
   },
   containerBody: {
     flex: 10,
-    marginLeft: 25,
-    marginRight: 25,
+    width: wdp(350),
+    alignSelf: 'center',
     borderRadius: 10,
     backgroundColor: 'white',
     justifyContent: 'center',
     alignContent: 'center',
   },
   containerMain: {
-    width: 320,
+    width: wdp(300),
     height: 200,
     position: 'absolute',
     top: '-10%',
     left: '50%',
     marginTop: -100,
-    marginLeft: -160,
+    marginLeft: -wdp(150),
     borderRadius: 10,
     backgroundColor: 'white',
     elevation: 1.5,

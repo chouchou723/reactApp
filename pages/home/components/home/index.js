@@ -28,6 +28,7 @@ import colors from '../../../config/colors';
 
 const windowWidth = Dimensions.get('window').width;
 import { hdp, wdp } from '../../../../size';
+import { useFocusEffect } from '@react-navigation/native';
 
 const RenderItem = ({ index, item, total, colorList }) => {
   console.log('item', item)
@@ -87,7 +88,7 @@ export default ({ navigation }) => {
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
 
-  useEffect(() => {
+  useFocusEffect(() => {
     const backAction = () => {
       Alert.alert("提示", "确定要退出？", [
         {
@@ -99,12 +100,10 @@ export default ({ navigation }) => {
       ]);
       return true;
     };
-
     const backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       backAction
     );
-
     return () => backHandler.remove();
   }, []);
 
