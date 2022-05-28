@@ -6,7 +6,8 @@ import {
   BackHandler,
   Alert,
   StatusBar,
-  Dimensions
+  Dimensions,
+  Animated
 } from 'react-native';
 import { Avatar, Chip, Image, } from 'react-native-elements';
 import { useHeaderHeight } from '@react-navigation/elements';
@@ -49,8 +50,8 @@ const RenderItem = ({ index, item, total, colorList }) => {
     curSty = rightSty
   }
   return (
-    <View style={[styles.yy, {
-      width: '20%',
+    <View style={[{
+      width: windowWidth * 0.9 * 0.2,
       backgroundColor: 'white',
       alignItems: 'center',
       justifyContent: 'center',
@@ -88,6 +89,8 @@ export default ({ navigation }) => {
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
 
+  let anim = new Animated.Value(1)
+
   useFocusEffect(() => {
     const backAction = () => {
       Alert.alert("提示", "确定要退出？", [
@@ -123,7 +126,19 @@ export default ({ navigation }) => {
     getApi()
   }, [])
 
+  const runOnPress = () => {
+    Animated.spring(anim, {
+      toValue: 0,
+      velocity: 7,
+      tension: -20,
+      friction: 3,
+      useNativeDriver: false
+    }).start();
+  }
 
+  useFocusEffect(() => {
+    runOnPress()
+  }, [])
   // console.log('indextabBarHeight', tabBarHeight)
   // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
 
@@ -169,8 +184,66 @@ export default ({ navigation }) => {
           colorList={colorList}
           total={total}
         />
+        <View style={[styles.yy,
+        {
+          flexDirection: "row",
+          justifyContent: 'space-around',
+          alignSelf: 'center',
+          width: windowWidth * 0.9,
+          padding: 10
+        }]}>
 
-        <View style={{
+
+          {data.map((item, index) => {
+            const len = {
+              0: -300,
+              1: -150,
+              2: 0,
+              3: 150,
+              4: 300
+            }
+            return <Animated.View
+              style={[{
+                transform: [
+                  {
+                    scale: anim.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [1, 2],
+                    })
+                  },
+                  {
+                    translateX: anim.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0, len[index]],
+                    })
+                  },
+                  {
+                    rotateZ: anim.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [
+                        '0deg', '180deg'
+                      ],
+                    })
+                  },
+                  {
+                    rotateY: anim.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [
+                        '0deg', '720deg'
+                      ],
+                    })
+                  },
+                ]
+              }
+              ]}>
+              <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
+            </Animated.View>
+          }
+
+          )}
+        </View>
+
+        {/* <View style={{
           flexDirection: "row",
           justifyContent: 'space-around',
           alignSelf: 'center',
@@ -179,7 +252,7 @@ export default ({ navigation }) => {
           {data.map((item, index) =>
             <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
           )}
-        </View>
+        </View> */}
 
         <DividerCom title="实时状况" />
 
@@ -212,9 +285,6 @@ export default ({ navigation }) => {
                 />
               </View>
             </View>
-
-
-
           )}
         </View>
 
