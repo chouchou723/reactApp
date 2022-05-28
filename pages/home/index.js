@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useEffect, useState, useContext, useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-community/async-storage';
@@ -9,6 +9,8 @@ import {
   ScrollView,
   Dimensions,
   TouchableOpacity,
+  Animated,
+  Easing
 } from 'react-native';
 import {
   Text,
@@ -16,7 +18,8 @@ import {
   Button,
   ListItem,
   Avatar,
-  Image
+  Image,
+
 } from 'react-native-elements'
 import { Link } from '@react-navigation/native';
 import Home from '../home/components/home'
@@ -32,14 +35,13 @@ import { GlobalContext } from '../../globalContext'
 
 const { width, height } = Dimensions.get("window"); //第一种写法
 
+
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
+  let compositeAnim = new Animated.Value(0);
   const [userInfo, setUserInfo] = useState('')
   const { userName = '' } = userInfo
-
-
-
 
   useEffect(() => {
     const getUserInfo = async () => {
@@ -49,16 +51,40 @@ function MyTabs({ navigation }) {
     getUserInfo()
   }, [])
 
+
+  const runDong = () => {
+    Animated.sequence([
+      Animated.timing(compositeAnim, {
+        toValue: -20,
+        easing: Easing.linear,
+        useNativeDriver: true
+      }),
+
+      Animated.timing(compositeAnim, {
+        toValue: 0,
+        easing: Easing.elastic(2),
+        useNativeDriver: true
+      }),
+    ]).start();
+  }
+
+
+  const animatedStyles = [
+    {
+      translateY: compositeAnim
+    }
+  ];
   return (
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
+        // headerTransparent: true,
         headerStyle: {
           backgroundColor: '#fff',
         },
         headerTintColor: '#fff',
         headerTitleStyle: {
-          // fontWeight: 'bold',
+          backgroundColor: 'transparent'
         },
         // headerTitleAlign: 'center',
       }}
@@ -68,9 +94,17 @@ function MyTabs({ navigation }) {
         options={{
           tabBarLabel: '首页',
           title: '',
-          tabBarIcon: ({ color, size }) => (
-            <Icon name="home" size={size} color={color} />
-          ),
+          tabBarIcon: ({ color, size, focused }) => {
+            console.log('size', size)
+            runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="home-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="home-sharp" size={size} color={color} />
+            }</>
+          },
           headerRight: () => (
             <View style={{
               flexDirection: 'row',
@@ -125,9 +159,16 @@ function MyTabs({ navigation }) {
           tabBarLabel: '资产',
           headerShown: true,
           title: '资产',
-          tabBarIcon: ({ color, size }) => (
-            <Icon name="layers" size={size} color={color} />
-          ),
+          tabBarIcon: ({ color, size, focused }) => {
+            runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="layers-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="layers-sharp" size={size} color={color} />
+            }</>
+          },
         }}
         component={Zichan}
       />
@@ -138,9 +179,16 @@ function MyTabs({ navigation }) {
           tabBarLabel: '监测',
           headerShown: true,
           title: '监测',
-          tabBarIcon: ({ color, size }) => (
-            <Icon name="help-buoy" size={size} color={color} />
-          ),
+          tabBarIcon: ({ color, size, focused }) => {
+            runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="help-buoy-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="help-buoy-sharp" size={size} color={color} />
+            }</>
+          },
         }}
         component={Devices}
       />
@@ -151,9 +199,16 @@ function MyTabs({ navigation }) {
           tabBarLabel: '告警',
           title: '告警',
           headerShown: true,
-          tabBarIcon: ({ color, size }) => (
-            <Icon name="notifications" size={size} color={color} />
-          ),
+          tabBarIcon: ({ color, size, focused }) => {
+            runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="notifications-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="notifications-sharp" size={size} color={color} />
+            }</>
+          },
         }}
         component={Warnnings}
       />
