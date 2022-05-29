@@ -50,15 +50,21 @@ const RenderItem = ({ index, item, total, colorList }) => {
     curSty = rightSty
   }
   return (
-    <View style={[{
-      width: windowWidth * 0.9 * 0.2,
-      backgroundColor: 'white',
-      alignItems: 'center',
-      justifyContent: 'center',
-      height: hdp(65),
-      ...curSty
-    }]}>
-      <View>
+    <LinearGradient
+      colors={['#FFFFF0', '#fff', '#fff']}
+      style={[
+        // styles.yy
+        , {
+          width: windowWidth * 0.9 * 0.2,
+          backgroundColor: 'white',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: hdp(65),
+          ...curSty
+        }]}>
+      <View
+
+      >
         <View style={{
           flexDirection: "row",
           justifyContent: 'center',
@@ -77,7 +83,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
         </View>
         <Text style={{ textAlign: 'center' }}>{item?.name}</Text>
       </View>
-    </View>
+    </LinearGradient>
   )
 }
 
@@ -88,6 +94,7 @@ export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
+  const [animalFinished, setAnimalFinished] = useState(false)
 
   let anim = new Animated.Value(1)
 
@@ -133,7 +140,10 @@ export default ({ navigation }) => {
       tension: -20,
       friction: 3,
       useNativeDriver: false
-    }).start();
+    }).start(({ finished }) => {
+      /* 动画完成的回调函数 */
+      setAnimalFinished(true)
+    });;
   }
 
   useFocusEffect(() => {
@@ -173,7 +183,10 @@ export default ({ navigation }) => {
   ]
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.bg1 }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.bg1,
+      }}
       showsVerticalScrollIndicator={false}
     >
 
@@ -184,14 +197,15 @@ export default ({ navigation }) => {
           colorList={colorList}
           total={total}
         />
-        <View style={[styles.yy,
-        {
-          flexDirection: "row",
-          justifyContent: 'space-around',
-          alignSelf: 'center',
-          width: windowWidth * 0.9,
-          padding: 10
-        }]}>
+        <View style={[
+          {
+            flexDirection: "row",
+            justifyContent: 'space-around',
+            alignSelf: 'center',
+            width: windowWidth * 0.9,
+            // backgroundColor: colors.grey5,
+            borderRadius: 15
+          }]}>
 
 
           {data.map((item, index) => {
@@ -202,6 +216,7 @@ export default ({ navigation }) => {
               3: 150,
               4: 300
             }
+
             return <Animated.View
               style={[{
                 transform: [
@@ -243,33 +258,25 @@ export default ({ navigation }) => {
           )}
         </View>
 
-        {/* <View style={{
-          flexDirection: "row",
-          justifyContent: 'space-around',
-          alignSelf: 'center',
-          width: '90%',
-        }}>
-          {data.map((item, index) =>
-            <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
-          )}
-        </View> */}
-
         <DividerCom title="实时状况" />
 
         <View style={styles.row2}>
           {sources.map(({ title, source, total }, index) =>
 
-            <View key={index} style={{
-              paddingTop: '2%',
-              paddingBottom: '2%',
-              marginBottom: '4%',
-              width: "48%",
-              height: hdp(96),
-              backgroundColor: 'white',
-              flexDirection: 'column',
-              justifyContent: 'space-evenly',
-              borderRadius: 10
-            }}>
+            <LinearGradient
+              key={index}
+              colors={['#F5FFFA', '#fff', '#fff']}
+              style={[styles.yy, {
+                paddingTop: '2%',
+                paddingBottom: '2%',
+                marginBottom: '4%',
+                width: "48%",
+                height: hdp(96),
+                backgroundColor: 'white',
+                flexDirection: 'column',
+                justifyContent: 'space-evenly',
+                borderRadius: 10
+              }]}>
               <Text h3 style={{ marginLeft: "10%" }}>{total}</Text>
               <View style={{
                 width: '80%',
@@ -284,7 +291,7 @@ export default ({ navigation }) => {
                   source={source}
                 />
               </View>
-            </View>
+            </LinearGradient>
           )}
         </View>
 
@@ -293,7 +300,11 @@ export default ({ navigation }) => {
           <View style={styles.row3}>
             {dataCenters.map(({ title, key }) =>
 
-              <View style={[styles.item3, styles.yy]} key={key}>
+              <LinearGradient
+                colors={['#F0FFFF', '#fff', '#fff']}
+                style={[styles.item3, styles.yy]}
+                key={key}
+              >
 
                 <View style={{
                   // backgroundColor: colors.grey4,
@@ -325,7 +336,7 @@ export default ({ navigation }) => {
                   </Text>
                 </View>
 
-              </View>
+              </LinearGradient>
 
             )}
           </View>
