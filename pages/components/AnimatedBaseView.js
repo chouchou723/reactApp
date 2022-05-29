@@ -101,12 +101,18 @@ export default forwardRef(({
 
   useEffect(() => {
     if (selectItem[label] && !IsArr(selectItem[children])) {
+      setList1([])
+      setList2([])
+      setList3([])
       handSelectSubmit && handSelectSubmit([selectItem])
     }
     if (selectItem[label] && selectItem1[label] && !IsArr(selectItem1[children])) {
+      setList2([])
+      setList3([])
       handSelectSubmit && handSelectSubmit([selectItem, selectItem1])
     }
     if (selectItem[label] && selectItem1[label] && selectItem2[label] && !IsArr(selectItem2[children])) {
+      setList3([])
       handSelectSubmit && handSelectSubmit([selectItem, selectItem1, selectItem2])
     }
     if (selectItem[label] && selectItem1[label] && selectItem2[label] && selectItem3[label] && !IsArr(selectItem3[children])) {
@@ -117,7 +123,9 @@ export default forwardRef(({
       handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
     }
 
+
   }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
+
 
   const handleClear = () => {
     setSelectItem && setSelectItem({})
@@ -147,6 +155,7 @@ export default forwardRef(({
       setSelectItem1({})
       setSelectItem2({})
       setSelectItem3({})
+
       clearSelectedItem && clearSelectedItem()
     }
   }

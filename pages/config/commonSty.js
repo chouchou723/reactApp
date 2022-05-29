@@ -13,6 +13,8 @@ export default {
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: hdp(5),
+    borderColor: colors.feishu9,
+    borderWidth: 1
   },
   noselectbydiv1: {
     padding: hdp(5),
@@ -55,7 +57,9 @@ export default {
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: hdp(5)
+    marginTop: hdp(5),
+    borderColor: colors.feishu9,
+    borderWidth: 1
   },
   cascadenoselectbydiv: {
     padding: hdp(5),

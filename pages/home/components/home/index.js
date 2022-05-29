@@ -52,6 +52,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
   return (
     <LinearGradient
       colors={['#FFFFF0', '#fff', '#fff']}
+      locations={[0.1, 0.25, 1]}
       style={[
         // styles.yy
         , {
@@ -139,10 +140,10 @@ export default ({ navigation }) => {
       velocity: 7,
       tension: -20,
       friction: 3,
-      useNativeDriver: false
+      useNativeDriver: true
     }).start(({ finished }) => {
       /* 动画完成的回调函数 */
-      setAnimalFinished(true)
+      // setAnimalFinished(true)
     });;
   }
 
@@ -198,6 +199,7 @@ export default ({ navigation }) => {
           total={total}
         />
         <View style={[
+          //  animalFinished ? styles.yy : {},
           {
             flexDirection: "row",
             justifyContent: 'space-around',
@@ -218,6 +220,7 @@ export default ({ navigation }) => {
             }
 
             return <Animated.View
+              key={index}
               style={[{
                 transform: [
                   {
@@ -266,6 +269,7 @@ export default ({ navigation }) => {
             <LinearGradient
               key={index}
               colors={['#F5FFFA', '#fff', '#fff']}
+              locations={[0.1, 0.38, 1]}
               style={[styles.yy, {
                 paddingTop: '2%',
                 paddingBottom: '2%',

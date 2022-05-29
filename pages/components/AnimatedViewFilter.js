@@ -247,6 +247,8 @@ const styles = StyleSheet.create({
   },
   selectedbg: {
     backgroundColor: '#e0ffff',
+    borderColor: colors.feishu9,
+    borderWidth: 1
   },
   noselectbg: {
     backgroundColor: colors.grey5,
