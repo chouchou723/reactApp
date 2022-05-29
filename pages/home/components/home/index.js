@@ -52,7 +52,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
   return (
     <LinearGradient
       colors={['#F0FFFF', '#fff', '#fff']}
-      locations={[0.1, 0.25, 1]}
+      // locations={[0.1, 0.25, 1]}
       style={[
         // styles.yy
         , {
@@ -270,7 +270,7 @@ export default ({ navigation }) => {
             <LinearGradient
               key={index}
               colors={['#F5FFFA', '#fff', '#fff']}
-              locations={[0.1, 0.38, 1]}
+              // locations={[0.1, 0.38, 1]}
               style={[styles.yy, {
                 paddingTop: '2%',
                 paddingBottom: '2%',
