@@ -39,6 +39,10 @@ const { width, height } = Dimensions.get("window"); //第一种写法
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
+
+  const routeName = navigation
+  console.log('routeName', routeName)
+
   let compositeAnim = new Animated.Value(0);
   const [userInfo, setUserInfo] = useState('')
   const { userName = '' } = userInfo
@@ -95,8 +99,7 @@ function MyTabs({ navigation }) {
           tabBarLabel: '首页',
           title: '',
           tabBarIcon: ({ color, size, focused }) => {
-            console.log('size', size)
-            runDong()
+            focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >
@@ -160,7 +163,7 @@ function MyTabs({ navigation }) {
           headerShown: true,
           title: '资产',
           tabBarIcon: ({ color, size, focused }) => {
-            runDong()
+            focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >
@@ -180,7 +183,7 @@ function MyTabs({ navigation }) {
           headerShown: true,
           title: '监测',
           tabBarIcon: ({ color, size, focused }) => {
-            runDong()
+            focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >
@@ -200,7 +203,7 @@ function MyTabs({ navigation }) {
           title: '告警',
           headerShown: true,
           tabBarIcon: ({ color, size, focused }) => {
-            runDong()
+            focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >

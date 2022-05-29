@@ -51,7 +51,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
   }
   return (
     <LinearGradient
-      colors={['#FFFFF0', '#fff', '#fff']}
+      colors={['#F0FFFF', '#fff', '#fff']}
       locations={[0.1, 0.25, 1]}
       style={[
         // styles.yy
@@ -89,6 +89,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
+
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
 
