@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   StyleSheet,
@@ -7,9 +7,10 @@ import {
   Alert,
   StatusBar,
   Dimensions,
-  Animated
+  Animated,
+  RefreshControl
 } from 'react-native';
-import { Avatar, Chip, Image, } from 'react-native-elements';
+import { Avatar, Chip, Image, Header } from 'react-native-elements';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
@@ -92,13 +93,36 @@ export default ({ navigation }) => {
 
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
-
+  const [isrefresh, setIsrefresh] = useState(false)
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
+
   const { asset, countDateCeter, warning } = info
 
 
   let anim = new Animated.Value(1)
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const opt = scrollY.interpolate({
+    inputRange: [0, 30, 50, 80, 100],
+    outputRange: [
+      'rgba(232,239,253,1)',
+      'rgba(232,239,253,0.8)',
+      'rgba(255, 255, 255,0.3)',
+      'rgba(255, 255, 255,0.8)',
+      'rgba(255, 255, 255,1)'
+    ],
+  });
+
+  React.useLayoutEffect(() => {
+
+    navigation.setOptions({
+      headerStyle: {
+        backgroundColor: opt,
+        borderBottomWidth: 0,
+        elevation: 0,
+      }
+    });
+  }, [opt]);
 
   useFocusEffect(() => {
     const backAction = () => {
@@ -119,19 +143,15 @@ export default ({ navigation }) => {
     return () => backHandler.remove();
   }, []);
 
-  useEffect(() => {
-    const getApi = async () => {
-      const res = await getFetch('/statisticalReport/statisticalHeader', navigation)
-      setInfo(res)
-    }
-    getApi()
-  }, [])
+  const getApi = async () => {
+    const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
+    setInfo(res1)
+    const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
+    setnaguantotal(res2)
+    setIsrefresh(false)
+  }
 
   useEffect(() => {
-    const getApi = async () => {
-      const res = await getFetch('/statisticalReport/countServerHealth', navigation)
-      setnaguantotal(res)
-    }
     getApi()
   }, [])
 
@@ -141,7 +161,7 @@ export default ({ navigation }) => {
       velocity: 7,
       tension: -20,
       friction: 3,
-      useNativeDriver: true
+      useNativeDriver: false
     }).start(({ finished }) => {
       /* 动画完成的回调函数 */
 
@@ -151,6 +171,7 @@ export default ({ navigation }) => {
   useFocusEffect(() => {
     runOnPress()
   }, [])
+
   // console.log('indextabBarHeight', tabBarHeight)
   // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
 
@@ -184,14 +205,36 @@ export default ({ navigation }) => {
     "#e9636a",
     "#808080"
   ]
+
   return (
     <ScrollView
       style={{
         flex: 1,
         backgroundColor: colors.bg1,
+
       }}
       showsVerticalScrollIndicator={false}
+      onScroll={Animated.event([
+        {
+          nativeEvent: {
+            contentOffset: {
+              y: scrollY
+            }
+          }
+        }
+      ])}
+      refreshControl={
+        <RefreshControl
+          title="正在加载中……"
+          color="#ccc"
+          refreshing={isrefresh}
+          onRefresh={() => {
+            getApi()
+          }}
+        />
+      }
     >
+
 
       <View style={[styles.container]}>
 
@@ -200,6 +243,7 @@ export default ({ navigation }) => {
           colorList={colorList}
           total={total}
         />
+
         <View style={[styles.yy,
         {
           flexDirection: "row",
@@ -207,7 +251,7 @@ export default ({ navigation }) => {
           alignSelf: 'center',
           width: windowWidth * 0.9,
           backgroundColor: colors.grey5,
-          borderRadius: 15
+          borderRadius: 15,
         }]}>
 
 
@@ -349,7 +393,6 @@ export default ({ navigation }) => {
       </View>
 
     </ScrollView >
-
   );
 }
 
