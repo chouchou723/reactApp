@@ -220,9 +220,9 @@ export default ({ navigation }) => {
             contentOffset: {
               y: scrollY
             }
-          }
+          },
         }
-      ])}
+      ], { useNativeDriver: false })}
       refreshControl={
         <RefreshControl
           title="正在加载中……"
