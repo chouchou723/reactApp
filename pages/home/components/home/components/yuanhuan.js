@@ -18,7 +18,7 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
   percentArray.forEach((item, index) => {
     if (item > 0) {
       ctx.beginPath();
-      var anglePerSec = 2 * Math.PI * (item / this.total) // 2 * Math.PI / (100 / item); //弧度
+      var anglePerSec = 2 * Math.PI * (item / 100) // 2 * Math.PI / (100 / item); //弧度
       ctx.arc(criclex, cricley, this.radius, startAngle, startAngle + anglePerSec, false); //这里的圆心坐标要和cirle的保持一致
       startAngle = startAngle + anglePerSec;
       ctx.strokeStyle = this.fillStyle[index];
@@ -32,7 +32,7 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
     //小圆圈覆盖
     ctx.beginPath();
     ctx.arc(criclex, cricley, this.radius, startAngle, startAngle, false); //这里的圆心坐标要和cirle的保持一致
-    ctx.strokeStyle = this.fillStyle[percentArray.find(p => p > 0)];
+    ctx.strokeStyle = this.fillStyle[percentArray.findIndex(p => p > 0)];
     ctx.lineCap = this.lineCap;
     ctx.stroke();
     ctx.fill();

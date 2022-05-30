@@ -84,7 +84,9 @@ function MyTabs({ navigation }) {
       screenOptions={{
         // headerTransparent: true,
         headerStyle: {
-          backgroundColor: '#fff',
+          backgroundColor: colors.headerBg,
+          borderBottomWidth: 0,
+          elevation: 0
         },
         headerTintColor: '#fff',
         headerTitleStyle: {

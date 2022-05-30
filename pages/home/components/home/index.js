@@ -32,7 +32,7 @@ import { hdp, wdp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
 
 const RenderItem = ({ index, item, total, colorList }) => {
-  console.log('item', item)
+
 
   const leftSty = {
     borderTopLeftRadius: 15,
@@ -80,7 +80,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
             borderRadius: 2
 
           }}></View>
-          <Text>{(Math.round(item?.value / total) * 100)}%</Text>
+          <Text>{(Math.round((item?.value / total) * 100))}%</Text>
         </View>
         <Text style={{ textAlign: 'center' }}>{item?.name}</Text>
       </View>
@@ -96,7 +96,7 @@ export default ({ navigation }) => {
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)
   const { asset, countDateCeter, warning } = info
-  const [animalFinished, setAnimalFinished] = useState(false)
+
 
   let anim = new Animated.Value(1)
 
@@ -144,7 +144,7 @@ export default ({ navigation }) => {
       useNativeDriver: true
     }).start(({ finished }) => {
       /* 动画完成的回调函数 */
-      // setAnimalFinished(true)
+
     });;
   }
 
@@ -176,6 +176,7 @@ export default ({ navigation }) => {
   }, 0)
 
   const arrPre = data.map(item => (item.value / total) * 100)
+
   const colorList = [
     "#4169E1",
     "#e7ba21",
@@ -199,16 +200,15 @@ export default ({ navigation }) => {
           colorList={colorList}
           total={total}
         />
-        <View style={[
-          //  animalFinished ? styles.yy : {},
-          {
-            flexDirection: "row",
-            justifyContent: 'space-around',
-            alignSelf: 'center',
-            width: windowWidth * 0.9,
-            // backgroundColor: colors.grey5,
-            borderRadius: 15
-          }]}>
+        <View style={[styles.yy,
+        {
+          flexDirection: "row",
+          justifyContent: 'space-around',
+          alignSelf: 'center',
+          width: windowWidth * 0.9,
+          backgroundColor: colors.grey5,
+          borderRadius: 15
+        }]}>
 
 
           {data.map((item, index) => {
@@ -346,7 +346,7 @@ export default ({ navigation }) => {
             )}
           </View>
         </View>
-      </View >
+      </View>
 
     </ScrollView >
 

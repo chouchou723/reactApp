@@ -23,6 +23,7 @@ import { navigationRef } from './RootNavigation';
 import CustomDrawerContent from './pages/components/CustomDrawerContent'
 import { GlobalProvider } from './globalContext'
 import MyLoading from './pages/components/MyLoading';
+import colors from './pages/config/colors';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -47,7 +48,9 @@ const RootRouteScreen = () => {
         initialRouteName="Login"
         screenOptions={{
           headerStyle: {
-            backgroundColor: 'white',
+            backgroundColor: colors.headerBg,
+            borderBottomWidth: 0,
+            elevation: 0
           },
           headerTintColor: 'black',
           headerTitleAlign: 'center',
@@ -76,7 +79,7 @@ const RootRouteScreen = () => {
           name="deviceDetails"
           component={deviceDetails}
           options={{
-            title: '监控详情',
+            title: '监控详情'
           }}
         />
 
@@ -85,9 +88,7 @@ const RootRouteScreen = () => {
           component={warnDetails}
           options={{
             title: '告警详情',
-            headerLeft: () => {
 
-            }
           }}
         // options={{ headerShown: false }}
         />
