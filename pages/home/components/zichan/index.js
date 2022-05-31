@@ -120,9 +120,9 @@ export default (props) => {
         url += `&deviceType=${deviceType}`
       }
 
-      // LoadingUtil.showLoading()
+      LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
-      // LoadingUtil.dismissLoading();
+      LoadingUtil.dismissLoading();
 
       setCount(res.count)
       setData(init ? res.data : [...data, ...res.data])

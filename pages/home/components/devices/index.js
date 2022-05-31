@@ -131,9 +131,9 @@ export default ({ navigation }) => {
         url += `&pid=${pid}`
       }
 
-      // LoadingUtil.showLoading()
+      LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
-      // LoadingUtil.dismissLoading();
+      LoadingUtil.dismissLoading();
 
       setSearchResult({
         ...res,

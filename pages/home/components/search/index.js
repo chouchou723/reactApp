@@ -7,7 +7,7 @@ import {
   Dimensions
 } from 'react-native';
 import { Text, Badge, Card, Header, Chip } from 'react-native-elements';
-import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent } from '../../../../utils'
+import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '../../../../utils'
 import { hdp } from '../../../../size';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
@@ -82,8 +82,9 @@ export default (props) => {
       }
 
 
-      console.log('url', url)
+      LoadingUtil.showLoading()
       const res = await getFetch(url, navigation)
+      LoadingUtil.dismissLoading()
 
       setCount(res.count)
       setData([...data, ...res.data])
