@@ -3,8 +3,8 @@
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, View, Dimensions } from "react-native";
 
-const width = Dimensions.get('window').width
-const height = Dimensions.get('window').height
+const width = Dimensions.get('screen').width
+const height = Dimensions.get('screen').height
 
 
 export default class MyLoading extends React.Component {

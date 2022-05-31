@@ -285,6 +285,9 @@ export default ({ navigation }) => {
   }
   const clearSelectedItem3 = () => {
     setIsOpen3(false)
+    conditionRef.current.gid = undefined
+    conditionRef.current.fid = undefined
+    conditionRef.current.fid = undefined
     setName3(NAME3)
     handleSearch(true)
   }

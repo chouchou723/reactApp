@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   View,
-  TouchableOpacity,
+  TouchableHighlight,
 } from 'react-native';
 import {
   Text,
@@ -17,7 +17,9 @@ export default (renderProps) => {
   const { manufacturer, deviceName, healthStatus = '', ip, serialNum, joinDeviceType, guid } = renderProps.item
 
   return (
-    <TouchableOpacity
+    <TouchableHighlight
+      activeOpacity={0.6}
+      underlayColor={colors.bg1}
       onPress={() => navigate('zichan_details', { guid: guid })}
     >
       <Card containerStyle={{ borderRadius: 10 }}>
@@ -27,7 +29,7 @@ export default (renderProps) => {
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
-          <Text>
+          <Text numberOfLines={1} style={{ width: '75%' }}>
             <Badge
               status={healthStatus === 'OK' ? 'success' : 'error'}
             />
@@ -50,7 +52,7 @@ export default (renderProps) => {
           <Text style={{ color: colors.grey1 }}>厂商型号:&nbsp;{manufacturer}</Text>
         </View>
       </Card>
-    </TouchableOpacity>
+    </TouchableHighlight>
 
   );
 }

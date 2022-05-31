@@ -235,7 +235,6 @@ export default ({ navigation }) => {
       }
     >
 
-
       <View style={[styles.container]}>
 
         <Necharts

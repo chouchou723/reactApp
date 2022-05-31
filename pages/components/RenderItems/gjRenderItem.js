@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   View,
-  TouchableOpacity,
+  TouchableHighlight,
 } from 'react-native';
 import {
   Text,
@@ -26,7 +26,10 @@ const warnTypeObj = {
 export default (renderProps) => {
   const { deviceName, ip, message, createTime, severity, objectName } = renderProps.item
   return (
-    <TouchableOpacity onPress={() => navigate('warnDetails', { item: renderProps })}>
+    <TouchableHighlight
+      activeOpacity={0.6}
+      underlayColor={colors.bg1}
+      onPress={() => navigate('warnDetails', { item: renderProps })}>
       <Card containerStyle={{ borderRadius: 10 }}>
         <View
           style={{
@@ -34,9 +37,10 @@ export default (renderProps) => {
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
-          <Text> {`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
+          <Text numberOfLines={1} style={{ width: '75%' }}> {`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
           <Text
             style={{
+              // width: '20%',
               fontSize: 12,
               color: colors.grey1
             }}
@@ -63,7 +67,7 @@ export default (renderProps) => {
           </View>
         </View>
       </Card>
-    </TouchableOpacity>
+    </TouchableHighlight>
 
   );
 }
