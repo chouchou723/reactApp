@@ -155,7 +155,7 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerStyle: {
-        height: 100,
+        height: 120,
         backgroundColor: colors.headerBg,
         borderBottomWidth: 0,
         elevation: 0
