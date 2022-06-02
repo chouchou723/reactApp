@@ -7,6 +7,7 @@ import {
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../config/colors';
+import commonSty from '../config/commonSty';
 
 export default ({
   name,
@@ -15,21 +16,23 @@ export default ({
   filterNum
 }) => {
 
-  const colorSty = {
-    color: filterNum ? colors.feishu7 : '#696969'
-  }
-
   return (
     <View>
       <TouchableOpacity onPress={handleClickMenu}>
         <View style={[styles.menuTitle, {}]} >
-          <Text style={{
-            ...colorSty,
-            marginRight: 2
-          }}>{name}</Text>
+          <Text style={[
+            filterNum ? commonSty.selectFilterText : commonSty.noselectFilterText,
+            {
+              marginRight: 2,
+            }
+          ]
+          }>{name}</Text>
 
           {filterNum ?
-            <Text style={colorSty}>{filterNum}</Text> :
+            <Text style={[
+              filterNum ? commonSty.selectFilterText : commonSty.noselectFilterText
+            ]
+            }>{filterNum}</Text> :
             <Icon
               name={isOpen ? 'caret-down' : 'caret-up'}
               size={12}

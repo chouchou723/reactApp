@@ -69,9 +69,13 @@ const RenderItem = ({
             }}
           >
             <View
-              style={[handleSelectBgColor(selectItem, it), {
-                marginHorizontal: 6,
-              }]}
+              style={[
+                handleSelectBgColor(selectItem, it),
+                {
+                  marginHorizontal: 6,
+                  backgroundColor: 'white',
+
+                }]}
             >
               <Text style={handleSelectTextColor(selectItem, it)}>
                 {it[label]}

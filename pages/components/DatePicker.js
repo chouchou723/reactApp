@@ -29,7 +29,7 @@ const m = Array.from({ length: 12 }, (v, i) => i + 1)
 
 
 export default forwardRef(({
-  sHeight = 110
+  sHeight = 105
 }, ref) => {
 
   const [d, setD] = useState(Array.from({ length: 30 }, (v, i) => i + 1))
@@ -85,7 +85,7 @@ export default forwardRef(({
             >
               <View style={[
                 curT === v ? commonSty.selectbydiv1 : commonSty.noselectbydiv1,
-                { marginHorizontal: 6 }
+                { marginHorizontal: 6, backgroundColor: 'white' }
               ]}>
                 <Text style={curT === v ? commonSty.selectbytext1 : commonSty.noselectbytext1}>{v}</Text>
               </View>

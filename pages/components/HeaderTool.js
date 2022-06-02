@@ -103,7 +103,7 @@ export default ({
               }}>
                 <View>
                   <Text
-                    style={[state === id ? commonSty.commonselectbytext : { color: '#696969' }]}>
+                    style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
                     {name}
                   </Text>
                 </View>

@@ -87,5 +87,15 @@ export default {
   cascadenoselectbyText: {
     // backgroundColor: colors.grey5,
     fontSize: 12
-  }
+  },
+
+  selectFilterText: {
+    color: colors.feishu7,
+    fontWeight: 'bold'
+  },
+  noselectFilterText: {
+    //fontWeight: 'bold'
+    color: 'black',
+    // fontWeight: 'bold'
+  },
 }
