@@ -27,7 +27,8 @@ export default ({
   from,
   state,
   setState,
-  closeModal
+  closeModal,
+  filterNum
 }) => {
 
   return (
@@ -54,12 +55,13 @@ export default ({
       </View>
       <View
         style={{
-          width: '100%',
+          width: '95%',
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginTop: 15,
+          marginTop: 18,
           marginBottom: 10,
+          alignSelf: 'center',
         }}
       >
 
@@ -110,6 +112,7 @@ export default ({
 
 
             <RNCascader
+              filterNum={filterNum}
               name={'筛选'}
               isOpen={isOpen4}
               handleClickMenu={handleClickMenu4}

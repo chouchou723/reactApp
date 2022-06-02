@@ -20,10 +20,8 @@ const { width, height } = Dimensions.get('window')
 import { wdp, hdp } from '../../size'
 import AnimatedBaseView from './AnimatedBaseView';
 import DatePicker from './DatePicker';
+import commonSty from '../config/commonSty';
 
-const y = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030]
-const m = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-const d = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
 
 
 export default ({
@@ -37,15 +35,12 @@ export default ({
   handleSubmitReset
 }) => {
   const baseRef = useRef();
+  const startDateRef = useRef();
+  const endDateRef = useRef();
   const deviceType = useRef(null)
   const [gjType, setgjType] = useState(null)
 
-  const [y1, sety1] = useState(null)
-  const [m1, setm1] = useState(null)
-  const [d1, setd1] = useState(null)
-  const [y2, sety2] = useState(null)
-  const [m2, setm2] = useState(null)
-  const [d2, setd2] = useState(null)
+
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -69,8 +64,8 @@ export default ({
   }
 
   const handleSubmit = () => {
-    const startDate = y1 && m1 && d1 ? y1 + '-' + m1 + '-' + d1 : null
-    const endDate = y2 && m2 && d2 ? y2 + '-' + m2 + '-' + d2 : null
+    const startDate = startDateRef.current.handleSubmit()
+    const endDate = endDateRef.current.handleSubmit()
     handleSubmitSearch(gjType, deviceType.current, startDate, endDate)
   }
 
@@ -78,21 +73,12 @@ export default ({
     setgjType(null)
     baseRef.current.handleClear()
     deviceType.current = null
-    handleClearGroup1()
-    handleClearGroup2()
+    startDateRef.current.handleClear()
+    endDateRef.current.handleClear()
     handleSubmitReset()
   }
 
-  const handleClearGroup1 = () => {
-    sety1(null)
-    setm1(null)
-    setd1(null)
-  }
-  const handleClearGroup2 = () => {
-    sety2(null)
-    setm2(null)
-    setd2(null)
-  }
+
   return (
     <>
       <Animated.View
@@ -118,16 +104,19 @@ export default ({
                     }
                   }}>
                     <View style={[
-                      gjType === id ? styles.selectedbg : styles.noselectbg,
+
+                      gjType === id ?
+                        commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv,
                       {
                         width: wdp(100),
                         height: hdp(30),
-                        borderRadius: 10,
+                        //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center'
                       }]}>
                       <Text
-                        style={gjType === id ? styles.selectText : styles.noselectText}
+                        style={gjType === id ?
+                          commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
                       >
                         {name}</Text>
                     </View>
@@ -135,8 +124,28 @@ export default ({
                 )}
             </View>
 
-            <Text style={[styles.title, { marginTop: 10 }]}>设备类型</Text>
-            <View style={{ flexDirection: 'row', marginTop: 10 }}>
+
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: 10,
+            }}>
+              <Text h5 style={[styles.title]}>设备类型</Text>
+              <Icon onPress={() => {
+                baseRef.current.handleClear()
+              }}
+                size={15}
+                name="trash-outline"
+              />
+            </View>
+
+            <View style={{
+              flexDirection: 'row',
+              marginTop: 10,
+              borderColor: colors.grey4,
+              borderWidth: 1
+            }}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef}
@@ -147,34 +156,54 @@ export default ({
                 handleClickBySelectSubmit={handleClickBySelectSubmit}
               />
             </View>
-            <Text h5 style={[styles.title, { marginTop: 10 }]}>发生时间</Text>
 
             <View style={{
               flexDirection: 'row',
-              // justifyContent: 'space-between',
-              marginTop: 10
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: 10,
+            }}>
+              <Text h5 style={[styles.title]}>发生时间</Text>
+              <Icon onPress={() => {
+                startDateRef.current.handleClear()
+                endDateRef.current.handleClear()
+              }}
+                size={15}
+                name="trash-outline"
+              />
+            </View>
+
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: 10,
+              height: 110,
+              borderColor: colors.grey4,
+              borderWidth: 1
             }}>
 
-              <View style={styles.datepicks}>
-                <View><DatePicker data={y} curDate={y1} setCurDate={sety1} handleClearGroup1={handleClearGroup1} /></View>
-                <View><DatePicker data={m} curDate={m1} setCurDate={setm1} /></View>
-                <View><DatePicker data={d} curDate={d1} setCurDate={setd1} /></View>
+              <View style={{ width: '45%', }}>
+                <DatePicker ref={startDateRef} />
               </View>
 
               <View style={{
-                flex: 1,
+                width: '10%',
                 justifyContent: 'center',
                 alignItems: 'center',
-                height: hdp(110),
+                // backgroundColor: colors.grey5
               }}>
-                <Text>到</Text>
+
+                <Icon
+                  name='chevron-forward-outline'
+                  size={12}
+                  color='#696969'
+                />
               </View>
 
-              <View style={styles.datepicks}>
-                <View><DatePicker data={y} curDate={y2} setCurDate={sety2} handleClearGroup2={handleClearGroup2} /></View>
-                <View><DatePicker data={m} curDate={m2} setCurDate={setm2} /></View>
-                <View><DatePicker data={d} curDate={d2} setCurDate={setd2} /></View>
+              <View style={{ width: '45%' }}>
+                <DatePicker ref={endDateRef} />
               </View>
+
             </View>
 
           </View>
@@ -183,29 +212,26 @@ export default ({
             justifyContent: 'space-between',
             flex: 1
           }}>
-
-            <TouchableOpacity onPress={handleSubmit} style={{ flex: 1 }}>
-              <View style={{
-                flex: 1,
-                backgroundColor: colors.grey4,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-                <Text>确定</Text>
-              </View>
-            </TouchableOpacity>
-
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
                 flex: 1,
-                backgroundColor: colors.grey5,
+                backgroundColor: 'rgba(52,123,255,0.2)',
                 justifyContent: 'center',
                 alignItems: 'center'
               }}>
-                <Text>重置</Text>
+                <Text style={{ color: colors.primary }}>重置</Text>
               </View>
             </TouchableOpacity>
-
+            <TouchableOpacity onPress={handleSubmit} style={{ flex: 1 }}>
+              <View style={{
+                flex: 1,
+                backgroundColor: colors.primary,
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+                <Text style={{ color: '#fff' }}>确定</Text>
+              </View>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -234,24 +260,30 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: 'white',
     zIndex: 9,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    borderTopColor: colors.grey5,
+    borderTopWidth: 1
   },
   selectItem: {
     padding: hdp(5)
   },
   selectText: {
     color: colors.feishu7,
+    fontSize: 12
   },
   noselectText: {
     color: 'black',
+    fontSize: 12
   },
   selectedbg: {
     backgroundColor: '#e0ffff',
-    borderColor: colors.feishu9,
-    borderWidth: 1
+    // borderColor: colors.feishu9,
+    // borderWidth: 1
   },
   noselectbg: {
     backgroundColor: colors.grey5,
+    // borderColor: colors.grey5,
+    // borderWidth: 1
   },
   title: {
     //  fontWeight: 700

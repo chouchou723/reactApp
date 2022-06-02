@@ -6,22 +6,36 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
+import colors from '../config/colors';
 
 export default ({
   name,
   isOpen,
-  handleClickMenu
+  handleClickMenu,
+  filterNum
 }) => {
+
+  const colorSty = {
+    color: filterNum ? colors.feishu7 : '#696969'
+  }
+
   return (
     <View>
       <TouchableOpacity onPress={handleClickMenu}>
         <View style={[styles.menuTitle, {}]} >
-          <Text style={{ color: '#696969', marginRight: 2 }}>{name}</Text>
-          <Icon
-            name={isOpen ? 'caret-down' : 'caret-up'}
-            size={12}
-            color='#696969'
-          />
+          <Text style={{
+            ...colorSty,
+            marginRight: 2
+          }}>{name}</Text>
+
+          {filterNum ?
+            <Text style={colorSty}>{filterNum}</Text> :
+            <Icon
+              name={isOpen ? 'caret-down' : 'caret-up'}
+              size={12}
+              color='#696969'
+            />
+          }
         </View>
       </TouchableOpacity>
     </View>

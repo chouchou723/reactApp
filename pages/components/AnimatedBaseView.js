@@ -1,5 +1,11 @@
 
-import React, { useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react';
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  forwardRef,
+  useImperativeHandle
+} from 'react';
 import {
   View,
   StyleSheet,
@@ -10,6 +16,7 @@ import { Text } from 'react-native-elements';
 import colors from '../config/colors'
 import { hdp } from '../../size'
 import commonSty from '../config/commonSty';
+import { colorsDark } from 'react-native-elements/dist/config';
 
 const CommonBySty = ({ screenStyle, children }) => {
   if (screenStyle) {
@@ -46,7 +53,14 @@ const RenderItem = ({
   }
   if (isOpen && Array.isArray(data) && data.length > 0) {
     return (
-      <ScrollView style={[{ height: height, width: '100%' }]}>
+      <ScrollView style={[{
+        height: height,
+        width: '98%',
+
+        // borderWidth: 1,
+        // borderColor: colors.grey5,
+        borderRadius: 10,
+      }]}>
         {data.map((it, index) =>
           <TouchableOpacity
             key={index}
@@ -55,7 +69,9 @@ const RenderItem = ({
             }}
           >
             <View
-              style={handleSelectBgColor(selectItem, it)}
+              style={[handleSelectBgColor(selectItem, it), {
+                marginHorizontal: 6,
+              }]}
             >
               <Text style={handleSelectTextColor(selectItem, it)}>
                 {it[label]}
@@ -187,57 +203,36 @@ export default forwardRef(({
 
 
   return (
-    <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between' }}>
+    <View style={{
+      width: '100%',
+      flexDirection: 'row',
+      // justifyContent: 'space-between',
+    }}>
+      {
+        [
+          { selectItem: selectItem, data: options, handleClick: handleClick },
+          { selectItem: selectItem1, data: list1, handleClick: handleClick1 },
+          { selectItem: selectItem2, data: list2, handleClick: handleClick2 },
+          { selectItem: selectItem3, data: list3, handleClick: handleClick3 },
+        ].map(({ selectItem, data, handleClick }) => {
+          if (!Array.isArray(data) || data.length < 1) {
+            return null
+          }
+          return <CommonBySty screenStyle={screenStyle}>
+            <RenderItem
+              isOpen={isOpen}
+              selectItem={selectItem}
+              data={data}
+              handleClick={handleClick}
+              label={label}
+              value={value}
+              height={height}
+              screenStyle={screenStyle}
+            />
+          </CommonBySty>
+        })
+      }
 
-      <CommonBySty screenStyle={screenStyle}>
-        <RenderItem
-          isOpen={isOpen}
-          selectItem={selectItem}
-          data={options}
-          handleClick={handleClick}
-          label={label}
-          value={value}
-          height={height}
-          screenStyle={screenStyle}
-        />
-      </CommonBySty>
-
-      <CommonBySty screenStyle={screenStyle}>
-        <RenderItem
-          isOpen={isOpen}
-          selectItem={selectItem1}
-          data={list1}
-          handleClick={handleClick1}
-          label={label}
-          value={value}
-          height={height}
-          screenStyle={screenStyle}
-        />
-      </CommonBySty>
-      <CommonBySty screenStyle={screenStyle}>
-        <RenderItem
-          isOpen={isOpen}
-          selectItem={selectItem2}
-          data={list2}
-          handleClick={handleClick2}
-          label={label}
-          value={value}
-          height={height}
-          screenStyle={screenStyle}
-        />
-      </CommonBySty>
-      <CommonBySty screenStyle={screenStyle}>
-        <RenderItem
-          isOpen={isOpen}
-          selectItem={selectItem3}
-          data={list3}
-          handleClick={handleClick3}
-          label={label}
-          value={value}
-          height={height}
-          screenStyle={screenStyle}
-        />
-      </CommonBySty>
     </View>
   )
 })

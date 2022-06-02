@@ -46,6 +46,7 @@ export default (props) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const [isrefresh, setIsrefresh] = useState(false)
+  const [filterNum, setFilterNum] = useState(0)
 
   useEffect(() => {
     const getApi = async () => {
@@ -162,6 +163,7 @@ export default (props) => {
       },
       headerTitle: () => <HeaderTool
         title='告警'
+        filterNum={filterNum}
         isOpen4={isOpen4}
         handleClickMenu4={handleClickMenu4}
         state={state}
@@ -174,6 +176,8 @@ export default (props) => {
   }, [isOpen4, state]);
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
+    setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
+    console.log('v2, v3, v4, v5', v2, v3, v4, v5)
     conditionsRef.current.warnType = v2
     conditionsRef.current.deviceType = v3
     conditionsRef.current.startDate = v4

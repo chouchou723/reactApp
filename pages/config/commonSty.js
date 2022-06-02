@@ -1,80 +1,91 @@
 import { hdp, wdp } from "../../size"
 import colors from "./colors"
 
+const selectBg = 'rgba(52,123,255,0.2)'
+const noSelectBg = 'rgba(22,18,48,0.1)'
 
 export default {
   // date
   selectbydiv1: {
     padding: hdp(5),
-    backgroundColor: '#e0ffff',
-    width: wdp(50),
+    backgroundColor: selectBg,
+    width: wdp(45),
     height: hdp(30),
-    borderRadius: 10,
+    //borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: hdp(5),
-    borderColor: colors.feishu9,
-    borderWidth: 1
+    //borderColor: colors.feishu9,
+    // borderWidth: 1
   },
   noselectbydiv1: {
     padding: hdp(5),
-    backgroundColor: colors.grey5,
-    width: wdp(50),
+    backgroundColor: noSelectBg,
+    width: wdp(45),
     height: hdp(30),
-    borderRadius: 10,
+    // borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: hdp(5),
   },
   selectbytext1: {
     color: colors.feishu7,
+    fontSize: 12
   },
   noselectbytext1: {
-    backgroundColor: colors.grey5,
+    // color: colors.grey5,
+    fontSize: 12
   },
+
+
 
   // cascade
   commonselectbydiv: {
     padding: hdp(5),
-    backgroundColor: colors.grey5,
+    //  backgroundColor: colors.grey5,
   },
   commonnoselectbydiv: {
     padding: hdp(5),
-    // backgroundColor: '#fff',
-  },
-  commonselectbytext: {
-    color: colors.feishu7,
-  },
-  commonnoselectbytext: {
-    color: colors.grey1,
+    //   backgroundColor: '#fff',
   },
 
   cascadeselectbydiv: {
-    padding: hdp(5),
-    backgroundColor: '#e0ffff',
+    // padding: hdp(5),
+    backgroundColor: selectBg,
     width: wdp(85),
     height: hdp(30),
-    borderRadius: 10,
+    // borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: hdp(5),
-    borderColor: colors.feishu9,
-    borderWidth: 1
+    // borderColor: colors.feishu9,
+    // borderWidth: 1
   },
   cascadenoselectbydiv: {
-    padding: hdp(5),
-    backgroundColor: colors.grey5,
+    // padding: hdp(5),
+    backgroundColor: noSelectBg,
     width: wdp(85),
     height: hdp(30),
-    borderRadius: 10,
+    //  borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: hdp(5)
   },
+  commonselectbytext: {
+    color: colors.feishu7,
+    fontSize: 12
+
+  },
+  commonnoselectbytext: {
+    color: colors.grey1,
+    fontSize: 12
+  },
   cascadeselectbyText: {
     color: colors.feishu7,
+    fontSize: 12
   },
   cascadenoselectbyText: {
-    backgroundColor: colors.grey5,
+    // backgroundColor: colors.grey5,
+    fontSize: 12
   }
 }
