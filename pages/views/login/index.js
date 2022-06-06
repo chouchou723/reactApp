@@ -1,6 +1,20 @@
 import React, { useEffect, useState, useRef, useContext } from 'react';
-import { View, StyleSheet, Alert, Image, ToastAndroid, BackHandler, } from 'react-native';
-import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
+import {
+  View,
+  StyleSheet,
+  Alert,
+  Image,
+  ToastAndroid,
+  BackHandler,
+  TouchableHighlight
+} from 'react-native';
+import {
+  Input,
+  Button,
+  CheckBox,
+  Overlay,
+  Text
+} from 'react-native-elements';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -378,6 +392,7 @@ function Login(props) {
                 titleStyle={{
                   color: colors.grey2
                 }}
+                buttonStyle={{ width: '100%' }}
                 onPress={() => {
 
                   const isIpValidFlag =
@@ -405,6 +420,7 @@ function Login(props) {
                 titleStyle={{
                   color: colors.grey2
                 }}
+                buttonStyle={{ width: '100%' }}
                 onPress={() => {
                   setIsVisible(false)
                 }}
