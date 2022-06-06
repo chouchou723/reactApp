@@ -11,7 +11,8 @@ import {
   Dimensions,
   ActivityIndicator,
   Animated,
-  ScrollView
+  ScrollView,
+  TouchableHighlight
 } from 'react-native';
 import { Text, Chip, Button, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -222,7 +223,12 @@ export default ({
                 <Text style={{ color: colors.primary }}>重置</Text>
               </View>
             </TouchableOpacity>
-            <TouchableOpacity onPress={handleSubmit} style={{ flex: 1 }}>
+            <TouchableHighlight
+              activeOpacity={0.6}
+              underlayColor="#DDDDDD"
+              onPress={handleSubmit}
+              style={{ flex: 1 }}
+            >
               <View style={{
                 flex: 1,
                 backgroundColor: colors.primary,
@@ -231,7 +237,7 @@ export default ({
               }}>
                 <Text style={{ color: '#fff' }}>确定</Text>
               </View>
-            </TouchableOpacity>
+            </TouchableHighlight>
           </View>
         </View>
 
