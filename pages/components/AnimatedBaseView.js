@@ -149,6 +149,9 @@ export default forwardRef(({
     setSelectItem1 && setSelectItem1({})
     setSelectItem2 && setSelectItem2({})
     setSelectItem3 && setSelectItem3({})
+    setList1 && setList1([])
+    setList2 && setList2([])
+    setList3 && setList3([])
   }
 
   useImperativeHandle(ref, () => ({

@@ -319,7 +319,7 @@ function Login(props) {
                 }}
                 style={styles.dropdown}
                 imageStyle={styles.imageStyle}
-                maxHeight={60}
+                maxHeight={68}
                 value={selectedHttp}
                 data={local_data}
                 valueField="value"

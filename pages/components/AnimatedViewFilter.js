@@ -24,8 +24,55 @@ import AnimatedBaseView from './AnimatedBaseView';
 import commonSty from '../config/commonSty';
 import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
-import { Background } from '@react-navigation/elements';
 
+
+const DatePickerInput = ({ date, setDate, curDate }) => {
+  return (
+    <TouchableHighlight
+      style={{ width: '45%' }}
+      activeOpacity={0.6}
+      underlayColor="#DDDDDD"
+      onPress={() => setDate(curDate)}
+    >
+      <View
+        style={{
+          width: '100%',
+          height: 30,
+          borderBottomColor: colors.primary,
+          borderBottomWidth: 1,
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}>
+        <Text style={{
+          fontSize: 12,
+          color: colors.primary
+        }}>
+          {date ? moment(date).format('YYYY-MM-DD') : null}
+        </Text>
+      </View>
+    </TouchableHighlight>
+  )
+}
+
+const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate = new Date("1900-01-01") }) => {
+  return (
+    <View
+      style={{
+        transform: [{ scale: 0.65 }],
+        alignSelf: 'center'
+      }}>
+      <DatePicker
+        date={date}
+        onDateChange={setDate}
+        mode='date'
+        locale='zh-Hans'
+        maximumDate={maximumDate}
+        minimumDate={minimumDate}
+        style={{ height: hdp(150), width: wdp(230) }}
+      />
+    </View>
+  )
+}
 export default ({
   isOpen,
   setIsOpen4,
@@ -44,6 +91,16 @@ export default ({
   const [date1, setDate1] = useState(new Date())
   const [date2, setDate2] = useState(new Date())
 
+  const [startDate, setStartDate] = useState('')
+  const [endDate, setEndDate] = useState('')
+
+  useEffect(() => {
+    setTimeout(() => {
+      setStartDate('')
+      setEndDate('')
+    }, 100)
+  }, [])
+
   useEffect(() => {
     const fade = (v, t) => {
       Animated.timing(fadeAnim, {
@@ -61,18 +118,28 @@ export default ({
     }
   }, [isOpen])
 
+  useEffect(() => {
+    setStartDate(date1)
+  }, [date1])
+
+  useEffect(() => {
+    setEndDate(date2)
+  }, [date2])
+
   const handleClickBySelectSubmit = (obj) => {
     deviceType.current = obj
   }
 
   const handleSubmit = () => {
-    const startDate = moment(date1).format('YYYY-MM-DD');
-    const endDate = moment(date2).format('YYYY-MM-DD');
-    handleSubmitSearch(gjType, deviceType.current, startDate, endDate)
+    const start_Date = startDate ? moment(startDate).format('YYYY-MM-DD') : '';
+    const end_Date = endDate ? moment(endDate).format('YYYY-MM-DD') : '';
+    handleSubmitSearch(gjType, deviceType.current, start_Date, end_Date)
   }
 
   const handleReset = () => {
     setgjType(null)
+    setStartDate('')
+    setEndDate('')
     baseRef.current.handleClear()
     deviceType.current = null
     handleSubmitReset()
@@ -89,12 +156,12 @@ export default ({
       >
         <View style={{ height: height * 0.65, width: '100%' }}>
           <View style={{ margin: wdp(15), flex: 10 }}>
-            <Text style={[styles.title, { marginTop: 10 }]}>告警级别</Text>
+            <Text style={[styles.title, {}]}>告警级别</Text>
             <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: 10
+                marginTop: 15
               }}>
               {[{ name: "严重", id: 'Critical' },
               { name: "警告", id: 'Warning' },
@@ -108,16 +175,13 @@ export default ({
                     }
                   }}>
                     <View style={[
-
-                      gjType === id ?
-                        commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv,
                       {
                         width: wdp(100),
                         height: hdp(30),
                         //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center',
-                        backgroundColor: colors.grey5
+                        backgroundColor: 'rgba(22,18,48,0.1)'
                       }]}>
                       <Text
                         style={gjType === id ?
@@ -134,14 +198,14 @@ export default ({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: 10,
-
+              marginTop: 15,
             }}>
               <Text h5 style={[styles.title]}>设备类型</Text>
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
                   baseRef.current.handleClear()
+                  deviceType.current = null
                 }}
                 size={15}
                 name="trash-outline"
@@ -150,7 +214,7 @@ export default ({
 
             <View style={{
               flexDirection: 'row',
-              marginTop: 10,
+              marginTop: 15,
               borderColor: colors.grey4,
               borderWidth: 1,
             }}>
@@ -169,9 +233,45 @@ export default ({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: 10,
+              marginTop: 15,
             }}>
               <Text h5 style={[styles.title]}>发生时间</Text>
+              <Icon
+                style={{ color: 'black' }}
+                onPress={() => {
+                  setStartDate(null)
+                  setEndDate(null)
+                  // setDate1(new Date())
+                  // setDate2(new Date())
+                }}
+                size={15}
+                name="trash-outline"
+              />
+            </View>
+
+            <View
+              style={{
+                marginTop: 15,
+                height: 30,
+                flexDirection: 'row',
+                justifyContent: 'space-around',
+                alignItems: 'center'
+              }}>
+
+              <DatePickerInput
+                curDate={date1}
+                date={startDate}
+                setDate={setStartDate}
+              />
+
+              <Text style={{ fontSize: 12 }}>到</Text>
+
+              <DatePickerInput
+                curDate={date2}
+                date={endDate}
+                setDate={setEndDate}
+              />
+
             </View>
 
             <View style={{
@@ -181,22 +281,11 @@ export default ({
               height: hdp(150) * 0.7
             }}>
 
-              <View
-                key={1}
-                style={{
-                  transform: [{ scale: 0.65 }],
-                  alignSelf: 'center'
-                  // borderColor: colors.grey4,
-                  // borderWidth: 1
-                }}>
-                <DatePicker
-                  date={date1}
-                  onDateChange={setDate1}
-                  mode='date'
-                  locale='zh-Hans'
-                  style={{ height: hdp(150), width: wdp(230) }}
-                />
-              </View>
+              <DatePickerSelect
+                date={date1}
+                setDate={setDate1}
+                maximumDate={new Date(moment(date2).format('YYYY-MM-DD'))}
+              />
 
               <View
                 style={{
@@ -214,22 +303,12 @@ export default ({
               </View>
 
 
-              <View
-                key={2}
-                style={{
-                  transform: [{ scale: 0.65 }],
-                  alignSelf: 'center'
-                  // borderColor: colors.grey4,
-                  // borderWidth: 1
-                }}>
-                <DatePicker
-                  date={date2}
-                  onDateChange={setDate2}
-                  mode='date'
-                  locale='zh-Hans'
-                  style={{ height: hdp(150), width: wdp(230) }}
-                />
-              </View>
+              <DatePickerSelect
+                date={date2}
+                setDate={setDate2}
+
+                minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
+              />
 
             </View>
 
@@ -324,8 +403,7 @@ const styles = StyleSheet.create({
     // borderWidth: 1
   },
   title: {
-    //  fontWeight: 700
-
+    fontWeight: 'bold'
   },
   datepicks: {
     flexDirection: 'row',
