@@ -56,9 +56,6 @@ const RenderItem = ({
       <ScrollView style={[{
         height: height,
         width: '98%',
-
-        // borderWidth: 1,
-        // borderColor: colors.grey5,
         borderRadius: 10,
       }]}>
         {data.map((it, index) =>
@@ -72,18 +69,18 @@ const RenderItem = ({
               style={[
                 handleSelectBgColor(selectItem, it),
                 {
-                  marginHorizontal: 6,
-                  backgroundColor: 'white',
-
-                }]}
+                  marginHorizontal: 3,
+                },
+              ]}
             >
               <Text style={handleSelectTextColor(selectItem, it)}>
                 {it[label]}
               </Text>
             </View>
           </TouchableOpacity>
-        )}
-      </ScrollView>
+        )
+        }
+      </ScrollView >
     )
   }
   return null

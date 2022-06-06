@@ -197,7 +197,7 @@ export default (props) => {
               alignItems: 'center'
             }}>
               <Text>搜索历史</Text>
-              <Icon onPress={handleDeleteHis} size={20} name="trash-outline" />
+              <Icon onPress={handleDeleteHis} size={20} name="trash-outline" style={{ color: 'black' }} />
             </View>
 
             <View style={{
@@ -227,8 +227,8 @@ export default (props) => {
 
                 )}
               {isOpen ?
-                <Icon style={{ marginLeft: 5 }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-up-sharp"></Icon> :
-                <Icon style={{ marginLeft: 5 }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-down-sharp"></Icon>
+                <Icon style={{ marginLeft: 5, color: 'black' }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-up-sharp"></Icon> :
+                <Icon style={{ marginLeft: 5, color: 'black' }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-down-sharp"></Icon>
               }
 
             </View>

@@ -161,6 +161,9 @@ export default (props) => {
         borderBottomWidth: 0,
         elevation: 0
       },
+      // tabBarStyle: {
+      //   backgroundColor: isOpen4 ? colors.grey4 : 'white'
+      // },
       headerTitle: () => <HeaderTool
         title='告警'
         filterNum={filterNum}
@@ -200,6 +203,7 @@ export default (props) => {
       <View>
         <AnimatedViewFilter
           isOpen={isOpen4}
+          setIsOpen4={setIsOpen4}
           fadeAnim={fadeAnim}
           options={getList(warnList)}
           handleSubmitSearch={handleSubmitSearch}

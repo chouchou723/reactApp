@@ -29,6 +29,7 @@
     "react-native": "0.66.2",
     "react-native-camera": "^4.2.1",
     "react-native-canvas": "^0.1.38",
+    "react-native-date-picker": "^4.2.2",
     "react-native-datepicker": "^1.7.2",
     "react-native-echarts": "^0.0.1",
     "react-native-element-dropdown": "^1.8.10",

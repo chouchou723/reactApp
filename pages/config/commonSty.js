@@ -50,26 +50,22 @@ export default {
   },
 
   cascadeselectbydiv: {
-    // padding: hdp(5),
-    backgroundColor: selectBg,
+    // backgroundColor: selectBg,
     width: wdp(85),
     height: hdp(30),
-    // borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: hdp(5),
-    // borderColor: colors.feishu9,
-    // borderWidth: 1
+    // marginTop: hdp(3),
+    // marginBottom: hdp(3),
   },
   cascadenoselectbydiv: {
-    // padding: hdp(5),
-    backgroundColor: noSelectBg,
+    //  backgroundColor: noSelectBg,
     width: wdp(85),
     height: hdp(30),
-    //  borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: hdp(5)
+    // marginTop: hdp(3),
+    // marginBottom: hdp(3),
   },
   commonselectbytext: {
     color: colors.feishu7,
