@@ -283,17 +283,7 @@ export default ({
               flex: 1
             }}
           >
-            <View
-            //  onPress={() => setIsOpen4(true)}
-            // style={{
-            //   flex: 1,
-            //   width: Dimensions.get('screen').width,
-            //   height: Dimensions.get('screen').height,
-            //   position: 'absolute',
-            //   // backgroundColor:'red',
-            //   backgroundColor: '#10101099',
-            // }}
-            >
+            <View>
             </View>
           </TouchableOpacity>
           : null

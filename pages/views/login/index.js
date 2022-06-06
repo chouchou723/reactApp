@@ -309,6 +309,14 @@ function Login(props) {
                   fontSize: 15,
                   color: colors.grey2
                 }}
+                selectedTextStyle={{
+                  fontSize: 15,
+                  color: colors.grey2
+                }}
+                inputSearchStyle={{
+                  fontSize: 15,
+                  color: colors.grey2
+                }}
                 style={styles.dropdown}
                 imageStyle={styles.imageStyle}
                 maxHeight={60}
