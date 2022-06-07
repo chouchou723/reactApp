@@ -28,7 +28,8 @@ export default ({
   state,
   setState,
   closeModal,
-  filterNum
+  filterNum,
+  HeaderTitleProps
 }) => {
 
   return (
@@ -65,7 +66,7 @@ export default ({
         }}
       >
 
-        {name1 ?
+        {/* {name1 ?
           <RNCascader
             name={name1}
             isOpen={isOpen1}
@@ -83,9 +84,9 @@ export default ({
           name={name3}
           isOpen={isOpen3}
           handleClickMenu={handleClickMenu3}
-        /> : null}
+        /> : null} */}
 
-        {title === '告警' ?
+        {/* {title === '告警' ?
           <>
 
             {[
@@ -119,8 +120,8 @@ export default ({
             />
 
           </> : null
-        }
-
+        } */}
+        {HeaderTitleProps}
 
       </View>
     </View >

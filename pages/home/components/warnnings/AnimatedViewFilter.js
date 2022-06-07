@@ -17,11 +17,11 @@ import {
 } from 'react-native';
 import { Text, Chip, Button, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../config/colors'
+import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')
-import { wdp, hdp } from '../../size'
-import AnimatedBaseView from './AnimatedBaseView';
-import commonSty from '../config/commonSty';
+import { wdp, hdp } from '../../../../size'
+import AnimatedBaseView from '../../../components/AnimatedBaseView';
+import commonSty from '../../../config/commonSty';
 import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
 

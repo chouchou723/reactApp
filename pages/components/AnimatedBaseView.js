@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import colors from '../config/colors'
-import { hdp } from '../../size'
+import { hdp, wdp } from '../../size'
 import commonSty from '../config/commonSty';
 import { colorsDark } from 'react-native-elements/dist/config';
 
@@ -33,7 +33,8 @@ const RenderItem = ({
   label,
   value,
   height,
-  screenStyle
+  screenStyle,
+  labelWidth
 }) => {
 
   const handleSelectBgColor = (sk, v) => {
@@ -51,6 +52,9 @@ const RenderItem = ({
       return sk[value] === v[value] ? commonSty.commonselectbytext : commonSty.commonnoselectbytext
     }
   }
+
+
+
   if (isOpen && Array.isArray(data) && data.length > 0) {
     return (
       <ScrollView style={[{
@@ -69,11 +73,14 @@ const RenderItem = ({
               style={[
                 handleSelectBgColor(selectItem, it),
                 {
-                  marginHorizontal: 3,
+                  marginHorizontal: 1,
+                  // width: 80,
+                  width: labelWidth,
+                  //backgroundColor: 'red'
                 },
               ]}
             >
-              <Text style={handleSelectTextColor(selectItem, it)}>
+              <Text style={handleSelectTextColor(selectItem, it)} numberOfLines={1}>
                 {it[label]}
               </Text>
             </View>
@@ -104,9 +111,13 @@ export default forwardRef(({
   handSelectSubmit,
   clearSelectedItem,
   handleClickBySelectSubmit,
-  screenStyle = false // 筛选样式
+  screenStyle = false, // 筛选样式
+  labelWidth1 = wdp(80),
+  labelWidth2 = wdp(80),
+  labelWidth3 = wdp(80),
+  labelWidth4 = wdp(80),
 }, ref) => {
-  console.log('options', options)
+
   const [selectItem, setSelectItem] = useState({})
   const [selectItem1, setSelectItem1] = useState({})
   const [selectItem2, setSelectItem2] = useState({})
@@ -205,7 +216,12 @@ export default forwardRef(({
     // setList3(list.children)
   }
 
-
+  const w = {
+    0: labelWidth1,
+    1: labelWidth2,
+    2: labelWidth3,
+    3: labelWidth4
+  }
   return (
     <View style={{
       width: '100%',
@@ -218,7 +234,7 @@ export default forwardRef(({
           { selectItem: selectItem1, data: list1, handleClick: handleClick1 },
           { selectItem: selectItem2, data: list2, handleClick: handleClick2 },
           { selectItem: selectItem3, data: list3, handleClick: handleClick3 },
-        ].map(({ selectItem, data, handleClick }) => {
+        ].map(({ selectItem, data, handleClick }, index) => {
           if (!Array.isArray(data) || data.length < 1) {
             return null
           }
@@ -232,6 +248,7 @@ export default forwardRef(({
               value={value}
               height={height}
               screenStyle={screenStyle}
+              labelWidth={w[index]}
             />
           </CommonBySty>
         })

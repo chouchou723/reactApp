@@ -4,7 +4,8 @@ import {
   FlatList,
   StyleSheet,
   Animated,
-  RefreshControl
+  RefreshControl,
+  TouchableOpacity
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Text } from 'react-native-elements';
@@ -16,6 +17,9 @@ import HeaderTool from '../../../components/HeaderTool';
 import Empty from '../../../components/Empty';
 
 import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
+import commonSty from '../../../config/commonSty';
+import RNCascader from '../../../components/RNCascader';
+import AnimatedViewFilter from './AnimatedViewFilter';
 
 
 const NAME1 = '厂商型号'
@@ -36,6 +40,52 @@ const getList = (arr, arrList = []) => {
   return arrList
 }
 
+const HeaderTitleProps = ({
+  closeModal,
+  setState,
+  state,
+  filterNum,
+  isOpen,
+  handleClickMenu
+}) => {
+  console.log('state===========', state)
+  return (
+    <>
+      {[
+        { name: '全部', id: 2 },
+        { name: '正常', id: 1 },
+        { name: '异常', id: 0 }
+      ].map(({ name, id }) =>
+        <TouchableOpacity key={id} onPress={() => {
+          closeModal()
+          if (id === state) {
+            setState(null)
+          } else {
+            setState(id)
+          }
+        }}>
+          <View>
+            <Text
+              style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
+              {name}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      )}
+
+
+      <RNCascader
+        filterNum={filterNum}
+        name={'筛选'}
+        isOpen={isOpen}
+        handleClickMenu={handleClickMenu}
+      />
+
+    </>
+  )
+}
+
+
 export default ({ navigation }) => {
   const [searchResult, setSearchResult] = useState({
     count: 0,
@@ -47,16 +97,6 @@ export default ({ navigation }) => {
   })
 
   const [cascade1, setCascade1] = useState([])
-  const [cascade2, setCascade2] = useState([
-    {
-      "name": "正常",
-      "id": 1
-    },
-    {
-      "name": "异常",
-      "id": 0
-    }
-  ])
   const [cascade3, setCascade3] = useState([])
   const [name1, setName1] = useState(NAME1)
   const [name2, setName2] = useState(NAME2)
@@ -69,22 +109,25 @@ export default ({ navigation }) => {
   const conditionRef = useRef({})
 
   const [isrefresh, setIsrefresh] = useState(false)
+  const [healthStatus, setHealthStatus] = useState(undefined)
+  const [isOpen, setIsOpen] = useState(false)
+  const [filterNum, setFilterNum] = useState(0)
 
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        setIsOpen1(false)
-        setIsOpen2(false)
-        setIsOpen3(false)
-        // setCondition1([])
-        // setCondition2([])
-        // setCondition3([])
-        // setName1(NAME1)
-        // setName2(NAME2)
-        // setName3(NAME3)
-      };
-    }, [])
-  )
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     return () => {
+  //       setIsOpen1(false)
+  //       setIsOpen2(false)
+  //       setIsOpen3(false)
+  //       // setCondition1([])
+  //       // setCondition2([])
+  //       // setCondition3([])
+  //       // setName1(NAME1)
+  //       // setName2(NAME2)
+  //       // setName3(NAME3)
+  //     };
+  //   }, [])
+  // )
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -106,9 +149,9 @@ export default ({ navigation }) => {
   const handleSearch = (init) => {
     const getData = async () => {
 
-      let url = `/assetManagement/queryAssetsByCondition?page=${searchResult.page}&incorporateManagementStatus=1`
+      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
 
-      const { manufacturerId, productName, healthStatus, gid, fid, pid } = conditionRef.current
+      const { manufacturerId, productName, gid, fid, pid } = conditionRef.current
 
       if (manufacturerId !== undefined) {
         url += `&manufacturerId=${manufacturerId}`
@@ -147,11 +190,16 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {
-    handleSearch(false)
+    if (searchResult.page > 0) {
+      handleSearch(false)
+    }
   }, [searchResult.page])
 
+  useEffect(() => {
+    handleSearch(true)
+  }, [healthStatus])
 
-  const onEndReached = (num) => {
+  const onEndReached = () => {
     //如果是正在加载中或没有更多数据了，则返回
     if (searchResult.showFoot != 0) {
       return;
@@ -187,10 +235,16 @@ export default ({ navigation }) => {
     }
   }
 
+  const handleClickMenu = () => {
+    setTimeout(() => {
+      setIsOpen(!isOpen)
+    }, 0)
+  }
+
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerStyle: {
-        height: 100,
+        height: 120,
         backgroundColor: colors.headerBg,
         borderBottomWidth: 0,
         elevation: 0
@@ -208,40 +262,20 @@ export default ({ navigation }) => {
         handleClickMenu3={handleClickMenu3}
         pathName='search'
         from='jiance'
+        HeaderTitleProps={
+          <HeaderTitleProps
+            closeModal={() => setIsOpen(false)}
+            setState={setHealthStatus}
+            state={healthStatus}
+            filterNum={filterNum}
+            isOpen={isOpen}
+            handleClickMenu={handleClickMenu}
+          />
+        }
       />
     });
-  }, [name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  }, [healthStatus, isOpen, filterNum]);
 
-
-  const handSelectSubmit1 = (selects) => { //1:manufacturerId-id  >1:productName-label
-    if (selects.length === 0) {
-      conditionRef.current.manufacturerId = selects[0].id
-      setName1(selects[0].name)
-    }
-    if (selects.length > 0) {
-      conditionRef.current.productName = selects[selects.length - 1].name
-      setName1(selects[selects.length - 1].name)
-    }
-    setIsOpen1(false)
-    handleSearch(true)
-  }
-
-  const handSelectSubmit2 = (selects) => {
-    setIsOpen2(false)
-    conditionRef.current.healthStatus = selects[0].id
-    setName2(selects[0].name)
-    handleSearch(true)
-  }
-
-  const handSelectSubmit3 = (selects) => {
-    const [{ id: gid }, { id: fid }, { id: pid }] = selects
-    conditionRef.current.gid = gid
-    conditionRef.current.fid = fid
-    conditionRef.current.fid = pid
-    setIsOpen3(false)
-    setName3(selects[selects.length - 1].name)
-    handleSearch(true)
-  }
 
   const handleClickMenu1 = () => {
     setTimeout(() => {
@@ -270,26 +304,22 @@ export default ({ navigation }) => {
 
   }
 
-  const clearSelectedItem1 = () => {
-    setIsOpen1(false)
+
+  const handleSubmitSearch = (conditions) => {
+    const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
+      + !!(conditionRef.current.gid || conditionRef.current.fid || conditionRef.current.pid)
+    setFilterNum(num)
+    conditionRef.current = conditions
+    setIsOpen(false)
+    handleSearch(true)
+  }
+
+  const handleSubmitReset = () => {
     conditionRef.current.manufacturerId = undefined
     conditionRef.current.productName = undefined
-    setName1(NAME1)
-    handleSearch(true)
-  }
-  const clearSelectedItem2 = () => {
-    setIsOpen2(false)
-    conditionRef.current.healthStatus = undefined
-    setName2(NAME2)
-    handleSearch(true)
-  }
-  const clearSelectedItem3 = () => {
-    setIsOpen3(false)
     conditionRef.current.gid = undefined
     conditionRef.current.fid = undefined
-    conditionRef.current.fid = undefined
-    setName3(NAME3)
-    handleSearch(true)
+    conditionRef.current.pid = undefined
   }
 
   return (
@@ -297,42 +327,19 @@ export default ({ navigation }) => {
       backgroundColor: colors.bg1,
       flex: 1
     }}>
-      <AnimatedView
-        name={name1}
-        label='name'
-        value='id'
-        children='list'
-        options={cascade1}
-        isOpen={isOpen1}
-        handSelectSubmit={handSelectSubmit1}
-        menuLevel={2}
+      <AnimatedViewFilter
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        label='label'
+        value='value'
+        children='children'
+        cascade1={cascade1}
+        cascade3={cascade3}
         fadeAnim={fadeAnim}
-        clearSelectedItem={clearSelectedItem1}
+        handleSubmitSearch={handleSubmitSearch}
+        handleSubmitReset={handleSubmitReset}
       />
 
-      <AnimatedView
-        label='name'
-        value='id'
-        children='list'
-        options={cascade2}
-        isOpen={isOpen2}
-        handSelectSubmit={handSelectSubmit2}
-        menuLevel={1}
-        fadeAnim={fadeAnim}
-        clearSelectedItem={clearSelectedItem2}
-      />
-
-      <AnimatedView
-        label='name'
-        value='id'
-        children='list'
-        options={cascade3}
-        isOpen={isOpen3}
-        handSelectSubmit={handSelectSubmit3}
-        menuLevel={3}
-        fadeAnim={fadeAnim}
-        clearSelectedItem={clearSelectedItem3}
-      />
       <View style={[
         { width: '100%', }
       ]}>

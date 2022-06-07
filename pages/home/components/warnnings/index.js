@@ -4,7 +4,8 @@ import {
   StyleSheet,
   FlatList,
   Animated,
-  RefreshControl
+  RefreshControl,
+  TouchableOpacity
 } from 'react-native';
 import {
   Text,
@@ -12,10 +13,12 @@ import {
 import { getFetch, LoadingUtil } from '../../../../utils'
 import { hdp } from '../../../../size';
 import HeaderTool from '../../../components/HeaderTool';
-import AnimatedViewFilter from '../../../components/AnimatedViewFilter';
+import AnimatedViewFilter from './AnimatedViewFilter';
 import colors from '../../../config/colors';
 import Empty from '../../../components/Empty';
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem';
+import RNCascader from '../../../components/RNCascader';
+import commonSty from '../../../config/commonSty';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -30,6 +33,51 @@ const getList = (arr, arrList = []) => {
   })
   return arrList
 }
+
+const HeaderTitleProps = ({
+  closeModal,
+  setState,
+  state,
+  filterNum,
+  isOpen,
+  handleClickMenu
+}) => {
+  return (
+    <>
+      {[
+        { name: '待处理', id: 'untreated' },
+        { name: '已处理', id: 'processed' },
+        { name: '已屏蔽', id: 'masked' }
+      ].map(({ name, id }) =>
+        <TouchableOpacity key={id} onPress={() => {
+          closeModal()
+          if (id === state) {
+            setState(null)
+          } else {
+            setState(id)
+          }
+        }}>
+          <View>
+            <Text
+              style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
+              {name}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      )}
+
+
+      <RNCascader
+        filterNum={filterNum}
+        name={'筛选'}
+        isOpen={isOpen}
+        handleClickMenu={handleClickMenu}
+      />
+
+    </>
+  )
+}
+
 export default (props) => {
   const { navigation } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
@@ -41,7 +89,7 @@ export default (props) => {
 
   const conditionsRef = useRef({})
   const [state, setState] = useState(null)
-  const [isOpen4, setIsOpen4] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -149,7 +197,7 @@ export default (props) => {
 
   const handleClickMenu4 = () => {
     setTimeout(() => {
-      setIsOpen4(!isOpen4)
+      setIsOpen(!isOpen)
     }, 0)
   }
 
@@ -162,21 +210,24 @@ export default (props) => {
         elevation: 0
       },
       // tabBarStyle: {
-      //   backgroundColor: isOpen4 ? colors.grey4 : 'white'
+      //   backgroundColor: isOpen ? colors.grey4 : 'white'
       // },
       headerTitle: () => <HeaderTool
         title='告警'
-        filterNum={filterNum}
-        isOpen4={isOpen4}
-        handleClickMenu4={handleClickMenu4}
-        state={state}
-        setState={setState}
         pathName='search'
         from='gaojing'
-        closeModal={() => setIsOpen4(false)}
+        closeModal={() => setIsOpen(false)}
+        HeaderTitleProps={<HeaderTitleProps
+          closeModal={() => setIsOpen(false)}
+          state={state}
+          setState={setState}
+          filterNum={filterNum}
+          isOpen={isOpen}
+          handleClickMenu={handleClickMenu4}
+        />}
       />
     });
-  }, [isOpen4, state]);
+  }, [isOpen, state]);
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
     setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
@@ -185,7 +236,7 @@ export default (props) => {
     conditionsRef.current.deviceType = v3
     conditionsRef.current.startDate = v4
     conditionsRef.current.endDate = v5
-    setIsOpen4(false)
+    setIsOpen(false)
     handleSearch(true)
   }
 
@@ -202,8 +253,8 @@ export default (props) => {
     >
       <View>
         <AnimatedViewFilter
-          isOpen={isOpen4}
-          setIsOpen4={setIsOpen4}
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
           fadeAnim={fadeAnim}
           options={getList(warnList)}
           handleSubmitSearch={handleSubmitSearch}
