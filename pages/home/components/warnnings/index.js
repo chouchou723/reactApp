@@ -96,10 +96,8 @@ export default (props) => {
 
   const handleSearch = async (init) => {
 
-    let url = `/warning/queryAllWarning?page=${page}`
-
     const { startDate, endDate, warnType, deviceType } = conditionsRef.current
-
+    let url = `/warning/queryAllWarning?page=${init ? 1 : page}`
     if (state) {
       url += `&state=${state}`
     }
@@ -143,7 +141,9 @@ export default (props) => {
   }, [opt])
 
   useEffect(() => {
-    handleSearch(false)
+    if (page > 1) {
+      handleSearch(false)
+    }
   }, [page])
 
 
