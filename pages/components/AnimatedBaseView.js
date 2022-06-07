@@ -34,7 +34,8 @@ const RenderItem = ({
   value,
   height,
   screenStyle,
-  labelWidth
+  labelWidth,
+  labelSty
 }) => {
 
   const handleSelectBgColor = (sk, v) => {
@@ -76,7 +77,8 @@ const RenderItem = ({
                   marginHorizontal: 1,
                   // width: 80,
                   width: labelWidth,
-                  //backgroundColor: 'red'
+                  // backgroundColor: 'red',
+                  ...labelSty
                 },
               ]}
             >
@@ -116,6 +118,7 @@ export default forwardRef(({
   labelWidth2 = wdp(80),
   labelWidth3 = wdp(80),
   labelWidth4 = wdp(80),
+  labelSty = {}
 }, ref) => {
 
   const [selectItem, setSelectItem] = useState({})
@@ -249,6 +252,7 @@ export default forwardRef(({
               height={height}
               screenStyle={screenStyle}
               labelWidth={w[index]}
+              labelSty={labelSty}
             />
           </CommonBySty>
         })

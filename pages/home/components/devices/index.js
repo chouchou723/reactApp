@@ -20,11 +20,7 @@ import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
 import commonSty from '../../../config/commonSty';
 import RNCascader from '../../../components/RNCascader';
 import AnimatedViewFilter from './AnimatedViewFilter';
-
-
-const NAME1 = '厂商型号'
-const NAME2 = '健康状态'
-const NAME3 = '上架位置'
+import RenderFooter from '../../../components/RenderFooter'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -48,7 +44,7 @@ const HeaderTitleProps = ({
   isOpen,
   handleClickMenu
 }) => {
-  console.log('state===========', state)
+
   return (
     <>
       {[
@@ -98,9 +94,7 @@ export default ({ navigation }) => {
 
   const [cascade1, setCascade1] = useState([])
   const [cascade3, setCascade3] = useState([])
-  const [name1, setName1] = useState(NAME1)
-  const [name2, setName2] = useState(NAME2)
-  const [name3, setName3] = useState(NAME3)
+
   const [isOpen1, setIsOpen1] = useState(false)
   const [isOpen2, setIsOpen2] = useState(false)
   const [isOpen3, setIsOpen3] = useState(false)
@@ -112,22 +106,6 @@ export default ({ navigation }) => {
   const [healthStatus, setHealthStatus] = useState(undefined)
   const [isOpen, setIsOpen] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
-
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     return () => {
-  //       setIsOpen1(false)
-  //       setIsOpen2(false)
-  //       setIsOpen3(false)
-  //       // setCondition1([])
-  //       // setCondition2([])
-  //       // setCondition3([])
-  //       // setName1(NAME1)
-  //       // setName2(NAME2)
-  //       // setName3(NAME3)
-  //     };
-  //   }, [])
-  // )
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -142,7 +120,6 @@ export default ({ navigation }) => {
       setCascade3(cs)
     }
     getApi1()
-    // getApi2()
     getApi3()
   }, [])
 
@@ -213,28 +190,6 @@ export default ({ navigation }) => {
     }
   }
 
-  const renderFooter = () => {
-    if (searchResult.showFoot === 1) {
-      return (
-        <View style={styles.footer}>
-          <Text>没有更多数据了</Text>
-        </View>
-      );
-    } else if (searchResult.showFoot === 2) {
-      return (
-        <View style={styles.footer}>
-          <Text>正在加载更多数据...</Text>
-        </View>
-      );
-    } else if (searchResult.showFoot === 0) {
-      return (
-        <View style={styles.footer}>
-          <Text></Text>
-        </View>
-      );
-    }
-  }
-
   const handleClickMenu = () => {
     setTimeout(() => {
       setIsOpen(!isOpen)
@@ -251,15 +206,6 @@ export default ({ navigation }) => {
       },
       headerTitle: () => <HeaderTool
         title='监测'
-        name1={name1}
-        name2={name2}
-        name3={name3}
-        isOpen1={isOpen1}
-        isOpen2={isOpen2}
-        isOpen3={isOpen3}
-        handleClickMenu1={handleClickMenu1}
-        handleClickMenu2={handleClickMenu2}
-        handleClickMenu3={handleClickMenu3}
         pathName='search'
         from='jiance'
         HeaderTitleProps={
@@ -275,35 +221,6 @@ export default ({ navigation }) => {
       />
     });
   }, [healthStatus, isOpen, filterNum]);
-
-
-  const handleClickMenu1 = () => {
-    setTimeout(() => {
-      setIsOpen2(false)
-      setIsOpen3(false)
-      setIsOpen1(!isOpen1)
-    }, 0)
-
-  }
-
-  const handleClickMenu2 = () => {
-    setTimeout(() => {
-      setIsOpen1(false)
-      setIsOpen3(false)
-      setIsOpen2(!isOpen2)
-    }, 0)
-
-  }
-
-  const handleClickMenu3 = () => {
-    setTimeout(() => {
-      setIsOpen1(false)
-      setIsOpen2(false)
-      setIsOpen3(!isOpen3)
-    }, 0)
-
-  }
-
 
   const handleSubmitSearch = (conditions) => {
     const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
@@ -352,7 +269,7 @@ export default ({ navigation }) => {
           data={searchResult?.data}
           renderItem={jcRenderItem}
           keyExtractor={item => item.id}
-          ListFooterComponent={renderFooter}
+          ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
           refreshControl={
             <RefreshControl
               title="正在加载中……"

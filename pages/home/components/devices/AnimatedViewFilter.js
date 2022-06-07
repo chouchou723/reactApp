@@ -129,7 +129,7 @@ export default ({
               borderWidth: 1,
             }}>
               <AnimatedBaseView
-                labelWidth1={wdp(150)}
+                //  labelWidth1={wdp(150)}
                 labelWidth2={wdp(150)}
                 screenStyle={true}
                 ref={baseRef1}
@@ -138,6 +138,11 @@ export default ({
                 selectColor={''}
                 options={cascade1}
                 handleClickBySelectSubmit={handleClickBySelectSubmit1}
+                labelSty={{
+                  alignItems: 'flex-start',
+                  marginLeft: 5,
+                  // backgroundColor: 'red'
+                }}
               />
             </View>
 
@@ -175,6 +180,11 @@ export default ({
                 selectColor={''}
                 options={cascade3}
                 handleClickBySelectSubmit={handleClickBySelectSubmit3}
+                labelSty={{
+                  alignItems: 'flex-start',
+                  marginLeft: 5,
+                  //backgroundColor: 'red'
+                }}
               />
             </View>
           </View>

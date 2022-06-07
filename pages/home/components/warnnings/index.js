@@ -19,6 +19,7 @@ import Empty from '../../../components/Empty';
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem';
 import RNCascader from '../../../components/RNCascader';
 import commonSty from '../../../config/commonSty';
+import RenderFooter from '../../../components/RenderFooter';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -117,28 +118,6 @@ export default (props) => {
     } else {
       setPage(page + 1)
       setShowFoot(2)
-    }
-  }
-
-  const renderFooter = () => {
-    if (showFoot === 1) {
-      return (
-        <View style={styles.footer}>
-          <Text>没有更多数据了</Text>
-        </View>
-      );
-    } else if (showFoot === 2) {
-      return (
-        <View style={styles.footer}>
-          <Text>正在加载更多数据...</Text>
-        </View>
-      );
-    } else if (showFoot === 0) {
-      return (
-        <View style={styles.footer}>
-          <Text></Text>
-        </View>
-      );
     }
   }
 
@@ -270,7 +249,7 @@ export default (props) => {
           ListEmptyComponent={<Empty otherHeight={45} />}
           renderItem={gjRenderItem}
           keyExtractor={item => item.id}
-          ListFooterComponent={renderFooter}
+          ListFooterComponent={<RenderFooter showFoot={showFoot} />}
           refreshControl={
             <RefreshControl
               title="正在加载中……"
@@ -287,11 +266,3 @@ export default (props) => {
   );
 }
 
-const styles = StyleSheet.create({
-  footer: {
-    flexDirection: 'row',
-    height: hdp(40),
-    justifyContent: 'center',
-    alignItems: 'center'
-  }
-})
