@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useContext, useRef } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import Modal from "react-native-modal";
 import {
@@ -116,22 +117,14 @@ function MyTabs({ navigation }) {
               justifyContent: 'space-around',
               width: '50%'
             }}>
-              <TouchableOpacity
-                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
-              >
-                <Image
-                  style={{ width: 30, height: 30 }}
-                  source={scan}
-                />
-              </TouchableOpacity>
 
 
-              {/* <Icon
-                name="person-outline"
+              <MaterialCommunityIcons
+                name="qrcode-scan"
                 size={25}
                 color='black'
-                onPress={() => navigation.navigate('settings')}
-              /> */}
+                onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
+              />
             </View>
 
           ),
