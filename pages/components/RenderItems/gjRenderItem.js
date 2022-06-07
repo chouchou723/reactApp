@@ -30,7 +30,7 @@ export default (renderProps) => {
       activeOpacity={0.6}
       underlayColor={colors.bg1}
       onPress={() => navigate('warnDetails', { item: renderProps })}>
-      <Card containerStyle={{ borderRadius: 10, elevation: 5 }}>
+      <Card containerStyle={{ borderRadius: 10, elevation: 5, borderWidth: 0 }}>
         <View
           style={{
             marginBottom: hdp(10),
