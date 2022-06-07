@@ -3,7 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
-import Modal from "react-native-modal";
+
 import {
   View,
   StyleSheet,
@@ -117,8 +117,6 @@ function MyTabs({ navigation }) {
               justifyContent: 'space-around',
               width: '50%'
             }}>
-
-
               <MaterialCommunityIcons
                 name="qrcode-scan"
                 size={25}

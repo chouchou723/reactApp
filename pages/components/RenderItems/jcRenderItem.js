@@ -8,6 +8,7 @@ import {
   Badge,
   Card,
 } from 'react-native-elements';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import colors from '../../config/colors';
 import { hdp } from '../../../size';
 import { navigate } from '../../../RootNavigation';
@@ -32,21 +33,25 @@ export default (renderProps) => {
             />
             &nbsp;{deviceName}
           </Text>
-
-          <Text
+          <MaterialCommunityIcons
+            name={healthStatus === 'OK' ? "mood" : 'mood-bad'}
+            size={20}
+            color='black'
+          />
+          {/* <Text
             style={{
               // width: '20%',
               fontSize: 12,
               color: colors.grey1
             }}
           >{joinDeviceType?.split('-')[0]}
-          </Text>
+          </Text> */}
 
         </View>
         <Card.Divider />
         <View>
-          <Text style={{ color: colors.grey1 }}>IP:&nbsp;{ip}</Text>
-          <Text style={{ color: colors.grey1 }}>序列号:&nbsp;{serialNum}</Text>
+          <Text style={{ color: colors.grey1 }}><Text style={{ color: 'black' }}>IP:</Text>&nbsp;{ip}</Text>
+          <Text style={{ color: colors.grey1 }}><Text style={{ color: 'black' }}>序列号:</Text>&nbsp;{serialNum}</Text>
         </View>
       </Card>
     </TouchableHighlight>
