@@ -64,12 +64,15 @@ export default ({
   }, [isOpen])
 
   const handleClickBySelectSubmit1 = (selects) => {
+    console.log('selects', selects)
     const [{ id: id1 }, { name: name2 }] = selects
+    console.log('id1++', id1)
     conditions.current.manufacturerId = id1
     conditions.current.productName = name2
   }
 
   const handleClickBySelectSubmit3 = (selects) => {
+    console.log('selects', selects)
     const [{ id: gid }, { id: fid }, { id: pid }] = selects
     conditions.current.gid = gid
     conditions.current.fid = fid

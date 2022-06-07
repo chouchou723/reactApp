@@ -6248,6 +6248,11 @@ react-native-vector-icons@^9.1.0:
     prop-types "^15.7.2"
     yargs "^16.1.1"
 
+react-native-watermark-component@^0.1.0:
+  version "0.1.0"
+  resolved "https://registry.yarnpkg.com/react-native-watermark-component/-/react-native-watermark-component-0.1.0.tgz#d8c2b1d307cf0ee22773ca5e35e1e9b33a84d514"
+  integrity sha512-LGi+bTe7SsRsDOAEASu3XO5fo1RiSBWPPdDqrpkTqwKuU04+CkMEXCbMGP2t0WY+gnwBFCZqAakPG7SO7lBkUw==
+
 react-native-webview@^11.18.2:
   version "11.18.2"
   resolved "https://registry.yarnpkg.com/react-native-webview/-/react-native-webview-11.18.2.tgz#3e2537f8aa21a6a207f801c3135ed1ae9c03ba9e"

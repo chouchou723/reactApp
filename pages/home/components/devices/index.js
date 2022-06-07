@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
@@ -7,12 +7,10 @@ import {
   RefreshControl,
   TouchableOpacity
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
 import { Text } from 'react-native-elements';
 import { getFetch, LoadingUtil } from '../../../../utils'
 import colors from '../../../config/colors'
 import { hdp, wdp } from '../../../../size';
-import AnimatedView from '../../../components/AnimatedView';
 import HeaderTool from '../../../components/HeaderTool';
 import Empty from '../../../components/Empty';
 
@@ -69,7 +67,6 @@ const HeaderTitleProps = ({
         </TouchableOpacity>
       )}
 
-
       <RNCascader
         filterNum={filterNum}
         name={'筛选'}
@@ -94,14 +91,8 @@ export default ({ navigation }) => {
 
   const [cascade1, setCascade1] = useState([])
   const [cascade3, setCascade3] = useState([])
-
-  const [isOpen1, setIsOpen1] = useState(false)
-  const [isOpen2, setIsOpen2] = useState(false)
-  const [isOpen3, setIsOpen3] = useState(false)
   const fadeAnim = useRef(new Animated.Value(0)).current;
-
   const conditionRef = useRef({})
-
   const [isrefresh, setIsrefresh] = useState(false)
   const [healthStatus, setHealthStatus] = useState(undefined)
   const [isOpen, setIsOpen] = useState(false)
@@ -222,13 +213,16 @@ export default ({ navigation }) => {
     });
   }, [healthStatus, isOpen, filterNum]);
 
+
+
   const handleSubmitSearch = (conditions) => {
+    conditionRef.current = conditions
     const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
       + !!(conditionRef.current.gid || conditionRef.current.fid || conditionRef.current.pid)
-    setFilterNum(num)
-    conditionRef.current = conditions
+
     setIsOpen(false)
     handleSearch(true)
+    setFilterNum(num)
   }
 
   const handleSubmitReset = () => {
@@ -286,11 +280,3 @@ export default ({ navigation }) => {
     </View >
   );
 }
-
-const styles = StyleSheet.create({
-  footer: {
-    flexDirection: 'row',
-    height: hdp(20),
-    justifyContent: 'center',
-  },
-});
