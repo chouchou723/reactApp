@@ -197,13 +197,17 @@ export default ({ navigation }) => {
   }, 0)
 
   const arrPre = data.map(item => (item.value / total) * 100)
-
+  // 0: {name: '健康', value: 1}
+  // 1: {name: '轻微', value: 0}
+  // 2: {name: '警告', value: 0}
+  // 3: {name: '严重', value: 1}
+  // 4: {name: '未知', value: 0}
   const colorList = [
-    "#4169E1",
-    "#e7ba21",
-    "#FFD700",
-    "#e9636a",
-    "#808080"
+    ['#2980B9', '#6DD5FA'],
+    ['#ffc801', '#e6cc6c'],
+    ['#ff6106', '#ff955e'],
+    ['#e43a15', '#e65245'],
+    ["#808080", "#808080"]
   ]
 
   return (

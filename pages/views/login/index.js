@@ -6,7 +6,8 @@ import {
   Image,
   ToastAndroid,
   BackHandler,
-  TouchableHighlight
+  TouchableHighlight,
+  Dimensions
 } from 'react-native';
 import {
   Input,
@@ -212,7 +213,7 @@ function Login(props) {
   return (
     <View style={styles.container}>
 
-      <View style={{ flex: 1 }} />
+      <View style={{ flex: 2 }} />
       <View style={styles.containerBody}>
         <Text style={styles.title}>HALO</Text>
         <Image source={require('./images/bg.png')} style={styles.style_image} />
@@ -440,7 +441,7 @@ function Login(props) {
         </View>
       </Modal >
 
-      <View style={{ flex: 1 }} />
+      <View style={{ flex: 2 }} />
     </View >
   );
 }
@@ -449,7 +450,7 @@ export default Login
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: Dimensions.get('screen').height,
     backgroundColor: colors.feishu3
   },
   containerBody: {
@@ -499,8 +500,8 @@ const styles = StyleSheet.create({
   title: {
     zIndex: 99,
     position: 'absolute',
-    top: 100,
-    right: 60,
+    top: 70,
+    right: 50,
     color: 'white',
     fontSize: 40
   },

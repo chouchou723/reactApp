@@ -18,14 +18,14 @@ export default ({ arrPre, colorList, total }) => {
     if (canvas?.getContext) {
       canvas.height = hdp(320);
       const ctx = canvas.getContext('2d');
-      const ring = new Ring(wdp(110), 40, "#ccc", colorList, "round", total);
-      ring.drawRing(ctx, 2 * Math.PI / 3, arrPre, windowWidth / 2, hdp(160));//占据的百分比分别是20%，50%，30%
+      const ring = new Ring(wdp(120), 40, "#ccc", colorList, "round", total);
+      ring.drawRing(ctx, 2 * Math.PI / 3, arrPre, wdp(windowWidth / 2 - 10), hdp(150));//占据的百分比分别是20%，50%，30%
     }
   }
 
   return (
     <Canvas
-      // style={{ backgroundColor: 'red' }}
+      style={{ alignSelf: 'center' }}
       ref={c => handleCanvas(c)}
     />
   )

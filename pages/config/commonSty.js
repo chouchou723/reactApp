@@ -59,7 +59,25 @@ export default {
     // marginBottom: hdp(3),
   },
   cascadenoselectbydiv: {
-    //  backgroundColor: noSelectBg,
+    // backgroundColor: noSelectBg,
+    width: wdp(85),
+    height: hdp(30),
+    justifyContent: 'center',
+    alignItems: 'center',
+    // marginTop: hdp(3),
+    // marginBottom: hdp(3),
+  },
+  gjcascadeselectbydiv: {
+    backgroundColor: selectBg,
+    width: wdp(85),
+    height: hdp(30),
+    justifyContent: 'center',
+    alignItems: 'center',
+    // marginTop: hdp(3),
+    // marginBottom: hdp(3),
+  },
+  gjcascadenoselectbydiv: {
+    backgroundColor: noSelectBg,
     width: wdp(85),
     height: hdp(30),
     justifyContent: 'center',
@@ -84,6 +102,7 @@ export default {
     // backgroundColor: colors.grey5,
     fontSize: 12
   },
+
 
   selectFilterText: {
     color: colors.feishu7,

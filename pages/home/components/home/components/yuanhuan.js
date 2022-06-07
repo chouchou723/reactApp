@@ -17,27 +17,34 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
   // angle
   percentArray.forEach((item, index) => {
     if (item > 0) {
-      ctx.beginPath();
-      var anglePerSec = 2 * Math.PI * (item / 100) // 2 * Math.PI / (100 / item); //弧度
-      ctx.arc(criclex, cricley, this.radius, startAngle, startAngle + anglePerSec, false); //这里的圆心坐标要和cirle的保持一致
-      startAngle = startAngle + anglePerSec;
-      ctx.strokeStyle = this.fillStyle[index];
-      ctx.lineCap = this.lineCap;
-      ctx.stroke();
-      ctx.closePath();
+      ctx.createLinearGradient(0, 0, 30, 30).then(gradient => {
+        ctx.beginPath();
+        var anglePerSec = 2 * Math.PI * (item / 100) // 2 * Math.PI / (100 / item); //弧度
+        ctx.arc(criclex, cricley, this.radius, startAngle, startAngle + anglePerSec, false); //这里的圆心坐标要和cirle的保持一致
+        startAngle = startAngle + anglePerSec;
+        gradient.addColorStop(0, this.fillStyle[index][0]);
+        gradient.addColorStop(1, this.fillStyle[index][1]);
+        ctx.strokeStyle = gradient//this.fillStyle[index];
+        ctx.lineCap = this.lineCap;
+        ctx.stroke();
+        ctx.closePath();
+      })
     }
   })
 
-  if (percentArray.some(p => p > 0)) {
-    //小圆圈覆盖
-    ctx.beginPath();
-    ctx.arc(criclex, cricley, this.radius, startAngle, startAngle, false); //这里的圆心坐标要和cirle的保持一致
-    ctx.strokeStyle = this.fillStyle[percentArray.findIndex(p => p > 0)];
-    ctx.lineCap = this.lineCap;
-    ctx.stroke();
-    ctx.fill();
-    ctx.closePath();
-  }
+  // setTimeout(() => {
+  //   if (percentArray.some(p => p > 0)) {
+  //     //小圆圈覆盖
+  //     ctx.beginPath();
+  //     ctx.arc(criclex, cricley, this.radius, startAngle, startAngle, false); //这里的圆心坐标要和cirle的保持一致
+  //     const first_color = this.fillStyle[percentArray.findIndex(p => p > 0)][1];
+  //     ctx.strokeStyle = first_color;
+  //     ctx.lineCap = this.lineCap;
+  //     ctx.stroke();
+  //     ctx.fill();
+  //     ctx.closePath();
+  //   }
+  // }, 100)
 
   if (this.total === 0) { // 无数值
     ctx.beginPath();

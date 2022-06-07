@@ -26,19 +26,22 @@ import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
 
 
-const DatePickerInput = ({ date, setDate, curDate }) => {
+const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDateSelect }) => {
   return (
     <TouchableHighlight
       style={{ width: '45%' }}
       activeOpacity={0.6}
       underlayColor="#DDDDDD"
-      onPress={() => setDate(curDate)}
+      onPress={() => {
+        setIsShowDateSelect(true)
+        setDate(curDate)
+      }}
     >
       <View
         style={{
           width: '100%',
           height: 30,
-          borderBottomColor: colors.primary,
+          borderBottomColor: isShowDateSelect ? colors.primary : colors.grey5,
           borderBottomWidth: 1,
           justifyContent: 'center',
           alignItems: 'center'
@@ -93,6 +96,7 @@ export default ({
 
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
+  const [isShowDateSelect, setIsShowDateSelect] = useState(false)
 
   useEffect(() => {
     setTimeout(() => {
@@ -137,6 +141,7 @@ export default ({
   }
 
   const handleReset = () => {
+    setIsShowDateSelect(false)
     setgjType(null)
     setStartDate('')
     setEndDate('')
@@ -150,18 +155,18 @@ export default ({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ? height * 0.65 : 0 },
+          { height: isOpen ? height * 0.68 : 0 },
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.65, width: '100%' }}>
-          <View style={{ margin: wdp(15), flex: 10 }}>
+        <View style={{ height: height * 0.68, width: '100%' }}>
+          <View style={{ marginHorizontal: wdp(16), marginTop: hdp(15), flex: 10 }}>
             <Text style={[styles.title, {}]}>告警级别</Text>
             <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: 15
+                marginTop: hdp(15)
               }}>
               {[{ name: "严重", id: 'Critical' },
               { name: "警告", id: 'Warning' },
@@ -175,13 +180,15 @@ export default ({
                     }
                   }}>
                     <View style={[
+                      gjType === id ?
+                        commonSty.gjcascadeselectbydiv : commonSty.gjcascadenoselectbydiv,
                       {
                         width: wdp(100),
                         height: hdp(30),
                         //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center',
-                        backgroundColor: 'rgba(22,18,48,0.1)'
+                        //    backgroundColor: 'rgba(22,18,48,0.1)'
                       }]}>
                       <Text
                         style={gjType === id ?
@@ -198,9 +205,9 @@ export default ({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: 15,
+              marginTop: hdp(30),
             }}>
-              <Text h5 style={[styles.title]}>设备类型</Text>
+              <Text style={[styles.title]}>设备类型</Text>
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
@@ -215,7 +222,7 @@ export default ({
             <View style={{
               flexDirection: 'row',
               marginTop: 15,
-              borderColor: colors.grey4,
+              borderColor: colors.grey5,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -233,12 +240,13 @@ export default ({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: 15,
+              marginTop: hdp(30),
             }}>
-              <Text h5 style={[styles.title]}>发生时间</Text>
+              <Text style={[styles.title]}>发生时间</Text>
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
+                  setIsShowDateSelect(false)
                   setStartDate(null)
                   setEndDate(null)
                   // setDate1(new Date())
@@ -251,7 +259,7 @@ export default ({
 
             <View
               style={{
-                marginTop: 15,
+                marginTop: hdp(10),
                 height: 30,
                 flexDirection: 'row',
                 justifyContent: 'space-around',
@@ -262,6 +270,8 @@ export default ({
                 curDate={date1}
                 date={startDate}
                 setDate={setStartDate}
+                setIsShowDateSelect={setIsShowDateSelect}
+                isShowDateSelect={isShowDateSelect}
               />
 
               <Text style={{ fontSize: 12 }}>到</Text>
@@ -270,47 +280,49 @@ export default ({
                 curDate={date2}
                 date={endDate}
                 setDate={setEndDate}
+                setIsShowDateSelect={setIsShowDateSelect}
+                isShowDateSelect={isShowDateSelect}
               />
-
             </View>
 
-            <View style={{
-              marginTop: 10,
-              flexDirection: 'row',
-              justifyContent: 'space-evenly',
-              height: hdp(150) * 0.7
-            }}>
+            {isShowDateSelect ?
+              <View style={{
+                marginTop: 10,
+                flexDirection: 'row',
+                justifyContent: 'space-evenly',
+                height: hdp(150) * 0.7
+              }}>
 
-              <DatePickerSelect
-                date={date1}
-                setDate={setDate1}
-                maximumDate={new Date(moment(date2).format('YYYY-MM-DD'))}
-              />
-
-              <View
-                style={{
-                  height: hdp(150 * 0.65),
-                  width: wdp(20),
-                  justifyContent: 'center',
-                  alignItems: 'center'
-                }}
-              >
-                <Icon
-                  style={{ color: 'black' }}
-                  size={15}
-                  name="chevron-forward-outline"
+                <DatePickerSelect
+                  date={date1}
+                  setDate={setDate1}
+                  maximumDate={new Date(moment(date2).format('YYYY-MM-DD'))}
                 />
-              </View>
 
+                <View
+                  style={{
+                    height: hdp(150 * 0.65),
+                    width: wdp(20),
+                    justifyContent: 'center',
+                    alignItems: 'center'
+                  }}
+                >
+                  <Icon
+                    style={{ color: 'black' }}
+                    size={15}
+                    name="chevron-forward-outline"
+                  />
+                </View>
 
-              <DatePickerSelect
-                date={date2}
-                setDate={setDate2}
+                <DatePickerSelect
+                  date={date2}
+                  setDate={setDate2}
+                  minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
+                />
 
-                minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
-              />
+              </View> : null
+            }
 
-            </View>
 
           </View>
           <View style={{
@@ -403,7 +415,8 @@ const styles = StyleSheet.create({
     // borderWidth: 1
   },
   title: {
-    fontWeight: 'bold'
+    // fontWeight: 'bold'
+    fontSize: 14
   },
   datepicks: {
     flexDirection: 'row',

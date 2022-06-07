@@ -30,7 +30,7 @@ export default (renderProps) => {
       activeOpacity={0.6}
       underlayColor={colors.bg1}
       onPress={() => navigate('warnDetails', { item: renderProps })}>
-      <Card containerStyle={{ borderRadius: 10 }}>
+      <Card containerStyle={{ borderRadius: 10, elevation: 5 }}>
         <View
           style={{
             marginBottom: hdp(10),
@@ -60,9 +60,10 @@ export default (renderProps) => {
           </View>
           <View style={{
             flexDirection: 'row',
-            alignItems: 'center'
+            alignItems: 'center',
+            marginTop: 5
           }}>
-            <Icon name="alarm-outline" size={18} color={colors.primary2} />
+            <Icon name="time-outline" size={18} color={colors.primary2} />
             <Text style={{ color: colors.grey1 }}>&nbsp;{createTime}</Text>
           </View>
         </View>
