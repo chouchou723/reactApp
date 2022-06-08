@@ -22,7 +22,7 @@ const { width, height } = Dimensions.get('window')
 import { wdp, hdp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import commonSty from '../../../config/commonSty';
-
+import ModalBg from '../../../components/ModalBg'
 export default ({
   isOpen,
   setIsOpen,
@@ -276,21 +276,7 @@ export default ({
 
       {
         isOpen ?
-          <TouchableOpacity
-            onPress={() => setIsOpen(false)}
-            style={{
-              width: Dimensions.get('screen').width,
-              height: Dimensions.get('screen').height,
-              position: 'absolute',
-              backgroundColor: colors.grey4,
-              opacity: 0.8,
-              zIndex: 2,
-              flex: 1
-            }}
-          >
-            <View>
-            </View>
-          </TouchableOpacity>
+          <ModalBg setIsOpen={setIsOpen} />
           : null
       }
     </>

@@ -20,7 +20,7 @@ import RNCascader from '../../../components/RNCascader';
 import AnimatedViewFilter from './AnimatedViewFilter';
 import RenderFooter from '../../../components/RenderFooter'
 import WaterMarkView from '../../../components/WaterMarkView'
-
+import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -35,51 +35,6 @@ const getList = (arr, arrList = []) => {
   })
   return arrList
 }
-
-const HeaderTitleProps = ({
-  closeModal,
-  setState,
-  state,
-  filterNum,
-  isOpen,
-  handleClickMenu
-}) => {
-
-  return (
-    <>
-      {[
-        { name: '全部', id: 2 },
-        { name: '正常', id: 1 },
-        { name: '异常', id: 0 }
-      ].map(({ name, id }) =>
-        <TouchableOpacity key={id} onPress={() => {
-          closeModal()
-          if (id === state) {
-            setState(null)
-          } else {
-            setState(id)
-          }
-        }}>
-          <View>
-            <Text
-              style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
-              {name}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      )}
-
-      <RNCascader
-        filterNum={filterNum}
-        name={'筛选'}
-        isOpen={isOpen}
-        handleClickMenu={handleClickMenu}
-      />
-
-    </>
-  )
-}
-
 
 export default ({ navigation }) => {
   const [searchResult, setSearchResult] = useState({
@@ -191,18 +146,18 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: {
-        height: 120,
-        backgroundColor: colors.headerBg,
-        borderBottomWidth: 0,
-        elevation: 0
-      },
+      headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='监测'
         pathName='search'
         from='jiance'
         HeaderTitleProps={
-          <HeaderTitleProps
+          <HeaderTitleRadio
+            data={[
+              { name: '全部', id: undefined },
+              { name: '正常', id: 1 },
+              { name: '异常', id: 0 }
+            ]}
             closeModal={() => setIsOpen(false)}
             setState={setHealthStatus}
             state={healthStatus}

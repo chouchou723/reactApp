@@ -106,11 +106,19 @@ export default {
 
   selectFilterText: {
     color: colors.feishu7,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
+    fontSize: 15
   },
   noselectFilterText: {
-    //fontWeight: 'bold'
     color: 'black',
+    fontSize: 15,
     // fontWeight: 'bold'
+  },
+
+  headerStyle: {
+    height: 120,
+    backgroundColor: colors.headerBg,
+    borderBottomWidth: 0,
+    elevation: 0
   },
 }

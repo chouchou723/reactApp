@@ -21,6 +21,7 @@ import RNCascader from '../../../components/RNCascader';
 import commonSty from '../../../config/commonSty';
 import RenderFooter from '../../../components/RenderFooter';
 import WaterMarkView from '../../../components/WaterMarkView'
+import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -36,50 +37,6 @@ const getList = (arr, arrList = []) => {
   return arrList
 }
 
-const HeaderTitleProps = ({
-  closeModal,
-  setState,
-  state,
-  filterNum,
-  isOpen,
-  handleClickMenu
-}) => {
-  return (
-    <>
-      {[
-        { name: '待处理', id: 'untreated' },
-        { name: '已处理', id: 'processed' },
-        { name: '已屏蔽', id: 'masked' }
-      ].map(({ name, id }) =>
-        <TouchableOpacity key={id} onPress={() => {
-          closeModal()
-          if (id === state) {
-            setState(null)
-          } else {
-            setState(id)
-          }
-        }}>
-          <View>
-            <Text
-              style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
-              {name}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      )}
-
-
-      <RNCascader
-        filterNum={filterNum}
-        name={'筛选'}
-        isOpen={isOpen}
-        handleClickMenu={handleClickMenu}
-      />
-
-    </>
-  )
-}
-
 export default (props) => {
   const { navigation } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
@@ -90,7 +47,7 @@ export default (props) => {
   const [showFoot, setShowFoot] = useState(0)
 
   const conditionsRef = useRef({})
-  const [state, setState] = useState(null)
+  const [state, setState] = useState('untreated')
   const [isOpen, setIsOpen] = useState(false)
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -183,12 +140,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: {
-        height: 120,
-        backgroundColor: colors.headerBg,
-        borderBottomWidth: 0,
-        elevation: 0
-      },
+      headerStyle: commonSty.headerStyle,
       // tabBarStyle: {
       //   backgroundColor: isOpen ? colors.grey4 : 'white'
       // },
@@ -197,7 +149,11 @@ export default (props) => {
         pathName='search'
         from='gaojing'
         closeModal={() => setIsOpen(false)}
-        HeaderTitleProps={<HeaderTitleProps
+        HeaderTitleProps={<HeaderTitleRadio
+          data={[
+            { name: '待处理', id: 'untreated' },
+            { name: '已处理', id: 'processed' },
+            { name: '已屏蔽', id: 'masked' }]}
           closeModal={() => setIsOpen(false)}
           state={state}
           setState={setState}

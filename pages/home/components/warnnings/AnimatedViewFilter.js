@@ -1,5 +1,4 @@
 
-
 import React, { useEffect, useState, useRef } from 'react';
 import {
   SafeAreaView,
@@ -24,6 +23,7 @@ import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import commonSty from '../../../config/commonSty';
 import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
+import ModalBg from '../../../components/ModalBg';
 
 
 const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDateSelect }) => {
@@ -78,7 +78,7 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
 }
 export default ({
   isOpen,
-  setIsOpen4,
+  setIsOpen,
   label = 'label',
   value = 'value',
   children = 'children',
@@ -362,21 +362,7 @@ export default ({
 
       {
         isOpen ?
-          <TouchableOpacity
-            onPress={() => setIsOpen4(false)}
-            style={{
-              width: Dimensions.get('screen').width,
-              height: Dimensions.get('screen').height,
-              position: 'absolute',
-              backgroundColor: colors.grey4,
-              opacity: 0.8,
-              zIndex: 2,
-              flex: 1
-            }}
-          >
-            <View>
-            </View>
-          </TouchableOpacity>
+          <ModalBg setIsOpen={setIsOpen} />
           : null
       }
     </>

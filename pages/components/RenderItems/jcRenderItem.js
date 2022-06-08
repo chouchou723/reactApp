@@ -29,15 +29,12 @@ export default (renderProps) => {
             justifyContent: 'space-between'
           }}>
           <Text numberOfLines={1} style={{ width: '75%' }}>
-            <Badge
-              status={healthStatus === 'OK' ? 'success' : 'error'}
-            />
-            &nbsp;{deviceName}
+            {deviceName}
           </Text>
           <MaterialCommunityIcons
             name={healthStatus === 'OK' ? "mood" : 'mood-bad'}
             size={20}
-            color={colors.primary}
+            color={healthStatus === 'OK' ? colors.primary : 'red'}
           />
         </View>
         <Card.Divider />

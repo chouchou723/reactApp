@@ -12,13 +12,13 @@ import { getFetch, LoadingUtil } from '../../../../utils'
 import HeaderTool from '../../../components/HeaderTool';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
-import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
+import zcRenderItem from '../../../components/RenderItems/zcRenderItem';
 import AnimatedViewFilter from './AnimatedViewFilter';
 import RenderFooter from '../../../components/RenderFooter'
 import WaterMarkView from '../../../components/WaterMarkView'
 import commonSty from '../../../config/commonSty';
 import RNCascader from '../../../components/RNCascader';
-
+import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
 
 const HeaderTitleProps = ({
   closeModal,
@@ -202,16 +202,16 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: {
-        height: 120,
-        backgroundColor: colors.headerBg,
-        borderBottomWidth: 0,
-        elevation: 0
-      },
+      headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='资产'
         HeaderTitleProps={
-          <HeaderTitleProps
+          <HeaderTitleRadio
+            data={[
+              { name: '全部', id: undefined },
+              { name: '自动发现', id: 1 },
+              { name: '手动创建', id: 0 }
+            ]}
             closeModal={() => setIsOpen(false)}
             setState={setCreateType}
             state={createType}
@@ -252,7 +252,7 @@ export default (props) => {
             ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={jcRenderItem}
+            renderItem={zcRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={

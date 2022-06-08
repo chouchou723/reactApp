@@ -13,7 +13,7 @@ import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
 import SearchBar from '../../../components/SearchBar';
 import Icon from 'react-native-vector-icons/Ionicons';
-
+import RenderFooter from '../../../components/RenderFooter'
 import jcRenderItem from '../../../components/RenderItems/jcRenderItem'
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem'
 
@@ -110,28 +110,6 @@ export default (props) => {
     } else {
       setPage(page + 1)
       setShowFoot(2)
-    }
-  }
-
-  const renderFooter = () => {
-    if (showFoot === 1) {
-      return (
-        <View style={styles.footer}>
-          <Text>没有更多数据了</Text>
-        </View>
-      );
-    } else if (showFoot === 2) {
-      return (
-        <View style={styles.footer}>
-          <Text>正在加载更多数据...</Text>
-        </View>
-      );
-    } else if (showFoot === 0) {
-      return (
-        <View style={styles.footer}>
-          <Text></Text>
-        </View>
-      );
     }
   }
 
@@ -244,17 +222,10 @@ export default (props) => {
           data={data}
           renderItem={renderItem}
           keyExtractor={item => item.id}
-          ListFooterComponent={renderFooter}
+          ListFooterComponent={<RenderFooter showFoot={showFoot} />}
         />
       </View>
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  footer: {
-    flexDirection: 'row',
-    height: hdp(20),
-    justifyContent: 'center',
-  },
-});

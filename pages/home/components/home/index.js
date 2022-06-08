@@ -9,9 +9,9 @@ import {
   Animated,
   RefreshControl
 } from 'react-native';
-import { Avatar, Chip, Image, Header } from 'react-native-elements';
-import { useHeaderHeight } from '@react-navigation/elements';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { Image } from 'react-native-elements';
+// import { useHeaderHeight } from '@react-navigation/elements';
+// import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
 import { Text, Badge } from 'react-native-elements'
 import Necharts from './components/necharts'

@@ -2,40 +2,24 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  SafeAreaView,
   View,
-  FlatList,
   StyleSheet,
-  TextInput,
   TouchableOpacity,
   Dimensions,
-  ActivityIndicator,
   Animated,
-  ScrollView,
   TouchableHighlight,
-
 } from 'react-native';
-import { Text, Chip, Button, Card } from 'react-native-elements';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')
 import { wdp, hdp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
-import commonSty from '../../../config/commonSty';
-import DatePicker from 'react-native-date-picker'
-import moment from 'moment'
-
-
-
-
+import ModalBg from '../../../components/ModalBg'
 
 export default ({
   isOpen,
   setIsOpen,
-  label = 'label',
-  value = 'value',
-  children = 'children',
-  options,
   fadeAnim,
   handleSubmitSearch,
   handleSubmitReset,
@@ -221,27 +205,11 @@ export default ({
           </View>
         </View>
 
-
-
       </Animated.View>
 
       {
         isOpen ?
-          <TouchableOpacity
-            onPress={() => setIsOpen(false)}
-            style={{
-              width: Dimensions.get('screen').width,
-              height: Dimensions.get('screen').height,
-              position: 'absolute',
-              backgroundColor: colors.grey4,
-              opacity: 0.8,
-              zIndex: 2,
-              flex: 1
-            }}
-          >
-            <View>
-            </View>
-          </TouchableOpacity>
+          <ModalBg setIsOpen={setIsOpen} />
           : null
       }
     </>

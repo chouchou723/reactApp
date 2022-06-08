@@ -67,7 +67,8 @@ export default ({
           blurOnSubmit={true}
           underlineColorAndroid="transparent"
           placeholder={placeholder}
-          style={{ width: wdp(250), height: hdp(50) }}
+          placeholderTextColor={colors.grey4}
+          style={{ width: wdp(250), height: hdp(50), color: 'black' }}
           onSubmitEditing={onSubmitEditing}
         >
         </TextInput>
