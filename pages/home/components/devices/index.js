@@ -19,6 +19,8 @@ import commonSty from '../../../config/commonSty';
 import RNCascader from '../../../components/RNCascader';
 import AnimatedViewFilter from './AnimatedViewFilter';
 import RenderFooter from '../../../components/RenderFooter'
+import WaterMarkView from '../../../components/WaterMarkView'
+
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -234,49 +236,51 @@ export default ({ navigation }) => {
   }
 
   return (
-    <View style={{
-      backgroundColor: colors.bg1,
-      flex: 1
-    }}>
-      <AnimatedViewFilter
-        isOpen={isOpen}
-        setIsOpen={setIsOpen}
-        label='label'
-        value='value'
-        children='children'
-        cascade1={cascade1}
-        cascade3={cascade3}
-        fadeAnim={fadeAnim}
-        handleSubmitSearch={handleSubmitSearch}
-        handleSubmitReset={handleSubmitReset}
-      />
-
-      <View style={[
-        { width: '100%', }
-      ]}>
-
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.08}
-          ListEmptyComponent={<Empty />}
-          data={searchResult?.data}
-          renderItem={jcRenderItem}
-          keyExtractor={item => item.id}
-          ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
-          refreshControl={
-            <RefreshControl
-              title="正在加载中……"
-              color="#ccc"
-              refreshing={isrefresh}
-              onRefresh={() => {
-                handleSearch(true)
-              }}
-            />
-          }
+    <WaterMarkView>
+      <View style={{
+        backgroundColor: colors.bg1,
+        flex: 1
+      }}>
+        <AnimatedViewFilter
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+          label='label'
+          value='value'
+          children='children'
+          cascade1={cascade1}
+          cascade3={cascade3}
+          fadeAnim={fadeAnim}
+          handleSubmitSearch={handleSubmitSearch}
+          handleSubmitReset={handleSubmitReset}
         />
 
+        <View style={[
+          { width: '100%', }
+        ]}>
+
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            ListEmptyComponent={<Empty />}
+            data={searchResult?.data}
+            renderItem={jcRenderItem}
+            keyExtractor={item => item.id}
+            ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
+            refreshControl={
+              <RefreshControl
+                title="正在加载中……"
+                color="#ccc"
+                refreshing={isrefresh}
+                onRefresh={() => {
+                  handleSearch(true)
+                }}
+              />
+            }
+          />
+
+        </View>
       </View>
-    </View >
+    </WaterMarkView>
   );
 }

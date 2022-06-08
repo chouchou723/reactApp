@@ -27,7 +27,7 @@ export default {
   feishu11: '#4400b3',
   feishu12: '#ffaa33',
 
-  bg1: '#e8effd',
+  bg1: 'rgb(232, 239, 253, 0.5)',
 
   headerBg: '#fff'
 };

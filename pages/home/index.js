@@ -33,7 +33,7 @@ import img1 from '../home/components/home/imgs/1.png'
 import scan from '../images/scan.png'
 import colors from '../config/colors';
 import { GlobalContext } from '../../globalContext'
-
+import WaterMarkView from '../components/WaterMarkView'
 const { width, height } = Dimensions.get("window"); //第一种写法
 
 
@@ -213,6 +213,7 @@ function MyTabs({ navigation }) {
 }
 
 export default function App(props) {
+
   return (
     <MyTabs {...props} />
   );

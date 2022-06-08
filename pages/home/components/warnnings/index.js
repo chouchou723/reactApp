@@ -20,6 +20,7 @@ import gjRenderItem from '../../../components/RenderItems/gjRenderItem';
 import RNCascader from '../../../components/RNCascader';
 import commonSty from '../../../config/commonSty';
 import RenderFooter from '../../../components/RenderFooter';
+import WaterMarkView from '../../../components/WaterMarkView'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -224,45 +225,48 @@ export default (props) => {
   }
 
   return (
-    <View
-      style={{
-        backgroundColor: colors.bg1,
-        flex: 1
-      }}
-    >
-      <View>
-        <AnimatedViewFilter
-          isOpen={isOpen}
-          setIsOpen={setIsOpen}
-          fadeAnim={fadeAnim}
-          options={getList(warnList)}
-          handleSubmitSearch={handleSubmitSearch}
-          handleSubmitReset={handleSubmitReset}
-        />
-      </View>
-      <View>
-        <FlatList
-          showsVerticalScrollIndicator={false}
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.08}
-          data={data}
-          ListEmptyComponent={<Empty otherHeight={45} />}
-          renderItem={gjRenderItem}
-          keyExtractor={item => item.id}
-          ListFooterComponent={<RenderFooter showFoot={showFoot} />}
-          refreshControl={
-            <RefreshControl
-              title="正在加载中……"
-              color="#ccc"
-              refreshing={isrefresh}
-              onRefresh={() => {
-                handleSearch(true)
-              }}
-            />
-          }
-        />
-      </View>
-    </View >
+    <WaterMarkView>
+      <View
+        style={{
+          backgroundColor: colors.bg1,
+          flex: 1
+        }}
+      >
+        <View>
+          <AnimatedViewFilter
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+            fadeAnim={fadeAnim}
+            options={getList(warnList)}
+            handleSubmitSearch={handleSubmitSearch}
+            handleSubmitReset={handleSubmitReset}
+          />
+        </View>
+        <View>
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            data={data}
+            ListEmptyComponent={<Empty otherHeight={45} />}
+            renderItem={gjRenderItem}
+            keyExtractor={item => item.id}
+            ListFooterComponent={<RenderFooter showFoot={showFoot} />}
+            refreshControl={
+              <RefreshControl
+                title="正在加载中……"
+                color="#ccc"
+                refreshing={isrefresh}
+                onRefresh={() => {
+                  handleSearch(true)
+                }}
+              />
+            }
+          />
+        </View>
+      </View >
+    </WaterMarkView>
+
   );
 }
 

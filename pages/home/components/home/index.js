@@ -28,6 +28,7 @@ import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
 import colors from '../../../config/colors';
 
+import WaterMarkView from '../../../components/WaterMarkView'
 const windowWidth = Dimensions.get('window').width;
 import { hdp, wdp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
@@ -215,7 +216,6 @@ export default ({ navigation }) => {
       style={{
         flex: 1,
         backgroundColor: colors.bg1,
-
       }}
       showsVerticalScrollIndicator={false}
       onScroll={Animated.event([
@@ -238,162 +238,164 @@ export default ({ navigation }) => {
         />
       }
     >
+      <WaterMarkView>
+        <View style={[styles.container]}>
 
-      <View style={[styles.container]}>
+          <Necharts
+            arrPre={arrPre}
+            colorList={colorList}
+            total={total}
+          />
 
-        <Necharts
-          arrPre={arrPre}
-          colorList={colorList}
-          total={total}
-        />
-
-        <View style={[styles.yy,
-        {
-          flexDirection: "row",
-          justifyContent: 'space-around',
-          alignSelf: 'center',
-          width: windowWidth * 0.9,
-          backgroundColor: colors.grey5,
-          borderRadius: 15,
-        }]}>
+          <View style={[styles.yy,
+          {
+            flexDirection: "row",
+            justifyContent: 'space-around',
+            alignSelf: 'center',
+            width: windowWidth * 0.9,
+            backgroundColor: colors.grey5,
+            borderRadius: 15,
+          }]}>
 
 
-          {data.map((item, index) => {
-            const len = {
-              0: -300,
-              1: -150,
-              2: 0,
-              3: 150,
-              4: 300
-            }
-
-            return <Animated.View
-              key={index}
-              style={[{
-                transform: [
-                  {
-                    scale: anim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 2],
-                    })
-                  },
-                  {
-                    translateX: anim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, len[index]],
-                    })
-                  },
-                  {
-                    rotateZ: anim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [
-                        '0deg', '180deg'
-                      ],
-                    })
-                  },
-                  {
-                    rotateY: anim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [
-                        '0deg', '720deg'
-                      ],
-                    })
-                  },
-                ]
+            {data.map((item, index) => {
+              const len = {
+                0: -300,
+                1: -150,
+                2: 0,
+                3: 150,
+                4: 300
               }
-              ]}>
-              <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
-            </Animated.View>
-          }
 
-          )}
-        </View>
-
-        <DividerCom title="实时状况" />
-
-        <View style={styles.row2}>
-          {sources.map(({ title, source, total }, index) =>
-
-            <LinearGradient
-              key={index}
-              colors={['#F5FFFA', '#fff', '#fff']}
-              // locations={[0.1, 0.38, 1]}
-              style={[styles.yy, {
-                paddingTop: '2%',
-                paddingBottom: '2%',
-                marginBottom: '4%',
-                width: "48%",
-                height: hdp(96),
-                backgroundColor: 'white',
-                flexDirection: 'column',
-                justifyContent: 'space-evenly',
-                borderRadius: 10
-              }]}>
-              <Text h3 style={{ marginLeft: "10%" }}>{total}</Text>
-              <View style={{
-                width: '80%',
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                alignSelf: 'center',
-              }}>
-                <Text style={{ color: colors.grey2 }}>{title}</Text>
-                <Image
-                  style={index < 3 ? [styles.imgSty] : [styles.imgStySmall]}
-                  source={source}
-                />
-              </View>
-            </LinearGradient>
-          )}
-        </View>
-
-        <View>
-          <DividerCom title="数据中心" />
-          <View style={styles.row3}>
-            {dataCenters.map(({ title, key }) =>
-
-              <LinearGradient
-                colors={['#F0FFFF', '#fff', '#fff']}
-                style={[styles.item3, styles.yy]}
-                key={key}
-              >
-
-                <View style={{
-                  // backgroundColor: colors.grey4,
-                  elevation: 5,
-                  width: wdp(50),
-                  height: wdp(50),
-                  backgroundColor: 'white',
-                  borderRadius: 25,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  position: 'absolute',
-                  top: -hdp(10),
-                }}>
-                  <Image
-                    style={styles.imgSty1}
-                    source={sjzx}
-                  />
-                </View>
-
-                <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
-                  <Text style={{ marginTop: hdp(20) }}>
-                    {title}
-                  </Text>
-                  <Text style={{ marginTop: hdp(5) }}>
-                    <Badge status="primary" value={'正常12'} badgeStyle={{ width: wdp(50) }} />
-                  </Text>
-                  <Text style={{ marginTop: hdp(5) }}>
-                    <Badge status="error" value={'异常2'} badgeStyle={{ width: wdp(50) }} />
-                  </Text>
-                </View>
-
-              </LinearGradient>
+              return <Animated.View
+                key={index}
+                style={[{
+                  transform: [
+                    {
+                      scale: anim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 2],
+                      })
+                    },
+                    {
+                      translateX: anim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0, len[index]],
+                      })
+                    },
+                    {
+                      rotateZ: anim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [
+                          '0deg', '180deg'
+                        ],
+                      })
+                    },
+                    {
+                      rotateY: anim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [
+                          '0deg', '720deg'
+                        ],
+                      })
+                    },
+                  ]
+                }
+                ]}>
+                <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
+              </Animated.View>
+            }
 
             )}
           </View>
+
+          <DividerCom title="实时状况" />
+
+          <View style={styles.row2}>
+            {sources.map(({ title, source, total }, index) =>
+
+              <LinearGradient
+                key={index}
+                colors={['#F5FFFA', '#fff', '#fff']}
+                // locations={[0.1, 0.38, 1]}
+                style={[styles.yy, {
+                  paddingTop: '2%',
+                  paddingBottom: '2%',
+                  marginBottom: '4%',
+                  width: "48%",
+                  height: hdp(96),
+                  backgroundColor: 'white',
+                  flexDirection: 'column',
+                  justifyContent: 'space-evenly',
+                  borderRadius: 10
+                }]}>
+                <Text h3 style={{ marginLeft: "10%" }}>{total}</Text>
+                <View style={{
+                  width: '80%',
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  alignSelf: 'center',
+                }}>
+                  <Text style={{ color: colors.grey2 }}>{title}</Text>
+                  <Image
+                    style={index < 3 ? [styles.imgSty] : [styles.imgStySmall]}
+                    source={source}
+                  />
+                </View>
+              </LinearGradient>
+            )}
+          </View>
+
+          <View>
+            <DividerCom title="数据中心" />
+            <View style={styles.row3}>
+              {dataCenters.map(({ title, key }) =>
+
+                <LinearGradient
+                  colors={['#F0FFFF', '#fff', '#fff']}
+                  style={[styles.item3, styles.yy]}
+                  key={key}
+                >
+
+                  <View style={{
+                    // backgroundColor: colors.grey4,
+                    elevation: 5,
+                    width: wdp(50),
+                    height: wdp(50),
+                    backgroundColor: 'white',
+                    borderRadius: 25,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    position: 'absolute',
+                    top: -hdp(10),
+                  }}>
+                    <Image
+                      style={styles.imgSty1}
+                      source={sjzx}
+                    />
+                  </View>
+
+                  <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
+                    <Text style={{ marginTop: hdp(20) }}>
+                      {title}
+                    </Text>
+                    <Text style={{ marginTop: hdp(5) }}>
+                      <Badge status="primary" value={'正常12'} badgeStyle={{ width: wdp(50) }} />
+                    </Text>
+                    <Text style={{ marginTop: hdp(5) }}>
+                      <Badge status="error" value={'异常2'} badgeStyle={{ width: wdp(50) }} />
+                    </Text>
+                  </View>
+
+                </LinearGradient>
+
+              )}
+            </View>
+          </View>
         </View>
-      </View>
+      </WaterMarkView>
+
 
     </ScrollView >
   );

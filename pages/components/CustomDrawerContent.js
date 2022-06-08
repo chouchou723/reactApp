@@ -17,7 +17,7 @@ import {
   useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
-
+import WaterMarkView from './WaterMarkView'
 
 export default (props) => {
   const navigation = useNavigation();
@@ -35,56 +35,60 @@ export default (props) => {
     }
   }, [isDrawerOpen])
 
-  return <DrawerContentScrollView {...props}>
-    {/* <DrawerItemList {...props} /> */}
+  return (
+    <WaterMarkView>
+      <DrawerContentScrollView {...props}
+        style={{ backgroundColor: colors.bg1 }}
+      >
+        {/* <DrawerItemList {...props} /> */}
 
-    <Avatar
-      rounded
-      title={userName}
-      titleStyle={{ fontSize: 22 }}
-      size="large"
-      containerStyle={
-        [styles.itemLeft,
-        {
-          backgroundColor: colors.feishu12,
-        }]
-      }
-    />
-
-    <Text h4 style={[styles.itemLeft, { marginTop: pTx(25), color: colors.grey1 }]}>{userName}</Text>
-    <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
-
-    <TouchableHighlight
-      activeOpacity={0.6}
-      underlayColor="white"
-      onPress={() => {
-        navigation.navigate('Login')
-      }}
-    >
-      <View style={[styles.itemLeft, {
-        marginTop: pTx(550),
-        marginBottom: 10,
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center'
-      }]}>
-        <Icon
-          name="sign-out"
-          size={20}
-          color={colors.feishu10}
+        <Avatar
+          rounded
+          title={userName}
+          titleStyle={{ fontSize: 22 }}
+          size="large"
+          containerStyle={
+            [styles.itemLeft,
+            {
+              backgroundColor: colors.feishu12,
+            }]
+          }
         />
-        <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: 5 }]}>退出</Text>
-      </View>
-    </TouchableHighlight>
 
+        <Text h4 style={[styles.itemLeft, { marginTop: pTx(25), color: colors.grey1 }]}>{userName}</Text>
+        <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
 
+        <TouchableHighlight
+          activeOpacity={0.6}
+          underlayColor="white"
+          onPress={() => {
+            navigation.navigate('Login')
+          }}
+        >
+          <View style={[styles.itemLeft, {
+            marginTop: pTx(550),
+            marginBottom: 10,
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center'
+          }]}>
+            <Icon
+              name="sign-out"
+              size={20}
+              color={colors.feishu10}
+            />
+            <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: 5 }]}>退出</Text>
+          </View>
+        </TouchableHighlight>
 
-  </DrawerContentScrollView>
-
+      </DrawerContentScrollView>
+    </WaterMarkView>
+  )
 }
 
 const styles = StyleSheet.create({
   itemLeft: {
     marginLeft: '6%',
+
   }
 })

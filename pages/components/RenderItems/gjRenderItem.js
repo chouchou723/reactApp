@@ -30,12 +30,20 @@ export default (renderProps) => {
       activeOpacity={0.6}
       underlayColor={colors.bg1}
       onPress={() => navigate('warnDetails', { item: renderProps })}>
-      <Card containerStyle={{ borderRadius: 10, elevation: 5, borderWidth: 0 }}>
+      <Card
+        containerStyle={{
+          borderRadius: 10,
+          elevation: 5,
+          borderWidth: 0,
+          // backgroundColor: colors.bg1
+        }}
+      >
         <View
           style={{
             marginBottom: hdp(10),
             flexDirection: 'row',
-            justifyContent: 'space-between'
+            justifyContent: 'space-between',
+
           }}>
           <Text numberOfLines={1} style={{ width: '75%' }}> {`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
           <Text
