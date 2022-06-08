@@ -4,7 +4,9 @@ import {
   FlatList,
   Animated,
   RefreshControl,
+  BackHandler
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { getFetch, LoadingUtil } from '../../../../utils'
 import HeaderTool from '../../../components/HeaderTool';
 import AnimatedViewFilter from './AnimatedViewFilter';
@@ -15,6 +17,7 @@ import commonSty from '../../../config/commonSty';
 import RenderFooter from '../../../components/RenderFooter';
 import WaterMarkView from '../../../components/WaterMarkView'
 import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
+import useBackActionHooks from '../../../usehooks/useBackActionHooks';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -47,6 +50,7 @@ export default (props) => {
 
   const [isrefresh, setIsrefresh] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
+  useBackActionHooks(isOpen, setIsOpen)
 
   useEffect(() => {
     const getApi = async () => {
@@ -56,6 +60,32 @@ export default (props) => {
     getApi()
   }, [])
 
+
+  // useFocusEffect(
+  //   React.useCallback(() => {
+
+  //     const backAction = () => {
+  //       if (isOpen) {
+  //         setIsOpen(false)
+  //         return true
+  //       } else {
+  //         return null;
+  //       }
+  //     };
+
+  //     const backHandler = BackHandler.addEventListener(
+  //       "hardwareBackPress",
+  //       backAction
+  //     );
+
+  //     return () => {
+  //       if (isOpen) {
+  //         setIsOpen(false)
+  //       }
+  //       backHandler.remove()
+  //     };
+  //   }, [isOpen])
+  // );
 
   const onEndReached = (num) => {
     console.log('onEndReached---')

@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import Left from '../components/CommonHeader/left'
 import Right from '../components/CommonHeader/right'
+import { hdp, wdp } from '../../size'
 export default ({
   title,
   pathName,
@@ -20,7 +21,7 @@ export default ({
       <View
         style={{
           width: '100%',
-          marginTop: 12,
+          marginTop: hdp(12),
         }}>
         <View
           style={{
@@ -40,8 +41,8 @@ export default ({
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginTop: 18,
-          marginBottom: 10,
+          marginTop: hdp(18),
+          marginBottom: hdp(10),
           alignSelf: 'center',
         }}
       >
@@ -49,6 +50,5 @@ export default ({
 
       </View>
     </View >
-
   )
 }

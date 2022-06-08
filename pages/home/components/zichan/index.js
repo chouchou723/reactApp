@@ -17,51 +17,8 @@ import AnimatedViewFilter from './AnimatedViewFilter';
 import RenderFooter from '../../../components/RenderFooter'
 import WaterMarkView from '../../../components/WaterMarkView'
 import commonSty from '../../../config/commonSty';
-import RNCascader from '../../../components/RNCascader';
 import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
-
-const HeaderTitleProps = ({
-  closeModal,
-  setState,
-  state,
-  filterNum,
-  isOpen,
-  handleClickMenu
-}) => {
-
-  return (
-    <>
-      {[
-        { name: '自动发现', id: 1 },
-        { name: '手动创建', id: 0 }
-      ].map(({ name, id }) =>
-        <TouchableOpacity key={id} onPress={() => {
-          closeModal()
-          if (id === state) {
-            setState(undefined)
-          } else {
-            setState(id)
-          }
-        }}>
-          <View>
-            <Text
-              style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
-              {name}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      )}
-
-      <RNCascader
-        filterNum={filterNum}
-        name={'筛选'}
-        isOpen={isOpen}
-        handleClickMenu={handleClickMenu}
-      />
-
-    </>
-  )
-}
+import useBackActionHooks from '../../../usehooks/useBackActionHooks';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -91,6 +48,7 @@ export default (props) => {
   const [showFoot, setShowFoot] = useState(0)
   const [createType, setCreateType] = useState(undefined)
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  useBackActionHooks(isOpen, setIsOpen)
 
   const conditionRef = useRef({})
 

@@ -21,6 +21,7 @@ import AnimatedViewFilter from './AnimatedViewFilter';
 import RenderFooter from '../../../components/RenderFooter'
 import WaterMarkView from '../../../components/WaterMarkView'
 import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
+import useBackActionHooks from '../../../usehooks/useBackActionHooks';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -54,6 +55,7 @@ export default ({ navigation }) => {
   const [healthStatus, setHealthStatus] = useState(undefined)
   const [isOpen, setIsOpen] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
+  useBackActionHooks(isOpen, setIsOpen)
 
   useEffect(() => {
     const getApi1 = async () => {
