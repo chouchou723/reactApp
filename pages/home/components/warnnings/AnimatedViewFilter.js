@@ -1,20 +1,14 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  SafeAreaView,
   View,
-  FlatList,
   StyleSheet,
-  TextInput,
   TouchableOpacity,
   Dimensions,
-  ActivityIndicator,
   Animated,
-  ScrollView,
   TouchableHighlight,
-
 } from 'react-native';
-import { Text, Chip, Button, Card } from 'react-native-elements';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')

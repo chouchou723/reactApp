@@ -1,23 +1,16 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
-  StyleSheet,
   FlatList,
   Animated,
   RefreshControl,
-  TouchableOpacity
 } from 'react-native';
-import {
-  Text,
-} from 'react-native-elements';
 import { getFetch, LoadingUtil } from '../../../../utils'
-import { hdp } from '../../../../size';
 import HeaderTool from '../../../components/HeaderTool';
 import AnimatedViewFilter from './AnimatedViewFilter';
 import colors from '../../../config/colors';
 import Empty from '../../../components/Empty';
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem';
-import RNCascader from '../../../components/RNCascader';
 import commonSty from '../../../config/commonSty';
 import RenderFooter from '../../../components/RenderFooter';
 import WaterMarkView from '../../../components/WaterMarkView'
@@ -167,7 +160,7 @@ export default (props) => {
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
     setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
-    console.log('v2, v3, v4, v5', v2, v3, v4, v5)
+
     conditionsRef.current.warnType = v2
     conditionsRef.current.deviceType = v3
     conditionsRef.current.startDate = v4

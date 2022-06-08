@@ -1,106 +1,83 @@
 
 import React, {
   useEffect,
-  useRef,
   useState,
   forwardRef,
   useImperativeHandle
 } from 'react';
 import {
   View,
-  StyleSheet,
   TouchableOpacity,
   ScrollView
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import colors from '../config/colors'
 import { hdp, wdp } from '../../size'
 import commonSty from '../config/commonSty';
-import { colorsDark } from 'react-native-elements/dist/config';
-
-const CommonBySty = ({ screenStyle, children }) => {
-  if (screenStyle) {
-    return <View>{children}</View>
-  }
-  return children
-}
 
 const RenderItem = ({
-  isOpen,
   data,
   selectItem,
   handleClick,
   label,
   value,
   height,
-  screenStyle,
-  labelWidth,
   labelSty
 }) => {
 
   const handleSelectBgColor = (sk, v) => {
-    if (screenStyle) {
-      return sk[value] === v[value] ? commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv
-    } else {
-      return sk[value] === v[value] ? commonSty.commonselectbydiv : commonSty.commonnoselectbydiv
-    }
+    return sk[value] === v[value] ? commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv
   }
 
   const handleSelectTextColor = (sk, v) => {
-    if (screenStyle) {
-      return sk[value] === v[value] ? commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText
-    } else {
-      return sk[value] === v[value] ? commonSty.commonselectbytext : commonSty.commonnoselectbytext
-    }
+    return sk[value] === v[value] ? commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText
   }
 
+  //if (isOpen && Array.isArray(data) && data.length > 0) {
+  return (
+    <ScrollView style={[{
+      height: height,
+      // width: '98%',
+      borderRadius: 10,
+    }]}>
+      {data?.map((it, index) => {
 
-
-  if (isOpen && Array.isArray(data) && data.length > 0) {
-    return (
-      <ScrollView style={[{
-        height: height,
-        width: '98%',
-        borderRadius: 10,
-      }]}>
-        {data.map((it, index) =>
-          <TouchableOpacity
-            key={index}
-            onPress={() => {
-              handleClick(it)
-            }}
+        return <TouchableOpacity
+          key={index}
+          onPress={() => {
+            handleClick(it)
+          }}
+        >
+          <View
+            style={[
+              handleSelectBgColor(selectItem, it),
+              {
+                // marginHorizontal: 2,
+                // width: 80,
+                // width: labelWidth,
+                // backgroundColor: c[index],
+                ...labelSty
+              },
+            ]}
           >
-            <View
-              style={[
-                handleSelectBgColor(selectItem, it),
-                {
-                  marginHorizontal: 1,
-                  // width: 80,
-                  width: labelWidth,
-                  // backgroundColor: 'red',
-                  ...labelSty
-                },
+            <Text
+              style={[handleSelectTextColor(selectItem, it),
+                //{ backgroundColor: 'red' }
               ]}
+              numberOfLines={1}
             >
-              <Text style={handleSelectTextColor(selectItem, it)} numberOfLines={1}>
-                {it[label]}
-              </Text>
-            </View>
-          </TouchableOpacity>
-        )
-        }
-      </ScrollView >
-    )
-  }
-  return null
+              {it[label]}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      }
 
-}
+      )
+      }
+    </ScrollView >
+  )
+  //}
+  // return null
 
-const IsArr = (arr) => {
-  if (Array.isArray(arr) && arr.length > 0) {
-    return true
-  }
-  return false
 }
 
 export default forwardRef(({
@@ -110,14 +87,11 @@ export default forwardRef(({
   value = 'id',
   children = 'list',
   options,
-  handSelectSubmit,
-  clearSelectedItem,
   handleClickBySelectSubmit,
-  screenStyle = false, // 筛选样式
-  labelWidth1 = wdp(80),
-  labelWidth2 = wdp(80),
-  labelWidth3 = wdp(80),
-  labelWidth4 = wdp(80),
+  labelWidth1 = '25%',
+  labelWidth2 = '25%',
+  labelWidth3 = '25%',
+  labelWidth4 = '25%',
   labelSty = {}
 }, ref) => {
 
@@ -131,29 +105,10 @@ export default forwardRef(({
   const [list3, setList3] = useState([])
 
   useEffect(() => {
-    if (selectItem[label] && !IsArr(selectItem[children])) {
-      setList1([])
-      setList2([])
-      setList3([])
-      handSelectSubmit && handSelectSubmit([selectItem])
-    }
-    if (selectItem[label] && selectItem1[label] && !IsArr(selectItem1[children])) {
-      setList2([])
-      setList3([])
-      handSelectSubmit && handSelectSubmit([selectItem, selectItem1])
-    }
-    if (selectItem[label] && selectItem1[label] && selectItem2[label] && !IsArr(selectItem2[children])) {
-      setList3([])
-      handSelectSubmit && handSelectSubmit([selectItem, selectItem1, selectItem2])
-    }
-    if (selectItem[label] && selectItem1[label] && selectItem2[label] && selectItem3[label] && !IsArr(selectItem3[children])) {
-      handSelectSubmit && handSelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
-    }
     // new
     if (selectItem[label] || selectItem1[label] || selectItem2[label] || selectItem3[label]) {
       handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
     }
-
 
   }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
 
@@ -184,13 +139,9 @@ export default forwardRef(({
       setSelectItem1({})
       setSelectItem2({})
       setSelectItem3({})
-    } else {
-      setSelectItem({})
-      setSelectItem1({})
-      setSelectItem2({})
-      setSelectItem3({})
-
-      clearSelectedItem && clearSelectedItem()
+      // setList1([])
+      setList2([])
+      setList3([])
     }
   }
   const handleClick1 = (item) => {
@@ -201,6 +152,7 @@ export default forwardRef(({
     if (item[value] !== selectItem1[value]) {
       setSelectItem2({})
       setSelectItem3({})
+      setList3([])
     }
   }
 
@@ -219,11 +171,17 @@ export default forwardRef(({
     // setList3(list.children)
   }
 
-  const w = {
+  const labelWidth = {
     0: labelWidth1,
     1: labelWidth2,
     2: labelWidth3,
     3: labelWidth4
+  }
+  const c = {
+    0: 'red',
+    1: 'green',
+    2: 'blue',
+    3: 'black'
   }
   return (
     <View style={{
@@ -241,7 +199,11 @@ export default forwardRef(({
           if (!Array.isArray(data) || data.length < 1) {
             return null
           }
-          return <CommonBySty screenStyle={screenStyle}>
+
+          return <View style={{
+            // backgroundColor: c[index],
+            minWidth: labelWidth[index]
+          }}>
             <RenderItem
               isOpen={isOpen}
               selectItem={selectItem}
@@ -250,23 +212,12 @@ export default forwardRef(({
               label={label}
               value={value}
               height={height}
-              screenStyle={screenStyle}
-              labelWidth={w[index]}
               labelSty={labelSty}
             />
-          </CommonBySty>
+          </View>
         })
       }
 
     </View>
   )
-})
-
-const styles = StyleSheet.create({
-  selectItem: {
-    padding: hdp(5)
-  },
-  selected: {
-    backgroundColor: colors.grey5,
-  }
 })

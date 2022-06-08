@@ -240,7 +240,7 @@ export default (props) => {
           value='value'
           children='children'
           cascade1={cascade1}
-          cascade3={cascade2}
+          cascade2={cascade2}
           fadeAnim={fadeAnim}
           handleSubmitSearch={handleSubmitSearch}
         />

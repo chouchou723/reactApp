@@ -39,19 +39,19 @@ export default {
 
 
 
-  // cascade
-  commonselectbydiv: {
-    padding: hdp(5),
-    //  backgroundColor: colors.grey5,
-  },
-  commonnoselectbydiv: {
-    padding: hdp(5),
-    //   backgroundColor: '#fff',
-  },
+  // // cascade
+  // commonselectbydiv: {
+  //   padding: hdp(5),
+  //   //  backgroundColor: colors.grey5,
+  // },
+  // commonnoselectbydiv: {
+  //   padding: hdp(5),
+  //   //   backgroundColor: '#fff',
+  // },
 
   cascadeselectbydiv: {
     // backgroundColor: selectBg,
-    width: wdp(85),
+    //width: wdp(85),
     height: hdp(30),
     justifyContent: 'center',
     alignItems: 'center',
@@ -60,7 +60,7 @@ export default {
   },
   cascadenoselectbydiv: {
     // backgroundColor: noSelectBg,
-    width: wdp(85),
+    // width: wdp(85),
     height: hdp(30),
     justifyContent: 'center',
     alignItems: 'center',

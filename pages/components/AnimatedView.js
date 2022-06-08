@@ -65,10 +65,7 @@ export default ({
           value={value}
           children={children}
           options={options}
-          handSelectSubmit={handSelectSubmit}
-          menuLevel={menuLevel}
           fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem}
         />
       </Animated.View>
 
