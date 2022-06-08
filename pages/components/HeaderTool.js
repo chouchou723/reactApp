@@ -20,7 +20,7 @@ export default ({
       <View
         style={{
           width: '100%',
-          marginTop: 5,
+          marginTop: 12,
         }}>
         <View
           style={{

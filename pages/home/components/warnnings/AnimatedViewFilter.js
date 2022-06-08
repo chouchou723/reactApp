@@ -79,9 +79,6 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
 export default ({
   isOpen,
   setIsOpen,
-  label = 'label',
-  value = 'value',
-  children = 'children',
   options,
   fadeAnim,
   handleSubmitSearch,
@@ -118,7 +115,6 @@ export default ({
       fade(0, 500)
     } else {
       fade(-height, 0)
-      //  handleReset()
     }
   }, [isOpen])
 
