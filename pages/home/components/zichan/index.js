@@ -38,7 +38,7 @@ const HeaderTitleProps = ({
         <TouchableOpacity key={id} onPress={() => {
           closeModal()
           if (id === state) {
-            setState(null)
+            setState(undefined)
           } else {
             setState(id)
           }
