@@ -14,7 +14,6 @@ import Empty from '../../../components/Empty';
 import SearchBar from '../../../components/SearchBar';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-import zcRenderItem from '../../../components/RenderItems/zcRenderItem'
 import jcRenderItem from '../../../components/RenderItems/jcRenderItem'
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem'
 
@@ -41,7 +40,7 @@ export default (props) => {
 
 
   const renderItem = {
-    zichan: zcRenderItem,
+    zichan: jcRenderItem,
     jiance: jcRenderItem,
     gaojing: gjRenderItem
   }[from]

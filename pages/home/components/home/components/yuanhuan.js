@@ -57,7 +57,7 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
 
   ctx.beginPath();
   ctx.arc(criclex, cricley, 20, 0, 360, false); //这里的圆心坐标要和cirle的保持一致
-  ctx.strokeStyle = colors.grey4;
+  ctx.strokeStyle = '#fff';// colors.grey4;
   ctx.lineCap = this.lineCap;
   ctx.stroke();
   //ctx.fill();

@@ -2,27 +2,66 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  StyleSheet,
-  TextInput,
   TouchableOpacity,
-  Dimensions,
   TouchableHighlight,
   Animated,
   RefreshControl
 } from 'react-native';
-import { Text, Badge, Card } from 'react-native-elements';
+import { Text } from 'react-native-elements';
 import { getFetch, LoadingUtil } from '../../../../utils'
-import AnimatedView from '../../../components/AnimatedView';
-import { hdp, wdp, pTx } from '../../../../size';
-const { width, height } = Dimensions.get("window"); //第一种写法
 import HeaderTool from '../../../components/HeaderTool';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
-import zcRenderItem from '../../../components/RenderItems/zcRenderItem';
+import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
+import AnimatedViewFilter from './AnimatedViewFilter';
+import RenderFooter from '../../../components/RenderFooter'
+import WaterMarkView from '../../../components/WaterMarkView'
+import commonSty from '../../../config/commonSty';
+import RNCascader from '../../../components/RNCascader';
 
-const NAME1 = '厂商型号'
-const NAME2 = '资产类型'
-const NAME3 = '资产状态'
+
+const HeaderTitleProps = ({
+  closeModal,
+  setState,
+  state,
+  filterNum,
+  isOpen,
+  handleClickMenu
+}) => {
+
+  return (
+    <>
+      {[
+        { name: '自动发现', id: 1 },
+        { name: '手动创建', id: 0 }
+      ].map(({ name, id }) =>
+        <TouchableOpacity key={id} onPress={() => {
+          closeModal()
+          if (id === state) {
+            setState(null)
+          } else {
+            setState(id)
+          }
+        }}>
+          <View>
+            <Text
+              style={[state === id ? commonSty.selectFilterText : commonSty.noselectFilterText]}>
+              {name}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      )}
+
+      <RNCascader
+        filterNum={filterNum}
+        name={'筛选'}
+        isOpen={isOpen}
+        handleClickMenu={handleClickMenu}
+      />
+
+    </>
+  )
+}
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -41,43 +80,16 @@ const getList = (arr, arrList = []) => {
 export default (props) => {
   const { navigation } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
-
+  const [isOpen, setIsOpen] = useState(false)
+  const [filterNum, setFilterNum] = useState(0)
   const [cascade1, setCascade1] = useState([])
   const [cascade2, setCascade2] = useState([])
-  const [cascade3, setCascade3] = useState([
-    {
-      "name": "已接受",
-      "id": 'receive'
-    },
-    {
-      "name": "已入库",
-      "id": 'reserve'
-    },
-    {
-      "name": "已上架",
-      "id": 'onShelf'
-    },
-    {
-      "name": "已下架",
-      "id": 'offShelf'
-    },
-    {
-      "name": "已迁出",
-      "id": 'emigrate'
-    }
-  ])
 
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
   const [data, setData] = useState([])
   const [showFoot, setShowFoot] = useState(0)
-
-  const [name1, setName1] = useState(NAME1)
-  const [name2, setName2] = useState(NAME2)
-  const [name3, setName3] = useState(NAME3)
-  const [isOpen1, setIsOpen1] = useState(false)
-  const [isOpen2, setIsOpen2] = useState(false)
-  const [isOpen3, setIsOpen3] = useState(false)
+  const [createType, setCreateType] = useState(undefined)
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const conditionRef = useRef({})
@@ -106,7 +118,11 @@ export default (props) => {
 
       const { manufacturerId, productName, deviceType, assetStatus } = conditionRef.current
 
-      let url = `/assetManagement/queryAssetsByCondition?page=${page}`
+      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
+
+      if (createType !== undefined) {
+        url += `&createType=${createType}`
+      }
       if (manufacturerId !== undefined) {
         url += `&manufacturerId=${manufacturerId}`
       }
@@ -145,10 +161,16 @@ export default (props) => {
   }, [opt])
 
   useEffect(() => {
-    handleSearch(false)
+    handleSearch(true)
+  }, [createType])
+
+  useEffect(() => {
+    if (page > 1) {
+      handleSearch(false)
+    }
   }, [page])
 
-  const onEndReached = (num) => {
+  const onEndReached = () => {
     //如果是正在加载中或没有更多数据了，则返回
     if (showFoot != 0) {
       return;
@@ -162,99 +184,20 @@ export default (props) => {
     }
   }
 
-  const renderFooter = () => {
-    if (showFoot === 1) {
-      return (
-        <View style={styles.footer}>
-          <Text>没有更多数据了</Text>
-        </View>
-      );
-    } else if (showFoot === 2) {
-      return (
-        <View style={styles.footer}>
-          <Text>正在加载更多数据...</Text>
-        </View>
-      );
-    } else if (showFoot === 0) {
-      return (
-        <View style={styles.footer}>
-          <Text></Text>
-        </View>
-      );
-    }
+  const handleSubmitSearch = (conditions) => {
+    conditionRef.current = conditions
+    const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
+      + !!(conditionRef.current.deviceType) + !!(conditionRef.current.assetStatus)
+
+    setIsOpen(false)
+    handleSearch(true)
+    setFilterNum(num)
   }
 
-
-
-  const handleClickMenu1 = () => {
+  const handleClickMenu = () => {
     setTimeout(() => {
-      setIsOpen2(false)
-      setIsOpen3(false)
-      setIsOpen1(!isOpen1)
+      setIsOpen(!isOpen)
     }, 0)
-  }
-
-  const handleClickMenu2 = () => {
-    setTimeout(() => {
-      setIsOpen1(false)
-      setIsOpen3(false)
-      setIsOpen2(!isOpen2)
-    }, 0)
-  }
-
-  const handleClickMenu3 = () => {
-    setTimeout(() => {
-      setIsOpen1(false)
-      setIsOpen2(false)
-      setIsOpen3(!isOpen3)
-    }, 0)
-  }
-
-  const handSelectSubmit1 = (selects) => { //1:manufacturerId-id  >1:productName-label
-    if (selects.length === 0) {
-      conditionRef.current.manufacturerId = selects[0].id
-      setName1(selects[0].name)
-    }
-    if (selects.length > 0) {
-      conditionRef.current.productName = selects[selects.length - 1].name
-      setName1(selects[selects.length - 1].name)
-    }
-    setIsOpen1(false)
-    handleSearch(true)
-  }
-
-  const handSelectSubmit2 = (selects) => {//deviceType 最后一个
-    conditionRef.current.deviceType = selects.map(it => it.id).join('-')
-    setIsOpen2(false)
-    setName2(selects[selects.length - 1].name)
-    handleSearch(true)
-  }
-
-  const handSelectSubmit3 = (selects) => {// 1
-    conditionRef.current.assetStatus = selects[0].id
-    setIsOpen3(false)
-    setName3(selects[0].name)
-    handleSearch(true)
-  }
-
-  const clearSelectedItem1 = () => {
-    setIsOpen1(false)
-    conditionRef.current.manufacturerId = undefined
-    conditionRef.current.productName = undefined
-    setName1(NAME1)
-    handleSearch(true)
-  }
-  const clearSelectedItem2 = () => {
-    setIsOpen2(false)
-    conditionRef.current.deviceType = undefined
-    setName2(NAME2)
-    handleSearch(true)
-  }
-  const clearSelectedItem3 = () => {
-    setIsOpen3(false)
-    conditionRef.current.assetStatus = undefined
-    setName3(NAME3)
-    handleSearch(true)
   }
 
   React.useLayoutEffect(() => {
@@ -267,62 +210,40 @@ export default (props) => {
       },
       headerTitle: () => <HeaderTool
         title='资产'
-        name1={name1}
-        name2={name2}
-        name3={name3}
-        isOpen1={isOpen1}
-        isOpen2={isOpen2}
-        isOpen3={isOpen3}
-        handleClickMenu1={handleClickMenu1}
-        handleClickMenu2={handleClickMenu2}
-        handleClickMenu3={handleClickMenu3}
+        HeaderTitleProps={
+          <HeaderTitleProps
+            closeModal={() => setIsOpen(false)}
+            setState={setCreateType}
+            state={createType}
+            filterNum={filterNum}
+            isOpen={isOpen}
+            handleClickMenu={handleClickMenu}
+          />
+        }
         pathName='search'
         from='zichan'
       />
     });
-  }, [navigation, name1, name2, name3, isOpen1, isOpen2, isOpen3]);
+  }, [createType, isOpen, filterNum]);
 
 
   return (
-    <>
+    <WaterMarkView>
       <View style={{
         backgroundColor: colors.bg1,
         flex: 1
       }}>
-        <AnimatedView
-          name={name1}
-          label='name'
-          value='id'
-          children='list'
-          options={cascade1}
-          isOpen={isOpen1}
-          handSelectSubmit={handSelectSubmit1}
+        <AnimatedViewFilter
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+          label='label'
+          value='value'
+          children='children'
+          cascade1={cascade1}
+          cascade3={cascade2}
           fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem1}
+          handleSubmitSearch={handleSubmitSearch}
         />
-
-        <AnimatedView
-          label='name'
-          value='id'
-          children='list'
-          options={cascade2}
-          isOpen={isOpen2}
-          handSelectSubmit={handSelectSubmit2}
-          fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem2}
-        />
-
-        <AnimatedView
-          label='name'
-          value='id'
-          children='list'
-          options={cascade3}
-          isOpen={isOpen3}
-          handSelectSubmit={handSelectSubmit3}
-          fadeAnim={fadeAnim}
-          clearSelectedItem={clearSelectedItem3}
-        />
-
 
         <View style={[{ width: '100%' }]}>
           <FlatList
@@ -331,9 +252,9 @@ export default (props) => {
             ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={zcRenderItem}
+            renderItem={jcRenderItem}
             keyExtractor={item => item.id}
-            ListFooterComponent={renderFooter}
+            ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
@@ -365,15 +286,6 @@ export default (props) => {
           <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
         </View>
       </TouchableHighlight>
-    </>
+    </WaterMarkView>
   );
 }
-
-const styles = StyleSheet.create({
-  footer: {
-    flexDirection: 'row',
-    height: hdp(20),
-    justifyContent: 'center',
-  },
-
-});

@@ -5,7 +5,6 @@ import {
   ScrollView,
   BackHandler,
   Alert,
-  StatusBar,
   Dimensions,
   Animated,
   RefreshControl
@@ -17,7 +16,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Text, Badge } from 'react-native-elements'
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
-import { pTx } from '../../../../size';
 import { getFetch } from '../../../../utils'
 import img1 from './imgs/1.png'
 import img2 from './imgs/2.png'
@@ -77,12 +75,11 @@ const RenderItem = ({ index, item, total, colorList }) => {
           <View style={{
             width: wdp(10),
             height: wdp(10),
-            backgroundColor: colorList[index],
+            backgroundColor: colorList[index][1],
             marginRight: wdp(5),
-            borderRadius: 2
-
+            borderRadius: 2,
           }}></View>
-          <Text>{(Math.round((item?.value / total) * 100))}%</Text>
+          <Text>{item?.value}</Text>
         </View>
         <Text style={{ textAlign: 'center' }}>{item?.name}</Text>
       </View>
@@ -92,8 +89,8 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
 export default ({ navigation }) => {
 
-  const headerHeight = useHeaderHeight();
-  const tabBarHeight = useBottomTabBarHeight();
+  // const headerHeight = useHeaderHeight();
+  // const tabBarHeight = useBottomTabBarHeight();
   const [isrefresh, setIsrefresh] = useState(false)
   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState(0)

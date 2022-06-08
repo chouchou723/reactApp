@@ -39,18 +39,9 @@ export default (renderProps) => {
             size={20}
             color={colors.primary}
           />
-          {/* <Text
-            style={{
-              // width: '20%',
-              fontSize: 12,
-              color: colors.grey1
-            }}
-          >{joinDeviceType?.split('-')[0]}
-          </Text> */}
-
         </View>
         <Card.Divider />
-        <View>
+        <View style={{ marginTop: -5 }}>
           {[
             { name: 'IP', value: ip },
             { name: '序列号', value: serialNum },
