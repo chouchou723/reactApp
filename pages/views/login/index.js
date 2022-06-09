@@ -220,6 +220,7 @@ function Login(props) {
         <View style={{ flex: 2, borderRadius: 10, backgroundColor: "white" }} >
           <View style={styles.containerMain}>
             <Input
+              // inputContainerStyle={{ borderBottomColor: colors.grey4 }}
               ref={userNameInput}
               style={styles.text_input}
               placeholder={'请输入账号'}

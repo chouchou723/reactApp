@@ -67,7 +67,7 @@ export default forwardRef(({
     baseRef2.current.handleClear()
     conditions.current.gid = undefined
     conditions.current.fid = undefined
-    conditions.current.fid = undefined
+    conditions.current.pid = undefined
     conditions.current.manufacturerId = undefined
     conditions.current.productName = undefined
     // handleSubmitReset()
