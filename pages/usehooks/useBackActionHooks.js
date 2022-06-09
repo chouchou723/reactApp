@@ -1,41 +1,20 @@
-import React, { useEffect } from 'react';
-import {
-  BackHandler
-} from 'react-native';
+import React from 'react';
+
 import { useFocusEffect } from '@react-navigation/native';
 
-
-
-const useBackActionHooks = (isOpen, setIsOpen, scrollRef) => {
+const useBackActionHooks = (navigation, clearState) => {
 
   useFocusEffect(
     React.useCallback(() => {
+      const unsubscribe = navigation.addListener('blur', (e) => {
 
-      const backAction = () => {
-        if (isOpen) {
-          setIsOpen(false)
-          return true
-        } else {
-          return null;
-        }
-      };
+        clearState()
+      });
 
-      const backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
-        backAction
-      );
-
-      if (scrollRef?.current?.scrollToOffset) {
-        scrollRef.current.scrollToOffset({ offset: 0 })
-      }
-
-      return () => {
-        if (isOpen) {
-          setIsOpen(false)
-        }
-        backHandler.remove()
-      };
-    }, [isOpen, setIsOpen, scrollRef?.current])
+      return unsubscribe;
+    },
+      [navigation.getState().index, clearState]
+    )
   );
 }
 

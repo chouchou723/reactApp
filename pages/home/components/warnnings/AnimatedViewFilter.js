@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useImperativeHandle, forwardRef } from 'react';
 import {
   View,
   StyleSheet,
@@ -18,7 +18,6 @@ import commonSty from '../../../config/commonSty';
 import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
 import ModalBg from '../../../components/ModalBg';
-
 
 const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDateSelect }) => {
   return (
@@ -70,14 +69,14 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
     </View>
   )
 }
-export default ({
+export default forwardRef(({
   isOpen,
   setIsOpen,
   options,
   fadeAnim,
   handleSubmitSearch,
   handleSubmitReset
-}) => {
+}, ref) => {
   const baseRef = useRef();
   const deviceType = useRef(null)
   const [gjType, setgjType] = useState(null)
@@ -131,6 +130,7 @@ export default ({
   }
 
   const handleReset = () => {
+    console.log('handleReset++++')
     setIsShowDateSelect(false)
     setgjType(null)
     setStartDate('')
@@ -139,7 +139,9 @@ export default ({
     deviceType.current = null
     handleSubmitReset()
   }
-
+  useImperativeHandle(ref, () => ({
+    handleReset,
+  }));
   return (
     <>
       <Animated.View
@@ -357,7 +359,7 @@ export default ({
       }
     </>
   )
-}
+})
 
 const styles = StyleSheet.create({
   selectView: {

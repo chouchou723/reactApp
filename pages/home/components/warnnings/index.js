@@ -18,6 +18,7 @@ import RenderFooter from '../../../components/RenderFooter';
 import WaterMarkView from '../../../components/WaterMarkView'
 import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
 import useBackActionHooks from '../../../usehooks/useBackActionHooks';
+import useBackCloseOpen from '../../../usehooks/useBackCloseOpen';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -51,8 +52,22 @@ export default (props) => {
   const [isrefresh, setIsrefresh] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
   const scrollRef = useRef(null)
+  const baseRef = useRef(null)
 
-  useBackActionHooks(isOpen, setIsOpen, scrollRef)
+  const clearState = () => {
+    if (baseRef?.current?.handleReset) {
+      baseRef?.current.handleReset()
+    }
+    if (scrollRef?.current?.scrollToOffset) {
+      scrollRef.current.scrollToOffset({ offset: 0 })
+    }
+    conditionsRef.current = {}
+    setFilterNum(0)
+    // setIsOpen(false)
+    setState('untreated')
+  }
+  useBackCloseOpen(isOpen, setIsOpen)
+  useBackActionHooks(navigation, clearState)
 
   useEffect(() => {
     const getApi = async () => {
@@ -96,7 +111,7 @@ export default (props) => {
     if (Array.isArray(deviceType) && deviceType[deviceType.length - 1]) {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-
+    console.log('url==============', url)
     LoadingUtil.showLoading()
     const res = await getFetch(url, navigation)
     LoadingUtil.dismissLoading();
@@ -161,7 +176,7 @@ export default (props) => {
         />}
       />
     });
-  }, [isOpen, state]);
+  }, [isOpen, state, filterNum]);
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
     setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
@@ -188,6 +203,7 @@ export default (props) => {
       >
         <View>
           <AnimatedViewFilter
+            ref={baseRef}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
             fadeAnim={fadeAnim}
