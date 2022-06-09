@@ -16,7 +16,7 @@ export default {
 
   feishu1: '#3370FF',
   feishu2: '#00D6B9',
-  feishu3: '#133C9A',
+  feishu3: '#6200EE',
   feishu4: '#FF6F0A',
   feishu5: '#827CFF',
   feishu6: '#49DB00',
@@ -24,7 +24,7 @@ export default {
   feishu8: '#FFC60A',
   feishu9: '#14C0FF',
   feishu10: '#800080',
-  feishu11: '#4400b3',
+  feishu11: '#6200EE',
   feishu12: '#ffaa33',
 
   bg1: 'rgb(232, 239, 253, 0.5)',

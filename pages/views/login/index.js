@@ -24,7 +24,15 @@ const allInfo = require('../../../global');
 import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
 import { GlobalContext } from '../../../globalContext'
-import { wdp } from '../../../size';
+import { wdp,hdp,getWidthDp,getHeightDp } from '../../../size';
+import { 
+    useSafeAreaInsets,
+    SafeAreaInsetsContext
+  } from 'react-native-safe-area-context';
+  import { StatusBar } from 'react-native';
+import { color } from 'react-native-reanimated';
+ 
+const statusBarHeight = StatusBar.currentHeight;
 
 const Toast = (info = '') => {
   ToastAndroid.showWithGravityAndOffset(
@@ -85,7 +93,7 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-
+const {left, right, top, bottom} = useSafeAreaInsets();
 
   useEffect(() => {
     const getTokenFun = async () => {
@@ -213,25 +221,33 @@ function Login(props) {
   return (
     <View style={styles.container}>
 
-      <View style={{ flex: 2 }} />
       <View style={styles.containerBody}>
         <Text style={styles.title}>HALO</Text>
         <Image source={require('./images/bg.png')} style={styles.style_image} />
-        <View style={{ flex: 2, borderRadius: 10, backgroundColor: "white" }} >
+        <View style={{ flex: 2 }} >
           <View style={styles.containerMain}>
             <Input
               ref={userNameInput}
-              style={styles.text_input}
+              containerStyle={styles.text_input}
+              inputContainerStyle={{borderBottomColor:colors.greyOutline,height: getHeightDp(60)}}
+              inputStyle={styles.inputStyle}
               placeholder={'请输入账号'}
+              placeholderTextColor='#c0c4cc'
+              returnKeyType = {"next"}
+              onSubmitEditing={()=>this.passwordInput.focus()}
               onChangeText={userName => setUserName(userName)}
               value={userName}
-              errorMessage={isUserNameValid ? '' : isUserNameValidMsg}
+              errorMessage={userName ? '' : isUserNameValidMsg}
             />
             <Input
-              ref={passwordInput}
+              ref={(input)=>this.passwordInput=input}
               secureTextEntry={true}
-              style={styles.text_input}
+              containerStyle={styles.text_input2}
+              inputContainerStyle={{borderBottomColor:colors.greyOutline,height: getHeightDp(60)}}
+              inputStyle={styles.inputStyle}
               placeholder={'请输入密码'}
+              onSubmitEditing={login}
+              placeholderTextColor='#c0c4cc'
               onChangeText={password => setPassWord(password)}
               value={password}
               textContentType={'password'}
@@ -240,20 +256,35 @@ function Login(props) {
             <CheckBox
               title='记住密码'
               checked={ischecked}
+              checkedIcon={ <Icon
+                name="check-square"
+                size={24}
+                color={colors.feishu3}
+              /> }
+              uncheckedIcon={
+                <Icon
+                name="square-o"
+                size={25}
+                color={colors.greyOutline}
+              /> 
+              }
               onPress={() => setIschecked(!ischecked)}
               containerStyle={{
                 backgroundColor: 'transparent',
                 borderColor: 'transparent',
-                marginLeft: 0,
+                marginLeft: getWidthDp(30),
+                marginTop:getHeightDp(15),
+                alignSelf:'flex-start'
+                // marginTop:-20
               }}
             />
 
           </View>
           <Button
             onPress={login}
-            title='登录'
+            title='登     录'
             buttonStyle={styles.loginButton}
-            containerStyle={{ marginTop: 32, flex: 0 }}
+            // containerStyle={{ marginTop: getHeightDp(80) }}
             activeOpacity={0.8}
             titleStyle={styles.loginTextButton}
             loading={isLoading}
@@ -262,8 +293,8 @@ function Login(props) {
           <Icon
             style={{
               position: 'absolute',
-              bottom: 10,
-              right: 10
+              bottom: 20,
+              right: 0,
             }}
             name="gear"
             size={28}
@@ -441,7 +472,6 @@ function Login(props) {
         </View>
       </Modal >
 
-      <View style={{ flex: 2 }} />
     </View >
   );
 }
@@ -451,30 +481,36 @@ export default Login
 const styles = StyleSheet.create({
   container: {
     height: Dimensions.get('screen').height,
-    backgroundColor: colors.feishu3
+    backgroundColor: colors.feishu3,
+      alignItems: 'center',
+            justifyContent: 'center',
   },
   containerBody: {
-    flex: 10,
-    width: wdp(350),
-    alignSelf: 'center',
+    width: getWidthDp(650),
+    height:getHeightDp(1000),
     borderRadius: 10,
     backgroundColor: 'white',
-    justifyContent: 'center',
-    alignContent: 'center',
+        elevation: 15,
+      alignItems: 'center',
+
+
+
   },
   containerMain: {
-    width: wdp(300),
-    height: 200,
-    position: 'absolute',
-    top: '-10%',
-    left: '50%',
-    marginTop: -100,
-    marginLeft: -wdp(150),
-    borderRadius: 10,
+    width: getWidthDp(550),
+    height: getHeightDp(300),
+    // position: 'absolute',
+    // top: '-10%',
+    // left: '50%',
+    marginTop: -getHeightDp(200),
+    // marginLeft: -getWidthDp(150),
+    borderRadius: 20,
     backgroundColor: 'white',
     elevation: 1.5,
-    padding: 20,
-    justifyContent: 'space-around',
+    padding: getWidthDp(20),
+    // justifyContent: 'space-around',
+        elevation: 10,
+        alignItems:'center'
   },
 
   loginButton: {
@@ -482,14 +518,15 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
     borderWidth: 0,
     borderRadius: 10,
-    margin: 10,
-    marginTop: 100,
-    height: 40,
+    // margin: 10,
+    width: getWidthDp(550),
+    marginTop: getHeightDp(80),
+    height: getHeightDp(80),
   },
   loginTextButton: {
-    fontSize: 16,
+    // fontSize: 18,
     color: 'white',
-    fontWeight: 'bold',
+    // fontWeight: 'bold',
   },
   style_image: {
     flex: 2,
@@ -518,8 +555,19 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   text_input: {
-    width: '80%',
-    height: 50,
+    width: getWidthDp(450),
+    height: getHeightDp(70),
+    padding:0,
+    marginTop: getHeightDp(10),
+  },
+  inputStyle:{
+    // height: getHeightDp(70),
+    padding:0
+  },
+  text_input2:{
+    width: getWidthDp(450),
+    height: getHeightDp(70),
+    marginTop: getHeightDp(30),
   },
   style_text_login: {
     width: '80%',

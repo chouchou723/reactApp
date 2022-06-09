@@ -33,7 +33,7 @@ import img1 from '../home/components/home/imgs/1.png'
 import scan from '../images/scan.png'
 import colors from '../config/colors';
 import { GlobalContext } from '../../globalContext'
-import WaterMarkView from '../components/WaterMarkView'
+//import WaterMarkView from '../components/WaterMarkView'
 const { width, height } = Dimensions.get("window"); //第一种写法
 
 
@@ -47,7 +47,6 @@ function MyTabs({ navigation }) {
   let compositeAnim = new Animated.Value(0);
   const [userInfo, setUserInfo] = useState('')
   const { userName = '' } = userInfo
-
   useEffect(() => {
     const getUserInfo = async () => {
       const res = await AsyncStorage.getItem('userInfo')
