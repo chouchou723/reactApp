@@ -238,7 +238,7 @@ export default ({
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: wdp(30),
-                  //backgroundColor: 'red'
+                  // backgroundColor: 'red'
                 }}
               />
             </View>
