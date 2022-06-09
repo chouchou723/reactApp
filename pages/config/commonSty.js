@@ -116,7 +116,7 @@ export default {
   },
 
   headerStyle: {
-    height: 120,
+    height: hdp(150),
     backgroundColor: colors.headerBg,
     borderBottomWidth: 0,
     elevation: 0

@@ -19,6 +19,7 @@ import WaterMarkView from '../../../components/WaterMarkView'
 import commonSty from '../../../config/commonSty';
 import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
 import useBackActionHooks from '../../../usehooks/useBackActionHooks';
+import useBackCloseOpen from '../../../usehooks/useBackCloseOpen';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -48,11 +49,30 @@ export default (props) => {
   const [showFoot, setShowFoot] = useState(0)
   const [createType, setCreateType] = useState(undefined)
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  useBackActionHooks(isOpen, setIsOpen)
+
 
   const conditionRef = useRef({})
+  const scrollRef = useRef(null)
+  const baseRef = useRef(null)
 
   const [isrefresh, setIsrefresh] = useState(false)
+
+
+  const clearState = () => {
+    setFilterNum(0)
+    // setIsOpen(false)
+    setCreateType(undefined)
+    conditionRef.current = {}
+    if (baseRef?.current?.handleReset) {
+      baseRef?.current.handleReset()
+    }
+    if (scrollRef?.current?.scrollToOffset) {
+      scrollRef.current.scrollToOffset({ offset: 0 })
+    }
+  }
+  useBackCloseOpen(isOpen, setIsOpen)
+  useBackActionHooks(navigation, clearState)
+
 
   useEffect(() => {
     const getApi1 = async () => {
@@ -192,6 +212,7 @@ export default (props) => {
         flex: 1
       }}>
         <AnimatedViewFilter
+          ref={baseRef}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
           label='label'
@@ -205,6 +226,7 @@ export default (props) => {
 
         <View style={[{ width: '100%' }]}>
           <FlatList
+            ref={scrollRef}
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
             ListEmptyComponent={<Empty />}

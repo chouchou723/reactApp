@@ -227,6 +227,7 @@ const {left, right, top, bottom} = useSafeAreaInsets();
         <View style={{ flex: 2 }} >
           <View style={styles.containerMain}>
             <Input
+              // inputContainerStyle={{ borderBottomColor: colors.grey4 }}
               ref={userNameInput}
               containerStyle={styles.text_input}
               inputContainerStyle={{borderBottomColor:colors.greyOutline,height: getHeightDp(60)}}

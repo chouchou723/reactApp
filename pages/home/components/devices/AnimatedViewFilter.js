@@ -1,6 +1,4 @@
-
-
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, forwardRef, useImperativeHandle } from 'react';
 import {
   View,
   StyleSheet,
@@ -17,7 +15,7 @@ import { wdp, hdp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import ModalBg from '../../../components/ModalBg'
 
-export default ({
+export default forwardRef(({
   isOpen,
   setIsOpen,
   fadeAnim,
@@ -25,7 +23,7 @@ export default ({
   handleSubmitReset,
   cascade1, // 厂商型号
   cascade3 // 上架位置
-}) => {
+}, ref) => {
   const baseRef1 = useRef();
   const baseRef2 = useRef();
   const conditions = useRef({})
@@ -69,12 +67,14 @@ export default ({
     baseRef2.current.handleClear()
     conditions.current.gid = undefined
     conditions.current.fid = undefined
-    conditions.current.fid = undefined
+    conditions.current.pid = undefined
     conditions.current.manufacturerId = undefined
     conditions.current.productName = undefined
-    handleSubmitReset()
+    // handleSubmitReset()
   }
-
+  useImperativeHandle(ref, () => ({
+    handleReset,
+  }));
   return (
     <>
       <Animated.View
@@ -125,7 +125,7 @@ export default ({
                 labelWidth2='67%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(5),
+                  paddingLeft: wdp(30),
                   // backgroundColor: 'red'
                 }}
               />
@@ -170,7 +170,7 @@ export default ({
                 labelWidth3='33%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(5),
+                  paddingLeft: wdp(30),
                   //backgroundColor: 'red'
                 }}
               />
@@ -218,7 +218,7 @@ export default ({
       }
     </>
   )
-}
+})
 
 const styles = StyleSheet.create({
   selectView: {

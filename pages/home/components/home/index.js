@@ -103,9 +103,9 @@ export default ({ navigation }) => {
   const opt = scrollY.interpolate({
     inputRange: [0, 30, 50, 80, 100],
     outputRange: [
-      'rgba(232,239,253,1)',
-      'rgba(232,239,253,0.8)',
-      'rgba(255, 255, 255,0.3)',
+      'rgba(232, 239, 253, 0.5)',
+      'rgba(232, 239, 253, 0.8)',
+      'rgba(232, 239, 253, 1)',
       'rgba(255, 255, 255,0.8)',
       'rgba(255, 255, 255,1)'
     ],
