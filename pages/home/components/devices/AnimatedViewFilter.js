@@ -125,7 +125,7 @@ export default ({
                 labelWidth2='67%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(5),
+                  paddingLeft: wdp(30),
                   // backgroundColor: 'red'
                 }}
               />
@@ -170,7 +170,7 @@ export default ({
                 labelWidth3='33%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(5),
+                  paddingLeft: wdp(30),
                   //backgroundColor: 'red'
                 }}
               />
