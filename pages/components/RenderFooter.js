@@ -1,15 +1,11 @@
-import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import React from 'react';
 
 import {
   View,
-  FlatList,
   StyleSheet,
-  Animated,
-  RefreshControl,
-  TouchableOpacity
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import { hdp, wdp } from '../../size';
+import { getHeightDp } from '../../size';
 const RenderFooter = ({ showFoot }) => {
   if (showFoot === 1) {
     return (
@@ -37,7 +33,7 @@ export default RenderFooter
 const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
-    height: hdp(40),
+    height: getHeightDp(80),
     justifyContent: 'center',
     alignItems: 'center'
   }

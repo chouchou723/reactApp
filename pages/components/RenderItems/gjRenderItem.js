@@ -10,7 +10,7 @@ import {
 } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../config/colors';
-import { hdp } from '../../../size';
+import { getHeightDp } from '../../../size';
 import { navigate } from '../../../RootNavigation';
 
 const wcolors = {
@@ -40,7 +40,7 @@ export default (renderProps) => {
       >
         <View
           style={{
-            marginBottom: hdp(10),
+            marginBottom: getHeightDp(10),
             flexDirection: 'row',
             justifyContent: 'space-between',
 
@@ -69,7 +69,7 @@ export default (renderProps) => {
           <View style={{
             flexDirection: 'row',
             alignItems: 'center',
-            marginTop: 5
+            marginTop: getHeightDp(5)
           }}>
             <Icon name="time-outline" size={18} color={colors.primary2} />
             <Text style={{ color: colors.grey1 }}>&nbsp;{createTime}</Text>

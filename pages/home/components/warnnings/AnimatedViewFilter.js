@@ -12,7 +12,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')
-import { wdp, hdp } from '../../../../size'
+import { getWidthDp, getHeightDp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import commonSty from '../../../config/commonSty';
 import DatePicker from 'react-native-date-picker'
@@ -64,7 +64,7 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
         locale='zh-Hans'
         maximumDate={maximumDate}
         minimumDate={minimumDate}
-        style={{ height: hdp(150), width: wdp(230) }}
+        style={{ height: getHeightDp(150), width: getWidthDp(460) }}
       />
     </View>
   )
@@ -152,13 +152,13 @@ export default forwardRef(({
         ]}
       >
         <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: wdp(16), marginTop: hdp(15), flex: 10 }}>
+          <View style={{ marginHorizontal: getWidthDp(16), marginTop: getHeightDp(30), flex: 10 }}>
             <Text style={[styles.title, {}]}>告警级别</Text>
             <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: hdp(15)
+                marginTop: getHeightDp(30)
               }}>
               {[{ name: "严重", id: 'Critical' },
               { name: "警告", id: 'Warning' },
@@ -175,8 +175,8 @@ export default forwardRef(({
                       gjType === id ?
                         commonSty.gjcascadeselectbydiv : commonSty.gjcascadenoselectbydiv,
                       {
-                        width: wdp(100),
-                        height: hdp(30),
+                        width: getWidthDp(200),
+                        height: getHeightDp(60),
                         //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center',
@@ -197,7 +197,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: hdp(30),
+              marginTop: getHeightDp(60),
             }}>
               <Text style={[styles.title]}>设备类型</Text>
               <Icon
@@ -213,14 +213,14 @@ export default forwardRef(({
 
             <View style={{
               flexDirection: 'row',
-              marginTop: 15,
+              marginTop: getHeightDp(30),
               borderColor: colors.grey5,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef}
-                height={hdp(90)}
+                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={options}
@@ -232,7 +232,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: hdp(30),
+              marginTop: getHeightDp(30),
             }}>
               <Text style={[styles.title]}>发生时间</Text>
               <Icon
@@ -251,8 +251,8 @@ export default forwardRef(({
 
             <View
               style={{
-                marginTop: hdp(10),
-                height: 30,
+                marginTop: getHeightDp(30),
+                height: getHeightDp(30),
                 flexDirection: 'row',
                 justifyContent: 'space-around',
                 alignItems: 'center'
@@ -282,7 +282,7 @@ export default forwardRef(({
                 marginTop: 10,
                 flexDirection: 'row',
                 justifyContent: 'space-evenly',
-                height: hdp(150) * 0.7
+                height: getHeightDp(150)
               }}>
 
                 <DatePickerSelect
@@ -293,8 +293,8 @@ export default forwardRef(({
 
                 <View
                   style={{
-                    height: hdp(150 * 0.65),
-                    width: wdp(20),
+                    height: getHeightDp(150),
+                    width: getWidthDp(20),
                     justifyContent: 'center',
                     alignItems: 'center'
                   }}
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1
   },
   selectItem: {
-    padding: hdp(5)
+    padding: getHeightDp(5)
   },
   selectText: {
     color: colors.feishu7,
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
   },
   datepicks: {
     flexDirection: 'row',
-    height: hdp(110),
+    height: getHeightDp(110),
     flex: 5,
     justifyContent: 'space-between'
   }

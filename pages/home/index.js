@@ -23,7 +23,7 @@ import colors from '../config/colors';
 // const { width, height } = Dimensions.get("window"); //第一种写法
 
 
-import { hdp } from '../../size';
+import { getWidthDp, getHeightDp } from '../../size';
 import commonSty from '../config/commonSty'
 const Tab = createBottomTabNavigator();
 
@@ -100,7 +100,7 @@ function MyTabs({ navigation }) {
               justifyContent: 'space-between',
               width: '100%',
               alignItems: 'center',
-              marginTop: hdp(12),
+              marginTop: getHeightDp(15),
             }}>
               <View style={{
                 flexDirection: 'row',
@@ -114,7 +114,7 @@ function MyTabs({ navigation }) {
                   title={userName}
                   containerStyle={{ backgroundColor: colors.feishu12 }}
                 />
-                <Text h4 style={{ marginLeft: 20 }}>首页</Text>
+                <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
               </View>
               <View style={{
                 flexDirection: 'row',

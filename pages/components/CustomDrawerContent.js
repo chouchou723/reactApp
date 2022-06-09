@@ -8,7 +8,7 @@ import { Avatar, Text, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../config/colors'
-import { pTx } from '../../size'
+import { getHeightDp } from '../../size'
 import {
   createDrawerNavigator,
   DrawerContentScrollView,
@@ -55,7 +55,7 @@ export default (props) => {
           }
         />
 
-        <Text h4 style={[styles.itemLeft, { marginTop: pTx(25), color: colors.grey1 }]}>{userName}</Text>
+        <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
         <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
 
         <TouchableHighlight
@@ -66,7 +66,7 @@ export default (props) => {
           }}
         >
           <View style={[styles.itemLeft, {
-            marginTop: pTx(550),
+            marginTop: getHeightDp(950),
             marginBottom: 10,
             display: 'flex',
             flexDirection: 'row',

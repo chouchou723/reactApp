@@ -9,6 +9,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../../config/colors';
+import { getWidthDp } from '../../../size';
 
 export default ({ title = '' }) => {
 
@@ -41,7 +42,7 @@ export default ({ title = '' }) => {
         title={userName}
         containerStyle={{ backgroundColor: colors.feishu12 }}
       />
-      <Text h4 style={{ marginLeft: 20 }}>{title}</Text>
+      <Text h4 style={{ marginLeft: getWidthDp(20) }}>{title}</Text>
     </View>
   )
 }

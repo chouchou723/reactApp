@@ -28,7 +28,7 @@ import colors from '../../../config/colors';
 
 import WaterMarkView from '../../../components/WaterMarkView'
 const windowWidth = Dimensions.get('window').width;
-import { hdp, wdp } from '../../../../size';
+import { getFontDp, getHeightDp, getWidthDp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
 
 const RenderItem = ({ index, item, total, colorList }) => {
@@ -60,7 +60,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
           backgroundColor: 'white',
           alignItems: 'center',
           justifyContent: 'center',
-          height: hdp(65),
+          height: getHeightDp(100),
           ...curSty
         }]}>
       <View
@@ -73,10 +73,10 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
         }}>
           <View style={{
-            width: wdp(10),
-            height: wdp(10),
+            width: getWidthDp(20),
+            height: getWidthDp(20),
             backgroundColor: colorList[index][1],
-            marginRight: wdp(5),
+            marginRight: getWidthDp(5),
             borderRadius: 2,
           }}></View>
           <Text>{item?.value}</Text>
@@ -320,7 +320,7 @@ export default ({ navigation }) => {
                   paddingBottom: '2%',
                   marginBottom: '4%',
                   width: "48%",
-                  height: hdp(96),
+                  height: getHeightDp(150),
                   backgroundColor: 'white',
                   flexDirection: 'column',
                   justifyContent: 'space-evenly',
@@ -344,52 +344,53 @@ export default ({ navigation }) => {
             )}
           </View>
 
-          <View>
-            <DividerCom title="数据中心" />
-            <View style={styles.row3}>
-              {dataCenters.map(({ title, key }) =>
 
-                <LinearGradient
-                  colors={['#F0FFFF', '#fff', '#fff']}
-                  style={[styles.item3, styles.yy]}
-                  key={key}
-                >
+          <DividerCom title="数据中心" />
+          <View style={[styles.row3]}>
+            {dataCenters.map(({ title, key }) =>
 
-                  <View style={{
-                    // backgroundColor: colors.grey4,
-                    elevation: 5,
-                    width: wdp(50),
-                    height: wdp(50),
-                    backgroundColor: 'white',
-                    borderRadius: 25,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    position: 'absolute',
-                    top: -hdp(10),
-                  }}>
-                    <Image
-                      style={styles.imgSty1}
-                      source={sjzx}
-                    />
-                  </View>
+              <LinearGradient
+                colors={['#F0FFFF', '#fff', '#fff']}
+                style={[styles.item3, styles.yy]}
+                key={key}
+              >
 
-                  <View style={{ alignItems: 'center', marginTop: hdp(20) }}>
-                    <Text style={{ marginTop: hdp(20) }}>
-                      {title}
-                    </Text>
-                    <Text style={{ marginTop: hdp(5) }}>
-                      <Badge status="primary" value={'正常12'} badgeStyle={{ width: wdp(50) }} />
-                    </Text>
-                    <Text style={{ marginTop: hdp(5) }}>
-                      <Badge status="error" value={'异常2'} badgeStyle={{ width: wdp(50) }} />
-                    </Text>
-                  </View>
+                <View style={{
+                  // backgroundColor: colors.grey4,
+                  elevation: 5,
+                  width: getWidthDp(80),
+                  height: getWidthDp(80),
+                  backgroundColor: 'white',
+                  borderRadius: 25,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  position: 'absolute',
+                  top: -getHeightDp(30),
+                }}>
+                  <Image
+                    style={styles.imgSty1}
+                    source={sjzx}
+                  />
+                </View>
 
-                </LinearGradient>
+                <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
+                  <Text style={{ marginTop: getHeightDp(10) }}>
+                    {title}
+                  </Text>
 
-              )}
-            </View>
+                  <Text style={{ marginTop: getHeightDp(10) }}>
+                    <Badge status="primary" value={'正常12'} badgeStyle={{ width: getWidthDp(150) }} />
+                  </Text>
+                  <Text style={{ marginTop: getHeightDp(10) }}>
+                    <Badge status="error" value={'异常2'} badgeStyle={{ width: getWidthDp(150) }} />
+                  </Text>
+                </View>
+
+              </LinearGradient>
+
+            )}
           </View>
+
         </View>
       </WaterMarkView>
 
@@ -401,37 +402,35 @@ export default ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.bg1,
-    // paddingBottom: pTx(2)
   },
   row1: {
     flexDirection: "row",
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'oldlace',
-    height: hdp(300)
+    height: getHeightDp(300)
   },
   row2: {
     width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: 'space-between',
-    marginBottom: -hdp(10),
-    alignSelf: 'center'
+    alignSelf: 'center',
+    marginBottom: -getHeightDp(20),
   },
   row3: {
-    marginTop: hdp(5),
     width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    marginBottom: -hdp(5),
+    marginBottom: getHeightDp(20),
     alignSelf: 'center',
   },
 
   item3: {
-    marginBottom: hdp(20),
+    marginBottom: getHeightDp(20),
     width: "31%",
-    height: hdp(120),
+    height: getHeightDp(200),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
@@ -439,16 +438,16 @@ const styles = StyleSheet.create({
 
   },
   imgSty: {
-    width: wdp(30),
-    height: wdp(30)
+    width: getWidthDp(50),
+    height: getWidthDp(50)
   },
   imgStySmall: {
-    width: wdp(25),
-    height: wdp(25)
+    width: getWidthDp(35),
+    height: getWidthDp(35)
   },
   imgSty1: {
-    width: wdp(50),
-    height: wdp(50)
+    width: getWidthDp(80),
+    height: getWidthDp(80)
   },
   yy: {
     shadowColor: "#000",

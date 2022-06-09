@@ -162,7 +162,7 @@ export default (props) => {
             width: '100%',
             //  margin: 10,
             position: 'absolute',
-            top: 80,
+            top: 90,
             zIndex: 2
           }}>
             <View style={{
@@ -174,7 +174,7 @@ export default (props) => {
               alignItems: 'center'
             }}>
               <Text>搜索历史</Text>
-              <Icon onPress={handleDeleteHis} size={20} name="trash-outline" style={{ color: 'black' }} />
+              <Icon onPress={handleDeleteHis} size={18} name="trash-outline" style={{ color: 'black' }} />
             </View>
 
             <View style={{

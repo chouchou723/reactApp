@@ -3,12 +3,10 @@ import {
   View,
   TextInput,
   TouchableOpacity,
-  Dimensions
 } from 'react-native';
-import { Text, Button } from 'react-native-elements';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-const { width, height } = Dimensions.get("window"); //第一种写法
-import { hdp, wdp } from '../../size'
+import { getHeightDp, getWidthDp } from '../../size'
 import colors from '../config/colors'
 import { useNavigation } from '@react-navigation/native';
 
@@ -35,8 +33,8 @@ export default ({
 
   return (
     <View style={{
-      width: wdp(380),
-      height: hdp(30),
+      width: getWidthDp(680),
+      height: getHeightDp(60),
       alignSelf: 'center',
       flexDirection: 'row',
       alignItems: 'center',
@@ -44,15 +42,15 @@ export default ({
     }}>
       <View
         style={{
-          width: wdp(330),
-          height: hdp(30),
+          width: getWidthDp(600),
+          height: getHeightDp(60),
           backgroundColor: colors.grey5,
-          borderRadius: wdp(10),
+          borderRadius: 10,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-around',
-          paddingLeft: wdp(5),
-          paddingRight: wdp(5)
+          paddingLeft: getWidthDp(10),
+          paddingRight: getWidthDp(10)
         }} >
         <Icon
           name="ios-search"
@@ -68,7 +66,7 @@ export default ({
           underlineColorAndroid="transparent"
           placeholder={placeholder}
           placeholderTextColor={colors.grey4}
-          style={{ width: wdp(250), height: hdp(50), color: 'black' }}
+          style={{ width: getWidthDp(450), height: getHeightDp(80), color: 'black' }}
           onSubmitEditing={onSubmitEditing}
         >
         </TextInput>
@@ -93,15 +91,6 @@ export default ({
         </View>
       </TouchableOpacity>
 
-      {/* <Button
-        onPress={() => {
-          handleClearInput()
-          navigation.goBack()
-        }}
-        titleStyle={{ height: hdp(23), color: colors.feishu1 }}
-        title="取消"
-        type="clear"
-      /> */}
     </View>
 
   )

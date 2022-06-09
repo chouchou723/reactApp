@@ -11,7 +11,6 @@ import {
   ScrollView
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import { hdp, wdp } from '../../size'
 import commonSty from '../config/commonSty';
 
 const RenderItem = ({

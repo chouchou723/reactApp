@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Canvas from 'react-native-canvas';
 import Ring from './yuanhuan'
 import { Dimensions } from 'react-native';
-import { hdp, wdp } from '../../../../../size';
+import { hdp, getWidthDp } from '../../../../../size';
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -16,11 +16,11 @@ export default ({ arrPre, colorList, total }) => {
 
   const handleCanvas = (canvas) => {
     if (canvas?.getContext) {
-      canvas.height = hdp(320);
+      canvas.height = hdp(400);
       canvas.width = windowWidth;
       const ctx = canvas.getContext('2d');
-      const ring = new Ring(wdp(120), 40, "#ccc", colorList, "round", total);
-      ring.drawRing(ctx, 2 * Math.PI / 3, arrPre, windowWidth / 2, hdp(150));//占据的百分比分别是20%，50%，30%
+      const ring = new Ring(getWidthDp(150), getWidthDp(70), "#ccc", colorList, "round", total);
+      ring.drawRing(ctx, 2 * Math.PI / 3, arrPre, windowWidth / 2, hdp(200));//占据的百分比分别是20%，50%，30%
     }
   }
 

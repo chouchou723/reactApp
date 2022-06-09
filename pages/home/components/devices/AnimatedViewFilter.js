@@ -11,7 +11,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')
-import { wdp, hdp } from '../../../../size'
+import { getWidthDp, getHeightDp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import ModalBg from '../../../components/ModalBg'
 
@@ -85,13 +85,13 @@ export default forwardRef(({
         ]}
       >
         <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: wdp(16), marginTop: hdp(15), flex: 10 }}>
+          <View style={{ marginHorizontal: getWidthDp(16), marginTop: getHeightDp(15), flex: 10 }}>
 
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: hdp(30),
+              marginTop: getHeightDp(30),
             }}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
@@ -108,15 +108,15 @@ export default forwardRef(({
 
             <View style={{
               flexDirection: 'row',
-              marginTop: 15,
+              marginTop: getHeightDp(15),
               borderColor: colors.grey5,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
-                //  labelWidth1={wdp(150)}
+                //  labelWidth1={getWidthDp(150)}
                 screenStyle={true}
                 ref={baseRef1}
-                height={hdp(90)}
+                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={cascade1}
@@ -125,7 +125,7 @@ export default forwardRef(({
                 labelWidth2='67%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(30),
+                  paddingLeft: getWidthDp(60),
                   // backgroundColor: 'red'
                 }}
               />
@@ -135,7 +135,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: hdp(30),
+              marginTop: getHeightDp(30),
             }}>
               <Text style={[styles.title]}>上架位置</Text>
               <Icon
@@ -160,7 +160,7 @@ export default forwardRef(({
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef2}
-                height={hdp(90)}
+                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={cascade3}
@@ -170,7 +170,7 @@ export default forwardRef(({
                 labelWidth3='33%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(30),
+                  paddingLeft: getWidthDp(60),
                   //backgroundColor: 'red'
                 }}
               />
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1
   },
   selectItem: {
-    padding: hdp(5)
+    padding: getHeightDp(5)
   },
   selectText: {
     color: colors.feishu7,
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
   },
   datepicks: {
     flexDirection: 'row',
-    height: hdp(110),
+    height: getHeightDp(110),
     flex: 5,
     justifyContent: 'space-between'
   }
