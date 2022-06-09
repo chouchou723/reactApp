@@ -2,21 +2,16 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  StyleSheet,
   Animated,
   RefreshControl,
-  TouchableOpacity
 } from 'react-native';
-import { Text } from 'react-native-elements';
 import { getFetch, LoadingUtil } from '../../../../utils'
 import colors from '../../../config/colors'
-import { hdp, wdp } from '../../../../size';
 import HeaderTool from '../../../components/HeaderTool';
 import Empty from '../../../components/Empty';
 
 import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
 import commonSty from '../../../config/commonSty';
-import RNCascader from '../../../components/RNCascader';
 import AnimatedViewFilter from './AnimatedViewFilter';
 import RenderFooter from '../../../components/RenderFooter'
 import WaterMarkView from '../../../components/WaterMarkView'

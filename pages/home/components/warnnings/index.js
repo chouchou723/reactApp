@@ -50,7 +50,9 @@ export default (props) => {
 
   const [isrefresh, setIsrefresh] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
-  useBackActionHooks(isOpen, setIsOpen)
+  const scrollRef = useRef(null)
+
+  useBackActionHooks(isOpen, setIsOpen, scrollRef)
 
   useEffect(() => {
     const getApi = async () => {
@@ -60,35 +62,8 @@ export default (props) => {
     getApi()
   }, [])
 
+  const onEndReached = () => {
 
-  // useFocusEffect(
-  //   React.useCallback(() => {
-
-  //     const backAction = () => {
-  //       if (isOpen) {
-  //         setIsOpen(false)
-  //         return true
-  //       } else {
-  //         return null;
-  //       }
-  //     };
-
-  //     const backHandler = BackHandler.addEventListener(
-  //       "hardwareBackPress",
-  //       backAction
-  //     );
-
-  //     return () => {
-  //       if (isOpen) {
-  //         setIsOpen(false)
-  //       }
-  //       backHandler.remove()
-  //     };
-  //   }, [isOpen])
-  // );
-
-  const onEndReached = (num) => {
-    console.log('onEndReached---')
     //如果是正在加载中或没有更多数据了，则返回
     if (showFoot != 0) {
       return;
@@ -223,6 +198,7 @@ export default (props) => {
         </View>
         <View>
           <FlatList
+            ref={scrollRef}
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.08}

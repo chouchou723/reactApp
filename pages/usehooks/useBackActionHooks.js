@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   BackHandler
 } from 'react-native';
@@ -6,7 +6,8 @@ import { useFocusEffect } from '@react-navigation/native';
 
 
 
-const useBackActionHooks = (isOpen, setIsOpen) => {
+const useBackActionHooks = (isOpen, setIsOpen, scrollRef) => {
+
   useFocusEffect(
     React.useCallback(() => {
 
@@ -24,13 +25,17 @@ const useBackActionHooks = (isOpen, setIsOpen) => {
         backAction
       );
 
+      if (scrollRef?.current?.scrollToOffset) {
+        scrollRef.current.scrollToOffset({ offset: 0 })
+      }
+
       return () => {
         if (isOpen) {
           setIsOpen(false)
         }
         backHandler.remove()
       };
-    }, [isOpen, setIsOpen])
+    }, [isOpen, setIsOpen, scrollRef?.current])
   );
 }
 
