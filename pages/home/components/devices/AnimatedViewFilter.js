@@ -153,7 +153,7 @@ export default forwardRef(({
 
             <View style={{
               flexDirection: 'row',
-              marginTop: 15,
+              marginTop: getHeightDp(15),
               borderColor: colors.grey5,
               borderWidth: 1,
             }}>
@@ -171,7 +171,6 @@ export default forwardRef(({
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: getWidthDp(60),
-                  //backgroundColor: 'red'
                 }}
               />
             </View>
@@ -243,16 +242,11 @@ const styles = StyleSheet.create({
   },
   selectedbg: {
     backgroundColor: '#e0ffff',
-    // borderColor: colors.feishu9,
-    // borderWidth: 1
   },
   noselectbg: {
     backgroundColor: colors.grey5,
-    // borderColor: colors.grey5,
-    // borderWidth: 1
   },
   title: {
-    // fontWeight: 'bold'
     fontSize: 14
   },
   datepicks: {

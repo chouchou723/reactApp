@@ -3,6 +3,7 @@ import { Tab, TabView, Text, Badge, ListItem, Button, Icon, Header } from 'react
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import colors from '../../../config/colors';
+import { getHeightDp, getWidthDp } from '../../../../size';
 
 const Details = ({ info = {} }) => {
   return (
@@ -162,12 +163,12 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.grey1,
-    margin: 5
+    margin: getHeightDp(5)
   },
   row: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    padding: 5,
+    padding: getHeightDp(5),
     backgroundColor: 'white'
   },
   row1: {
@@ -186,9 +187,9 @@ const styles = StyleSheet.create({
     borderBottomColor: '#F0F8FF'
   },
   style_image: {
-    height: 50,
-    width: 50,
+    height: getWidthDp(50),
+    width: getWidthDp(50),
     // alignSelf: 'center',
-    margin: 5
-  },
+    margin: getHeightDp(5)
+  }
 })

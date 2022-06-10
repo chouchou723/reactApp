@@ -2,13 +2,12 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  StyleSheet,
   TouchableOpacity,
   Dimensions
 } from 'react-native';
-import { Text, Badge, Card, Header, Chip } from 'react-native-elements';
+import { Text, Header } from 'react-native-elements';
 import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '../../../../utils'
-import { hdp } from '../../../../size';
+import { getHeightDp, getWidthDp } from '../../../../size';
 import colors from '../../../config/colors'
 import Empty from '../../../components/Empty';
 import SearchBar from '../../../components/SearchBar';
@@ -17,8 +16,6 @@ import RenderFooter from '../../../components/RenderFooter'
 import jcRenderItem from '../../../components/RenderItems/jcRenderItem'
 import gjRenderItem from '../../../components/RenderItems/gjRenderItem'
 
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -160,14 +157,13 @@ export default (props) => {
           null :
           <View style={{
             width: '100%',
-            //  margin: 10,
             position: 'absolute',
-            top: 90,
+            top: getHeightDp(180),
             zIndex: 2
           }}>
             <View style={{
               width: '95%',
-              marginBottom: 5,
+              marginBottom: getHeightDp(5),
               alignSelf: 'center',
               justifyContent: 'space-between',
               flexDirection: "row",
@@ -189,11 +185,11 @@ export default (props) => {
                 .map((content, index) =>
                   <TouchableOpacity key={index} onPress={() => handleSearchByHis(content)}>
                     <View style={{
-                      padding: 5,
+                      padding: getHeightDp(5),
                       margin: '5%',
                       backgroundColor: colors.grey4,
                       borderRadius: 10,
-                      minWidth: 30,
+                      minWidth: getWidthDp(30),
                       justifyContent: 'center',
                       alignItems: 'center'
                     }}>
@@ -203,11 +199,13 @@ export default (props) => {
 
 
                 )}
-              {isOpen ?
-                <Icon style={{ marginLeft: 5, color: 'black' }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-up-sharp"></Icon> :
-                <Icon style={{ marginLeft: 5, color: 'black' }} onPress={() => setIsOpen(!isOpen)} size={20} name="chevron-down-sharp"></Icon>
-              }
+              <Icon
+                style={{ marginLeft: getWidthDp(5), color: 'black' }}
+                onPress={() => setIsOpen(!isOpen)}
+                size={20}
+                name={isOpen ? "chevron-up-sharp" : "chevron-down-sharp"}>
 
+              </Icon>
             </View>
 
           </View>

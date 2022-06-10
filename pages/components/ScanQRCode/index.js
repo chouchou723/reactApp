@@ -7,13 +7,12 @@ import {
   ImageBackground,
   View,
 } from 'react-native';
-import { Input, Button, CheckBox, Overlay, Text } from 'react-native-elements';
-import { TouchableOpacity } from "react-native";
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 const ScanQRCode = (props) => {
   const { navigation, route } = props
-  const { formPath, fromTo } = route.params
+  const { fromTo } = route.params
   const moveAnim = useRef(new Animated.Value(-2)).current;
   useEffect(() => {
     startAnimation();

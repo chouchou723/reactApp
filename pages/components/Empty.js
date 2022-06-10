@@ -8,6 +8,7 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 const windowHeight = Dimensions.get('window').height;
 
 import empty from '../images/empty.png'
+import { getWidthDp } from "../../size";
 
 
 export default ({ otherHeight = 0, isBottom = true }) => {
@@ -24,7 +25,7 @@ export default ({ otherHeight = 0, isBottom = true }) => {
     }}>
       <Image
         source={empty}
-        style={{ width: 100, height: 100 }}
+        style={{ width: getWidthDp(100), height: getWidthDp(100) }}
       />
       <Text style={{ color: colors.grey1 }}>暂无数据</Text>
     </View>

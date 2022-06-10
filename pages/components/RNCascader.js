@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React from 'react';
 import {
   View,
   StyleSheet,
@@ -6,7 +6,6 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../config/colors';
 import commonSty from '../config/commonSty';
 
 export default ({

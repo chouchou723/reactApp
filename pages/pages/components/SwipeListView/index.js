@@ -9,6 +9,7 @@ import {
 import { getFetch, postFetch } from '../../../../utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
+import { getHeightDp, getWidthDp } from '../../../../size';
 
 export default function SwipeListViewCom(props) {
   const { navigation, guid } = props
@@ -42,11 +43,11 @@ export default function SwipeListViewCom(props) {
       style={styles.rowFront}
       underlayColor={'#AAA'}
     >
-      <View style={{ justifyContent: 'space-around', height: 50 }}>
+      <View style={{ justifyContent: 'space-around', height: getHeightDp(50) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{
             backgroundColor: colors[data?.item?.severity],
-            padding: 3,
+            padding: getHeightDp(3),
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 6
@@ -221,7 +222,7 @@ export default function SwipeListViewCom(props) {
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          width: 250
+          width: getWidthDp(250)
         }}>
           <Button
             title="取消"
@@ -247,7 +248,7 @@ export default function SwipeListViewCom(props) {
             multiline
             numberOfLines={5}
             editable
-            maxLength={100}
+            maxLength={getWidthDp(100)}
             onChangeText={onChangeText}
             value={value}
           />
@@ -287,17 +288,17 @@ const styles = StyleSheet.create({
     borderBottomColor: '#DDDDDD',
     borderBottomWidth: 1,
     justifyContent: 'center',
-    height: 60,
-    padding: 15
+    height: getHeightDp(60),
+    padding: getHeightDp(15)
   },
   rowBack: {
-    height: 60,
+    height: getHeightDp(60),
     alignItems: 'center',
     backgroundColor: '#DDD',
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingLeft: 15,
+    paddingLeft: getWidthDp(15),
   },
   backRightBtn: {
     alignItems: 'center',
@@ -305,11 +306,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     top: 0,
-    width: 75,
+    width: getWidthDp(75),
   },
   backRightBtnLeft: {
     backgroundColor: 'blue',
-    right: 75,
+    right: getWidthDp(75),
   },
   backRightBtnRight: {
     backgroundColor: 'red',

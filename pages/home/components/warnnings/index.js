@@ -4,9 +4,7 @@ import {
   FlatList,
   Animated,
   RefreshControl,
-  BackHandler
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
 import { getFetch, LoadingUtil } from '../../../../utils'
 import HeaderTool from '../../../components/HeaderTool';
 import AnimatedViewFilter from './AnimatedViewFilter';
@@ -63,7 +61,6 @@ export default (props) => {
     }
     conditionsRef.current = {}
     setFilterNum(0)
-    // setIsOpen(false)
     setState('untreated')
   }
   useBackCloseOpen(isOpen, setIsOpen)
@@ -154,9 +151,6 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerStyle: commonSty.headerStyle,
-      // tabBarStyle: {
-      //   backgroundColor: isOpen ? colors.grey4 : 'white'
-      // },
       headerTitle: () => <HeaderTool
         title='告警'
         pathName='search'
@@ -180,7 +174,6 @@ export default (props) => {
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
     setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
-
     conditionsRef.current.warnType = v2
     conditionsRef.current.deviceType = v3
     conditionsRef.current.startDate = v4

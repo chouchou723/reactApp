@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Text, BottomSheet, ListItem, Icon } from 'react-native-elements';
+import { Text, BottomSheet, ListItem, Icon, Button } from 'react-native-elements';
 import {
-  Button,
   TextInput,
   View,
   Image,
@@ -11,6 +10,8 @@ import {
   ScrollView
 } from 'react-native';
 import { postFetch } from '../../../../../utils'
+import { getHeightDp } from '../../../../../size';
+import colors from '../../../../config/colors'
 
 const warnType = {
   Critical: "严重",
@@ -20,13 +21,12 @@ const warnType = {
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [value, onChangeText] = React.useState('');
-  const [count, setCount] = React.useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const { route, navigation } = props
   const { item } = route.params.item
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
   const { severity, message, handlingSuggestion, createTime, id } = item
-  console.log('state', state)
+
 
 
   React.useLayoutEffect(() => {
@@ -140,6 +140,7 @@ export default (props) => {
   }
 
   return (
+
     <ScrollView
       showsVerticalScrollIndicator={false}
       style={{ flex: 1, color: 'black' }}>
@@ -188,10 +189,11 @@ export default (props) => {
             backgroundColor: 'white',
             flex: 1
           }}>
+
             <View style={{ flex: 5 }}>
-              <Text style={{ margin: 10 }}>处理建议</Text>
+              <Text style={{ margin: getHeightDp(10), marginTop: getHeightDp(50) }}>处理建议</Text>
               <TextInput
-                style={{ height: 40, margin: 10, borderColor: 'gray', borderWidth: 1 }}
+                style={{ height: getHeightDp(200), margin: getHeightDp(10), borderColor: 'gray', borderWidth: 1 }}
                 onChangeText={text => onChangeText(text)}
                 value={value}
               />
@@ -200,7 +202,7 @@ export default (props) => {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-around',
-              marginBottom: 10
+              marginBottom: getHeightDp(10)
             }}>
               <Button
                 onPress={() => {
@@ -254,13 +256,13 @@ const styles = StyleSheet.create({
   },
   title: {
     color: 'blue',
-    margin: 5
+    margin: getHeightDp(5)
   },
   row: {
     justifyContent: 'space-between',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    padding: 5,
+    padding: getHeightDp(5),
     backgroundColor: 'white'
   },
   textFont: {

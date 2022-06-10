@@ -13,7 +13,7 @@ import { getHeightDp } from '../../../size';
 import { navigate } from '../../../RootNavigation';
 
 export default (renderProps) => {
-  const { manufacturer, deviceName, healthStatus, ip, serialNum, joinDeviceType, guid } = renderProps.item
+  const { deviceName, ip, serialNum, joinDeviceType, guid } = renderProps.item
   return (
     <TouchableHighlight
       activeOpacity={0.6}

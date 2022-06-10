@@ -28,7 +28,7 @@ import colors from '../../../config/colors';
 
 import WaterMarkView from '../../../components/WaterMarkView'
 const windowWidth = Dimensions.get('window').width;
-import { getFontDp, getHeightDp, getWidthDp } from '../../../../size';
+import { getHeightDp, getWidthDp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
 
 const RenderItem = ({ index, item, total, colorList }) => {

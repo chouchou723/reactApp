@@ -20,6 +20,7 @@ import commonSty from '../../../config/commonSty';
 import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
 import useBackActionHooks from '../../../usehooks/useBackActionHooks';
 import useBackCloseOpen from '../../../usehooks/useBackCloseOpen';
+import { getHeightDp, getWidthDp } from '../../../../size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -254,10 +255,10 @@ export default (props) => {
         <View
           style={{
             position: 'absolute',
-            bottom: 10,
-            right: 10,
-            width: 30,
-            height: 30,
+            bottom: getWidthDp(20),
+            right: getWidthDp(20),
+            width: getWidthDp(60),
+            height: getWidthDp(60),
             backgroundColor: colors.feishu12,
             justifyContent: 'center',
             alignItems: 'center',

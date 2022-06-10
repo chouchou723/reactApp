@@ -31,11 +31,9 @@ const RenderItem = ({
     return sk[value] === v[value] ? commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText
   }
 
-  //if (isOpen && Array.isArray(data) && data.length > 0) {
   return (
     <ScrollView style={[{
       height: height,
-      // width: '98%',
       borderRadius: 10,
     }]}>
       {data?.map((it, index) => {
@@ -50,17 +48,12 @@ const RenderItem = ({
             style={[
               handleSelectBgColor(selectItem, it),
               {
-                // marginHorizontal: 2,
-                // width: 80,
-                // width: labelWidth,
-                // backgroundColor: c[index],
                 ...labelSty
               },
             ]}
           >
             <Text
               style={[handleSelectTextColor(selectItem, it),
-                //{ backgroundColor: 'red' }
               ]}
               numberOfLines={1}
             >
@@ -74,8 +67,7 @@ const RenderItem = ({
       }
     </ScrollView >
   )
-  //}
-  // return null
+
 
 }
 
@@ -166,8 +158,6 @@ export default forwardRef(({
   }
   const handleClick3 = (item) => {
     setSelectItem3(item)
-    // const list = list2.find(obj => obj.value === key)
-    // setList3(list.children)
   }
 
   const labelWidth = {
@@ -186,7 +176,6 @@ export default forwardRef(({
     <View style={{
       width: '100%',
       flexDirection: 'row',
-      // justifyContent: 'space-between',
     }}>
       {
         [
@@ -200,7 +189,6 @@ export default forwardRef(({
           }
 
           return <View style={{
-            // backgroundColor: c[index],
             minWidth: labelWidth[index]
           }}>
             <RenderItem

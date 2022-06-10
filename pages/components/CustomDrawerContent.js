@@ -4,16 +4,13 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text, Button } from 'react-native-elements';
+import { Avatar, Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../config/colors'
-import { getHeightDp } from '../../size'
+import { getHeightDp, getWidthDp } from '../../size'
 import {
-  createDrawerNavigator,
   DrawerContentScrollView,
-  DrawerItemList,
-  DrawerItem,
   useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
@@ -77,7 +74,7 @@ export default (props) => {
               size={20}
               color={colors.feishu10}
             />
-            <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: 5 }]}>退出</Text>
+            <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: getWidthDp(5) }]}>退出</Text>
           </View>
         </TouchableHighlight>
 
@@ -89,6 +86,5 @@ export default (props) => {
 const styles = StyleSheet.create({
   itemLeft: {
     marginLeft: '6%',
-
   }
 })

@@ -3,6 +3,7 @@ import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, 
 import { getFetch, getFetchByUrl } from '../../../../../utils'
 import { Text } from 'react-native-elements';
 import ZcGj from '../../../../pages/zcgj'
+import { getHeightDp, getWidthDp } from '../../../../../size';
 
 export default (props) => {
   const guid = props.route.params.guid
@@ -40,12 +41,12 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#969696',
-    margin: 5
+    margin: getHeightDp(5)
   },
   row: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    padding: 5,
+    padding: getWidthDp(5),
     backgroundColor: 'white'
   },
   row1: {
@@ -64,9 +65,9 @@ const styles = StyleSheet.create({
     borderBottomColor: '#F0F8FF'
   },
   style_image: {
-    height: 50,
-    width: 50,
+    height: getWidthDp(50),
+    width: getWidthDp(50),
     // alignSelf: 'center',
-    margin: 5
+    margin: getHeightDp(5)
   },
 })

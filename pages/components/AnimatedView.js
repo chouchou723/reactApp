@@ -2,22 +2,14 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  SafeAreaView,
   View,
-  FlatList,
   StyleSheet,
-  TextInput,
-  TouchableOpacity,
   Dimensions,
-  ActivityIndicator,
   Animated,
-  ScrollView
 } from 'react-native';
-import { Text } from 'react-native-elements';
-import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../config/colors'
 const { width, height } = Dimensions.get('window')
-import { wdp, hdp } from '../../size'
+import { getHeightDp } from '../../size'
 import AnimatedBaseView from './AnimatedBaseView';
 export default ({
   isOpen,
@@ -25,10 +17,7 @@ export default ({
   value = 'value',
   children = 'children',
   options,
-  handSelectSubmit,
-  menuLevel,
   fadeAnim,
-  clearSelectedItem
 }) => {
 
   useEffect(() => {
@@ -93,7 +82,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   selectItem: {
-    padding: hdp(5)
+    padding: getHeightDp(5)
   },
   selected: {
     backgroundColor: colors.grey5,

@@ -3,6 +3,7 @@ import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, 
 import { getFetch } from '../../../../../utils'
 import { Text } from 'react-native-elements';
 import colors from '../../../../config/colors';
+import { getHeightDp, getWidthDp } from '../../../../../size';
 
 const d = require('../../../../../imgs/d.png');
 const d1 = require('../../../../../imgs/d1.png');
@@ -120,7 +121,7 @@ export default (props) => {
               backgroundColor: 'white'
             }}>
               {fuwuqi.map(item =>
-                <View style={{ margin: 5, alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ margin: getHeightDp(5), alignItems: 'center', justifyContent: 'center' }}>
                   <Image source={item.img} style={styles.style_image} />
                   <Text>{item.name}</Text>
                 </View>
@@ -138,12 +139,12 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.grey1,
-    margin: 5
+    margin: getWidthDp(5),
   },
   row: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    padding: 5,
+    padding: getWidthDp(5),
     backgroundColor: 'white'
   },
   row1: {
@@ -162,10 +163,10 @@ const styles = StyleSheet.create({
     // borderBottomColor: colors.grey5
   },
   style_image: {
-    height: 50,
-    width: 50,
+    height: getWidthDp(50),
+    width: getWidthDp(50),
     // alignSelf: 'center',
-    margin: 5
+    margin: getWidthDp(5)
   },
   name: {
     color: colors.grey1

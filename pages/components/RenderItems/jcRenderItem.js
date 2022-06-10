@@ -6,7 +6,6 @@ import {
 } from 'react-native';
 import {
   Text,
-  Badge,
   Card,
 } from 'react-native-elements';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialIcons';

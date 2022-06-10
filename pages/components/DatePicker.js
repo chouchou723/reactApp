@@ -1,19 +1,13 @@
 import React, { useEffect, useState, useRef, forwardRef, useImperativeHandle } from 'react';
 import {
-  SafeAreaView,
   View,
-  FlatList,
   StyleSheet,
-  TextInput,
   TouchableOpacity,
-  Dimensions,
-  ActivityIndicator,
-  Animated,
   ScrollView
 } from 'react-native';
-import { Text, Chip, Button, Card } from 'react-native-elements';
+import { Text } from 'react-native-elements';
 import colors from '../config/colors'
-import { wdp, hdp } from '../../size'
+import { getWidthDp, getHeightDp } from '../../size'
 import commonSty from '../config/commonSty'
 
 const getDaysInMonth = (year, month) => {
@@ -29,7 +23,7 @@ const m = Array.from({ length: 12 }, (v, i) => i + 1)
 
 
 export default forwardRef(({
-  sHeight = 105
+  sHeight = getHeightDp(105)
 }, ref) => {
 
   const [d, setD] = useState(Array.from({ length: 30 }, (v, i) => i + 1))
@@ -65,10 +59,6 @@ export default forwardRef(({
   return (
     <View style={{
       flexDirection: 'row',
-      // justifyContent: 'space-between',
-      // flex: 1,
-      // backgroundColor: 'red',
-      // width: 180,
       height: sHeight
     }}>
       {[
@@ -85,7 +75,7 @@ export default forwardRef(({
             >
               <View style={[
                 curT === v ? commonSty.selectbydiv1 : commonSty.noselectbydiv1,
-                { marginHorizontal: 6, backgroundColor: 'white' }
+                { marginHorizontal: getWidthDp(6), backgroundColor: 'white' }
               ]}>
                 <Text style={curT === v ? commonSty.selectbytext1 : commonSty.noselectbytext1}>{v}</Text>
               </View>
@@ -106,8 +96,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   selectItem: {
-    padding: hdp(5),
-    width: 50
+    padding: getHeightDp(5),
+    width: getWidthDp(50)
   },
   selected: {
     backgroundColor: colors.grey5,

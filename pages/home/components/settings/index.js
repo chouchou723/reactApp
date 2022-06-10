@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { Text } from 'react-native-elements';
 import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
+import { getHeightDp, getWidthDp } from '../../../../size';
 
 export default () => {
 
@@ -32,7 +33,7 @@ export default () => {
       color: 'black'
     }]}>
       <View style={{ flex: 2, backgroundColor: "#E0FFFF", justifyContent: 'center', alignItems: 'center' }} >
-        <View style={{ backgroundColor: "green", width: 100, height: 100, borderRadius: 50 }} >
+        <View style={{ backgroundColor: "green", width: getWidthDp(100), height: getWidthDp(100), borderRadius: 50 }} >
           <Image
             style={styles.tinyLogo}
             source={pimg}
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: 'space-between',
-    margin: 10,
+    margin: getHeightDp(10),
     borderBottomWidth: 1,
     borderBottomColor: '#F5F5F5'
   },
@@ -77,21 +78,21 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   tinyLogo: {
-    width: 100,
-    height: 100,
+    width: getWidthDp(100),
+    height: getWidthDp(100),
   },
   logo: {
-    width: 66,
-    height: 58,
+    width: getWidthDp(66),
+    height: getWidthDp(58),
   },
   textview: {
-    marginTop: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
+    marginTop: getHeightDp(10),
+    paddingHorizontal: getHeightDp(8),
+    paddingVertical: getHeightDp(6),
     borderRadius: 4,
     backgroundColor: "oldlace",
     marginHorizontal: "1%",
-    marginBottom: 6,
+    marginBottom: getHeightDp(6),
     textAlign: "center",
   },
   textfont: {

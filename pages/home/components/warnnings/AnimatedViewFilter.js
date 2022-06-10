@@ -33,7 +33,7 @@ const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDa
       <View
         style={{
           width: '100%',
-          height: 30,
+          height: getHeightDp(30),
           borderBottomColor: isShowDateSelect ? colors.primary : colors.grey5,
           borderBottomWidth: 1,
           justifyContent: 'center',
@@ -279,7 +279,7 @@ export default forwardRef(({
 
             {isShowDateSelect ?
               <View style={{
-                marginTop: 10,
+                marginTop: getHeightDp(10),
                 flexDirection: 'row',
                 justifyContent: 'space-evenly',
                 height: getHeightDp(150)
@@ -384,16 +384,11 @@ const styles = StyleSheet.create({
   },
   selectedbg: {
     backgroundColor: '#e0ffff',
-    // borderColor: colors.feishu9,
-    // borderWidth: 1
   },
   noselectbg: {
     backgroundColor: colors.grey5,
-    // borderColor: colors.grey5,
-    // borderWidth: 1
   },
   title: {
-    // fontWeight: 'bold'
     fontSize: 14
   },
   datepicks: {

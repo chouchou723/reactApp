@@ -12,6 +12,7 @@ import CascadePickerCom from '../../../../components/CascadePickerCom'
 
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../../config/colors';
+import { getHeightDp, getWidthDp } from '../../../../../size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -142,9 +143,9 @@ const ZhiChanAdd = (props) => {
 
 
   return <View style={{ backgroundColor: colors.bg1, flex: 1 }} >
-    <View style={{ margin: 15 }}>
+    <View style={{ margin: getHeightDp(15) }}>
       <View style={styles.inputSty}>
-        <View style={{ width: 65, flexDirection: 'row' }}>
+        <View style={{ width: getWidthDp(65), flexDirection: 'row' }}>
           <Text style={{ color: 'red' }}>*</Text>
           <Text>资产名称</Text>
         </View>
@@ -164,11 +165,11 @@ const ZhiChanAdd = (props) => {
         />
       </View>
       {err1 ? <View>
-        <Text style={{ color: 'red', marginLeft: 60 }}>{err1}</Text>
+        <Text style={{ color: 'red', marginLeft: getWidthDp(60) }}>{err1}</Text>
       </View> : null}
 
       <View style={styles.inputSty}>
-        <View style={{ width: 65, flexDirection: 'row' }}>
+        <View style={{ width: getWidthDp(65), flexDirection: 'row' }}>
           <Text> </Text>
           <Text>序列号</Text>
         </View>
@@ -188,7 +189,7 @@ const ZhiChanAdd = (props) => {
       </View>
 
       <View style={styles.inputSty}>
-        <View style={{ width: 65, flexDirection: 'row' }}>
+        <View style={{ width: getWidthDp(65), flexDirection: 'row' }}>
           <Text> </Text>
           <Text>资产IP</Text>
         </View>
@@ -205,7 +206,7 @@ const ZhiChanAdd = (props) => {
           <Text style={{ color: 'red' }}>*</Text>
           <Text>资产类型</Text>
           <TouchableOpacity onPress={() => onselect(1)}>
-            <Text style={{ color: '#888888', marginLeft: 5 }}>
+            <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
               {(zclx || []).map(it => it?.name).join('/') || '请选择'}
             </Text>
           </TouchableOpacity>
@@ -218,7 +219,7 @@ const ZhiChanAdd = (props) => {
         />
       </View>
       {err2 ? <View>
-        <Text style={{ color: 'red', marginLeft: 60 }}>{err2}</Text>
+        <Text style={{ color: 'red', marginLeft: getWidthDp(60) }}>{err2}</Text>
       </View> : null}
 
       <View style={styles.selectSty}>
@@ -226,7 +227,7 @@ const ZhiChanAdd = (props) => {
           <Text style={{ color: 'red' }}>*</Text>
           <Text>资产厂商</Text>
           <TouchableOpacity onPress={() => onselect(2)}>
-            <Text style={{ color: '#888888', marginLeft: 5 }}>
+            <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
               {(zccs || []).map(it => it?.name).join('/') || '请选择'}
             </Text>
           </TouchableOpacity>
@@ -240,10 +241,10 @@ const ZhiChanAdd = (props) => {
         />
       </View>
       {err3 ? <View>
-        <Text style={{ color: 'red', marginLeft: 60 }}>{err3}</Text>
+        <Text style={{ color: 'red', marginLeft: getWidthDp(60) }}>{err3}</Text>
       </View> : null}
 
-      <View style={{ marginTop: 50 }}>
+      <View style={{ marginTop: getHeightDp(50) }}>
         <Text style={styles.fontSty}>说明:</Text>
         <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
         <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
@@ -276,7 +277,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   selectSty: {
-    marginTop: 20,
+    marginTop: getHeightDp(20),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'

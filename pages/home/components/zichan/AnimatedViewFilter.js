@@ -19,7 +19,7 @@ import { Text, Chip, Button, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')
-import { wdp, getHeightDp } from '../../../../size'
+import { wdp, getHeightDp, getWidthDp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import commonSty from '../../../config/commonSty';
 import ModalBg from '../../../components/ModalBg'
@@ -92,7 +92,7 @@ export default forwardRef(({
         ]}
       >
         <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: wdp(16), flex: 10 }}>
+          <View style={{ marginHorizontal: getHeightDp(16), flex: 10 }}>
 
             <Text style={[styles.title, { marginTop: getHeightDp(30) }]}>资产状态</Text>
             <View
@@ -137,13 +137,11 @@ export default forwardRef(({
                       assetStatus === id ?
                         commonSty.gjcascadeselectbydiv : commonSty.gjcascadenoselectbydiv,
                       {
-                        width: wdp(200),
+                        width: getWidthDp(200),
                         height: getHeightDp(60),
-                        //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center',
                         marginTop: getHeightDp(30)
-                        //    backgroundColor: 'rgba(22,18,48,0.1)'
                       }]}>
                       <Text
                         style={assetStatus === id ?
@@ -197,8 +195,7 @@ export default forwardRef(({
                 labelWidth2='67%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(30),
-                  // backgroundColor: 'red'
+                  paddingLeft: getWidthDp(30),
                 }}
               />
             </View>
@@ -223,7 +220,7 @@ export default forwardRef(({
 
             <View style={{
               flexDirection: 'row',
-              marginTop: 15,
+              marginTop: getHeightDp(15),
               borderColor: colors.grey5,
               borderWidth: 1,
             }}>
@@ -240,7 +237,7 @@ export default forwardRef(({
                 labelWidth3='33%'
                 labelSty={{
                   alignItems: 'flex-start',
-                  paddingLeft: wdp(30),
+                  paddingLeft: getWidthDp(30),
                   // backgroundColor: 'red'
                 }}
               />

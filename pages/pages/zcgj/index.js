@@ -18,6 +18,7 @@ import {
 import Details from '../components/Details'
 import Warnnings from '../components/Warnnings'
 import colors from '../../config/colors';
+import { getHeightDp } from '../../../size';
 
 
 const ZcGj = ({ info }) => {
@@ -60,11 +61,11 @@ const styles = StyleSheet.create({
     color: 'red',
     borderBottomColor: 'red',
     borderBottomWidth: 1,
-    padding: 15
+    padding: getHeightDp(15)
   },
   noselected: {
     color: 'black',
-    padding: 15
+    padding: getHeightDp(15)
   },
   container: {
     // flex: 1
