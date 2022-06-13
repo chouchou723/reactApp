@@ -29,7 +29,7 @@ build/
 local.properties
 *.iml
 *.hprof
-
+my-release-key.keystore
 # node.js
 #
 node_modules/

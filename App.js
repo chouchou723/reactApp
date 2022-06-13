@@ -35,7 +35,7 @@ const RootRouteScreen = () => {
   }, [])
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider initialMetrics={null}>
       {/* 沉浸式 */}
       <StatusBar
         barStyle='dark-content'
