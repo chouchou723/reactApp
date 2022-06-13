@@ -12,7 +12,8 @@ export default {
   grey5: '#e1e8ee',
   dkGreyBg: '#232323',
   greyOutline: '#cbd2d9',
-
+white:'#ffffff',
+blue:'#3370FF',
 
   feishu1: '#3370FF',
   feishu2: '#00D6B9',
