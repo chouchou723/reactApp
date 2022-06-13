@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useContext } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   View,
   StyleSheet,
@@ -24,14 +25,14 @@ const allInfo = require('../../../global');
 import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
 import { GlobalContext } from '../../../globalContext'
-import { wdp,hdp,getWidthDp,getHeightDp } from '../../../size';
-import { 
-    useSafeAreaInsets,
-    SafeAreaInsetsContext
-  } from 'react-native-safe-area-context';
-  import { StatusBar } from 'react-native';
+import { wdp, hdp, getWidthDp, getHeightDp } from '../../../size';
+import {
+  useSafeAreaInsets,
+  SafeAreaInsetsContext
+} from 'react-native-safe-area-context';
+import { StatusBar } from 'react-native';
 import { color } from 'react-native-reanimated';
- 
+
 const statusBarHeight = StatusBar.currentHeight;
 
 const Toast = (info = '') => {
@@ -93,21 +94,24 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-const {left, right, top, bottom} = useSafeAreaInsets();
+  const { left, right, top, bottom } = useSafeAreaInsets();
+
+
+
+  const getTokenFun = async () => {
+    try {
+      const token = await AsyncStorage.getItem('token')
+      if (token) {
+        navigation.navigate('Home')
+      }
+    } finally {
+      setTimeout(() => {
+        setIsInit(true)
+      }, 100)
+    }
+  }
 
   useEffect(() => {
-    const getTokenFun = async () => {
-      try {
-        const token = await AsyncStorage.getItem('token')
-        if (token) {
-          navigation.navigate('Home')
-        }
-      } finally {
-        setTimeout(() => {
-          setIsInit(true)
-        }, 100)
-      }
-    }
     getTokenFun()
   }, [])
 
@@ -134,9 +138,7 @@ const {left, right, top, bottom} = useSafeAreaInsets();
       }
 
     }
-
     init()
-
   }, [])
 
   const login = async () => {
@@ -148,10 +150,8 @@ const {left, right, top, bottom} = useSafeAreaInsets();
     const isPasswordValidFlag =
       password?.length || passwordInput.current.shake();
 
-
     setIsUserNameValid(isUseNameValidFlag)
     setIsPassWordValid(isPasswordValidFlag)
-
 
     if (!isUseNameValidFlag || !isPasswordValidFlag) {
       return
@@ -176,8 +176,6 @@ const {left, right, top, bottom} = useSafeAreaInsets();
       ip
     })
 
-    console.log('res+++', res)
-
     if (res?.resultCode === -2) {
       setIsUserNameValidMsg(res?.resultDesc)
       setIsUserNameValid(false)
@@ -186,7 +184,6 @@ const {left, right, top, bottom} = useSafeAreaInsets();
       setIsPassWordValidMsg(res?.resultDesc)
       setIsPassWordValid(false)
     }
-
 
     if (res?.resultCode === 0) {
 
@@ -230,21 +227,21 @@ const {left, right, top, bottom} = useSafeAreaInsets();
               // inputContainerStyle={{ borderBottomColor: colors.grey4 }}
               ref={userNameInput}
               containerStyle={styles.text_input}
-              inputContainerStyle={{borderBottomColor:colors.greyOutline,height: getHeightDp(60)}}
+              inputContainerStyle={{ borderBottomColor: colors.greyOutline, height: getHeightDp(60) }}
               inputStyle={styles.inputStyle}
               placeholder={'请输入账号'}
               placeholderTextColor='#c0c4cc'
-              returnKeyType = {"next"}
-              onSubmitEditing={()=>this.passwordInput.focus()}
+              returnKeyType={"next"}
+              onSubmitEditing={() => this.passwordInput.focus()}
               onChangeText={userName => setUserName(userName)}
               value={userName}
               errorMessage={userName ? '' : isUserNameValidMsg}
             />
             <Input
-              ref={(input)=>this.passwordInput=input}
+              ref={(input) => this.passwordInput = input}
               secureTextEntry={true}
               containerStyle={styles.text_input2}
-              inputContainerStyle={{borderBottomColor:colors.greyOutline,height: getHeightDp(60)}}
+              inputContainerStyle={{ borderBottomColor: colors.greyOutline, height: getHeightDp(60) }}
               inputStyle={styles.inputStyle}
               placeholder={'请输入密码'}
               onSubmitEditing={login}
@@ -257,26 +254,25 @@ const {left, right, top, bottom} = useSafeAreaInsets();
             <CheckBox
               title='记住密码'
               checked={ischecked}
-              checkedIcon={ <Icon
+              checkedIcon={<Icon
                 name="check-square"
                 size={24}
                 color={colors.feishu3}
-              /> }
+              />}
               uncheckedIcon={
                 <Icon
-                name="square-o"
-                size={25}
-                color={colors.greyOutline}
-              /> 
+                  name="square-o"
+                  size={25}
+                  color={colors.greyOutline}
+                />
               }
               onPress={() => setIschecked(!ischecked)}
               containerStyle={{
                 backgroundColor: 'transparent',
                 borderColor: 'transparent',
                 marginLeft: getWidthDp(30),
-                marginTop:getHeightDp(15),
-                alignSelf:'flex-start'
-                // marginTop:-20
+                marginTop: getHeightDp(15),
+                alignSelf: 'flex-start'
               }}
             />
 
@@ -483,16 +479,16 @@ const styles = StyleSheet.create({
   container: {
     height: Dimensions.get('screen').height,
     backgroundColor: colors.feishu3,
-      alignItems: 'center',
-            justifyContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   containerBody: {
     width: getWidthDp(650),
-    height:getHeightDp(1000),
+    height: getHeightDp(1000),
     borderRadius: 10,
     backgroundColor: 'white',
-        elevation: 15,
-      alignItems: 'center',
+    elevation: 15,
+    alignItems: 'center',
 
 
 
@@ -510,8 +506,8 @@ const styles = StyleSheet.create({
     elevation: 1.5,
     padding: getWidthDp(20),
     // justifyContent: 'space-around',
-        elevation: 10,
-        alignItems:'center'
+    elevation: 10,
+    alignItems: 'center'
   },
 
   loginButton: {
@@ -558,14 +554,14 @@ const styles = StyleSheet.create({
   text_input: {
     width: getWidthDp(450),
     height: getHeightDp(70),
-    padding:0,
+    padding: 0,
     marginTop: getHeightDp(10),
   },
-  inputStyle:{
+  inputStyle: {
     // height: getHeightDp(70),
-    padding:0
+    padding: 0
   },
-  text_input2:{
+  text_input2: {
     width: getWidthDp(450),
     height: getHeightDp(70),
     marginTop: getHeightDp(30),
