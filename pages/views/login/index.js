@@ -230,7 +230,7 @@ const {top} = useSafeAreaInsets();
     setSelectedHttp(selectedHttpv || 'http')
   }
 const switchModal = ()=>{
-    console.log(1230)
+    // console.log(1230)
     setModalvisible(false);
     initIpPort();
     setIsIpValid(true);
@@ -488,12 +488,12 @@ const switchModal = ()=>{
             </View>
             {/* <Text>格式为：http(s)://192.168.5.241:8080</Text> */}
           </View>
-          <View
+          {/* <View
             style={[styles.box]}
-          >
+          > */}
             <View
               style={{
-                width: '100%',
+               height:getHeightDp(80),
                 flexDirection: 'row',
                 justifyContent: 'space-around',
                 backgroundColor: colors.white
@@ -503,9 +503,9 @@ const switchModal = ()=>{
                 title="确定"
                 titleStyle={{
                   color: colors.blue,
-                  fontWeight:'bold'
+                  fontWeight:'bold',
                 }}
-                buttonStyle={{ width: '100%' }}
+                containerStyle={{ flex:1,justifyContent:'center' }}
                 onPress={() => {
 
                   const isIpValidFlag =
@@ -533,14 +533,14 @@ const switchModal = ()=>{
                 titleStyle={{
                   color: colors.blue
                 }}
-                buttonStyle={{ width: '100%' }}
+                containerStyle={{ flex:1 ,justifyContent:'center'}}
                 onPress={() => {
                     setIsVisible(false)
                     Keyboard.dismiss();
                 }}
               />
             </View>
-          </View>
+          {/* </View> */}
 
 
         </View>

@@ -13,7 +13,7 @@ const uiWidthPx = 750;
 const uiHeightPx = 1334;
 //获取屏幕宽度
 const deviceWidthDp = Dimensions.get('window').width;
-console.log(deviceWidthDp,uiWidthPx)
+console.log(deviceWidthDp,uiWidthPx,PixelRatio.get(),PixelRatio.getFontScale())
 //获取屏幕高度
 const deviceHeightDp = Dimensions.get('window').height;
 export const hdp = uiEle => {
