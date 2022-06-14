@@ -1,0 +1,43 @@
+import React from 'react';
+import { Text } from 'react-native-elements';
+import {
+  View,
+  StyleSheet,
+} from 'react-native';
+import colors from '../../config/colors';
+import { getHeightDp } from '../../../size';
+
+export default ({ data = [] }) => {
+
+  return (
+    <View style={styles.container}>
+      {data.map(({ name, value }, index) =>
+        <View
+          key={index}
+          style={{
+            marginHorizontal: getHeightDp(20),
+            marginTop: getHeightDp(20),
+            marginBottom: index === data.length - 1 ? getHeightDp(20) : 0,
+            height: getHeightDp(65),
+            justifyContent: 'space-between',
+          }}>
+          <Text
+            style={{
+              color: colors.grey2
+            }}>
+            {name}
+          </Text>
+          <Text>{value}</Text>
+        </View>
+      )}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: '#fff',
+    margin: getHeightDp(30),
+    borderRadius: 10
+  }
+})

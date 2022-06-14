@@ -1,46 +1,46 @@
-import React, { useEffect, useState } from 'react';
-import { Text, BottomSheet, ListItem, Icon, Button } from 'react-native-elements';
+import React, { useState } from 'react';
+import { Text, Button } from 'react-native-elements';
 import {
   TextInput,
   View,
-  Image,
   StyleSheet,
   Alert,
   Modal,
   ScrollView
 } from 'react-native';
 import { postFetch } from '../../../../../utils'
-import { getHeightDp } from '../../../../../size';
+import { getHeightDp, getWidthDp, getFontDp } from '../../../../../size';
 import colors from '../../../../config/colors'
+import DetailRenderItem from '../../../../components/RenderItems/DetailRenderItem';
+import Icon from 'react-native-vector-icons/Ionicons';
 
 const warnType = {
   Critical: "严重",
   Warning: "警告",
   Minor: "轻微",
 }
+
+const containerStyle = {
+  width: getWidthDp(280),
+  height: getHeightDp(60)
+}
+
+const titleStyle = {
+  fontSize: getFontDp(25)
+}
+
+const iconContainerStyle = {
+  alignItems: 'center',
+  marginRight: 10,
+  backgroundColor: 'red'
+}
+
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [value, onChangeText] = React.useState('');
-  const [isVisible, setIsVisible] = useState(false);
   const { route, navigation } = props
   const { item } = route.params.item
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
-  const { severity, message, handlingSuggestion, createTime, id } = item
-
-
-
-  React.useLayoutEffect(() => {
-    navigation.setOptions({
-      headerRight: () => (
-        <Icon
-          name="list"
-          size={24}
-          color='black'
-          onPress={() => setIsVisible(true)}
-        />
-      ),
-    });
-  }, [navigation]);
 
   const onPressLearnMore = () => {
     Alert.alert(
@@ -99,173 +99,168 @@ export default (props) => {
     );
   }
 
-  const list = []
-  if (state === 'untreated') {
-    list.push(
-      {
-        title: '处理',
-        containerStyle: { backgroundColor: '#AAAAAA' },
-        titleStyle: { color: 'white' },
-        onPress: () => setModalVisible(true),
-      },
-      {
-        title: '屏蔽',
-        containerStyle: { backgroundColor: '#AAAAAA' },
-        titleStyle: { color: 'white' },
-        onPress: () => onPressLearnMore(),
-      },
-      {
-        title: '取消',
-        containerStyle: { backgroundColor: '#DDDDDD' },
-        titleStyle: { color: 'white' },
-        onPress: () => setIsVisible(false),
-      }
-    )
-  }
-  if (state === 'masked') {
-    list.push(
-      {
-        title: '取消屏蔽',
-        containerStyle: { backgroundColor: '#AAAAAA' },
-        titleStyle: { color: 'white' },
-        onPress: () => jiepingbi(),
-      },
-      {
-        title: '取消',
-        containerStyle: { backgroundColor: '#DDDDDD' },
-        titleStyle: { color: 'white' },
-        onPress: () => setIsVisible(false),
-      },
-    )
-  }
-
+  const {
+    severity,
+    message,
+    createTime,
+    warningType,
+    id,
+    ip,
+    productNames,
+    deviceType,
+    warningTimes,
+    manufacturer,
+    handlingSuggestion
+  } = item
+  const data_list = [
+    { name: '流水号', value: id },
+    { name: '告警信息', value: message },
+    { name: '告警处理建议', value: handlingSuggestion },
+    { name: '告警等级', value: warnType[severity] },
+    { name: '告警分类', value: warningType },
+    { name: '告警设备IP', value: ip },
+    { name: '告警设备名称', value: productNames },
+    { name: '告警设备类型', value: deviceType },
+    { name: '告警设备厂商', value: manufacturer },
+    { name: '首次发生时间', value: createTime },
+    { name: '重复次数', value: warningTimes || 0 },
+  ]
   return (
+    <>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{
+          flex: 1,
+          backgroundColor: colors.bg1
+        }}>
 
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      style={{ flex: 1, color: 'black' }}>
-      <View style={styles.container}>
-        <View>
-          <View style={styles.row}>
-            <Text style={styles.textFont}>流水号</Text>
-            <Text>{id}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.textFont}>告警等级</Text>
-            <Text>{warnType[severity]}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.textFont}>告警信息</Text>
-            <Text>{message}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.textFont}>来自数据中心</Text>
-            <Text>123</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.textFont}>处理建议</Text>
-            <Text>{handlingSuggestion}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.textFont} >发生时间</Text>
-            <Text>{createTime}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.textFont}>持续时间</Text>
-            <Text>{1}</Text>
-          </View>
-        </View>
-      </View>
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          setModalVisible(!modalVisible);
-        }}
-      >
-        <View style={{ flex: 1 }}>
-          <View style={{
-            backgroundColor: 'white',
-            flex: 1
-          }}>
+        <DetailRenderItem
+          data={data_list}
+        />
 
-            <View style={{ flex: 5 }}>
-              <Text style={{ margin: getHeightDp(10), marginTop: getHeightDp(50) }}>处理建议</Text>
-              <TextInput
-                style={{ height: getHeightDp(200), margin: getHeightDp(10), borderColor: 'gray', borderWidth: 1 }}
-                onChangeText={text => onChangeText(text)}
-                value={value}
-              />
-            </View>
-
+        <Modal
+          animationType="slide"
+          transparent={true}
+          visible={modalVisible}
+          onRequestClose={() => {
+            setModalVisible(!modalVisible);
+          }}
+        >
+          <View style={{ flex: 1 }}>
             <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-around',
-              marginBottom: getHeightDp(10)
+              backgroundColor: 'white',
+              flex: 1
             }}>
-              <Button
-                onPress={() => {
-                  setModalVisible(false);
-                }}
-                title="取消"
-              />
-              <Button
-                onPress={async () => {
-                  let formdata = new FormData();
-                  formdata.append("TreatmentPlan", value);
-                  formdata.append("id", id);
-                  formdata.append("type", 'add');
-                  const res = await postFetch('/warning/addTreatmentPlan', formdata, navigation)
-                  if (res?.resultDesc === 'success') {
-                    setModalVisible(false);
-                    onChangeText('')
-                    Alert.alert('处理成功！')
-                    navigation.navigate('warnnings', { opt: +new Date() })
-                    setV
-                  } else {
-                    Alert.alert(res?.resultDesc)
-                  }
-                }}
-                title="确定"
-              />
-            </View>
 
+              <View style={{ flex: 5 }}>
+                <Text style={{ margin: getHeightDp(10), marginTop: getHeightDp(50) }}>处理建议</Text>
+                <TextInput
+                  style={{ height: getHeightDp(200), margin: getHeightDp(10), borderColor: 'gray', borderWidth: 1 }}
+                  onChangeText={text => onChangeText(text)}
+                  value={value}
+                />
+              </View>
+
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'space-around',
+                marginBottom: getHeightDp(10)
+              }}>
+                <Button
+                  onPress={() => {
+                    setModalVisible(false);
+                  }}
+                  title="取消"
+                />
+                <Button
+                  onPress={async () => {
+                    let formdata = new FormData();
+                    formdata.append("TreatmentPlan", value);
+                    formdata.append("id", id);
+                    formdata.append("type", 'add');
+                    const res = await postFetch('/warning/addTreatmentPlan', formdata, navigation)
+                    if (res?.resultDesc === 'success') {
+                      setModalVisible(false);
+                      onChangeText('')
+                      Alert.alert('处理成功！')
+                      navigation.navigate('warnnings', { opt: +new Date() })
+                      setV
+                    } else {
+                      Alert.alert(res?.resultDesc)
+                    }
+                  }}
+                  title="确定"
+                />
+              </View>
+
+            </View>
           </View>
-        </View>
-      </Modal>
-      <BottomSheet
-        isVisible={isVisible}
-        containerStyle={{ backgroundColor: 'rgba(0.5, 0.25, 0, 0.2)' }}
-      >
-        {list.map((l, i) => (
-          <ListItem key={i} containerStyle={l.containerStyle} onPress={l.onPress}>
-            <ListItem.Content>
-              <ListItem.Title style={l.titleStyle}>{l.title}</ListItem.Title>
-            </ListItem.Content>
-          </ListItem>
-        ))}
-      </BottomSheet>
-    </ScrollView >
+        </Modal>
+      </ScrollView >
+      <View style={{
+        width: '100%',
+        height: getHeightDp(100),
+        backgroundColor: '#fff',
+        justifyContent: 'space-around',
+        flexDirection: 'row',
+        alignItems: 'center'
+      }}>
+        {state === 'untreated' ?
+          <>
+            <Button
+              onPress={() => setModalVisible(true)}
+              containerStyle={containerStyle}
+              titleStyle={titleStyle}
+              iconContainerStyle={iconContainerStyle}
+              icon={
+                <Icon
+                  style={{ marginRight: getWidthDp(10) }}
+                  name='desktop-outline'
+                  size={15}
+                  color="#fff"
+                />
+              }
+              title="处理"
+            />
+            <Button
+              onPress={() => onPressLearnMore()}
+              buttonStyle={{
+                backgroundColor: colors.grey4
+              }}
+              iconContainerStyle={iconContainerStyle}
+              containerStyle={containerStyle}
+              titleStyle={titleStyle}
+              icon={
+                <Icon
+                  style={{ marginRight: getWidthDp(10) }}
+                  name='eye-off-outline'
+                  size={15}
+                  color="#fff"
+                />
+              }
+              title="屏蔽"
+            />
+          </> : null
+        }
+        {state === 'masked' ?
+          <Button
+            onPress={() => jiepingbi()}
+            containerStyle={containerStyle}
+            titleStyle={titleStyle}
+
+            icon={
+              <Icon
+                style={{ marginRight: getWidthDp(10) }}
+                name='eye-outline'
+                size={15}
+                color="#fff"
+              />
+            }
+            title="取消屏蔽"
+          /> : null
+        }
+      </View>
+    </>
+
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    // flex: 1
-  },
-  title: {
-    color: 'blue',
-    margin: getHeightDp(5)
-  },
-  row: {
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    padding: getHeightDp(5),
-    backgroundColor: 'white'
-  },
-  textFont: {
-    color: 'black'
-  }
-})
