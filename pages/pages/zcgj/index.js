@@ -18,41 +18,42 @@ import {
 import Details from '../components/Details'
 import Warnnings from '../components/Warnnings'
 import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { getFontDp, getHeightDp } from '../../../size';
+import commonSty from '../../config/commonSty'
+import HeaderTool from '../../components/HeaderTool'
+import SwipeListViewCom from '../components/SwipeListView';
 
+const ZcGj = ({ navigation, info }) => {
 
-const ZcGj = ({ info }) => {
   const [index, setIndex] = useState(0)
+
+  const selectColor = {
+    color: colors.primary
+  }
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerStyle: commonSty.headerStyle,
+      headerTitle: () => <View style={{
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '80%'
+      }}>
+        {[{ name: '资产信息', key: 0 }, { name: '告警信息', key: 1 }].map(item =>
+          <TouchableOpacity onPress={() => setIndex(item.key)}>
+            <View>
+              <Text style={[index === item.key ? selectColor : {},
+              { fontSize: getFontDp(30) }]}>{item.name}</Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      </View >
+    });
+  }, [navigation, index]);
+
   return (
     <>
-      <Tab
-        value={index}
-        onChange={setIndex}
-        variant="primary"
-        indicatorStyle={{
-          backgroundColor: colors.secondary3,
-          opacity: 0.8
-        }}
-      >
-        <Tab.Item title="资产信息" />
-        <Tab.Item title="告警信息" />
-      </Tab>
-      <TabView value={index} onChange={setIndex} >
-        <TabView.Item
-          style={{
-            backgroundColor: 'red',
-            width: '100%'
-          }}>
-          <Details info={info} />
-        </TabView.Item>
-        <TabView.Item
-          style={{
-            backgroundColor: 'blue',
-            width: '100%'
-          }}>
-          <Warnnings guid={info.guid} />
-        </TabView.Item>
-      </TabView>
+      {index === 0 ? <Details info={info} /> : <SwipeListViewCom guid={info.guid} />}
     </>
   )
 }

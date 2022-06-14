@@ -31,7 +31,7 @@ export default (props) => {
 
   console.log('info++++', info)
   return (
-    <ZcGj info={info} />
+    <ZcGj info={info} navigation={navigation} />
   )
 }
 

@@ -4,13 +4,11 @@ import {
   TouchableOpacity,
   TouchableHighlight,
   View,
-  TextInput,
-  Dimensions
+  TextInput
 } from 'react-native';
 import { getFetch, postFetch } from '../../../../utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
-import { getHeightDp, getWidthDp } from '../../../../size';
 
 export default function SwipeListViewCom(props) {
   const { navigation, guid } = props
@@ -22,7 +20,7 @@ export default function SwipeListViewCom(props) {
   const [showFoot, setShowFoot] = useState(0)
   const [curRowMap, setcurRowMap] = useState('')
   const [curRowKey, setcurRowKey] = useState('')
-  // const opt = false
+  const opt = false
 
   const onRowDidOpen = rowKey => {
     console.log('This row opened', rowKey);
@@ -44,14 +42,7 @@ export default function SwipeListViewCom(props) {
       style={styles.rowFront}
       underlayColor={'#AAA'}
     >
-      <View style={{
-        justifyContent: 'space-around',
-        height: 50,
-        //  width: Dimensions.get('window').width * 0.98,
-        // backgroundColor: 'yellow',
-        //  alignSelf: 'center'
-      }
-      }>
+      <View style={{ justifyContent: 'space-around', height: 50 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{
             backgroundColor: colors[data?.item?.severity],
@@ -71,7 +62,7 @@ export default function SwipeListViewCom(props) {
                 }[data?.item?.severity]
               }</Text>
           </View>
-          <Text numberOfLines={1}>{data?.item?.message}</Text>
+          <Text>&nbsp;{data?.item?.id}{data?.item?.message?.slice(0, 30)}</Text>
         </View>
 
         <View>
@@ -143,7 +134,6 @@ export default function SwipeListViewCom(props) {
         url += `&deviceGuid=${deviceGuid}`
       }
       const res = await getFetch(url, navigation)
-      console.log('res--', res)
       setCount(res.count)
       setData(page === 1 ? res.data : [...data, ...res.data])
       setShowFoot(0)
@@ -272,7 +262,7 @@ export default function SwipeListViewCom(props) {
         rightOpenValue={-150}
         previewRowKey={'0'}
         previewOpenValue={-40}
-        previewOpenDelay={300}
+        previewOpenDelay={3000}
         onRowDidOpen={onRowDidOpen}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.08}

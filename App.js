@@ -106,6 +106,7 @@ const RootRouteScreen = () => {
           component={zichanDetails}
           options={{
             title: '资产详情',
+            // headerShown: false
           }}
         />
 
