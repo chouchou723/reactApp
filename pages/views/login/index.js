@@ -1,11 +1,11 @@
-import React, { useEffect, useState, useRef, useContext } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   StyleSheet,
   //   Alert,
   Image,
-  ToastAndroid,
+  //   ToastAndroid,
+  StatusBar,
   //   BackHandler,
   //   TouchableHighlight,
   Dimensions,
@@ -25,26 +25,28 @@ import AsyncStorage from '@react-native-community/async-storage';
 // const allInfo = require('../../../global');
 import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
-import { GlobalContext } from '../../../globalContext'
-import { wdp, hdp, getWidthDp, getHeightDp, getFontDp } from '../../../size';
+// import { GlobalContext } from '../../../globalContext'
+import { getWidthDp, getHeightDp, getFontDp } from '../../../size';
+import AlertModal from '../../components/AlertModal'
 import {
   useSafeAreaInsets,
-  SafeAreaInsetsContext
+  // useSafeAreaFrame,
+  // SafeAreaInsetsContext,SafeAreaView
 } from 'react-native-safe-area-context';
-import { StatusBar } from 'react-native';
-import { color } from 'react-native-reanimated';
+//   import { StatusBar } from 'react-native';
+// import { color } from 'react-native-reanimated';
 
-const statusBarHeight = StatusBar.currentHeight;
+// const statusBarHeight = StatusBar.currentHeight;
 
-const Toast = (info = '') => {
-  ToastAndroid.showWithGravityAndOffset(
-    info,
-    ToastAndroid.SHORT,
-    ToastAndroid.CENTER,
-    25,
-    50
-  );
-}
+// const Toast = (info = '') => {
+//   ToastAndroid.showWithGravityAndOffset(
+//     info,
+//     ToastAndroid.SHORT,
+//     ToastAndroid.CENTER,
+//     25,
+//     50
+//   );
+// }
 const validateIP = ip => {
   const regexIP = /^((25[0-5]|2[0-4]\d|((1\d{2})|([1-9]?\d)))\.){3}(25[0-5]|2[0-4]\d|((1\d{2})|([1-9]?\d)))$/g;
   if (regexIP.test(ip)) {
@@ -81,10 +83,12 @@ function Login(props) {
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
   const [portValue, setPortValue] = useState('');
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertModalFlag, setAlertModalFlag] = useState(false);
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
-  const [isUserNameValid, setIsUserNameValid] = useState(true);
-  const [isPassWordValid, setIsPassWordValid] = useState(true);
+  //   const [isUserNameValid, setIsUserNameValid] = useState(true);
+  //   const [isPassWordValid, setIsPassWordValid] = useState(true);
   const [isUserNameValidMsg, setIsUserNameValidMsg] = useState('');
   const [isPassWordValidMsg, setIsPassWordValidMsg] = useState('');
   const [isIpValid, setIsIpValid] = useState(true);
@@ -95,25 +99,24 @@ function Login(props) {
   const portInput = useRef(null);
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
-  const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-  const { left, right, top, bottom } = useSafeAreaInsets();
-
-
-
-  const getTokenFun = async () => {
-    try {
-      const token = await AsyncStorage.getItem('token')
-      if (token) {
-        navigation.navigate('Home')
-      }
-    } finally {
-      setTimeout(() => {
-        setIsInit(true)
-      }, 100)
-    }
-  }
-
+  //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
+  const { top } = useSafeAreaInsets();
+  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2;
+  // const {x, y, width, height} = useSafeAreaFrame();
+  // console.log( useSafeAreaInsets(),statusBarHeight,'top')
   useEffect(() => {
+    const getTokenFun = async () => {
+      try {
+        const token = await AsyncStorage.getItem('token')
+        if (token) {
+          //   navigation.navigate('Home')
+        }
+      } finally {
+        setTimeout(() => {
+          setIsInit(true)
+        }, 100)
+      }
+    }
     getTokenFun()
   }, [])
 
@@ -132,18 +135,20 @@ function Login(props) {
       setSelectedHttp(selectedHttpv || 'http')
       setIschecked(!!ischeckedv)
 
-      if (passwordv) {
-        setIsPassWordValid(true)
-      }
-      if (userNamev) {
-        setIsUserNameValid(true)
-      }
+      //   if (passwordv) {
+      //     setIsPassWordValid(true)
+      //   }
+      //   if (userNamev) {
+      //     setIsUserNameValid(true)
+      //   }
       if (!ipValuev) {
         setModalvisible(true)
       }
 
     }
+
     init()
+
   }, [])
 
   const login = async () => {
@@ -155,21 +160,25 @@ function Login(props) {
     const isPasswordValidFlag =
       password?.length || passwordInput.current.shake();
 
-    setIsUserNameValid(isUseNameValidFlag)
-    setIsPassWordValid(isPasswordValidFlag)
+
+    // setIsUserNameValid(isUseNameValidFlag)
+    // setIsPassWordValid(isPasswordValidFlag)
+
 
     if (!isUseNameValidFlag || !isPasswordValidFlag) {
       return
     }
 
-    if (!ipValue) {
-      Toast("IP不能为空")
+    if (!ipValue || !portValue) {
+      setAlertModalFlag(true);
+      setAlertMessage('请先设置代理服务器!');
+      //   Toast("IP不能为空")
       return
     }
-    if (!portValue) {
-      Toast("端口不能为空")
-      return
-    }
+    // if (!portValue) {
+    //   Toast("端口不能为空")
+    //   return
+    // }
 
     setLoading(true)
     const ip = selectedHttp + '://' + ipValue + ':' + portValue
@@ -181,14 +190,17 @@ function Login(props) {
       ip
     })
 
-    if (res?.resultCode === -2) {
-      setIsUserNameValidMsg(res?.resultDesc)
-      setIsUserNameValid(false)
-    }
-    if (res?.resultCode === -1) {
-      setIsPassWordValidMsg(res?.resultDesc)
-      setIsPassWordValid(false)
-    }
+    console.log('res+++', res)
+
+    // if (res?.resultCode === -2) {
+    //   setIsUserNameValidMsg(res?.resultDesc)
+    //   setIsUserNameValid(false)
+    // }
+    // if (res?.resultCode === -1) {
+    //   setIsPassWordValidMsg(res?.resultDesc)
+    //   setIsPassWordValid(false)
+    // }
+
 
     if (res?.resultCode === 0) {
 
@@ -213,6 +225,13 @@ function Login(props) {
       }
 
       navigation.navigate('Home')
+    } else {
+      // console.log(res?.resultDesc)
+      setAlertModalFlag(true);
+      setAlertMessage(res?.resultDesc);
+      // setTimeout(() => {
+      //     setAlertModalFlag(false);
+      // }, 2000);
     }
     setLoading(false)
   }
@@ -231,7 +250,6 @@ function Login(props) {
     setIsIpValid(true);
     setIsPortValid(true);
     setIsVisible(true);
-
   }
   if (!isinit) {
     return null
@@ -242,13 +260,14 @@ function Login(props) {
       backgroundColor: colors.feishu3,
       alignItems: 'center',
       justifyContent: 'flex-start',
-      paddingTop: top
+      paddingTop: mtpx
     }}>
       <StatusBar
         barStyle='dark-content'
         backgroundColor={(modalvisible || isVisible) ? "rgba(0, 0, 0, 0.8)" : "rgba(0, 0, 0, 0)"}
       >
       </StatusBar>
+      <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} />
       <Modal
         testID={'modal1'}
         isVisible={modalvisible}
@@ -266,7 +285,7 @@ function Login(props) {
         }}
       >
         <View style={{
-          width: getWidthDp(650), marginTop: getHeightDp(150),
+          width: getWidthDp(650), marginTop: mtpx - top,
           height: getHeightDp(1000),
         }}>
           <Icon
@@ -306,13 +325,13 @@ function Login(props) {
               placeholder={'请输入账号'}
               placeholderTextColor='#c0c4cc'
               returnKeyType={"next"}
-              onSubmitEditing={() => this.passwordInput.focus()}
+              onSubmitEditing={() => passwordInput.current.focus()}
               onChangeText={userName => setUserName(userName)}
               value={userName}
               errorMessage={userName ? '' : isUserNameValidMsg}
             />
             <Input
-              ref={(input) => this.passwordInput = input}
+              ref={passwordInput}
               secureTextEntry={true}
               containerStyle={styles.text_input2}
               inputContainerStyle={{ borderBottomColor: colors.greyOutline, height: getHeightDp(60) }}
@@ -336,7 +355,8 @@ function Login(props) {
               uncheckedIcon={
                 <Icon
                   name="square-o"
-                  size={25}
+                  size={getFontDp(40)}
+
                   color={colors.greyOutline}
                 />
               }
@@ -345,8 +365,9 @@ function Login(props) {
                 backgroundColor: 'transparent',
                 borderColor: 'transparent',
                 marginLeft: getWidthDp(30),
-                marginTop: getHeightDp(15),
+                marginTop: getHeightDp(30),
                 alignSelf: 'flex-start'
+                // marginTop:-20
               }}
             />
 
@@ -556,16 +577,35 @@ const styles = StyleSheet.create({
     height: Dimensions.get('screen').height,
     backgroundColor: colors.feishu3,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
+    // paddingTop:top
+
   },
   containerBody: {
     width: getWidthDp(650),
     height: getHeightDp(1000),
     borderRadius: 10,
-    marginTop: getHeightDp(150),
+    // marginTop:getHeightDp(150),
     backgroundColor: 'white',
     elevation: 15,
     alignItems: 'center',
+  },
+  guideView: {
+    //   backgroundColor:colors.feishu11,
+    width: getWidthDp(650),
+    height: getHeightDp(1000),
+    // marginTop:-36
+
+  },
+  guideTEXT: {
+    width: getWidthDp(350),
+    height: getHeightDp(100),
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.white,
+    position: 'absolute',
+    bottom: 0,
+    alignSelf: 'center'
   },
   containerMain: {
     width: getWidthDp(550),

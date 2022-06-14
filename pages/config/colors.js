@@ -14,7 +14,8 @@ export default {
   greyOutline: '#cbd2d9',
 white:'#ffffff',
 blue:'#3370FF',
-
+danger:'#ebb4b4',
+red:'#f10000',
   feishu1: '#3370FF',
   feishu2: '#00D6B9',
   feishu3: '#6200EE',
