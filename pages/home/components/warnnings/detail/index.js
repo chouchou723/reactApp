@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Text, Button } from 'react-native-elements';
+import { Text, Button, Header } from 'react-native-elements';
 import {
   TextInput,
   View,
-  StyleSheet,
   Alert,
   Modal,
   ScrollView
@@ -147,32 +146,14 @@ export default (props) => {
           }}
         >
           <View style={{ flex: 1 }}>
-            <View style={{
-              backgroundColor: 'white',
-              flex: 1
-            }}>
 
-              <View style={{ flex: 5 }}>
-                <Text style={{ margin: getHeightDp(10), marginTop: getHeightDp(50) }}>处理建议</Text>
-                <TextInput
-                  style={{ height: getHeightDp(200), margin: getHeightDp(10), borderColor: 'gray', borderWidth: 1 }}
-                  onChangeText={text => onChangeText(text)}
-                  value={value}
-                />
-              </View>
 
-              <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-around',
-                marginBottom: getHeightDp(10)
-              }}>
+            <Header
+              backgroundColor='#fff'
+              placement="center"
+              leftComponent={
                 <Button
-                  onPress={() => {
-                    setModalVisible(false);
-                  }}
-                  title="取消"
-                />
-                <Button
+                  type="clear"
                   onPress={async () => {
                     let formdata = new FormData();
                     formdata.append("TreatmentPlan", value);
@@ -191,7 +172,52 @@ export default (props) => {
                   }}
                   title="确定"
                 />
+              }
+              centerComponent={
+                <Button
+                  type="clear"
+                  title='处理建议'
+                  titleStyle={{
+                    color: 'black'
+                  }}
+                />
+
+              }
+              rightComponent={
+                <Button
+                  type="clear"
+                  onPress={() => {
+                    setModalVisible(false);
+                  }}
+                  title="取消"
+                />
+              }
+            />
+
+            <View style={{
+              backgroundColor: 'white',
+              flex: 1
+            }}>
+
+              <View style={{ flex: 5 }}>
+                <TextInput
+                  // placeholderTextColor={colors.primary}
+                  selectionColor={colors.primary}
+                  numberOfLines={10}
+                  maxLength={200}
+                  autoFocus
+                  multiline
+                  style={{
+                    textAlignVertical: 'top',
+                    margin: getHeightDp(10),
+                    borderColor: colors.grey5,
+                    borderWidth: 1
+                  }}
+                  onChangeText={text => onChangeText(text)}
+                  value={value}
+                />
               </View>
+
 
             </View>
           </View>
