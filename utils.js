@@ -8,8 +8,6 @@ import { navigate, reset } from './RootNavigation';
 const maxNum = 20
 export const saveHistorySearchContent = (key, inputv) => {
   AsyncStorage.getItem(key, (err, result) => {
-    console.log('err', err)
-    console.log('result', result)
     if (!err) {
       const arr = result ? result.split(',') : []
 
@@ -69,9 +67,6 @@ const alertInfo = _.debounce((info) => {
   trailing: false
 })
 
-// const goLogin = () => {
-//   useNavigation.replace('Login')
-// }
 
 export const getLoginFetch = async ({
   url = '',
@@ -96,11 +91,11 @@ export const getLoginFetch = async ({
       return response.json()
     })
     .then((responseJson) => {
-      console.log('responseJson===============******', responseJson)
+      //console.log( responseJson)
       return responseJson;
     })
     .catch((error) => {
-      console.error('error=========================******', error);
+      console.error(error);
     }).finally(() => {
       //  LoadingUtil.dismissLoading();
     })
@@ -198,4 +193,13 @@ export const postFetch = async (url = '', formdata, navigation) => {
     })
 }
 
-
+export const WarnningsColors = {
+  Critical: "red",
+  Warning: "#DAA520",
+  Minor: "#FFDAB9",
+}
+export const WarnningsKeyToValue = {
+  Critical: "严重",
+  Warning: "警告",
+  Minor: "轻微",
+}

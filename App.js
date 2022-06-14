@@ -50,7 +50,7 @@ const RootRouteScreen = () => {
           headerStyle: {
             backgroundColor: colors.headerBg,
             borderBottomWidth: 0,
-            elevation: 0
+            elevation: 0,
           },
           headerTintColor: 'black',
           headerTitleAlign: 'center',

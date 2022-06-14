@@ -7,17 +7,11 @@ import {
   Modal,
   ScrollView
 } from 'react-native';
-import { postFetch } from '../../../../../utils'
+import { postFetch, WarnningsColors, WarnningsKeyToValue } from '../../../../../utils'
 import { getHeightDp, getWidthDp, getFontDp } from '../../../../../size';
 import colors from '../../../../config/colors'
 import DetailRenderItem from '../../../../components/RenderItems/DetailRenderItem';
 import Icon from 'react-native-vector-icons/Ionicons';
-
-const warnType = {
-  Critical: "严重",
-  Warning: "警告",
-  Minor: "轻微",
-}
 
 const containerStyle = {
   width: getWidthDp(280),
@@ -115,7 +109,7 @@ export default (props) => {
     { name: '流水号', value: id },
     { name: '告警信息', value: message },
     { name: '告警处理建议', value: handlingSuggestion },
-    { name: '告警等级', value: warnType[severity] },
+    { name: '告警等级', value: WarnningsKeyToValue[severity], color: WarnningsColors[severity] },
     { name: '告警分类', value: warningType },
     { name: '告警设备IP', value: ip },
     { name: '告警设备名称', value: productNames },
@@ -125,7 +119,11 @@ export default (props) => {
     { name: '重复次数', value: warningTimes || 0 },
   ]
   return (
-    <>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: colors.bg1
+      }}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={{
@@ -286,7 +284,7 @@ export default (props) => {
           /> : null
         }
       </View>
-    </>
+    </View>
 
   )
 }

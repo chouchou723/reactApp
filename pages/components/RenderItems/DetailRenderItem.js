@@ -11,7 +11,7 @@ export default ({ data = [] }) => {
 
   return (
     <View style={styles.container}>
-      {data.map(({ name, value }, index) =>
+      {data.map(({ name, value, color = '' }, index) =>
         <View
           key={index}
           style={{
@@ -27,7 +27,9 @@ export default ({ data = [] }) => {
             }}>
             {name}
           </Text>
-          <Text>{value}</Text>
+          <Text style={{
+            color: color ? color : 'black'
+          }}>{value}</Text>
         </View>
       )}
     </View>

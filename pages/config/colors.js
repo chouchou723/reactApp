@@ -12,10 +12,10 @@ export default {
   grey5: '#e1e8ee',
   dkGreyBg: '#232323',
   greyOutline: '#cbd2d9',
-white:'#ffffff',
-blue:'#3370FF',
-danger:'#ebb4b4',
-red:'#f10000',
+  white: '#ffffff',
+  blue: '#3370FF',
+  danger: '#ebb4b4',
+  red: '#f10000',
   feishu1: '#3370FF',
   feishu2: '#00D6B9',
   feishu3: '#6200EE',
@@ -29,7 +29,7 @@ red:'#f10000',
   feishu11: '#6200EE',
   feishu12: '#ffaa33',
 
-  bg1: 'rgb(232, 239, 253, 0.5)',
+  bg1: 'rgb(186, 214, 254, 0.5)',
 
   headerBg: '#fff'
 };
