@@ -96,10 +96,11 @@ export const getLoginFetch = async ({
       return response.json()
     })
     .then((responseJson) => {
+      console.log('responseJson===============******', responseJson)
       return responseJson;
     })
     .catch((error) => {
-      console.error(error);
+      console.error('error=========================******', error);
     }).finally(() => {
       //  LoadingUtil.dismissLoading();
     })
@@ -123,6 +124,7 @@ export const getFetch = async (url = '', isAlert = true) => {
     })
     .then((responseJson) => {
       if (responseJson?.resultCode === 401) {
+        console.log('responseJson?.resultDesc', responseJson?.resultDesc)
         isAlert && alertInfo(responseJson?.resultDesc)
         goLogin()
       }

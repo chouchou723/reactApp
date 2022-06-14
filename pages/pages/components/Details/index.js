@@ -12,6 +12,11 @@ const Details = ({ info = {} }) => {
     >
       <View style={styles.container}>
         <View style={styles.row1}>
+
+          <Text>昵称</Text>
+          <Text>superchouchou</Text>
+
+
           <Text style={styles.title}>基本信息</Text>
           <View style={styles.row}>
             <Text>资产名称</Text>
@@ -149,7 +154,9 @@ const Details = ({ info = {} }) => {
         </View>
         <View
           style={{ alignSelf: 'center' }}
-        ><Text>更多资产信息，请登录web版本查看</Text></View>
+        >
+          <Text>更多资产信息，请登录web版本查看</Text>
+        </View>
       </View>
     </ScrollView>
   )

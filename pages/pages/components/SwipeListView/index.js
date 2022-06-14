@@ -4,7 +4,8 @@ import {
   TouchableOpacity,
   TouchableHighlight,
   View,
-  TextInput
+  TextInput,
+  Dimensions
 } from 'react-native';
 import { getFetch, postFetch } from '../../../../utils'
 import { Text, Overlay, Button } from 'react-native-elements';
@@ -21,7 +22,7 @@ export default function SwipeListViewCom(props) {
   const [showFoot, setShowFoot] = useState(0)
   const [curRowMap, setcurRowMap] = useState('')
   const [curRowKey, setcurRowKey] = useState('')
-  const opt = false
+  // const opt = false
 
   const onRowDidOpen = rowKey => {
     console.log('This row opened', rowKey);
@@ -43,11 +44,18 @@ export default function SwipeListViewCom(props) {
       style={styles.rowFront}
       underlayColor={'#AAA'}
     >
-      <View style={{ justifyContent: 'space-around', height: getHeightDp(50) }}>
+      <View style={{
+        justifyContent: 'space-around',
+        height: 50,
+        //  width: Dimensions.get('window').width * 0.98,
+        // backgroundColor: 'yellow',
+        //  alignSelf: 'center'
+      }
+      }>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{
             backgroundColor: colors[data?.item?.severity],
-            padding: getHeightDp(3),
+            padding: 3,
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 6
@@ -63,7 +71,7 @@ export default function SwipeListViewCom(props) {
                 }[data?.item?.severity]
               }</Text>
           </View>
-          <Text>&nbsp;{data?.item?.message?.slice(0, 30)}</Text>
+          <Text numberOfLines={1}>{data?.item?.message}</Text>
         </View>
 
         <View>
@@ -135,6 +143,7 @@ export default function SwipeListViewCom(props) {
         url += `&deviceGuid=${deviceGuid}`
       }
       const res = await getFetch(url, navigation)
+      console.log('res--', res)
       setCount(res.count)
       setData(page === 1 ? res.data : [...data, ...res.data])
       setShowFoot(0)
@@ -222,7 +231,7 @@ export default function SwipeListViewCom(props) {
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          width: getWidthDp(250)
+          width: 250
         }}>
           <Button
             title="取消"
@@ -248,7 +257,7 @@ export default function SwipeListViewCom(props) {
             multiline
             numberOfLines={5}
             editable
-            maxLength={getWidthDp(100)}
+            maxLength={100}
             onChangeText={onChangeText}
             value={value}
           />
@@ -263,7 +272,7 @@ export default function SwipeListViewCom(props) {
         rightOpenValue={-150}
         previewRowKey={'0'}
         previewOpenValue={-40}
-        previewOpenDelay={3000}
+        previewOpenDelay={300}
         onRowDidOpen={onRowDidOpen}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.08}
@@ -288,17 +297,17 @@ const styles = StyleSheet.create({
     borderBottomColor: '#DDDDDD',
     borderBottomWidth: 1,
     justifyContent: 'center',
-    height: getHeightDp(60),
-    padding: getHeightDp(15)
+    height: 60,
+    padding: 15
   },
   rowBack: {
-    height: getHeightDp(60),
+    height: 60,
     alignItems: 'center',
     backgroundColor: '#DDD',
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingLeft: getWidthDp(15),
+    paddingLeft: 15,
   },
   backRightBtn: {
     alignItems: 'center',
@@ -306,11 +315,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     top: 0,
-    width: getWidthDp(75),
+    width: 75,
   },
   backRightBtnLeft: {
     backgroundColor: 'blue',
-    right: getWidthDp(75),
+    right: 75,
   },
   backRightBtnRight: {
     backgroundColor: 'red',

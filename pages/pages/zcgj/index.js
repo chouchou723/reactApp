@@ -38,10 +38,18 @@ const ZcGj = ({ info }) => {
         <Tab.Item title="告警信息" />
       </Tab>
       <TabView value={index} onChange={setIndex} >
-        <TabView.Item style={{ backgroundColor: 'red', width: '100%' }}>
+        <TabView.Item
+          style={{
+            backgroundColor: 'red',
+            width: '100%'
+          }}>
           <Details info={info} />
         </TabView.Item>
-        <TabView.Item style={{ backgroundColor: 'blue', width: '100%' }}>
+        <TabView.Item
+          style={{
+            backgroundColor: 'blue',
+            width: '100%'
+          }}>
           <Warnnings guid={info.guid} />
         </TabView.Item>
       </TabView>

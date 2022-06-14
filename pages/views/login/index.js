@@ -83,8 +83,8 @@ function Login(props) {
   const [portValue, setPortValue] = useState('');
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
-  //   const [isUserNameValid, setIsUserNameValid] = useState(true);
-  //   const [isPassWordValid, setIsPassWordValid] = useState(true);
+  const [isUserNameValid, setIsUserNameValid] = useState(true);
+  const [isPassWordValid, setIsPassWordValid] = useState(true);
   const [isUserNameValidMsg, setIsUserNameValidMsg] = useState('');
   const [isPassWordValidMsg, setIsPassWordValidMsg] = useState('');
   const [isIpValid, setIsIpValid] = useState(true);
