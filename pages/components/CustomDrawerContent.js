@@ -59,7 +59,9 @@ export default (props) => {
           activeOpacity={0.6}
           underlayColor="white"
           onPress={() => {
-            navigation.navigate('Login')
+            AsyncStorage.clear(() => {
+              navigation.navigate('Login')
+            })
           }}
         >
           <View style={[styles.itemLeft, {

@@ -20,11 +20,12 @@ export default () => {
 
 
   const loginOut = () => {
-    AsyncStorage.setItem('token', '')
-    navigate('Login')
+    AsyncStorage.removeItem('token', (error) => {
+      if (!error) {
+        navigate('Login')
+      }
+    })
   }
-
-
 
   return (
     <View style={[styles.container, {

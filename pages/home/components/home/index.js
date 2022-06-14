@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import {
   View,
   StyleSheet,
@@ -30,6 +30,7 @@ import WaterMarkView from '../../../components/WaterMarkView'
 const windowWidth = Dimensions.get('window').width;
 import { getHeightDp, getWidthDp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
+
 
 const RenderItem = ({ index, item, total, colorList }) => {
 
@@ -122,24 +123,30 @@ export default ({ navigation }) => {
     });
   }, [opt]);
 
-  useFocusEffect(() => {
-    const backAction = () => {
-      Alert.alert("提示", "确定要退出？", [
-        {
-          text: "取消",
-          onPress: () => null,
-          style: "cancel"
-        },
-        { text: "确定", onPress: () => BackHandler.exitApp() }
-      ]);
-      return true;
-    };
-    const backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
-      backAction
-    );
-    return () => backHandler.remove();
-  }, []);
+  useFocusEffect(
+    React.useCallback(() => {
+      const backAction = () => {
+        Alert.alert("提示", "确定要退出？", [
+          {
+            text: "取消",
+            onPress: () => null,
+            style: "cancel"
+          },
+          {
+            text: "确定", onPress: () => {
+              BackHandler.exitApp()
+            }
+          }
+        ]);
+        return true;
+      };
+      const backHandler = BackHandler.addEventListener(
+        "hardwareBackPress",
+        backAction
+      );
+      return () => backHandler.remove();
+    }, [])
+  );
 
   const getApi = async () => {
     const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
@@ -166,9 +173,11 @@ export default ({ navigation }) => {
     });;
   }
 
-  useFocusEffect(() => {
-    runOnPress()
-  }, [])
+  useFocusEffect(
+    useCallback(() => {
+      runOnPress()
+    })
+  )
 
   // console.log('indextabBarHeight', tabBarHeight)
   // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
