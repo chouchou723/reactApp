@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef, useContext } from 'react';
 import {
   View,
   StyleSheet,
-//   Alert,
+  Alert,
   Image,
   ToastAndroid,
 //   BackHandler,
@@ -26,6 +26,7 @@ import { getLoginFetch } from '../../../utils'
 import colors from '../../config/colors'
 // import { GlobalContext } from '../../../globalContext'
 import {getWidthDp,getHeightDp,getFontDp } from '../../../size';
+import AlertModal from '../../components/AlertModal'
 import { 
     useSafeAreaInsets,
     useSafeAreaFrame,
@@ -81,6 +82,8 @@ function Login(props) {
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
   const [portValue, setPortValue] = useState('');
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertModalFlag, setAlertModalFlag] = useState(false);
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
 //   const [isUserNameValid, setIsUserNameValid] = useState(true);
@@ -97,14 +100,15 @@ function Login(props) {
   const [isinit, setIsInit] = useState(false)
 //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
 const {top} = useSafeAreaInsets();
+const mtpx =  (Dimensions.get('screen').height-getHeightDp(1000))/2;
 // const {x, y, width, height} = useSafeAreaFrame();
-// console.log( useSafeAreaInsets(),statusBarHeight,'top')
+console.log( useSafeAreaInsets(),statusBarHeight,'top')
   useEffect(() => {
     const getTokenFun = async () => {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
-          navigation.navigate('Home')
+        //   navigation.navigate('Home')
         }
       } finally {
         setTimeout(() => {
@@ -130,12 +134,12 @@ const {top} = useSafeAreaInsets();
       setSelectedHttp(selectedHttpv || 'http')
       setIschecked(!!ischeckedv)
 
-      if (passwordv) {
-        setIsPassWordValid(true)
-      }
-      if (userNamev) {
-        setIsUserNameValid(true)
-      }
+    //   if (passwordv) {
+    //     setIsPassWordValid(true)
+    //   }
+    //   if (userNamev) {
+    //     setIsUserNameValid(true)
+    //   }
       if(!ipValuev){
         setModalvisible(true)
       }
@@ -156,8 +160,8 @@ const {top} = useSafeAreaInsets();
       password?.length || passwordInput.current.shake();
 
 
-    setIsUserNameValid(isUseNameValidFlag)
-    setIsPassWordValid(isPasswordValidFlag)
+    // setIsUserNameValid(isUseNameValidFlag)
+    // setIsPassWordValid(isPasswordValidFlag)
 
 
     if (!isUseNameValidFlag || !isPasswordValidFlag) {
@@ -185,14 +189,14 @@ const {top} = useSafeAreaInsets();
 
     console.log('res+++', res)
 
-    if (res?.resultCode === -2) {
-      setIsUserNameValidMsg(res?.resultDesc)
-      setIsUserNameValid(false)
-    }
-    if (res?.resultCode === -1) {
-      setIsPassWordValidMsg(res?.resultDesc)
-      setIsPassWordValid(false)
-    }
+    // if (res?.resultCode === -2) {
+    //   setIsUserNameValidMsg(res?.resultDesc)
+    //   setIsUserNameValid(false)
+    // }
+    // if (res?.resultCode === -1) {
+    //   setIsPassWordValidMsg(res?.resultDesc)
+    //   setIsPassWordValid(false)
+    // }
 
 
     if (res?.resultCode === 0) {
@@ -218,6 +222,13 @@ const {top} = useSafeAreaInsets();
       }
 
       navigation.navigate('Home')
+    }else{
+        console.log(res?.resultDesc)
+        setAlertModalFlag(true);
+        setAlertMessage(res?.resultDesc);
+        // setTimeout(() => {
+        //     setAlertModalFlag(false);
+        // }, 2000);
     }
     setLoading(false)
   }
@@ -236,7 +247,6 @@ const switchModal = ()=>{
     setIsIpValid(true);
     setIsPortValid(true);
     setIsVisible(true);
-  
 }
   if (!isinit) {
     return null
@@ -246,12 +256,14 @@ const switchModal = ()=>{
     backgroundColor: colors.feishu3,
       alignItems: 'center',
             justifyContent: 'flex-start',
-            paddingTop:top}}>
+            paddingTop:mtpx
+          }}>
          <StatusBar 
         barStyle='dark-content'
         backgroundColor={(modalvisible||isVisible)?"rgba(0, 0, 0, 0.8)":"rgba(0, 0, 0, 0)"}
       >
       </StatusBar>
+      <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag}/>
       <Modal
         testID={'modal1'}
         isVisible={modalvisible}
@@ -266,7 +278,7 @@ const switchModal = ()=>{
         margin:0,padding:0,
     justifyContent:'flex-start'}}
       >
-          <View style={{  width: getWidthDp(650),marginTop:getHeightDp(150),
+          <View style={{  width: getWidthDp(650),marginTop:mtpx-top,
     height:getHeightDp(1000),}}>
           <Icon
             style={{
@@ -565,7 +577,7 @@ const styles = StyleSheet.create({
     width: getWidthDp(650),
     height:getHeightDp(1000),
     borderRadius: 10,
-    marginTop:getHeightDp(150),
+    // marginTop:getHeightDp(150),
     backgroundColor: 'white',
         elevation: 15,
       alignItems: 'center',
