@@ -1,7 +1,7 @@
 import React from 'react';
 import { Divider } from 'react-native-elements'
 import { View, StyleSheet } from 'react-native';
-import { getWidthDp } from '../../../size';
+import { getWidthDp,getFontDp,getHeightDp } from '../../../size';
 import colors from '../../config/colors';
 
 const DividerCom = ({ title }) => {
@@ -10,7 +10,7 @@ const DividerCom = ({ title }) => {
       width={getWidthDp(5)}
       orientation="horizontal"
       subHeader={title}
-      subHeaderStyle={{ color: colors.grey1, fontSize: 16 }}
+      subHeaderStyle={{ color: colors.grey1, fontSize: getFontDp(30)  ,fontWeight: 'bold',}}
     />
   </View>
 }
@@ -18,8 +18,11 @@ const DividerCom = ({ title }) => {
 const styles = StyleSheet.create({
   title: {
     flexDirection: "row",
-    fontWeight: 'bold',
-    margin: '5%'
+    marginTop:getHeightDp(40),
+    marginBottom:getHeightDp(30),
+    paddingLeft:getWidthDp(40),
+    // fontWeight: 'bold',
+    // margin: '5%'
   }
 });
 

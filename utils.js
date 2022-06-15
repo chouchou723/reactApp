@@ -38,8 +38,8 @@ export const removeHistorySearchContent = (key) => {
 }
 
 export const LoadingUtil = {
-  showLoading(timeOut = 10000) {
-    global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading();
+  showLoading(loadingText,timeOut = 10000) {
+    global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading(loadingText);
     this.timerLoading = setTimeout(() => {
       this.dismissLoading();
     }, timeOut);

@@ -16,19 +16,22 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Text, Badge } from 'react-native-elements'
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
-import { getFetch } from '../../../../utils'
-import img1 from './imgs/1.png'
-import img2 from './imgs/2.png'
-import img3 from './imgs/3.png'
-import img4 from './imgs/4.png'
-import img5 from './imgs/5.png'
+import { getFetch,LoadingUtil } from '../../../../utils'
+import img1 from './imgs/top1.png'
+import img2 from './imgs/top6.png'
+import img3 from './imgs/rackicon.png'
+import img4 from './imgs/top2.png'
+import img5 from './imgs/top3.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
 import colors from '../../../config/colors';
+// import { BlurView } from "@react-native-community/blur";
+// import commonSty from '../../../config/commonSty';
+// import HeaderTool from '../../../components/HeaderTool';
 
 import WaterMarkView from '../../../components/WaterMarkView'
 const windowWidth = Dimensions.get('window').width;
-import { getHeightDp, getWidthDp } from '../../../../size';
+import { getFontDp, getHeightDp, getWidthDp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
 
 
@@ -36,12 +39,12 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
 
   const leftSty = {
-    borderTopLeftRadius: 15,
-    borderBottomLeftRadius: 15,
+    borderTopLeftRadius: 5,
+    borderBottomLeftRadius: 5,
   }
   const rightSty = {
-    borderTopRightRadius: 15,
-    borderBottomRightRadius: 15,
+    borderTopRightRadius: 5,
+    borderBottomRightRadius: 5,
   }
 
   let curSty = {}
@@ -52,8 +55,9 @@ const RenderItem = ({ index, item, total, colorList }) => {
   }
   return (
     <LinearGradient
-      colors={['#F0FFFF', '#fff', '#fff']}
-      // locations={[0.1, 0.25, 1]}
+      colors={['#fff','#cccccc']}
+    //   ,'#fff','#fff','#fff','#fff','#fff','#cccccc'
+      locations={[0.95,  1]}
       style={[
         // styles.yy
         , {
@@ -74,15 +78,20 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
         }}>
           <View style={{
-            width: getWidthDp(20),
-            height: getWidthDp(20),
-            backgroundColor: colorList[index][1],
+            width: getWidthDp(30),
+            height: getWidthDp(30),
+            backgroundColor: colorList[index+1][1],
             marginRight: getWidthDp(5),
-            borderRadius: 2,
+            borderRadius: 5,
           }}></View>
-          <Text>{item?.value}</Text>
+          <Text style={{
+              fontSize:getFontDp(28),
+              marginLeft:getWidthDp(10),
+              color:colorList[index+1][1],
+          }}>{item?.value}</Text>
         </View>
-        <Text style={{ textAlign: 'center' }}>{item?.name}</Text>
+        <Text style={{ textAlign: 'center',color:colorList[index+1][1],
+    fontSize:getFontDp(24) }}>{item?.name}</Text>
       </View>
     </LinearGradient>
   )
@@ -94,35 +103,37 @@ export default ({ navigation }) => {
   // const tabBarHeight = useBottomTabBarHeight();
   const [isrefresh, setIsrefresh] = useState(false)
   const [info, setInfo] = useState({})
-  const [naguantotal, setnaguantotal] = useState(0)
-
+  const [naguantotal, setnaguantotal] = useState({data:[{name:'健康',value:0},
+  {name:'轻微',value:0},
+  {name:'警告',value:0},
+  {name:'严重',value:0},
+  {name:'未知',value:0},]})
   const { asset, countDateCeter, warning } = info
 
 
   let anim = new Animated.Value(1)
   const scrollY = useRef(new Animated.Value(0)).current;
-  const opt = scrollY.interpolate({
-    inputRange: [0, 30, 50, 80, 100],
-    outputRange: [
-      'rgba(232, 239, 253, 0.5)',
-      'rgba(232, 239, 253, 0.8)',
-      'rgba(232, 239, 253, 1)',
-      'rgba(255, 255, 255,0.8)',
-      'rgba(255, 255, 255,1)'
-    ],
-  });
+//   const opt = scrollY.interpolate({
+//     inputRange: [0, 30, 50, 80, 100],
+//     outputRange: [
+//       'rgba(232, 239, 253, 0.5)',
+//       'rgba(232, 239, 253, 0.8)',
+//       'rgba(232, 239, 253, 1)',
+//       'rgba(255, 255, 255,0.8)',
+//       'rgba(255, 255, 255,1)'
+//     ],
+//   });
 
-  React.useLayoutEffect(() => {
+//   React.useLayoutEffect(() => {
 
-    navigation.setOptions({
-      headerStyle: {
-        backgroundColor: opt,
-        borderBottomWidth: 0,
-        elevation: 0,
-      }
-    });
-  }, [opt]);
-
+//     navigation.setOptions({
+//       headerStyle: {
+//         backgroundColor: opt,
+//         borderBottomWidth: 0,
+//         elevation: 0,
+//       }
+//     });
+//   }, [opt]);
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
@@ -149,15 +160,31 @@ export default ({ navigation }) => {
   );
 
   const getApi = async () => {
+    LoadingUtil.showLoading('数据加载中...');
+
     const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
     setInfo(res1)
     const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
-    setnaguantotal(res2)
+    console.log(res2)
+    setnaguantotal(res2);
+    LoadingUtil.dismissLoading();
     setIsrefresh(false)
   }
 
   useEffect(() => {
-    getApi()
+    const getHomeInfo = async () => {
+        LoadingUtil.showLoading('数据加载中...');
+    
+        const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
+        setInfo(res1)
+        const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
+        console.log(res2)
+        setnaguantotal(res2);
+        LoadingUtil.dismissLoading();
+        setIsrefresh(false)
+      }
+      getHomeInfo()
+    //   console.log(BlurView,'BlurView')
   }, [])
 
   const runOnPress = () => {
@@ -183,12 +210,12 @@ export default ({ navigation }) => {
   // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
 
   const sources = [
-    { title: '资产总数', source: img1, total: asset?.total },
-    { title: '设备纳管', source: img3, total: naguantotal?.total },
-    { title: '告警总数', source: img6, total: warning?.total },
-    { title: '数据中心', source: img4, total: countDateCeter?.datacenter },
-    { title: '机房数量', source: img5, total: countDateCeter?.machineroom },
-    { title: '机柜数量', source: img2, total: countDateCeter?.cabinet },
+    { title: '资产总数', source: img1, total: asset?.total||0 },
+    { title: '设备纳管', source: img3, total: naguantotal?.total||0 },
+    { title: '告警总数', source: img6, total: warning?.total||0 },
+    { title: '数据中心', source: img4, total: countDateCeter?.datacenter||0 },
+    { title: '机房数量', source: img5, total: countDateCeter?.machineroom ||0},
+    { title: '机柜数量', source: img2, total: countDateCeter?.cabinet||0 },
   ]
 
   const dataCenters = [
@@ -196,32 +223,47 @@ export default ({ navigation }) => {
     { title: '北京数据中心', source: sjzx, key: 2 },
     { title: '江苏数据中心', source: sjzx, key: 3 },
   ]
-  const { data = [] } = naguantotal
+  const { data=[]  } = naguantotal
+//   {data:[{name:'健康',value:10000},
+//   {name:'轻微',value:20000},
+//   {name:'警告',value:30000},
+//   {name:'严重',value:40000},
+//   {name:'未知',value:50000},]}//naguantotal
 
   const total = data.reduce((x, y) => {
     x = x + y.value
     return x
   }, 0)
-
-  const arrPre = data.map(item => (item.value / total) * 100)
+  const defatulV = 2*total/98;
+  const arrPre = [{value:defatulV},...data].map(item => (item.value / (total+defatulV)) * 100)
   // 0: {name: '健康', value: 1}
   // 1: {name: '轻微', value: 0}
   // 2: {name: '警告', value: 0}
   // 3: {name: '严重', value: 1}
   // 4: {name: '未知', value: 0}
   const colorList = [
-    ['#2980B9', '#6DD5FA'],
+    ["transparent", "transparent"],
+    ['#60d6b7', '#1fd0a2'],
     ['#ffc801', '#e6cc6c'],
     ['#ff6106', '#ff955e'],
     ['#e43a15', '#e65245'],
-    ["#808080", "#808080"]
+    ["#cccccc", "#cccccc"],
+  ]
+//   const statusColorList=[
+//     '#00D6B90a','#6200EE0a','#FF6F0A0a','#f100000a','#49DB000a','#14C0FF0a',
+//   ]
+  const statusColorList=[
+    '#0381ff70','#fcd81870','#f1000070','#4ad99170','#ff5f0070','#ffc80070'
+  ]
+  const statusColorFontList=[
+    '#0381ff','#fcd818','#f10000','#4ad991','#ff5f00','#ffc800'
   ]
 
   return (
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: colors.bg1,
+        backgroundColor: colors.white,
       }}
       showsVerticalScrollIndicator={false}
       onScroll={Animated.event([
@@ -259,93 +301,106 @@ export default ({ navigation }) => {
             justifyContent: 'space-around',
             alignSelf: 'center',
             width: windowWidth * 0.9,
-            backgroundColor: colors.grey5,
-            borderRadius: 15,
+            marginTop:-getHeightDp(30),
+            // marginBottom:getHeightDp(10),
+            // backgroundColor: colors.grey5,
+            borderRadius: 5,
           }]}>
 
 
-            {data.map((item, index) => {
-              const len = {
-                0: -300,
-                1: -150,
-                2: 0,
-                3: 150,
-                4: 300
-              }
+            {naguantotal.data.map((item, index) => {
+            //   const len = {
+            //     0: -300,
+            //     1: -150,
+            //     2: 0,
+            //     3: 150,
+            //     4: 300
+            //   }
 
-              return <Animated.View
-                key={index}
-                style={[{
-                  transform: [
-                    {
-                      scale: anim.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 2],
-                      })
-                    },
-                    {
-                      translateX: anim.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0, len[index]],
-                      })
-                    },
-                    {
-                      rotateZ: anim.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [
-                          '0deg', '180deg'
-                        ],
-                      })
-                    },
-                    {
-                      rotateY: anim.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [
-                          '0deg', '720deg'
-                        ],
-                      })
-                    },
-                  ]
-                }
-                ]}>
-                <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
-              </Animated.View>
+              return   <RenderItem key={index+'nt'} index={index} item={item} total={total} colorList={colorList} />
+            //   <Animated.View
+            //     key={index}
+            //     style={[{
+            //       transform: [
+            //         {
+            //           scale: anim.interpolate({
+            //             inputRange: [0, 1],
+            //             outputRange: [1, 2],
+            //           })
+            //         },
+            //         {
+            //           translateX: anim.interpolate({
+            //             inputRange: [0, 1],
+            //             outputRange: [0, len[index]],
+            //           })
+            //         },
+            //         {
+            //           rotateZ: anim.interpolate({
+            //             inputRange: [0, 1],
+            //             outputRange: [
+            //               '0deg', '180deg'
+            //             ],
+            //           })
+            //         },
+            //         {
+            //           rotateY: anim.interpolate({
+            //             inputRange: [0, 1],
+            //             outputRange: [
+            //               '0deg', '720deg'
+            //             ],
+            //           })
+            //         },
+            //       ]
+            //     }
+            //     ]}
+            //     >
+            //     <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
+            //   </Animated.View>
             }
 
             )}
           </View>
 
-          <DividerCom title="实时状况" />
+          <DividerCom title="实时状况" style={{fontWeight:'bold'}}/>
 
           <View style={styles.row2}>
             {sources.map(({ title, source, total }, index) =>
 
               <LinearGradient
-                key={index}
-                colors={['#F5FFFA', '#fff', '#fff']}
-                // locations={[0.1, 0.38, 1]}
+                key={index+'ss'}
+                colors={['#ffffff', '#ffffff',statusColorList[index] ]}
+                locations={[0.1, 0.95, 1]}
                 style={[styles.yy, {
-                  paddingTop: '2%',
-                  paddingBottom: '2%',
+                //   paddingTop: getHeightDp(10),
+                //   paddingBottom:getHeightDp(20),
+                  paddingLeft:getWidthDp(30),
                   marginBottom: '4%',
                   width: "48%",
                   height: getHeightDp(150),
-                  backgroundColor: 'white',
+                //   elevation:5,
+                //   borderWidth:1,
+                //   borderColor:colors.grey100,
+                //   borderStyle:'dashed',
+                //   backgroundColor: 'rgba(255,255,255,0.1)',
                   flexDirection: 'column',
                   justifyContent: 'space-evenly',
-                  borderRadius: 10
+                  borderRadius: 5
                 }]}>
-                <Text h3 style={{ marginLeft: "10%" }}>{total}</Text>
                 <View style={{
-                  width: '80%',
                   flexDirection: 'row',
                   justifyContent: 'space-between',
+                  paddingRight:getWidthDp(40),
+                  paddingBottom:getHeightDp(10),
+                  backgroundColor: 'rgba(255,255,255,0.1)',
                   alignItems: 'center',
-                  alignSelf: 'center',
                 }}>
-                  <Text style={{ color: colors.grey2 }}>{title}</Text>
+                    <View>
+                <Text style={{ color:statusColorFontList[index],fontSize:getFontDp(60),fontWeight:'500' }}>{total}</Text>
+                  <Text style={{ color: colors.grey2,paddingLeft:getWidthDp(10),
+                }}>{title}</Text>
+                    </View>
                   <Image
-                    style={index < 3 ? [styles.imgSty] : [styles.imgStySmall]}
+                    style={ index===1?styles.imgSpc:styles.imgSty}
                     source={source}
                   />
                 </View>
@@ -359,9 +414,10 @@ export default ({ navigation }) => {
             {dataCenters.map(({ title, key }) =>
 
               <LinearGradient
-                colors={['#F0FFFF', '#fff', '#fff']}
+                colors={[ '#fff','#fff','#00e9e30a']}
+                locations={[0.1, 0.95, 1]}
                 style={[styles.item3, styles.yy]}
-                key={key}
+                key={key+'dc'}
               >
 
                 <View style={{
@@ -370,11 +426,11 @@ export default ({ navigation }) => {
                   width: getWidthDp(80),
                   height: getWidthDp(80),
                   backgroundColor: 'white',
-                  borderRadius: 25,
+                  borderRadius:getWidthDp(40),
                   justifyContent: 'center',
                   alignItems: 'center',
                   position: 'absolute',
-                  top: -getHeightDp(30),
+                  top: -getHeightDp(40),
                 }}>
                   <Image
                     style={styles.imgSty1}
@@ -412,6 +468,13 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.bg1,
   },
+  absolute:{
+    position: "absolute",
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0
+  },
   row1: {
     flexDirection: "row",
     justifyContent: 'center',
@@ -433,6 +496,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "space-between",
     marginBottom: getHeightDp(20),
+    marginTop: getHeightDp(20),
     alignSelf: 'center',
   },
 
@@ -447,8 +511,12 @@ const styles = StyleSheet.create({
 
   },
   imgSty: {
-    width: getWidthDp(50),
-    height: getWidthDp(50)
+    width: getWidthDp(80),
+    height: getWidthDp(80)
+  },
+  imgSpc:{
+    width: getWidthDp(80),
+    height: getWidthDp(60)
   },
   imgStySmall: {
     width: getWidthDp(35),
@@ -456,7 +524,13 @@ const styles = StyleSheet.create({
   },
   imgSty1: {
     width: getWidthDp(80),
-    height: getWidthDp(80)
+    height: getWidthDp(80),
+    // position: "absolute",
+    // zIndex:1111,
+    // top: 0,
+    // left: 0,
+    // bottom: 0,
+    // right: 0
   },
   yy: {
     shadowColor: "#000",

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 
 import {
@@ -93,14 +93,14 @@ function MyTabs({ navigation }) {
                 <Icon name="home-sharp" size={size} color={color} />
             }</>
           },
-          headerStyle: commonSty.headerStyle,
+          headerStyle: commonSty.headerStyleDashBoard,
           headerTitle: () => (
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
               width: '100%',
               alignItems: 'center',
-              marginTop: getHeightDp(15),
+              marginTop: getHeightDp(20),
             }}>
               <View style={{
                 flexDirection: 'row',
@@ -120,8 +120,8 @@ function MyTabs({ navigation }) {
                 flexDirection: 'row',
                 justifyContent: 'space-around',
               }}>
-                <MaterialCommunityIcons
-                  name="qrcode-scan"
+                <MaterialIcons
+                  name="qr-code-scanner"
                   size={25}
                   color='black'
                   onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
