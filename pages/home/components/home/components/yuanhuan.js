@@ -116,13 +116,13 @@ let firstEle = null;
 //   ctx.stroke();
   ctx.fill();
   ctx.closePath();
-  ctx.font = 'bold 28px sans-serif';
+  ctx.font = 'bold 28px ""';
   ctx.fillStyle = colors.blue200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(this.total, criclex, cricley-10);
 
-  ctx.font = 'bold 14px sans-serif';
+  ctx.font = 'bold 14px ""';
   ctx.fillStyle = colors.grey200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';

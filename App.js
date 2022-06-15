@@ -24,9 +24,11 @@ import CustomDrawerContent from './pages/components/CustomDrawerContent'
 import { GlobalProvider } from './globalContext'
 import MyLoading from './pages/components/MyLoading';
 import colors from './pages/config/colors';
-
+import {setCustomText} from './utils'
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
+
+setCustomText();
 
 const RootRouteScreen = () => {
 

@@ -4,13 +4,14 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text } from 'react-native-elements';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import { Avatar, Text,Button } from 'react-native-elements';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../config/colors'
 import { getHeightDp, getWidthDp } from '../../size'
 import {
   DrawerContentScrollView,
+//   DrawerItem,
   useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
@@ -35,9 +36,12 @@ export default (props) => {
   return (
     <WaterMarkView>
       <DrawerContentScrollView {...props}
-        style={{ backgroundColor: colors.bg1 }}
+        style={{ backgroundColor: colors.bg1}}
+        scrollEnabled={false}
+       
       >
         {/* <DrawerItemList {...props} /> */}
+<View style={styles.drawBody}>
 
         <Avatar
           rounded
@@ -54,8 +58,28 @@ export default (props) => {
 
         <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
         <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
+        <Button
+            onPress={() => {
+                AsyncStorage.removeItem('token',(e) => {
+                  navigation.navigate('Login')
+                })
+              }}
+            title='退出'
+            icon={  <Icon
+                name="exit-run"
+                size={30}
+                color={colors.white}
+                style={{marginRight:getWidthDp(20)}}
+              />}
+            buttonStyle={styles.logoutButton1}
+            containerStyle={styles.logoutButton}
+            activeOpacity={0.8}
+            // titleStyle={styles.loginTextButton}
+          />
+          
+</View>
 
-        <TouchableHighlight
+        {/* <TouchableHighlight
           activeOpacity={0.6}
           underlayColor="white"
           onPress={() => {
@@ -78,7 +102,7 @@ export default (props) => {
             />
             <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: getWidthDp(5) }]}>退出</Text>
           </View>
-        </TouchableHighlight>
+        </TouchableHighlight> */}
 
       </DrawerContentScrollView>
     </WaterMarkView>
@@ -87,6 +111,20 @@ export default (props) => {
 
 const styles = StyleSheet.create({
   itemLeft: {
-    marginLeft: '6%',
-  }
+    marginLeft: getWidthDp(40)
+  },
+  drawBody:{
+      height:getHeightDp(1334),
+      paddingTop:getHeightDp(40),
+},
+  logoutButton:{
+      position:'absolute',
+      bottom:0,
+      left:0,
+      width:'100%',
+    },
+    logoutButton1:{
+      backgroundColor:'red',
+      height:getHeightDp(120),
+  },
 })
