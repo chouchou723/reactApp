@@ -39,11 +39,8 @@
     "react-native-gesture-handler": "^1.10.3",
     "react-native-linear-gradient": "^2.5.6",
     "react-native-modal": "^13.0.0",
-<<<<<<< HEAD
     "react-native-pager-view": "^5.4.24",
-=======
     "react-native-permissions": "^3.3.1",
->>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
     "react-native-reanimated": "^1.13.2",
     "react-native-safe-area-context": "^4.1.2",
     "react-native-screens": "^3.9.0",

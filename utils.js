@@ -1,6 +1,6 @@
 import _ from 'lodash'
 import {
-  Alert,Text,Platform
+  Alert, Text, Platform
 } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
@@ -35,7 +35,7 @@ export const removeHistorySearchContent = (key) => {
 }
 
 export const LoadingUtil = {
-  showLoading(loadingText,timeOut = 10000) {
+  showLoading(loadingText, timeOut = 10000) {
     global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading(loadingText);
     this.timerLoading = setTimeout(() => {
       this.dismissLoading();
@@ -49,7 +49,7 @@ export const LoadingUtil = {
 };
 
 const goLogin = () => {
-    AsyncStorage.removeItem('token');
+  AsyncStorage.removeItem('token');
   navigate('Login', '')
 }
 
@@ -193,36 +193,36 @@ export const postFetch = async (url = '', formdata, navigation) => {
     })
 }
 export const setCustomText = () => {
-    const TextRender = Text.render;
+  const TextRender = Text.render;
   console.log(Platform.OS)
-    let customStyle = {};
-    // 重点，Fix Android 样式问题
-    if (Platform.OS === "android") {
-      customStyle = {
-        fontFamily: "HarmonyOS_Sans_SC_Regular",
-      };
-    }
-    // 为了方便演示，增加绿色字体
-    // if (Platform.OS === "web") {
-    //   customStyle = {
-    //     lineHeight: "1.5em",
-    //     fontSize: "1.125rem",
-    //     marginVertical: "1em",
-    //     textAlign: "center",
-    //     color: "#00ca20"
-    //   };
-    // }
-  
-    Text.render = function render(props) {
-      let oldProps = props;
-      props = { ...props, style: [customStyle, props.style] };
-      try {
-        return TextRender.apply(this, arguments);
-      } finally {
-        props = oldProps;
-      }
+  let customStyle = {};
+  // 重点，Fix Android 样式问题
+  if (Platform.OS === "android") {
+    customStyle = {
+      fontFamily: "HarmonyOS_Sans_SC_Regular",
     };
+  }
+  // 为了方便演示，增加绿色字体
+  // if (Platform.OS === "web") {
+  //   customStyle = {
+  //     lineHeight: "1.5em",
+  //     fontSize: "1.125rem",
+  //     marginVertical: "1em",
+  //     textAlign: "center",
+  //     color: "#00ca20"
+  //   };
+  // }
+
+  Text.render = function render(props) {
+    let oldProps = props;
+    props = { ...props, style: [customStyle, props.style] };
+    try {
+      return TextRender.apply(this, arguments);
+    } finally {
+      props = oldProps;
+    }
   };
+};
 
 export const WarnningsColors = {
   Critical: "red",

@@ -12,23 +12,16 @@ export default {
   grey5: '#e1e8ee',
   dkGreyBg: '#232323',
   greyOutline: '#cbd2d9',
-<<<<<<< HEAD
+  black: '#000',
   white: '#ffffff',
   blue: '#3370FF',
+  blue200: '#66b1ff',
   danger: '#ebb4b4',
   red: '#f10000',
-=======
-  black:'#000',
-white:'#ffffff',
-blue:'#3370FF',
-blue200:'#66b1ff',
-danger:'#ebb4b4',
-red:'#f10000',
-grey500:'#696969',
-grey100:'#c0c4cc',
-grey300:'#909399',
-grey200:'#606266',
->>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
+  grey500: '#696969',
+  grey100: '#c0c4cc',
+  grey300: '#909399',
+  grey200: '#606266',
   feishu1: '#3370FF',
   feishu2: '#00D6B9',
   feishu3: '#6200EE',
@@ -41,18 +34,13 @@ grey200:'#606266',
   feishu10: '#800080',
   feishu11: '#6200EE',
   feishu12: '#ffaa33',
-<<<<<<< HEAD
-
-  bg1: 'rgb(186, 214, 254, 0.5)',
-=======
-green200:'#4ad991',
+  green200: '#4ad991',
   bg1: 'rgb(232, 239, 253, 0.5)',
->>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
 
   headerBg: '#fff',
-  critical:'#f10000',
-  warning:'#ff5f00',
-  minor:'#fcd818',
-  ok:'#1fd0a2',
-  unknow:'#cccccc'
+  critical: '#f10000',
+  warning: '#ff5f00',
+  minor: '#fcd818',
+  ok: '#1fd0a2',
+  unknow: '#cccccc'
 };
