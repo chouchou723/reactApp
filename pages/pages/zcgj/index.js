@@ -8,8 +8,10 @@ import {
 } from 'react-native';
 import Details from '../components/Details'
 import colors from '../../config/colors';
-import { getFontDp, getHeightDp } from '../../../size';
+import { getFontDp, getHeightDp, getWidthDp } from '../../../size';
 import SwipeListViewCom from '../components/SwipeListView';
+
+const borderRadiusValue = 20
 
 const ZcGj = (props) => {
   const { navigation, info } = props
@@ -19,22 +21,41 @@ const ZcGj = (props) => {
     color: colors.primary
   }
 
+  const left = {
+    borderTopLeftRadius: borderRadiusValue,
+    borderBottomLeftRadius: borderRadiusValue,
+    backgroundColor: index === 0 ? colors.primary2 : colors.white
+  }
+  const right = {
+    borderTopRightRadius: borderRadiusValue,
+    borderBottomRightRadius: borderRadiusValue,
+    backgroundColor: index === 1 ? colors.primary2 : colors.white
+  }
+
+
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerTitle: () => <View style={{
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        borderRadius: borderRadiusValue,
         alignSelf: 'center',
-        width: '70%'
+        borderColor: colors.grey5,
+        borderWidth: 1,
       }}>
         {[
           { name: '资产信息', key: 0 },
           { name: '告警信息', key: 1 }
         ].map(item =>
           <TouchableOpacity onPress={() => setIndex(item.key)}>
-            <View>
-              <Text style={[index === item.key ? selectColor : {},
-              { fontSize: getFontDp(30) }]}>{item.name}</Text>
+            <View style={[{
+              width: getWidthDp(160),
+              height: getHeightDp(60),
+              justifyContent: 'center',
+              alignItems: 'center'
+            }, item.key === 0 ? left : right,
+            ]}>
+              <Text style={[{ color: index === item.key ? colors.white : colors.primary2 },
+              { fontSize: getFontDp(25) }]}>{item.name}</Text>
             </View>
           </TouchableOpacity>
         )}
