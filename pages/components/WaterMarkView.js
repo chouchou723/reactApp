@@ -10,9 +10,9 @@ const Watermark = ({ children }) => {
       watermark={userName}
       itemWidth={160}
       itemHeight={100}
-      rotateZ={-45}
+      rotateZ={-30}
       watermarkTextStyle={{
-        fontSize: 12,
+        fontSize: 16,
         color: colors.grey5,
       }}
     >

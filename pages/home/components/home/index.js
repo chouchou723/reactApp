@@ -66,17 +66,15 @@ const RenderItem = ({ index, item, total, colorList }) => {
       locations={[0.95,  1]}
       style={[
         // styles.yy
-        , {
-          width: windowWidth * 0.9 * 0.2,
+         {
+         flex:1,
           backgroundColor: 'white',
           alignItems: 'center',
           justifyContent: 'center',
           height: getHeightDp(100),
           ...curSty
         }]}>
-      <View
-
-      >
+    
         <View style={{
           flexDirection: "row",
           justifyContent: 'center',
@@ -98,7 +96,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
         </View>
         <Text style={{ textAlign: 'center',color:colorList[index+1][1],
     fontSize:getFontDp(24) }}>{item?.name}</Text>
-      </View>
+   
     </LinearGradient>
   )
 }
@@ -108,19 +106,46 @@ export default ({ navigation }) => {
   // const headerHeight = useHeaderHeight();
   // const tabBarHeight = useBottomTabBarHeight();
   const [isrefresh, setIsrefresh] = useState(false)
-  const [info, setInfo] = useState({})
+//   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState({data:[{name:'健康',value:0},
   {name:'轻微',value:0},
   {name:'警告',value:0},
   {name:'严重',value:0},
   {name:'未知',value:0},]});
   const [dClist,setDClist] = useState([]);
-  const { asset, countDateCeter, warning } = info
+ 
   const [userInfo, setUserInfo] = useState({userName:'N/A'})
     const [modalVisable,setModalVisable] = useState(false);
-
+    const [total,setTotal] = useState(0);
+    const [healthCnt,setHealthCnt]= useState(0);
+    const [arrPre,setArrPre]= useState([]);
+    const [sources,setSources] = useState([
+        { title: '资产总数', source: img1, total: 0 },
+        { title: '设备纳管', source: img3, total:0 },
+        { title: '告警总数', source: img6, total: 0 },
+        { title: '数据中心', source: img4, total: 0 },
+        { title: '机房数量', source: img5, total: 0},
+        { title: '机柜数量', source: img2, total: 0 },
+      ]);
+      const colorList = [
+        ["transparent", "transparent"],
+        ['#60d6b7', '#1fd0a2'],
+        ['#ffc801', '#fcd818'],
+        ['#ff6106', '#ff5f00'],
+        ['#e43a15', '#f10000'],
+        ["#cccccc", "#cccccc"],
+      ];
+    //   const statusColorList=[
+    //     '#00D6B90a','#6200EE0a','#FF6F0A0a','#f100000a','#49DB000a','#14C0FF0a',
+    //   ]
+      const statusColorList=[
+        '#0381ff70','#fcd81870','#f1000070','#4ad99170','#ff5f0070','#ffc80070'
+      ];
+      const statusColorFontList=[
+        '#0381ff','#fcd818','#f10000','#4ad991','#ff5f00','#ffc800'
+      ];
 //   let anim = new Animated.Value(1)
-  const scrollY = useRef(new Animated.Value(0)).current;
+//   const scrollY = useRef(new Animated.Value(0)).current;
 //   const opt = scrollY.interpolate({
 //     inputRange: [0, 30, 50, 80, 100],
 //     outputRange: [
@@ -142,7 +167,7 @@ export default ({ navigation }) => {
 //       }
 //     });
 //   }, [opt]);
-const checkScan = () => {
+const checkScan = () => {//检查权限
     check(PERMISSIONS.ANDROID.CAMERA)
     .then((result) => {
         console.log(result);
@@ -158,20 +183,75 @@ const checkScan = () => {
     });
 
   }
-  const jumpSystem = ()=>{
+  const jumpSystem = ()=>{//跳转到权限
       NativeModules.OpenSettings.openNetworkSettings((data) => {
     setModalVisable(false)
   console.log('call back data', data);
 });  
   }
-const { userName = '' } = userInfo;
-useEffect(() => {
+// const { userName = '' } = userInfo;
+
+const getApi = async () => {//手动获取数据
+    LoadingUtil.showLoading('数据加载中...');
+
+    const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
+    // setInfo(res1);
+  
+    const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
+    // console.log(res2)
+    initChart(res1,res2)
+    const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
+    // console.log(naguantotal)
+    setDClist(res3)
+    LoadingUtil.dismissLoading();
+    setIsrefresh(false);
+   
+    // const arrPre =
+  }
+const initChart = (res1,res2)=>{//设置上中数据
+    const { asset, countDateCeter, warning } = res1;
+    setnaguantotal(res2);
+    setSources([{ title: '资产总数', source: img1, total: asset?.total||0 },
+    { title: '设备纳管', source: img3, total: res2?.total||0 },
+    { title: '告警总数', source: img6, total: warning?.total||0 },
+    { title: '数据中心', source: img4, total: countDateCeter?.datacenter||0 },
+    { title: '机房数量', source: img5, total: countDateCeter?.machineroom ||0},
+    { title: '机柜数量', source: img2, total: countDateCeter?.cabinet||0 },]);
+    setTotal(res2.total);
+    setHealthCnt(res2.data[0]?.value||0);
+    setArrPre( [{value:2*(res2.total)/98},...(res2.data)].map(item => (item.value / ((res2.total)+2*(res2.total)/98)) * 100))
+    // console.log(arrPre,'healthCnt')
+}
+ 
+
+useEffect(() => {//获取用户信息
   const getUserInfo = async () => {
-    const res = await AsyncStorage.getItem('userInfo')
+    const res = await AsyncStorage.getItem('userInfo');
+    console.log(res,'user')
     res && setUserInfo(JSON.parse(res))
   }
   getUserInfo()
 }, [])
+
+useEffect(() => {//初次获取数据
+    const getHomeInfo = async () => {
+        LoadingUtil.showLoading('数据加载中...');
+
+        const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
+        // setInfo(res1);
+      
+        const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
+        initChart(res1,res2)
+        const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
+        // console.log(naguantotal)
+        setDClist(res3)
+        LoadingUtil.dismissLoading();
+        setIsrefresh(false);
+      }
+      getHomeInfo()
+    //   console.log(BlurView,'BlurView')
+  }, [])
+
 React.useLayoutEffect(() => {
     navigation.setOptions({
         headerStyle: commonSty.headerStyleDashBoard,
@@ -192,7 +272,7 @@ React.useLayoutEffect(() => {
                 titleStyle={{ fontSize: 12 }}
                 onPress={() => navigation.openDrawer()}
                 rounded
-                title={userName}
+                title={userInfo.userName}
                 containerStyle={{ backgroundColor: colors.feishu12 }}
               />
               <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
@@ -211,7 +291,7 @@ React.useLayoutEffect(() => {
           </View>
         )
     });
-  }, []);
+  }, [userInfo]);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -238,39 +318,6 @@ React.useLayoutEffect(() => {
     }, [])
   );
 
-  const getApi = async () => {
-    LoadingUtil.showLoading('数据加载中...');
-
-    const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
-    setInfo(res1)
-    const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
-    console.log(res2)
-    setnaguantotal(res2);
-    const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
-    console.log(res3)
-    setDClist(res3)
-    LoadingUtil.dismissLoading();
-    setIsrefresh(false)
-  }
-
-  useEffect(() => {
-    const getHomeInfo = async () => {
-        LoadingUtil.showLoading('数据加载中...');
-    
-        const res1 = await getFetch('/statisticalReport/statisticalHeader', navigation)
-        setInfo(res1)
-        const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
-        console.log(res2)
-        setnaguantotal(res2);
-        const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
-        console.log(res3)
-        setDClist(res3)
-        LoadingUtil.dismissLoading();
-        setIsrefresh(false)
-      }
-      getHomeInfo()
-    //   console.log(BlurView,'BlurView')
-  }, [])
 
 //   const runOnPress = () => {
 //     Animated.spring(anim, {
@@ -294,61 +341,40 @@ React.useLayoutEffect(() => {
   // console.log('indextabBarHeight', tabBarHeight)
   // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
 
-  const sources = [
-    { title: '资产总数', source: img1, total: asset?.total||0 },
-    { title: '设备纳管', source: img3, total: naguantotal?.total||0 },
-    { title: '告警总数', source: img6, total: warning?.total||0 },
-    { title: '数据中心', source: img4, total: countDateCeter?.datacenter||0 },
-    { title: '机房数量', source: img5, total: countDateCeter?.machineroom ||0},
-    { title: '机柜数量', source: img2, total: countDateCeter?.cabinet||0 },
-  ]
+ 
 
-  const dataCenters = [
-    { title: '上海数据中心', source: sjzx, key: 1 },
-    { title: '北京数据中心', source: sjzx, key: 2 },
-    { title: '江苏数据中心', source: sjzx, key: 3 },
-  ]
-  const { data=[]  } = naguantotal
+//   const dataCenters = [
+//     { title: '上海数据中心', source: sjzx, key: 1 },
+//     { title: '北京数据中心', source: sjzx, key: 2 },
+//     { title: '江苏数据中心', source: sjzx, key: 3 },
+//   ]
+//   const { data=[]  } = naguantotal
 //   {data:[{name:'健康',value:10000},
 //   {name:'轻微',value:20000},
 //   {name:'警告',value:30000},
 //   {name:'严重',value:40000},
 //   {name:'未知',value:50000},]}//naguantotal
 
-  const total = data.reduce((x, y) => {
-    x = x + y.value
-    return x
-  }, 0)
-  const defatulV = 2*total/98;
-  const arrPre = [{value:defatulV},...data].map(item => (item.value / (total+defatulV)) * 100)
+//   const total = data.reduce((x, y) => {
+//     x = x + y.value
+//     return x
+//   }, 0)
+//   const healthCnt = data[0].value;
+//   console.log(healthCnt,'healthCnt')
+//   const defatulV = 2*total/98;
+//   const arrPre = [{value:defatulV},...data].map(item => (item.value / (total+defatulV)) * 100)
   // 0: {name: '健康', value: 1}
   // 1: {name: '轻微', value: 0}
   // 2: {name: '警告', value: 0}
   // 3: {name: '严重', value: 1}
   // 4: {name: '未知', value: 0}
-  const colorList = [
-    ["transparent", "transparent"],
-    ['#60d6b7', '#1fd0a2'],
-    ['#ffc801', '#fcd818'],
-    ['#ff6106', '#ff5f00'],
-    ['#e43a15', '#f10000'],
-    ["#cccccc", "#cccccc"],
-  ]
-//   const statusColorList=[
-//     '#00D6B90a','#6200EE0a','#FF6F0A0a','#f100000a','#49DB000a','#14C0FF0a',
-//   ]
-  const statusColorList=[
-    '#0381ff70','#fcd81870','#f1000070','#4ad99170','#ff5f0070','#ffc80070'
-  ]
-  const statusColorFontList=[
-    '#0381ff','#fcd818','#f10000','#4ad991','#ff5f00','#ffc800'
-  ]
+
 
   return (
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: colors.white,
+        backgroundColor: '#f7f7f7',
       }}
     //   onScroll={Animated.event([
     //     {
@@ -362,8 +388,9 @@ React.useLayoutEffect(() => {
       refreshControl={
         <RefreshControl
           title="正在加载中……"
-          color="#ccc"
+        //   color="#ccc"
           refreshing={isrefresh}
+          colors={[colors.blue200,colors.blue]}
           onRefresh={() => {
             getApi()
           }}
@@ -382,10 +409,11 @@ React.useLayoutEffect(() => {
             arrPre={arrPre}
             colorList={colorList}
             total={total}
+            healthCnt={healthCnt}
           />
           </>
                 )
-            }, [total])
+            }, [total,arrPre])
         }
         
 
@@ -395,7 +423,7 @@ React.useLayoutEffect(() => {
             justifyContent: 'space-around',
             alignSelf: 'center',
             width: windowWidth * 0.9,
-            marginTop:-getHeightDp(30),
+            // marginTop:-getHeightDp(30),
             // marginBottom:getHeightDp(10),
             // backgroundColor: colors.grey5,
             borderRadius: 5,

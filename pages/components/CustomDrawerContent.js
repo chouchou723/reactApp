@@ -34,7 +34,7 @@ export default (props) => {
   }, [isDrawerOpen])
 
   return (
-    <WaterMarkView>
+    <WaterMarkView >
       <DrawerContentScrollView {...props}
         style={{ backgroundColor: colors.bg1}}
         scrollEnabled={false}
