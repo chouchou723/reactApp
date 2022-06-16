@@ -48,15 +48,15 @@ const RootRouteScreen = () => {
 
       <Stack.Navigator
         initialRouteName="Login"
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: colors.headerBg,
-            borderBottomWidth: 0,
-            elevation: 0
-          },
-          headerTintColor: 'black',
-          headerTitleAlign: 'center',
-        }}
+        // screenOptions={{
+        //   headerStyle: {
+        //     backgroundColor: colors.headerBg,
+        //     borderBottomWidth: 0,
+        //     elevation: 0
+        //   },
+        //   headerTintColor: 'black',
+        //   headerTitleAlign: 'center',
+        // }}
       >
 
         <Stack.Screen

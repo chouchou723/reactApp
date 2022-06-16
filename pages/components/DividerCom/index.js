@@ -1,17 +1,23 @@
 import React from 'react';
-import { Divider } from 'react-native-elements'
+import { Divider,Text } from 'react-native-elements'
 import { View, StyleSheet } from 'react-native';
 import { getWidthDp,getFontDp,getHeightDp } from '../../../size';
 import colors from '../../config/colors';
 
-const DividerCom = ({ title }) => {
+const DividerCom = ({ title,ps }) => {
   return <View style={styles.title}>
     <Divider
       width={getWidthDp(5)}
       orientation="horizontal"
       subHeader={title}
-      subHeaderStyle={{ color: colors.grey1, fontSize: getFontDp(30)  ,fontWeight: 'bold',}}
+      subHeaderStyle={{ color: colors.grey1, fontSize: getFontDp(40)  ,fontWeight: 'bold',}}
     />
+    {
+        ps?(  <Text style={styles.ps}>
+            {ps}
+                </Text>):null
+    }
+  
   </View>
 }
 
@@ -23,6 +29,12 @@ const styles = StyleSheet.create({
     paddingLeft:getWidthDp(40),
     // fontWeight: 'bold',
     // margin: '5%'
+  },
+  ps:{
+      color:colors.grey300,
+      fontSize:getFontDp(24),
+      alignSelf:'center',
+      marginLeft:getWidthDp(10)
   }
 });
 

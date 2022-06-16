@@ -34,8 +34,13 @@ grey200:'#606266',
   feishu10: '#800080',
   feishu11: '#6200EE',
   feishu12: '#ffaa33',
-
+green200:'#4ad991',
   bg1: 'rgb(232, 239, 253, 0.5)',
 
-  headerBg: '#fff'
+  headerBg: '#fff',
+  critical:'#f10000',
+  warning:'#ff5f00',
+  minor:'#fcd818',
+  ok:'#1fd0a2',
+  unknow:'#cccccc'
 };

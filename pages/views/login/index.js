@@ -545,26 +545,27 @@ const switchModal = ()=>{
               }}>
               <Button
                 type="clear"
-                title="确定"
+                title="取消"
                 titleStyle={{
                   color: colors.blue,
-                  fontWeight:'bold',
                 }}
                 containerStyle={{ flex:1,justifyContent:'center' }}
-                onPress={submitIp}
-              />
-
-              <Button
-                title="取消"
-                type="clear"
-                titleStyle={{
-                  color: colors.blue
-                }}
-                containerStyle={{ flex:1 ,justifyContent:'center'}}
                 onPress={() => {
                     setIsVisible(false)
                     Keyboard.dismiss();
                 }}
+              />
+
+              <Button
+                title="确定"
+                type="clear"
+                titleStyle={{
+                  color: colors.blue,
+                  fontWeight:'bold',
+                }}
+                containerStyle={{ flex:1 ,justifyContent:'center'}}
+                onPress={submitIp}
+               
               />
             </View>
           {/* </View> */}

@@ -1,4 +1,5 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
+
 import {
   View,
   StyleSheet,
@@ -7,13 +8,14 @@ import {
   Alert,
   Dimensions,
   Animated,
-  RefreshControl
+  RefreshControl,
+  NativeModules
 } from 'react-native';
-import { Image } from 'react-native-elements';
+// import { Image, } from 'react-native-elements';
 // import { useHeaderHeight } from '@react-navigation/elements';
 // import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
-import { Text, Badge } from 'react-native-elements'
+import { Image,Text, Badge,Avatar } from 'react-native-elements'
 import Necharts from './components/necharts'
 import DividerCom from '../../../components/DividerCom'
 import { getFetch,LoadingUtil } from '../../../../utils'
@@ -28,12 +30,16 @@ import colors from '../../../config/colors';
 // import { BlurView } from "@react-native-community/blur";
 // import commonSty from '../../../config/commonSty';
 // import HeaderTool from '../../../components/HeaderTool';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import AsyncStorage from '@react-native-community/async-storage';
 
 import WaterMarkView from '../../../components/WaterMarkView'
 const windowWidth = Dimensions.get('window').width;
 import { getFontDp, getHeightDp, getWidthDp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
-
+import commonSty from '../../../config/commonSty'
+import ConfirmModal from '../../../components/ConfirmModal'
+import {check,PERMISSIONS} from 'react-native-permissions';
 
 const RenderItem = ({ index, item, total, colorList }) => {
 
@@ -81,14 +87,14 @@ const RenderItem = ({ index, item, total, colorList }) => {
             width: getWidthDp(30),
             height: getWidthDp(30),
             backgroundColor: colorList[index+1][1],
-            marginRight: getWidthDp(5),
+            // marginRight: getWidthDp(5),
             borderRadius: 5,
           }}></View>
           <Text style={{
               fontSize:getFontDp(28),
               marginLeft:getWidthDp(10),
               color:colorList[index+1][1],
-          }}>{item?.value}</Text>
+          }}>{item.value>99999?'99999+':item.value}</Text>
         </View>
         <Text style={{ textAlign: 'center',color:colorList[index+1][1],
     fontSize:getFontDp(24) }}>{item?.name}</Text>
@@ -107,11 +113,13 @@ export default ({ navigation }) => {
   {name:'轻微',value:0},
   {name:'警告',value:0},
   {name:'严重',value:0},
-  {name:'未知',value:0},]})
+  {name:'未知',value:0},]});
+  const [dClist,setDClist] = useState([]);
   const { asset, countDateCeter, warning } = info
+  const [userInfo, setUserInfo] = useState({userName:'N/A'})
+    const [modalVisable,setModalVisable] = useState(false);
 
-
-  let anim = new Animated.Value(1)
+//   let anim = new Animated.Value(1)
   const scrollY = useRef(new Animated.Value(0)).current;
 //   const opt = scrollY.interpolate({
 //     inputRange: [0, 30, 50, 80, 100],
@@ -134,6 +142,77 @@ export default ({ navigation }) => {
 //       }
 //     });
 //   }, [opt]);
+const checkScan = () => {
+    check(PERMISSIONS.ANDROID.CAMERA)
+    .then((result) => {
+        console.log(result);
+     if(result==='granted'){
+            navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
+        }else{
+                setModalVisable(true)
+    
+        }
+      //   requestCameraPermission();
+    }).catch((error) => {
+      // …
+    });
+
+  }
+  const jumpSystem = ()=>{
+      NativeModules.OpenSettings.openNetworkSettings((data) => {
+    setModalVisable(false)
+  console.log('call back data', data);
+});  
+  }
+const { userName = '' } = userInfo;
+useEffect(() => {
+  const getUserInfo = async () => {
+    const res = await AsyncStorage.getItem('userInfo')
+    res && setUserInfo(JSON.parse(res))
+  }
+  getUserInfo()
+}, [])
+React.useLayoutEffect(() => {
+    navigation.setOptions({
+        headerStyle: commonSty.headerStyleDashBoard,
+        headerTitle: () => (
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            width: '100%',
+            alignItems: 'center',
+            marginTop: getHeightDp(10),
+          }}>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: "center",
+              justifyContent: 'space-around',
+            }}>
+              <Avatar
+                titleStyle={{ fontSize: 12 }}
+                onPress={() => navigation.openDrawer()}
+                rounded
+                title={userName}
+                containerStyle={{ backgroundColor: colors.feishu12 }}
+              />
+              <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
+            </View>
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+            }}>
+              <MaterialIcons
+                name="qr-code-scanner"
+                size={25}
+                color='black'
+                onPress={checkScan}
+              />
+            </View>
+          </View>
+        )
+    });
+  }, []);
+
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
@@ -167,6 +246,9 @@ export default ({ navigation }) => {
     const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
     console.log(res2)
     setnaguantotal(res2);
+    const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
+    console.log(res3)
+    setDClist(res3)
     LoadingUtil.dismissLoading();
     setIsrefresh(false)
   }
@@ -180,6 +262,9 @@ export default ({ navigation }) => {
         const res2 = await getFetch('/statisticalReport/countServerHealth', navigation)
         console.log(res2)
         setnaguantotal(res2);
+        const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
+        console.log(res3)
+        setDClist(res3)
         LoadingUtil.dismissLoading();
         setIsrefresh(false)
       }
@@ -187,24 +272,24 @@ export default ({ navigation }) => {
     //   console.log(BlurView,'BlurView')
   }, [])
 
-  const runOnPress = () => {
-    Animated.spring(anim, {
-      toValue: 0,
-      velocity: 7,
-      tension: -20,
-      friction: 3,
-      useNativeDriver: false
-    }).start(({ finished }) => {
-      /* 动画完成的回调函数 */
+//   const runOnPress = () => {
+//     Animated.spring(anim, {
+//       toValue: 0,
+//       velocity: 7,
+//       tension: -20,
+//       friction: 3,
+//       useNativeDriver: false
+//     }).start(({ finished }) => {
+//       /* 动画完成的回调函数 */
 
-    });;
-  }
+//     });;
+//   }
 
-  useFocusEffect(
-    useCallback(() => {
-      runOnPress()
-    })
-  )
+//   useFocusEffect(
+//     useCallback(() => {
+//       runOnPress()
+//     })
+//   )
 
   // console.log('indextabBarHeight', tabBarHeight)
   // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
@@ -244,9 +329,9 @@ export default ({ navigation }) => {
   const colorList = [
     ["transparent", "transparent"],
     ['#60d6b7', '#1fd0a2'],
-    ['#ffc801', '#e6cc6c'],
-    ['#ff6106', '#ff955e'],
-    ['#e43a15', '#e65245'],
+    ['#ffc801', '#fcd818'],
+    ['#ff6106', '#ff5f00'],
+    ['#e43a15', '#f10000'],
     ["#cccccc", "#cccccc"],
   ]
 //   const statusColorList=[
@@ -265,16 +350,15 @@ export default ({ navigation }) => {
         flex: 1,
         backgroundColor: colors.white,
       }}
-      showsVerticalScrollIndicator={false}
-      onScroll={Animated.event([
-        {
-          nativeEvent: {
-            contentOffset: {
-              y: scrollY
-            }
-          },
-        }
-      ], { useNativeDriver: false })}
+    //   onScroll={Animated.event([
+    //     {
+    //       nativeEvent: {
+    //         contentOffset: {
+    //           y: scrollY
+    //         }
+    //       },
+    //     }
+    //   ], { useNativeDriver: false })}
       refreshControl={
         <RefreshControl
           title="正在加载中……"
@@ -288,12 +372,22 @@ export default ({ navigation }) => {
     >
       <WaterMarkView>
         <View style={[styles.container]}>
-
-          <Necharts
+      <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
+       message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} />
+        {
+              useMemo(() => {
+                return (
+                    <>
+                    <Necharts
             arrPre={arrPre}
             colorList={colorList}
             total={total}
           />
+          </>
+                )
+            }, [total])
+        }
+        
 
           <View style={[styles.yy,
           {
@@ -395,7 +489,7 @@ export default ({ navigation }) => {
                   alignItems: 'center',
                 }}>
                     <View>
-                <Text style={{ color:statusColorFontList[index],fontSize:getFontDp(60),fontWeight:'500' }}>{total}</Text>
+                <Text style={{ color:statusColorFontList[index],fontSize:getFontDp(60),fontWeight:'500' }}>{total>99999?'99999+':total}</Text>
                   <Text style={{ color: colors.grey2,paddingLeft:getWidthDp(10),
                 }}>{title}</Text>
                     </View>
@@ -409,20 +503,20 @@ export default ({ navigation }) => {
           </View>
 
 
-          <DividerCom title="数据中心" />
+          <DividerCom title="数据中心" ps="(仅统计设备数)" />
           <View style={[styles.row3]}>
-            {dataCenters.map(({ title, key }) =>
+            {dClist.map(({ health,warning, name }) =>
 
               <LinearGradient
-                colors={[ '#fff','#fff','#00e9e30a']}
+                colors={[ '#fff','#fff','#00e9e370']}
                 locations={[0.1, 0.95, 1]}
                 style={[styles.item3, styles.yy]}
-                key={key+'dc'}
+                key={name+'dc'}
               >
 
                 <View style={{
                   // backgroundColor: colors.grey4,
-                  elevation: 5,
+                  elevation: 10,
                   width: getWidthDp(80),
                   height: getWidthDp(80),
                   backgroundColor: 'white',
@@ -440,14 +534,16 @@ export default ({ navigation }) => {
 
                 <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
                   <Text style={{ marginTop: getHeightDp(10) }}>
-                    {title}
+                    {name}
                   </Text>
 
                   <Text style={{ marginTop: getHeightDp(10) }}>
-                    <Badge status="primary" value={'正常12'} badgeStyle={{ width: getWidthDp(150) }} />
+                    <Badge  value={`正常:${health>99999?'99999+':health}`} 
+                    badgeStyle={{ width: getWidthDp(150),backgroundColor:colors.ok }} />
                   </Text>
                   <Text style={{ marginTop: getHeightDp(10) }}>
-                    <Badge status="error" value={'异常2'} badgeStyle={{ width: getWidthDp(150) }} />
+                    <Badge value={`异常:${warning>99999?'99999+':warning}`} 
+                    badgeStyle={{ width: getWidthDp(150),backgroundColor:colors.critical }} />
                   </Text>
                 </View>
 
@@ -495,15 +591,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    marginBottom: getHeightDp(20),
-    marginTop: getHeightDp(20),
+    // marginBottom: getHeightDp(20),
+    marginTop: getHeightDp(40),
     alignSelf: 'center',
   },
 
   item3: {
-    marginBottom: getHeightDp(20),
+    marginBottom: getHeightDp(60),
     width: "31%",
-    height: getHeightDp(200),
+    height: getHeightDp(180),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
@@ -541,7 +637,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
 
-    elevation: 5,
+    elevation: 15,
   }
 });
 

@@ -21,7 +21,7 @@ import colors from '../config/colors';
 // import { GlobalContext } from '../../globalContext'
 // //import WaterMarkView from '../components/WaterMarkView'
 // const { width, height } = Dimensions.get("window"); //第一种写法
-
+import {ConfirmModal} from '../components/ConfirmModal'
 
 import { getWidthDp, getHeightDp } from '../../size';
 import commonSty from '../config/commonSty'
@@ -56,7 +56,7 @@ function MyTabs({ navigation }) {
       }),
     ]).start();
   }
-
+ 
 
   const animatedStyles = [
     {
@@ -66,17 +66,17 @@ function MyTabs({ navigation }) {
   return (
     <Tab.Navigator
       initialRouteName="Home"
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: colors.headerBg,
-          borderBottomWidth: 0,
-          elevation: 0
-        },
-        headerTintColor: '#fff',
-        headerTitleStyle: {
-          backgroundColor: 'transparent'
-        },
-      }}
+    //   screenOptions={{
+    //     headerStyle: {
+    //       backgroundColor: colors.headerBg,
+    //       borderBottomWidth: 0,
+    //       elevation: 0
+    //     },
+    //     headerTintColor: '#fff',
+    //     headerTitleStyle: {
+    //       backgroundColor: 'transparent'
+    //     },
+    //   }}
     >
       <Tab.Screen
         name="home"
@@ -93,42 +93,7 @@ function MyTabs({ navigation }) {
                 <Icon name="home-sharp" size={size} color={color} />
             }</>
           },
-          headerStyle: commonSty.headerStyleDashBoard,
-          headerTitle: () => (
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              width: '100%',
-              alignItems: 'center',
-              marginTop: getHeightDp(20),
-            }}>
-              <View style={{
-                flexDirection: 'row',
-                alignItems: "center",
-                justifyContent: 'space-around',
-              }}>
-                <Avatar
-                  titleStyle={{ fontSize: 12 }}
-                  onPress={() => navigation.openDrawer()}
-                  rounded
-                  title={userName}
-                  containerStyle={{ backgroundColor: colors.feishu12 }}
-                />
-                <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
-              </View>
-              <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-around',
-              }}>
-                <MaterialIcons
-                  name="qr-code-scanner"
-                  size={25}
-                  color='black'
-                  onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })}
-                />
-              </View>
-            </View>
-          )
+       
         }}
 
         component={Home}
