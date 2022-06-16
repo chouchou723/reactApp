@@ -49,15 +49,15 @@ const RootRouteScreen = () => {
 
       <Stack.Navigator
         initialRouteName="Login"
-        // screenOptions={{
-        //   headerStyle: {
-        //     backgroundColor: colors.headerBg,
-        //     borderBottomWidth: 0,
-        //     elevation: 0
-        //   },
-        //   headerTintColor: 'black',
-        //   headerTitleAlign: 'center',
-        // }}
+      // screenOptions={{
+      //   headerStyle: {
+      //     backgroundColor: colors.headerBg,
+      //     borderBottomWidth: 0,
+      //     elevation: 0
+      //   },
+      //   headerTintColor: 'black',
+      //   headerTitleAlign: 'center',
+      // }}
       >
 
         <Stack.Screen
@@ -109,6 +109,7 @@ const RootRouteScreen = () => {
           component={zichanDetails}
           options={{
             title: '资产详情',
+            // headerShown: false
           }}
         />
 

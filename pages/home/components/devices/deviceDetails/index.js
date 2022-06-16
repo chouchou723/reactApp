@@ -4,7 +4,8 @@ import { getFetch } from '../../../../../utils'
 import { Text } from 'react-native-elements';
 import colors from '../../../../config/colors';
 import { getHeightDp, getWidthDp } from '../../../../../size';
-
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+const Tab = createMaterialTopTabNavigator();
 const d = require('../../../../../imgs/d.png');
 const d1 = require('../../../../../imgs/d1.png');
 const d2 = require('../../../../../imgs/d2.png');

@@ -18,7 +18,7 @@ export default (renderProps) => {
     <TouchableHighlight
       activeOpacity={0.6}
       underlayColor={colors.bg1}
-      onPress={() => navigate('deviceDetails', { id: guid })}>
+      onPress={() => navigate('zichan_details', { guid: guid })}>
       <Card containerStyle={{ borderRadius: 10, elevation: 5, borderWidth: 0 }}>
         <View
           style={{

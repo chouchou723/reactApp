@@ -1,14 +1,12 @@
 import _ from 'lodash'
 import {
-  Alert,Text,Platform
+  Alert, Text, Platform
 } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
 const maxNum = 20
 export const saveHistorySearchContent = (key, inputv) => {
   AsyncStorage.getItem(key, (err, result) => {
-    console.log('err', err)
-    console.log('result', result)
     if (!err) {
       const arr = result ? result.split(',') : []
 
@@ -37,7 +35,7 @@ export const removeHistorySearchContent = (key) => {
 }
 
 export const LoadingUtil = {
-  showLoading(loadingText,timeOut = 10000) {
+  showLoading(loadingText, timeOut = 10000) {
     global.mLoadingComponentRef && global.mLoadingComponentRef.showLoading(loadingText);
     this.timerLoading = setTimeout(() => {
       this.dismissLoading();
@@ -51,7 +49,7 @@ export const LoadingUtil = {
 };
 
 const goLogin = () => {
-    AsyncStorage.removeItem('token');
+  AsyncStorage.removeItem('token');
   navigate('Login', '')
 }
 
@@ -69,9 +67,6 @@ const alertInfo = _.debounce((info) => {
   trailing: false
 })
 
-// const goLogin = () => {
-//   useNavigation.replace('Login')
-// }
 
 export const getLoginFetch = async ({
   url = '',
@@ -96,6 +91,7 @@ export const getLoginFetch = async ({
       return response.json()
     })
     .then((responseJson) => {
+      //console.log( responseJson)
       return responseJson;
     })
     .catch((error) => {
@@ -123,6 +119,7 @@ export const getFetch = async (url = '', isAlert = true) => {
     })
     .then((responseJson) => {
       if (responseJson?.resultCode === 401) {
+        console.log('responseJson?.resultDesc', responseJson?.resultDesc)
         isAlert && alertInfo(responseJson?.resultDesc)
         goLogin()
       }
@@ -227,4 +224,13 @@ export const postFetch = async (url = '', formdata, navigation) => {
 //     };
 //   };
 
-
+export const WarnningsColors = {
+  Critical: "red",
+  Warning: "#DAA520",
+  Minor: "#FFDAB9",
+}
+export const WarnningsKeyToValue = {
+  Critical: "严重",
+  Warning: "警告",
+  Minor: "轻微",
+}

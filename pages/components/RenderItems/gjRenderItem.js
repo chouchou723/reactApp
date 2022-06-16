@@ -23,6 +23,7 @@ const warnTypeObj = {
   Warning: "警告",
   Minor: "轻微",
 }
+
 export default (renderProps) => {
   const { deviceName, ip, message, createTime, severity, objectName } = renderProps.item
   return (

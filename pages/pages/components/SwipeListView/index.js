@@ -9,7 +9,6 @@ import {
 import { getFetch, postFetch } from '../../../../utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
-import { getHeightDp, getWidthDp } from '../../../../size';
 
 export default function SwipeListViewCom(props) {
   const { navigation, guid } = props
@@ -43,11 +42,11 @@ export default function SwipeListViewCom(props) {
       style={styles.rowFront}
       underlayColor={'#AAA'}
     >
-      <View style={{ justifyContent: 'space-around', height: getHeightDp(50) }}>
+      <View style={{ justifyContent: 'space-around', height: 50 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{
             backgroundColor: colors[data?.item?.severity],
-            padding: getHeightDp(3),
+            padding: 3,
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 6
@@ -63,7 +62,7 @@ export default function SwipeListViewCom(props) {
                 }[data?.item?.severity]
               }</Text>
           </View>
-          <Text>&nbsp;{data?.item?.message?.slice(0, 30)}</Text>
+          <Text>&nbsp;{data?.item?.id}{data?.item?.message?.slice(0, 30)}</Text>
         </View>
 
         <View>
@@ -155,8 +154,10 @@ export default function SwipeListViewCom(props) {
   // }, [opt])
 
   useEffect(() => {
-    handleSearch(false)
-  }, [page])
+    if (guid) {
+      handleSearch(false)
+    }
+  }, [page, guid])
 
   const closeRow = async (rowMap, rowKey) => {
     const url = '/warning/addUpdateShieldingRules'
@@ -222,7 +223,7 @@ export default function SwipeListViewCom(props) {
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          width: getWidthDp(250)
+          width: 250
         }}>
           <Button
             title="取消"
@@ -248,7 +249,7 @@ export default function SwipeListViewCom(props) {
             multiline
             numberOfLines={5}
             editable
-            maxLength={getWidthDp(100)}
+            maxLength={100}
             onChangeText={onChangeText}
             value={value}
           />
@@ -288,17 +289,17 @@ const styles = StyleSheet.create({
     borderBottomColor: '#DDDDDD',
     borderBottomWidth: 1,
     justifyContent: 'center',
-    height: getHeightDp(60),
-    padding: getHeightDp(15)
+    height: 60,
+    padding: 15
   },
   rowBack: {
-    height: getHeightDp(60),
+    height: 60,
     alignItems: 'center',
     backgroundColor: '#DDD',
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingLeft: getWidthDp(15),
+    paddingLeft: 15,
   },
   backRightBtn: {
     alignItems: 'center',
@@ -306,11 +307,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     top: 0,
-    width: getWidthDp(75),
+    width: 75,
   },
   backRightBtnLeft: {
     backgroundColor: 'blue',
-    right: getWidthDp(75),
+    right: 75,
   },
   backRightBtnRight: {
     backgroundColor: 'red',

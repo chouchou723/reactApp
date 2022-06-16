@@ -1,74 +1,71 @@
 import {
-  Tab,
-  TabView,
-  Text,
-  Badge,
-  ListItem,
-  Button,
-  Icon,
-  Header
+  Text
 } from 'react-native-elements';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity
+  TouchableOpacity,
 } from 'react-native';
 import Details from '../components/Details'
-import Warnnings from '../components/Warnnings'
 import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { getFontDp, getHeightDp, getWidthDp } from '../../../size';
+import SwipeListViewCom from '../components/SwipeListView';
 
+const borderRadiusValue = 20
 
-const ZcGj = ({ info }) => {
+const ZcGj = (props) => {
+  const { navigation, info } = props
   const [index, setIndex] = useState(0)
+
+  const left = {
+    borderTopLeftRadius: borderRadiusValue,
+    borderBottomLeftRadius: borderRadiusValue,
+    backgroundColor: index === 0 ? colors.primary2 : colors.white
+  }
+  const right = {
+    borderTopRightRadius: borderRadiusValue,
+    borderBottomRightRadius: borderRadiusValue,
+    backgroundColor: index === 1 ? colors.primary2 : colors.white
+  }
+
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerTitle: () =>
+        <View style={{
+          flexDirection: 'row',
+          borderRadius: borderRadiusValue,
+          alignSelf: 'center',
+          borderColor: colors.grey5,
+          borderWidth: 1,
+        }}>
+          {[
+            { name: '资产信息', key: 0 },
+            { name: '告警信息', key: 1 }
+          ].map(item =>
+            <TouchableOpacity onPress={() => setIndex(item.key)}>
+              <View style={[{
+                width: getWidthDp(160),
+                height: getHeightDp(60),
+                justifyContent: 'center',
+                alignItems: 'center'
+              }, item.key === 0 ? left : right,
+              ]}>
+                <Text style={[{ color: index === item.key ? colors.white : colors.primary2 },
+                { fontSize: getFontDp(25) }]}>{item.name}</Text>
+              </View>
+            </TouchableOpacity>
+          )}
+        </View >
+    });
+  }, [navigation, index]);
+
   return (
     <>
-      <Tab
-        value={index}
-        onChange={setIndex}
-        variant="primary"
-        indicatorStyle={{
-          backgroundColor: colors.secondary3,
-          opacity: 0.8
-        }}
-      >
-        <Tab.Item title="资产信息" />
-        <Tab.Item title="告警信息" />
-      </Tab>
-      <TabView value={index} onChange={setIndex} >
-        <TabView.Item style={{ backgroundColor: 'red', width: '100%' }}>
-          <Details info={info} />
-        </TabView.Item>
-        <TabView.Item style={{ backgroundColor: 'blue', width: '100%' }}>
-          <Warnnings guid={info.guid} />
-        </TabView.Item>
-      </TabView>
+      {index === 0 ? <Details info={info} /> : <SwipeListViewCom guid={info.guid} />}
     </>
   )
 }
 
 export default ZcGj
-
-const styles = StyleSheet.create({
-  selects: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    backgroundColor: 'white'
-  },
-  selected: {
-    color: 'red',
-    borderBottomColor: 'red',
-    borderBottomWidth: 1,
-    padding: getHeightDp(15)
-  },
-  noselected: {
-    color: 'black',
-    padding: getHeightDp(15)
-  },
-  container: {
-    // flex: 1
-  }
-})
 
