@@ -1,202 +1,107 @@
-
-import { Tab, TabView, Text, Badge, ListItem, Button, Icon, Header } from 'react-native-elements';
-import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView } from 'react-native';
+import React from 'react';
+import DetailRenderItem from '../../../components/RenderItems/DetailRenderItem'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import { ScrollView } from 'react-native-gesture-handler';
 import colors from '../../../config/colors';
-import { getHeightDp, getWidthDp } from '../../../../size';
+
+const Tab = createMaterialTopTabNavigator();
+
 
 const Details = ({ info = {} }) => {
+
+  const {
+    manufacturer,
+    deviceName,
+    ip,
+    serialNum,
+    joinDeviceType,
+    deviceUNumber,
+    deviceWeight,
+    deviceRatedPower,
+    productionDate,
+    tag,
+    usefulLife,
+    description,
+    bussinessChinese,
+    restfulName
+  } = info
+
+  const data1 = [
+    { name: '资产名称', value: deviceName },
+    { name: '资产厂商', value: manufacturer },
+    { name: '资产型号', value: deviceName },
+    { name: '资产IP', value: ip },
+    { name: '资产序列号', value: serialNum },
+    { name: '资产类型', value: joinDeviceType },
+    { name: '资产U数', value: deviceUNumber },
+    { name: '资产重量(KG)', value: deviceWeight },
+    { name: '资产额定功率(W)', value: deviceRatedPower },
+    { name: '资产智能标签', value: tag },
+    { name: '投入使用日期', value: productionDate },
+    { name: '使用年限', value: usefulLife },
+    { name: '描述', value: description },
+  ]
+  const data2 = [
+    { name: '关联业务', value: bussinessChinese },
+    { name: '资产责任人', value: restfulName },
+    {
+      name: '资产状态信息', value: [{
+        label: '已接收',
+        value: 'receive'
+      }, {
+        label: '已入库',
+        value: 'reserve'
+      }, {
+        label: '已上架',
+        value: 'onShelf'
+      }, {
+        label: '已下架',
+        value: 'offShelf'
+      }, {
+        label: '已迁出',
+        value: 'emigrate'
+      }].find(item => item.value === info?.assetStatus)?.label
+    },
+    { name: '业务状态', value: +info?.bussinessStatus == 1 ? '已上线' : '未上线' },
+    { name: '资产序列号', value: serialNum },
+    { name: '资产类型', value: joinDeviceType },
+    { name: '纳管状态', value: +info?.incorporateManagementStatus == 1 ? '已纳管' : '未纳管' },
+    { name: '维保信息', value: +info?.maintenanceStatus == 1 ? '已填写' : '未填写' },
+    { name: '供电状态', value: +info?.powerSupplyStatus === 1 ? '已上电' : '未上电' },
+  ]
+
+  const data3 = [
+    { name: '所在数据中心', value: info?.joinDataCenter },
+    { name: '所在机房', value: info?.joinDataCenter?.split('-')[1] },
+    { name: '所在机柜', value: info?.joinDataCenter?.split('-')[2] },
+    { name: '开始U位', value: info?.startU },
+    { name: '结束U位', value: info?.endU },
+
+  ]
   return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
+    <Tab.Navigator
+      screenOptions={{
+        //   tabBarPressColor: 'red',
+        tabBarActiveTintColor: colors.primary,
+        tabBarStyle: {
+          backgroundColor: colors.grey4,
+          borderBottomWidth: 0,
+          elevation: 0
+        },
+      }}
     >
-      <View style={styles.container}>
-        <View style={styles.row1}>
-
-          <Text>昵称</Text>
-          <Text>superchouchou</Text>
-
-
-          <Text style={styles.title}>基本信息</Text>
-          <View style={styles.row}>
-            <Text>资产名称</Text>
-            <Text>{info?.deviceName || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产厂商</Text>
-            <Text>{info?.manufacturer || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产型号</Text>
-            <Text>{info?.deviceName || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产IP</Text>
-            <Text>{info?.ip || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产序列号</Text>
-            <Text>{info?.serialNum || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产类型</Text>
-            <Text>{info?.joinDeviceType || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产U数</Text>
-            <Text>{info?.deviceUNumber || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产重量(KG)</Text>
-            <Text>{info?.deviceWeight || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产额定功率(W)</Text>
-            <Text>{info?.deviceRatedPower || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产智能标签</Text>
-            <Text>{info?.tag || '无'}</Text>
-          </View>
-
-          <View style={styles.row}>
-            <Text>投入使用日期</Text>
-            <Text>{info?.productionDate || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>使用年限</Text>
-            <Text>{info?.usefulLife || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>资产描述</Text>
-            <Text>{info?.description || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>关联业务</Text>
-            <Text>{info?.bussinessChinese || '无'}</Text>
-          </View>
-
-          <View style={styles.row}>
-            <Text>资产责任人</Text>
-            <Text>{info?.restfulName || '无'}</Text>
-          </View>
-        </View>
-
-        <View style={styles.row2}>
-          <Text style={styles.title}>资产状态信息</Text>
-          <View style={styles.row}>
-            <Text>资产状态</Text>
-            <Text>{
-              [{
-                label: '已接收',
-                value: 'receive'
-              }, {
-                label: '已入库',
-                value: 'reserve'
-              }, {
-                label: '已上架',
-                value: 'onShelf'
-              }, {
-                label: '已下架',
-                value: 'offShelf'
-              }, {
-                label: '已迁出',
-                value: 'emigrate'
-              }].find(item => item.value === info?.assetStatus)?.label
-            }</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>纳管状态</Text>
-            <Text>{
-              +info?.incorporateManagementStatus == 1 ? '已纳管' : '未纳管'
-            }</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>业务状态</Text>
-            <Text>{
-              +info?.bussinessStatus == 1 ? '已上线' : '未上线'
-            }</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>维保信息</Text>
-            <Text>{
-              +info?.maintenanceStatus == 1 ? '已填写' : '未填写'
-            }</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>供电状态</Text>
-            <Text>{+info?.powerSupplyStatus === 1 ? '已上电' : '未上电'}</Text>
-          </View>
-        </View>
-
-        <View style={styles.row3}>
-          <Text style={styles.title}>资产位置信息</Text>
-          <View style={styles.row}>
-            <Text>所在数据中心</Text>
-            <Text>{info?.joinDataCenter || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>所在机房</Text>
-            <Text>{info?.joinDataCenter?.split('-')[1] || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>所在机柜</Text>
-            <Text>{info?.joinDataCenter?.split('-')[2] || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>开始U位</Text>
-            <Text>{info?.startU || '无'}</Text>
-          </View>
-          <View style={styles.row}>
-            <Text>结束U位</Text>
-            <Text>{info?.endU || '无'}</Text>
-          </View>
-        </View>
-        <View
-          style={{ alignSelf: 'center' }}
-        >
-          <Text>更多资产信息，请登录web版本查看</Text>
-        </View>
-      </View>
-    </ScrollView>
+      {[
+        { name: "资产基本信息", data: data1 },
+        { name: "资产状态信息", data: data2 },
+        { name: "资产位置信息", data: data3 }
+      ].map(({ name, data }) => <Tab.Screen name={name} component={() =>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          style={{ flex: 1 }}>
+          <DetailRenderItem data={data} />
+        </ScrollView>} />)}
+    </Tab.Navigator>
   )
 }
 
 export default Details
-const styles = StyleSheet.create({
-  container: {
-    // flex: 1
-    backgroundColor: 'white'
-  },
-  title: {
-    color: colors.grey1,
-    margin: getHeightDp(5)
-  },
-  row: {
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    padding: getHeightDp(5),
-    backgroundColor: 'white'
-  },
-  row1: {
-    //  flex: 1,
-    borderBottomWidth: 2,
-    borderBottomColor: '#F0F8FF'
-  },
-  row2: {
-    // flex: 1,
-    borderBottomWidth: 2,
-    borderBottomColor: '#F0F8FF'
-  },
-  row3: {
-    // flex: 1,
-    borderBottomWidth: 2,
-    borderBottomColor: '#F0F8FF'
-  },
-  style_image: {
-    height: getWidthDp(50),
-    width: getWidthDp(50),
-    // alignSelf: 'center',
-    margin: getHeightDp(5)
-  }
-})

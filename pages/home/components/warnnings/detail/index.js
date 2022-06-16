@@ -105,6 +105,7 @@ export default (props) => {
     manufacturer,
     handlingSuggestion
   } = item
+
   const data_list = [
     { name: '流水号', value: id },
     { name: '告警信息', value: message },
@@ -118,6 +119,7 @@ export default (props) => {
     { name: '首次发生时间', value: createTime },
     { name: '重复次数', value: warningTimes || 0 },
   ]
+
   return (
     <View
       style={{

@@ -7,6 +7,17 @@ import {
 import colors from '../../config/colors';
 import { getHeightDp } from '../../../size';
 
+
+const showString = (value) => {
+  if (value === 0 || value === '0') {
+    return 0
+  }
+  if (!value) {
+    return '-'
+  }
+  return value
+}
+
 export default ({ data = [] }) => {
 
   return (
@@ -29,7 +40,7 @@ export default ({ data = [] }) => {
           </Text>
           <Text style={{
             color: color ? color : 'black'
-          }}>{value}</Text>
+          }}>{showString(value)}</Text>
         </View>
       )}
     </View>

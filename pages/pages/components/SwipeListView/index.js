@@ -154,8 +154,10 @@ export default function SwipeListViewCom(props) {
   // }, [opt])
 
   useEffect(() => {
-    handleSearch(false)
-  }, [page])
+    if (guid) {
+      handleSearch(false)
+    }
+  }, [page, guid])
 
   const closeRow = async (rowMap, rowKey) => {
     const url = '/warning/addUpdateShieldingRules'
