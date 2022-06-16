@@ -14,7 +14,7 @@ const setInvisable = (time,fn)=>{
         fn(false);
     }, time);
 }
-const AlertModal = ({message,visable,time,fn}) => {
+const AlertModal = ({message='网络错误',visable,time,fn}) => {
   return (
     <Modal
       animationIn="fadeIn"
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
         padding:0, margin: 0, justifyContent: 'flex-start',alignItems:'center'
     },
     lineView:{marginTop:getHeightDp(20),borderRadius:getWidthDp(10),
-        backgroundColor:colors.danger,width:getWidthDp(400),
+        backgroundColor:colors.danger,maxWidth:getWidthDp(700),
         height:getHeightDp(60),flexDirection:'row',
         alignItems:'center',justifyContent:'center',
         paddingLeft:getWidthDp(30),

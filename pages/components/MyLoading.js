@@ -13,6 +13,7 @@ export default class MyLoading extends React.Component {
     this.minShowingTime = 200;
     this.state = {
       isLoading: false,
+      loadingText:'请稍后...',
       setIsLoading: (isLoading) => {
         if (isLoading != this.state.isLoading) {
           let curTimeLong = new Date().getTime();
@@ -42,7 +43,10 @@ export default class MyLoading extends React.Component {
     };
   }
 
-  showLoading = () => {
+  showLoading = (loadingText='请稍后...') => {
+      this.setState({
+        loadingText:loadingText
+      })
     this.state.setIsLoading(true);
   };
   dismissLoading = () => {
@@ -65,7 +69,7 @@ export default class MyLoading extends React.Component {
       }}>
         <View style={styles.loading}>
           <ActivityIndicator color="white" />
-          <Text style={styles.loadingTitle}>请稍后...</Text>
+          <Text style={styles.loadingTitle}>{this.state.loadingText}</Text>
         </View>
       </View>
     )

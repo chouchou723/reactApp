@@ -23,7 +23,7 @@ import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 // const allInfo = require('../../../global');
-import { getLoginFetch } from '../../../utils'
+import { getLoginFetch,LoadingUtil } from '../../../utils'
 import colors from '../../config/colors'
 // import { GlobalContext } from '../../../globalContext'
 import { getWidthDp, getHeightDp, getFontDp } from '../../../size';
@@ -65,12 +65,12 @@ const validatePort = port => {
 const local_data = [
   {
     value: 'http',
-    lable: 'http',
+    lable: 'http://',
 
   },
   {
     value: 'https',
-    lable: 'https',
+    lable: 'https://',
 
   },
 ];
@@ -109,7 +109,11 @@ function Login(props) {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
+<<<<<<< HEAD
           //   navigation.navigate('Home')
+=======
+          navigation.navigate('Home')
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
         }
       } finally {
         setTimeout(() => {
@@ -150,8 +154,28 @@ function Login(props) {
     init()
 
   }, [])
+const submitIp = () => {
+
+    const isIpValidFlag =
+      validateIP(ipValue) || ipInput.current.shake();
+    const isPortValidFlag =
+      validatePort(portValue) || portInput.current.shake();
+
+    setIsIpValid(isIpValidFlag)
+    setIsPortValid(isPortValidFlag)
+
+    if (!isIpValidFlag || !isPortValidFlag) {
+      return
+    }
+
+    AsyncStorage.setItem('ipValue', ipValue)
+    AsyncStorage.setItem('portValue', portValue)
+    AsyncStorage.setItem('selectedHttp', selectedHttp)
+    setIsVisible(false)
+  }
 
   const login = async () => {
+    LoadingUtil.showLoading('账号登录中...');
 
     setIsUserNameValidMsg(userName ? '' : '用户名不能为空')
     setIsPassWordValidMsg(password ? '' : '密码不能为空')
@@ -223,7 +247,6 @@ function Login(props) {
         AsyncStorage.setItem('password', '')
         AsyncStorage.setItem('ischecked', '')
       }
-
       navigation.navigate('Home')
     } else {
       // console.log(res?.resultDesc)
@@ -233,6 +256,7 @@ function Login(props) {
       //     setAlertModalFlag(false);
       // }, 2000);
     }
+    LoadingUtil.dismissLoading();
     setLoading(false)
   }
   const initIpPort = async () => {
@@ -297,35 +321,58 @@ function Login(props) {
             }}
             name="gear"
             size={28}
-            color='#696969'
+            color={colors.grey500}
             onPress={switchModal}
           />
           <View style={styles.guideTEXT}>
+<<<<<<< HEAD
             <Text >请先设置代理服务器!</Text>
             <Icon
               name="hand-o-right"
               size={28}
               color='#696969' />
 
+=======
+          <Text >请先设置代理地址!</Text>
+            <Icon
+            name="hand-o-right"
+            size={28}
+            color={colors.grey500} />
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
           </View>
         </View>
       </Modal>
       <View style={styles.containerBody}>
+<<<<<<< HEAD
 
         <Text style={styles.title}>HALO</Text>
         <Image source={require('./images/bg.png')} style={styles.style_image} />
         <View style={{ height: getHeightDp(500) }} >
+=======
+        <Image source={require('./images/bg.png')} style={styles.style_image} />
+        <Text style={styles.title}>HALO</Text>
+        <View style={{ height:getHeightDp(500) }} >
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
           <View style={styles.containerMain}>
             <Input
               // inputContainerStyle={{ borderBottomColor: colors.grey4 }}
               ref={userNameInput}
               containerStyle={styles.text_input}
+<<<<<<< HEAD
               inputContainerStyle={{ borderBottomColor: colors.greyOutline, height: getHeightDp(60) }}
               inputStyle={styles.inputStyle}
               placeholder={'请输入账号'}
               placeholderTextColor='#c0c4cc'
               returnKeyType={"next"}
               onSubmitEditing={() => passwordInput.current.focus()}
+=======
+              inputContainerStyle={styles.inputUserPwd}
+              inputStyle={styles.inputStyle}
+              placeholder={'请输入账号'}
+              placeholderTextColor={colors.grey100}
+              returnKeyType = {"next"}
+              onSubmitEditing={()=>passwordInput.current.focus()}
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
               onChangeText={userName => setUserName(userName)}
               value={userName}
               errorMessage={userName ? '' : isUserNameValidMsg}
@@ -334,11 +381,15 @@ function Login(props) {
               ref={passwordInput}
               secureTextEntry={true}
               containerStyle={styles.text_input2}
+<<<<<<< HEAD
               inputContainerStyle={{ borderBottomColor: colors.greyOutline, height: getHeightDp(60) }}
+=======
+              inputContainerStyle={styles.inputUserPwd}
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
               inputStyle={styles.inputStyle}
               placeholder={'请输入密码'}
               onSubmitEditing={login}
-              placeholderTextColor='#c0c4cc'
+              placeholderTextColor={colors.grey100}
               onChangeText={password => setPassWord(password)}
               value={password}
               textContentType={'password'}
@@ -365,8 +416,13 @@ function Login(props) {
                 backgroundColor: 'transparent',
                 borderColor: 'transparent',
                 marginLeft: getWidthDp(30),
+<<<<<<< HEAD
                 marginTop: getHeightDp(30),
                 alignSelf: 'flex-start'
+=======
+                // marginTop:getHeightDp(30),
+                alignSelf:'flex-start'
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
                 // marginTop:-20
               }}
             />
@@ -390,7 +446,7 @@ function Login(props) {
             }}
             name="gear"
             size={28}
-            color='#696969'
+            color={colors.grey500}
             onPress={switchModal}
           />
         </View>
@@ -412,22 +468,34 @@ function Login(props) {
           <View
             style={[styles.boxTitle]}
           >
+<<<<<<< HEAD
             <Text style={{ fontSize: getFontDp(35) }}>代理服务器</Text>
+=======
+            <Text style={{fontSize:getFontDp(35)}}>代理地址</Text>
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
           </View>
-          <View
+          {/* <View
             style={[styles.box]}
-          >
+          > */}
 
             <View style={{
-              width: '100%',
+            //   width: '100%',
+              height:getHeightDp(80),
               flexDirection: 'row',
-              justifyContent: 'space-around'
-              //  alignItems: 'center',
+              justifyContent: 'space-around',
+              marginTop:getHeightDp(10),
+            //    alignItems: 'center',
 
             }}>
+<<<<<<< HEAD
               <View style={styles.proxyTitle}>
                 <Text style={{ color: colors.grey2, fontSize: getFontDp(32) }}>代理地址</Text>
               </View>
+=======
+              {/* <View style={styles.proxyTitle}>
+                <Text style={{ color: colors.grey2,fontSize:getFontDp(32) }}>代理地址</Text>
+              </View> */}
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
 
               <SelectCountry
                 // placeholder='http'
@@ -436,13 +504,18 @@ function Login(props) {
                 //   color: colors.grey2
                 // }}
                 selectedTextStyle={{
-                  fontSize: getFontDp(32),
+                  fontSize: getFontDp(30),
                   color: colors.grey2,
                   //   width:100
                 }}
                 containerStyle={{
+<<<<<<< HEAD
                   marginTop: getHeightDp(10),
                   width: getWidthDp(150)
+=======
+                    marginTop:getHeightDp(10),
+                    width:getWidthDp(180)
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
                 }}
                 // inputSearchStyle={{
                 //   fontSize: 15,
@@ -451,7 +524,7 @@ function Login(props) {
                 style={styles.dropdown}
 
                 imageStyle={styles.imageStyle}
-                maxHeight={getHeightDp(120)}
+                maxHeight={getHeightDp(130)}
                 value={selectedHttp}
                 data={local_data}
                 valueField="value"
@@ -463,7 +536,7 @@ function Login(props) {
               />
 
 
-              <View style={{ width: getWidthDp(280) }}>
+              <View style={{ width: getWidthDp(350) }}>
                 <Input
                   //   containerStyle={{
                   //     borderBottomWidth: 0
@@ -474,8 +547,11 @@ function Login(props) {
                     color: colors.grey2,
                   }}
                   maxLength={15}
+                  returnKeyType = {"next"}
+                  onSubmitEditing={()=>portInput.current.focus()}
                   // style={styles.text_input}  http://172.16.5.27:5001
-                  placeholder={'请输入IP'}
+                  placeholder={'IP地址'}
+                  placeholderTextColor={colors.grey100}
                   onChangeText={value => setIpValue(value)}
                   value={ipValue}
                   errorMessage={isIpValid ? '' : '格式错误'}
@@ -483,7 +559,11 @@ function Login(props) {
                   ref={ipInput}
                 />
               </View>
-              <View style={{ width: getWidthDp(120) }}>
+              <View style={{ width: getWidthDp(50),height: getHeightDp(40),
+}}>
+                  <Text>:</Text>
+                  </View>
+              <View >
                 <Input
                   //   containerStyle={{
                   //     borderBottomWidth: 0
@@ -494,10 +574,16 @@ function Login(props) {
                     color: colors.grey2,
                     borderBottomWidth: 0
                   }}
+<<<<<<< HEAD
                   keyboardType="numeric"
+=======
+                 keyboardType="numeric"
+                 onSubmitEditing={submitIp}
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
                   maxLength={4}
                   // style={styles.text_input}  http://172.16.5.27:5001
                   placeholder={'端口'}
+                  placeholderTextColor={colors.grey100}
                   onChangeText={value => setPortValue(value)}
                   value={portValue}
                   errorMessage={isPortValid ? '' : '格式错误'}
@@ -507,10 +593,11 @@ function Login(props) {
               </View>
             </View>
             {/* <Text>格式为：http(s)://192.168.5.241:8080</Text> */}
-          </View>
+          {/* </View> */}
           {/* <View
             style={[styles.box]}
           > */}
+<<<<<<< HEAD
           <View
             style={{
               height: getHeightDp(80),
@@ -560,6 +647,41 @@ function Login(props) {
               }}
             />
           </View>
+=======
+            <View
+              style={{
+               height:getHeightDp(80),
+                flexDirection: 'row',
+                justifyContent: 'space-around',
+                backgroundColor: colors.white,
+                borderRadius:5
+              }}>
+              <Button
+                type="clear"
+                title="取消"
+                titleStyle={{
+                  color: colors.blue,
+                }}
+                containerStyle={{ flex:1,justifyContent:'center' }}
+                onPress={() => {
+                    setIsVisible(false)
+                    Keyboard.dismiss();
+                }}
+              />
+
+              <Button
+                title="确定"
+                type="clear"
+                titleStyle={{
+                  color: colors.blue,
+                  fontWeight:'bold',
+                }}
+                containerStyle={{ flex:1 ,justifyContent:'center'}}
+                onPress={submitIp}
+               
+              />
+            </View>
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
           {/* </View> */}
 
 
@@ -573,6 +695,7 @@ function Login(props) {
 export default Login
 
 const styles = StyleSheet.create({
+<<<<<<< HEAD
   container: {
     height: Dimensions.get('screen').height,
     backgroundColor: colors.feishu3,
@@ -585,6 +708,20 @@ const styles = StyleSheet.create({
     width: getWidthDp(650),
     height: getHeightDp(1000),
     borderRadius: 10,
+=======
+//   container: {
+//     height: Dimensions.get('screen').height,
+//     backgroundColor: colors.feishu3,
+//       alignItems: 'center',
+//             justifyContent: 'flex-start',
+//             // paddingTop:top
+
+//   },
+  containerBody: {
+    width: getWidthDp(650),
+    height:getHeightDp(1000),
+    borderRadius: 5,
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
     // marginTop:getHeightDp(150),
     backgroundColor: 'white',
     elevation: 15,
@@ -615,7 +752,7 @@ const styles = StyleSheet.create({
     // left: '50%',
     marginTop: -getHeightDp(200),
     // marginLeft: -getWidthDp(150),
-    borderRadius: 20,
+    borderRadius: 5,
     backgroundColor: 'white',
     elevation: 1.5,
     padding: getWidthDp(20),
@@ -623,12 +760,12 @@ const styles = StyleSheet.create({
     elevation: 10,
     alignItems: 'center'
   },
-
+  inputUserPwd:{borderBottomColor:colors.greyOutline,height: getHeightDp(60),borderBottomWidth:0.5},
   loginButton: {
     backgroundColor: colors.feishu11,
     borderColor: 'transparent',
     borderWidth: 0,
-    borderRadius: 10,
+    borderRadius: 5,
     // margin: 10,
     width: getWidthDp(550),
     marginTop: getHeightDp(80),
@@ -640,24 +777,25 @@ const styles = StyleSheet.create({
     // fontWeight: 'bold',
   },
   style_image: {
-    flex: 2,
-    borderRadius: 10,
+    flex: 1,
+    borderRadius: 5,
     height: '100%',
     width: '100%',
   },
   title: {
-    zIndex: 99,
+    // zIndex: 99,
     position: 'absolute',
-    top: 70,
-    right: 50,
+    top: getHeightDp(120),
+    right:getWidthDp(100),
     color: 'white',
-    fontSize: 40
+    fontSize: getFontDp(80)
   },
   modalSty: {
-    margin: 5,
+    // margin: 5,
     backgroundColor: 'white',
     justifyContent: 'center',
-    alignContent: 'center'
+    alignContent: 'center',
+    borderRadius:5
   },
   boxTitle: {
     justifyContent: 'center',
@@ -665,6 +803,7 @@ const styles = StyleSheet.create({
     paddingTop: getHeightDp(20),
     marginBottom: getHeightDp(40)
   },
+<<<<<<< HEAD
   box: {
     // width: '100%',
     // height: 100,
@@ -672,6 +811,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: getHeightDp(10)
   },
+=======
+//   box: {
+//     // width: '100%',
+//     // height: 100,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//    paddingTop:getHeightDp(10)
+//   },
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
   text_input: {
     width: getWidthDp(450),
     height: getHeightDp(70),
@@ -680,33 +828,48 @@ const styles = StyleSheet.create({
   },
   inputStyle: {
     // height: getHeightDp(70),
+<<<<<<< HEAD
     padding: 0
+=======
+    padding:0,
+    paddingLeft:getWidthDp(5)
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
   },
   text_input2: {
     width: getWidthDp(450),
     height: getHeightDp(70),
     marginTop: getHeightDp(30),
   },
-  style_text_login: {
-    width: '80%',
-    backgroundColor: '#63B8FF',
-    marginTop: 40,
-    height: 45,
-    borderRadius: 25,
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center'
-  },
-  image: {
-    flex: 1,
-    resizeMode: "cover",
-    justifyContent: "center"
-  },
+//   style_text_login: {
+//     width: '80%',
+//     backgroundColor: '#63B8FF',
+//     marginTop: 40,
+//     height: 45,
+//     borderRadius: 25,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     alignSelf: 'center'
+//   },
+//   image: {
+//     flex: 1,
+//     resizeMode: "cover",
+//     justifyContent: "center"
+//   },
   dropdown: {
+<<<<<<< HEAD
     height: getHeightDp(40),
     width: getWidthDp(120),
     marginLeft: getWidthDp(20),
     marginRight: getWidthDp(20),
+=======
+    // height: getHeightDp(30),
+    height: getHeightDp(32),
+
+    width: getWidthDp(180),
+    marginLeft:getWidthDp(20),
+    marginRight:getWidthDp(20),
+    paddingLeft:getWidthDp(20),
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
     // backgroundColor: '#EEEEEE',
     // borderRadius: 22,
     // paddingHorizontal: 8,
@@ -716,6 +879,7 @@ const styles = StyleSheet.create({
     marginLeft: getWidthDp(20),
     marginRight: getWidthDp(20)
   },
+<<<<<<< HEAD
   ipView: {
 
     height: getHeightDp(40),
@@ -723,13 +887,26 @@ const styles = StyleSheet.create({
     // marginRight: -wdp(8),
     borderBottomWidth: 0
 
+=======
+  ipView:{
+    height: getHeightDp(40),
+        // marginLeft: -wdp(8),
+        // marginRight: -wdp(8),
+        borderBottomWidth: 0
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
   },
   portView: {
     height: getHeightDp(40),
+<<<<<<< HEAD
     // marginLeft: -wdp(8),
     // marginRight: -wdp(8),
     borderBottomWidth: 0
 
+=======
+        // marginLeft: -wdp(8),
+        // marginRight: -wdp(8),
+        borderBottomWidth: 0
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
   },
   imageStyle: {
     width: 0,

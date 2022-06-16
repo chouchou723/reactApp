@@ -20,7 +20,7 @@ const HeaderTitleRadio = ({
   return (
     <>
       {data.map(({ name, id }) =>
-        <TouchableOpacity key={id} onPress={() => {
+        <TouchableOpacity key={id+'radio'} onPress={() => {
           closeModal()
           setState(id)
         }}>

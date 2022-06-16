@@ -60,7 +60,7 @@ export default () => {
         <Button
           color='#DCDCDC'
           onPress={loginOut}
-          title="退出"
+          title="退出1"
         />
       </View>
     </View>

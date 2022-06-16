@@ -17,10 +17,6 @@ const ZcGj = (props) => {
   const { navigation, info } = props
   const [index, setIndex] = useState(0)
 
-  const selectColor = {
-    color: colors.primary
-  }
-
   const left = {
     borderTopLeftRadius: borderRadiusValue,
     borderBottomLeftRadius: borderRadiusValue,
@@ -35,31 +31,32 @@ const ZcGj = (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerTitle: () => <View style={{
-        flexDirection: 'row',
-        borderRadius: borderRadiusValue,
-        alignSelf: 'center',
-        borderColor: colors.grey5,
-        borderWidth: 1,
-      }}>
-        {[
-          { name: '资产信息', key: 0 },
-          { name: '告警信息', key: 1 }
-        ].map(item =>
-          <TouchableOpacity onPress={() => setIndex(item.key)}>
-            <View style={[{
-              width: getWidthDp(160),
-              height: getHeightDp(60),
-              justifyContent: 'center',
-              alignItems: 'center'
-            }, item.key === 0 ? left : right,
-            ]}>
-              <Text style={[{ color: index === item.key ? colors.white : colors.primary2 },
-              { fontSize: getFontDp(25) }]}>{item.name}</Text>
-            </View>
-          </TouchableOpacity>
-        )}
-      </View >
+      headerTitle: () =>
+        <View style={{
+          flexDirection: 'row',
+          borderRadius: borderRadiusValue,
+          alignSelf: 'center',
+          borderColor: colors.grey5,
+          borderWidth: 1,
+        }}>
+          {[
+            { name: '资产信息', key: 0 },
+            { name: '告警信息', key: 1 }
+          ].map(item =>
+            <TouchableOpacity onPress={() => setIndex(item.key)}>
+              <View style={[{
+                width: getWidthDp(160),
+                height: getHeightDp(60),
+                justifyContent: 'center',
+                alignItems: 'center'
+              }, item.key === 0 ? left : right,
+              ]}>
+                <Text style={[{ color: index === item.key ? colors.white : colors.primary2 },
+                { fontSize: getFontDp(25) }]}>{item.name}</Text>
+              </View>
+            </TouchableOpacity>
+          )}
+        </View >
     });
   }, [navigation, index]);
 

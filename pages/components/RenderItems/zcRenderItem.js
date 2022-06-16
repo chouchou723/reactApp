@@ -51,7 +51,7 @@ export default (renderProps) => {
 
 const styles = StyleSheet.create({
   textColor: {
-    colors: colors.grey1,
+    color: colors.grey1,
     marginTop: getHeightDp(5)
   },
   labelColor: {

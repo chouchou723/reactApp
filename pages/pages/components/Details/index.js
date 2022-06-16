@@ -82,10 +82,7 @@ const Details = ({ info = {} }) => {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarPressColor: colors.primary2,
-        tabBarActiveTintColor: colors.primary,
         tabBarStyle: {
-          backgroundColor: colors.grey5,
           borderBottomWidth: 0,
           elevation: 0
         },

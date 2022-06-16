@@ -84,4 +84,10 @@ export default {
     borderBottomWidth: 0,
     elevation: 0
   },
+  headerStyleDashBoard:{
+    height: getHeightDp(160),
+    backgroundColor: colors.headerBg,
+    borderBottomWidth: 0,
+    elevation: 0
+  }
 }

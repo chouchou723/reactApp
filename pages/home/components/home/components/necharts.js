@@ -16,10 +16,10 @@ export default ({ arrPre, colorList, total }) => {
 
   const handleCanvas = (canvas) => {
     if (canvas?.getContext) {
-      canvas.height = getHeightDp(400);
+      canvas.height = getHeightDp(450);
       canvas.width = windowWidth;
       const ctx = canvas.getContext('2d');
-      const ring = new Ring(getWidthDp(150), getWidthDp(70), "#ccc", colorList, "round", total);
+      const ring = new Ring(getWidthDp(180), getWidthDp(50), "#ccc", colorList, "round", total);
       ring.drawRing(ctx, 2 * Math.PI / 3, arrPre, windowWidth / 2, getHeightDp(200));//占据的百分比分别是20%，50%，30%
     }
   }
@@ -28,7 +28,9 @@ export default ({ arrPre, colorList, total }) => {
     <Canvas
       style={{
         // alignSelf: 'center',
-        margin: 'auto'
+        // margin: 'auto',
+        marginTop:getHeightDp(20),
+        height:getHeightDp(450)
       }}
       ref={c => handleCanvas(c)}
     />

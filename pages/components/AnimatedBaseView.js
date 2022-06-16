@@ -188,7 +188,7 @@ export default forwardRef(({
             return null
           }
 
-          return <View style={{
+          return <View key={index="abv"} style={{
             minWidth: labelWidth[index]
           }}>
             <RenderItem

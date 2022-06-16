@@ -24,9 +24,11 @@ import CustomDrawerContent from './pages/components/CustomDrawerContent'
 import { GlobalProvider } from './globalContext'
 import MyLoading from './pages/components/MyLoading';
 import colors from './pages/config/colors';
-
+import {setCustomText} from './utils'
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
+
+setCustomText();
 
 const RootRouteScreen = () => {
 
@@ -46,6 +48,7 @@ const RootRouteScreen = () => {
 
       <Stack.Navigator
         initialRouteName="Login"
+<<<<<<< HEAD
         screenOptions={{
           headerStyle: {
             backgroundColor: colors.headerBg,
@@ -55,6 +58,17 @@ const RootRouteScreen = () => {
           headerTintColor: 'black',
           headerTitleAlign: 'center',
         }}
+=======
+        // screenOptions={{
+        //   headerStyle: {
+        //     backgroundColor: colors.headerBg,
+        //     borderBottomWidth: 0,
+        //     elevation: 0
+        //   },
+        //   headerTintColor: 'black',
+        //   headerTitleAlign: 'center',
+        // }}
+>>>>>>> 30463e57889637e5a482f1dc6d0920617dd8fdfc
       >
 
         <Stack.Screen
