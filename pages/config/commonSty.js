@@ -1,4 +1,4 @@
-import { getFontDp, getHeightDp, getWidthDp } from "../../size"
+import { getFontDp,getHeightDp, getWidthDp } from "@size"
 import colors from "./colors"
 
 const selectBg = 'rgba(52,123,255,0.2)'
@@ -87,7 +87,7 @@ export default {
     borderBottomWidth: 0,
     elevation: 0
   },
-  headerStyleDashBoard:{
+  headerStyleDashBoard: {
     height: getHeightDp(160),
     
     // backgroundColor: colors.headerBg,

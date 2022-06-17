@@ -5,18 +5,13 @@ import {
   Animated,
   RefreshControl,
 } from 'react-native';
-import { getFetch, LoadingUtil } from '../../../../utils'
-import HeaderTool from '../../../components/HeaderTool';
+import { getFetch, LoadingUtil } from '@utils'
+import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import AnimatedViewFilter from './AnimatedViewFilter';
-import colors from '../../../config/colors';
-import Empty from '../../../components/Empty';
-import gjRenderItem from '../../../components/RenderItems/gjRenderItem';
-import commonSty from '../../../config/commonSty';
-import RenderFooter from '../../../components/RenderFooter';
-import WaterMarkView from '../../../components/WaterMarkView'
-import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
-import useBackActionHooks from '../../../usehooks/useBackActionHooks';
-import useBackCloseOpen from '../../../usehooks/useBackCloseOpen';
+import { colors, commonSty } from '@config';
+import { Empty, WaterMarkViewCom } from '@components';
+import { GjRenderItem, RenderFooter } from '@components/RenderItems';
+import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -187,7 +182,7 @@ export default (props) => {
   }
 
   return (
-    <WaterMarkView>
+    <WaterMarkViewCom>
       <View
         style={{
           backgroundColor: colors.bg1,
@@ -213,7 +208,7 @@ export default (props) => {
             onEndReachedThreshold={0.08}
             data={data}
             ListEmptyComponent={<Empty otherHeight={45} />}
-            renderItem={gjRenderItem}
+            renderItem={GjRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={
@@ -229,7 +224,7 @@ export default (props) => {
           />
         </View>
       </View >
-    </WaterMarkView>
+    </WaterMarkViewCom>
 
   );
 }

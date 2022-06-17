@@ -6,13 +6,12 @@ import {
   TextInput,
   TouchableOpacity
 } from 'react-native';
-import { getFetch, postFetch } from '../../../../../utils'
+import { getFetch, postFetch } from '@utils'
 import { Text, Button } from 'react-native-elements'
-import CascadePickerCom from '../../../../components/CascadePickerCom'
-
+import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../../../../config/colors';
-import { getHeightDp, getWidthDp } from '../../../../../size';
+import { colors } from '@config';
+import { getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {

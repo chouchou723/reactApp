@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import Modal from 'react-native-modal';
 import { CascadePicker } from "react-native-slidepicker";
-import { getHeightDp } from '../../../size';
+import { getHeightDp } from '@size';
 
 const CascadePickerCom = ({
   modalVisible,

@@ -9,11 +9,11 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../../../config/colors'
+import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp,getFontDp } from '../../../../size'
-import AnimatedBaseView from '../../../components/AnimatedBaseView';
-import ModalBg from '../../../components/ModalBg'
+import { getWidthDp, getHeightDp,getFontDp } from '@size'
+import { AnimatedBaseView } from '@components/Animated';
+import { ModalBg } from '@components/Modal'
 
 export default forwardRef(({
   isOpen,

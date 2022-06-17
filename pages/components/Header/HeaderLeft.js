@@ -8,8 +8,8 @@ import {
 } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-community/async-storage';
-import colors from '../../config/colors';
-import { getWidthDp } from '../../../size';
+import { colors } from '@config';
+import { getWidthDp } from '@size';
 
 export default ({ title = '' }) => {
 

@@ -10,8 +10,9 @@ import {
 } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import colors from '../../config/colors';
-import { getHeightDp ,getFontDp,getWidthDp} from '../../../size';
+
+import { colors } from '@config';
+import { getHeightDp,getFontDp,getWidthDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
 const wcolors = {

@@ -6,7 +6,7 @@ import {
   View,
   TextInput
 } from 'react-native';
-import { getFetch, postFetch } from '../../../../utils'
+import { getFetch, postFetch } from '@utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 

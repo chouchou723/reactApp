@@ -1,5 +1,5 @@
 import { RNCamera } from 'react-native-camera';
-import React, { useEffect, useRef,useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   StyleSheet,
   Animated,
@@ -11,11 +11,11 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { getWidthDp,getHeightDp } from '../../../size';
+import { getWidthDp, getHeightDp } from '@size';
 import { color } from 'react-native-reanimated';
-import colors from '../../config/colors';
-import {request, requestMultiple,check,checkMultiple,RESULTS,PERMISSIONS} from 'react-native-permissions';
-import AlertModal from '../AlertModal'
+import { colors } from '@config';
+import { request, requestMultiple, check, checkMultiple, RESULTS, PERMISSIONS } from 'react-native-permissions';
+import { AlertModal } from '@components/Modal'
 
 
 const ScanQRCode = (props) => {
@@ -25,7 +25,7 @@ const ScanQRCode = (props) => {
   const [alertMessage, setAlertMessage] = useState('');
 
   const moveAnim = useRef(new Animated.Value(-2)).current;
- 
+
   useEffect(() => {
 
     startAnimation();
@@ -70,8 +70,8 @@ const ScanQRCode = (props) => {
   return (
     <View style={styles.container}>
 
-     
-<AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag}/>
+
+      <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} />
 
       <RNCamera
         autoFocus={RNCamera.Constants.AutoFocus.on} /*自动对焦*/
@@ -82,16 +82,16 @@ const ScanQRCode = (props) => {
         onBarCodeRead={onBarCodeRead}>
         <View
           style={{
-            width:  Dimensions.get('screen').width,
+            width: Dimensions.get('screen').width,
             height: Dimensions.get('screen').height,
-            top:0,
-            left:0,
-            position:'absolute',
+            top: 0,
+            left: 0,
+            position: 'absolute',
             backgroundColor: 'rgba(0,0,0,0.5)',
           }}
         />
 
-        <View style={[{ flexDirection: 'column',justifyContent:'center',alignItems:'center' }]}>
+        <View style={[{ flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }]}>
           {/* <View
             style={{
               backgroundColor: 'rgba(0,0,0,0.5)',
@@ -101,7 +101,7 @@ const ScanQRCode = (props) => {
           /> */}
           <ImageBackground
             source={require('./qrcode_bg1.png')}
-            style={{ width: getWidthDp(600), height: getWidthDp(600),backgroundColor:'rgba(255,255,255,0.1)',borderRadius:10 }}>
+            style={{ width: getWidthDp(600), height: getWidthDp(600), backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 10 }}>
             <Animated.View
               style={[styles.border, { transform: [{ translateY: moveAnim }] }]}
             />
@@ -130,7 +130,7 @@ const ScanQRCode = (props) => {
           </Text>
         </View> */}
       </RNCamera>
-      <View style={{ zIndex: 1000, position: 'absolute', bottom: 25, width:'100%',justifyContent:'center',alignItems:'center'}}>
+      <View style={{ zIndex: 1000, position: 'absolute', bottom: 25, width: '100%', justifyContent: 'center', alignItems: 'center' }}>
         <Icon
           name="close-circle-sharp"
           size={80}
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor:'red'
+    backgroundColor: 'red'
   },
   rectangleContainer: {
     flex: 1,

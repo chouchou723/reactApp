@@ -6,8 +6,8 @@ import {
 } from 'react-native';
 import Modal from 'react-native-modal';
 import Icon from 'react-native-vector-icons/FontAwesome';
-import { getWidthDp, getHeightDp, getFontDp } from '../../../size';
-import colors from '../../config/colors'
+import { getWidthDp, getHeightDp, getFontDp } from '@size';
+import { colors } from '@config'
 
 const setInvisable = (time, fn) => {
   setTimeout(() => {

@@ -7,10 +7,11 @@ import {
   Dimensions,
   Animated,
 } from 'react-native';
-import colors from '../config/colors'
+import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
-import { getHeightDp } from '../../size'
+import { getHeightDp } from '@size'
 import AnimatedBaseView from './AnimatedBaseView';
+
 export default ({
   isOpen,
   label = 'label',

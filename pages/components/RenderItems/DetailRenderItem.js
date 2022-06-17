@@ -4,8 +4,8 @@ import {
   View,
   StyleSheet,
 } from 'react-native';
-import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { colors } from '@config';
+import { getHeightDp } from '@size';
 
 
 const showString = (value) => {
@@ -22,7 +22,7 @@ export default ({ data = [] }) => {
 
   return (
     <View style={styles.container}>
-      {data.map(({ name, value, color = '' }, index) =>
+      {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
           key={index}
           style={{
@@ -34,7 +34,7 @@ export default ({ data = [] }) => {
           }}>
           <Text
             style={{
-              color: colors.grey2
+              color: titleColor ? titleColor : colors.grey2
             }}>
             {name}
           </Text>

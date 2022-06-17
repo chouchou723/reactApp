@@ -1,9 +1,8 @@
-import colors from "../../../../config/colors";
-import { getWidthDp, getHeightDp } from '../../../../../size';
+import colors from "@config/colors";
+import { getWidthDp, getHeightDp } from '@size';
 // import { first } from "lodash";
 
-function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total,healthCnt) {
-    console.log(radius,'radiusradiusradiusradiusradius')
+function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt) {
   this.radius = radius;    // 圆环半径
   this.lineWidth = lineWidth;  // 圆环边的宽度
   this.strokeStyle = strokeStyle; //边的颜色
@@ -15,25 +14,25 @@ function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total,hea
 Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cricley) {
   startAngle = 0//startAngle || 3 * Math.PI / 2;
   percentArray = percentArray || [];
-//   percentArray=[2,1,1,1,82,4]
- let less4Length = percentArray.filter(item=>(item<=4)&&(item>0)).length;
- let more4Length = percentArray.filter(item=>item>4);
- let remainTotal = 0;
- for (let index = 0; index < more4Length.length; index++) {
-    remainTotal +=more4Length[index];
- }
- //[2,0,0,9.8,88.2,0]
- let remainPercent =100-(2+4*(less4Length-1)); 
- //[2,4,4,9,99,4]  86
- percentArray=percentArray.map((item,index)=>{
-    if(index!==0){
-        if(item<=4&&(item>0)){
-            return 4
-        }else{
-            return remainPercent*(item/remainTotal)
-        }
-    }else{
-        return item
+  //   percentArray=[2,1,1,1,82,4]
+  let less4Length = percentArray.filter(item => (item <= 4) && (item > 0)).length;
+  let more4Length = percentArray.filter(item => item > 4);
+  let remainTotal = 0;
+  for (let index = 0; index < more4Length.length; index++) {
+    remainTotal += more4Length[index];
+  }
+  //[2,0,0,9.8,88.2,0]
+  let remainPercent = 100 - (2 + 4 * (less4Length - 1));
+  //[2,4,4,9,99,4]  86
+  percentArray = percentArray.map((item, index) => {
+    if (index !== 0) {
+      if (item <= 4 && (item > 0)) {
+        return 4
+      } else {
+        return remainPercent * (item / remainTotal)
+      }
+    } else {
+      return item
     }
   })
   console.log(percentArray,'testcircle')
@@ -43,11 +42,11 @@ let firstEle = null;
   // angle
   percentArray.forEach((item, index) => {
     if (item > 0) {
-        // let x1 = criclex + this.radius * Math.cos(startAngle *Math.PI / 180)
-        // let y1 = cricley + this.radius * Math.sin(startAngle *Math.PI / 180)
-        index!==0&&!firstEle&&(firstEle ={color:this.fillStyle[index][1],startAngle,anglePerSec:2 * Math.PI * (item / 100)})
-        // !firstEle&&(firstEle = {x1,y1,color:this.fillStyle[index+2][1],startAngle,anglePerSec:2 * Math.PI * (item / 100)})
-      ctx.createLinearGradient(0,0,500,500).then(gradient => {
+      // let x1 = criclex + this.radius * Math.cos(startAngle *Math.PI / 180)
+      // let y1 = cricley + this.radius * Math.sin(startAngle *Math.PI / 180)
+      index !== 0 && !firstEle && (firstEle = { color: this.fillStyle[index][1], startAngle, anglePerSec: 2 * Math.PI * (item / 100) })
+      // !firstEle&&(firstEle = {x1,y1,color:this.fillStyle[index+2][1],startAngle,anglePerSec:2 * Math.PI * (item / 100)})
+      ctx.createLinearGradient(0, 0, 500, 500).then(gradient => {
         ctx.beginPath();
         var anglePerSec = 2 * Math.PI * ((item) / 100) // 2 * Math.PI / (100 / item); //弧度
         ctx.arc(criclex, cricley, this.radius, startAngle, startAngle + anglePerSec, false); //这里的圆心坐标要和cirle的保持一致
@@ -63,36 +62,36 @@ let firstEle = null;
         // ctx.fillStyle=gradient;
         ctx.strokeStyle = gradient//this.fillStyle[index][0];
         // ctx.globalAlpha=1-(index+1)*(0.1); 
-        ctx.lineCap =   this.lineCap;
+        ctx.lineCap = this.lineCap;
         ctx.stroke();
         // ctx.closePath();
       })
-      .then(()=>{
-        if(firstEle){
+        .then(() => {
+          if (firstEle) {
             ctx.beginPath();
-            console.log(firstEle.anglePerSec,'firstEle.anglePerSec')
-            ctx.arc(criclex, cricley,  this.radius,0, firstEle.anglePerSec*0.4 , false); //这里的圆心坐标要和cirle的保持一致
+            console.log(firstEle.anglePerSec, 'firstEle.anglePerSec')
+            ctx.arc(criclex, cricley, this.radius, 0, firstEle.anglePerSec * 0.4, false); //这里的圆心坐标要和cirle的保持一致
             // const first_color = this.fillStyle[percentArray.findIndex(p => p > 0)][1];
             ctx.strokeStyle = firstEle.color;
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
-            ctx.shadowColor =  firstEle.color;
+            ctx.shadowColor = firstEle.color;
             ctx.shadowBlur = 0;
             // ctx.lineCap = this.lineCap;
             ctx.stroke();
             // ctx.fill();
             ctx.closePath();
-  
-        }
-      })
+
+          }
+        })
     }
   })
 
   // setTimeout(() => {
-    // if (percentArray.some(p => p > 0)) {
-      //小圆圈覆盖
-     
-    // }
+  // if (percentArray.some(p => p > 0)) {
+  //小圆圈覆盖
+
+  // }
   // }, 100)
 
   if (this.total === 0) { // 无数值
@@ -102,20 +101,20 @@ let firstEle = null;
     ctx.lineCap = this.lineCap;
     ctx.stroke();
     ctx.closePath();
-    
+
   }
 
   ctx.beginPath();
-  ctx.arc(criclex, cricley, getWidthDp(100), 0, 2*Math.PI, false); //这里的圆心坐标要和cirle的保持一致
-//   ctx.strokeStyle = '#fff';// colors.grey4;
+  ctx.arc(criclex, cricley, getWidthDp(100), 0, 2 * Math.PI, false); //这里的圆心坐标要和cirle的保持一致
+  //   ctx.strokeStyle = '#fff';// colors.grey4;
   ctx.fillStyle = '#fff';// colors.grey4;
-  
+
   ctx.shadowOffsetX = 5;
   ctx.shadowOffsetY = 5;
   ctx.shadowColor = colors.grey4;
   ctx.shadowBlur = 20;
   ctx.lineCap = this.lineCap;
-//   ctx.stroke();
+  //   ctx.stroke();
   ctx.fill();
   ctx.closePath();
   ctx.font = 'bold 28px Helvetica';
@@ -124,13 +123,13 @@ let firstEle = null;
   ctx.fillStyle = colorSt>=60?colors.ok:colorSt>=50?colors.minor:colorSt>=40?colors.warning:colors.critical//colors.blue200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(colorSt+'%', criclex, cricley-10);
+  ctx.fillText(colorSt + '%', criclex, cricley - 10);
 
   ctx.font = 'bold 14px Helvetica';
   ctx.fillStyle = colors.grey200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('设备健康率', criclex, cricley+20);
+  ctx.fillText('设备健康率', criclex, cricley + 20);
 
 }
 export default Ring

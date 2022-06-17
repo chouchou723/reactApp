@@ -17,12 +17,13 @@ import {
 } from 'react-native';
 import { Text, Chip, Button, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../../../config/colors'
+import { colors, commonSty } from '@config'
 const { width, height } = Dimensions.get('window')
-import { wdp, getHeightDp, getWidthDp, getFontDp } from '../../../../size'
-import AnimatedBaseView from '../../../components/AnimatedBaseView';
-import commonSty from '../../../config/commonSty';
-import ModalBg from '../../../components/ModalBg'
+import { wdp, getHeightDp, getWidthDp,getFontDp } from '@size'
+import { AnimatedBaseView } from '@components/Animated';
+import { ModalBg } from '@components/Modal'
+import { commonSty } from '@config';
+
 export default forwardRef(({
   isOpen,
   setIsOpen,

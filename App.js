@@ -3,28 +3,29 @@ import { StatusBar, View } from 'react-native';
 // import { Text } from 'react-native-elements'
 import {
   NavigationContainer,
-//   DefaultTheme,
-//   DarkTheme,
+  //   DefaultTheme,
+  //   DarkTheme,
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import Login from './pages/views/login'
-import Home from './pages/home'
-import deviceDetails from './pages/home/components/devices/deviceDetails'
-import warnDetails from './pages/home/components/warnnings/detail'
-import ScanQRCode from './pages/components/ScanQRCode'
-import Settings from './pages/home/components/settings'
-import Search from './pages/home/components/search'
-import zichanDetails from './pages/home/components/zichan/deviceDetails'
-import ZhiChanAdd from './pages/home/components/zichan/add'
 import SplashScreen from 'react-native-splash-screen'
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Login from '@/views/login'
+import Home from '@/home'
+import deviceDetails from '@/home/components/devices/deviceDetails'
+import warnDetails from '@/home/components/warnnings/detail'
+import { ScanQRCode } from '@components'
+import Settings from '@/home/components/settings'
+import Search from '@/home/components/search';
+import zichanDetails from '@/home/components/zichan/deviceDetails'
+import ZhiChanAdd from '@/home/components/zichan/add'
 import { navigationRef } from './RootNavigation';
-import CustomDrawerContent from './pages/components/CustomDrawerContent'
 import { GlobalProvider } from './globalContext'
-import MyLoading from './pages/components/MyLoading';
-// import colors from './pages/config/colors';
-// import {setCustomText} from './utils'
+import { colors } from '@config';
+import { setCustomText } from '@utils'
+import { CustomDrawerContent, MyLoading } from '@components/Modal'
+
+
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
 
@@ -38,7 +39,7 @@ console.log('roooooooooooooooot')
 
   return (
     <SafeAreaProvider initialMetrics={null}>
-        
+
       {/* 沉浸式 */}
       <StatusBar
         barStyle='dark-content'
@@ -160,7 +161,10 @@ const App = () => {
         <NavigationContainer ref={navigationRef}>
           <Drawer.Navigator
             drawerType='slide'
-            drawerContent={(props) => <CustomDrawerContent {...props} />}
+            drawerContent={
+              (props) =>
+                <CustomDrawerContent {...props} />
+            }
           >
             <Drawer.Screen name='root'
               options={{ headerShown: false }}

@@ -6,16 +6,12 @@ import {
   Dimensions
 } from 'react-native';
 import { Text, Header } from 'react-native-elements';
-import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '../../../../utils'
-import { getHeightDp, getWidthDp } from '../../../../size';
-import colors from '../../../config/colors'
-import Empty from '../../../components/Empty';
-import SearchBar from '../../../components/SearchBar';
+import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
+import { getHeightDp, getWidthDp } from '@size';
+import { colors } from '@config'
+import { Empty, SearchBar } from '@components';
 import Icon from 'react-native-vector-icons/Ionicons';
-import RenderFooter from '../../../components/RenderFooter'
-import jcRenderItem from '../../../components/RenderItems/jcRenderItem'
-import gjRenderItem from '../../../components/RenderItems/gjRenderItem'
-
+import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem } from '@components/RenderItems'
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -37,9 +33,9 @@ export default (props) => {
 
 
   const renderItem = {
-    zichan: jcRenderItem,
-    jiance: jcRenderItem,
-    gaojing: gjRenderItem
+    zichan: ZcRenderItem,
+    jiance: JcRenderItem,
+    gaojing: GjRenderItem
   }[from]
 
   const placeholder = {
