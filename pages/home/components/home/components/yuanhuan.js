@@ -2,13 +2,14 @@ import colors from "@config/colors";
 import { getWidthDp, getHeightDp } from '@size';
 import { first } from "lodash";
 
-function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total) {
+function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt) {
   this.radius = radius;    // 圆环半径
   this.lineWidth = lineWidth;  // 圆环边的宽度
   this.strokeStyle = strokeStyle; //边的颜色
   this.fillStyle = fillStyleArray;  //填充色
   this.lineCap = capType;
   this.total = total;
+  this.healthCnt = healthCnt
 }
 Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cricley) {
   startAngle = 0//startAngle || 3 * Math.PI / 2;
@@ -117,16 +118,18 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
   ctx.fill();
   ctx.closePath();
   ctx.font = 'bold 28px Helvetica';
-  ctx.fillStyle = colors.blue200;
+  let colorSt = ((this.healthCnt / this.total) * 100).toFixed(0);
+
+  ctx.fillStyle = colorSt >= 60 ? colors.ok : colorSt >= 50 ? colors.minor : colorSt >= 40 ? colors.warning : colors.critical//colors.blue200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(this.total, criclex, cricley - 10);
+  ctx.fillText(colorSt + '%', criclex, cricley - 10);
 
   ctx.font = 'bold 14px Helvetica';
   ctx.fillStyle = colors.grey200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('纳管设备数', criclex, cricley + 20);
+  ctx.fillText('设备健康率', criclex, cricley + 20);
 
 }
 export default Ring

@@ -6,6 +6,7 @@ import {
   default as Easing,
   ImageBackground,
   PermissionsAndroid,
+  Dimensions,
   View,
 } from 'react-native';
 import { Text } from 'react-native-elements';
@@ -24,31 +25,11 @@ const ScanQRCode = (props) => {
   const [alertMessage, setAlertMessage] = useState('');
 
   const moveAnim = useRef(new Animated.Value(-2)).current;
+
   useEffect(() => {
-    console.log(request, 1233);
 
-    check(PERMISSIONS.ANDROID.CAMERA)
-      .then((result) => {
-        console.log(result);
-        if (result === 'denied') {
-          setAlertModalFlag(true);
-          setAlertMessage('请到系统设置中修改相机权限!');
-          setTimeout(() => {
-            navigation.goBack();
-          }, 2000);
-        }
-        //   requestCameraPermission();
-      })
-      .catch((error) => {
-        // …
-      });
-
-    // requestCameraPermission();
-  }, [])
-  //   useEffect(() => {
-
-  //     startAnimation();
-  //   }, []);
+    startAnimation();
+  }, []);
 
   //请求权限的方法
   const requestCameraPermission = async () => {
@@ -101,8 +82,8 @@ const ScanQRCode = (props) => {
         onBarCodeRead={onBarCodeRead}>
         <View
           style={{
-            width: getWidthDp(750),
-            height: getHeightDp(1334),
+            width: Dimensions.get('screen').width,
+            height: Dimensions.get('screen').height,
             top: 0,
             left: 0,
             position: 'absolute',
@@ -153,7 +134,7 @@ const ScanQRCode = (props) => {
         <Icon
           name="close-circle-sharp"
           size={80}
-          color={colors.grey500}
+          color={colors.white}
           onPress={() => navigation.goBack()}
         />
       </View>

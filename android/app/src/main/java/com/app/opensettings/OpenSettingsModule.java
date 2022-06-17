@@ -1,7 +1,7 @@
 package com.app.opensettings; // 记得把<projectname>改为你的项目名称
 import android.app.Activity;
 import android.content.Intent;
-
+import android.net.Uri;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactMethod;
@@ -27,7 +27,8 @@ public class OpenSettingsModule extends ReactContextBaseJavaModule {
             return;
         }
         try {
-            currentActivity.startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS));
+            Uri packageURI = Uri.parse("package:" + "com.app");
+            currentActivity.startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,packageURI));
             cb.invoke(true);
         } catch (Exception e) {
             cb.invoke(e.getMessage());

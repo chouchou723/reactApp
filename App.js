@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { StatusBar, View } from 'react-native';
-import { Text } from 'react-native-elements'
+// import { Text } from 'react-native-elements'
 import {
   NavigationContainer,
-  DefaultTheme,
-  DarkTheme,
+  //   DefaultTheme,
+  //   DarkTheme,
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -29,7 +29,7 @@ import { CustomDrawerContent, MyLoading } from '@components/Modal'
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
 
-setCustomText();
+// setCustomText();
 
 const RootRouteScreen = () => {
 
@@ -39,6 +39,7 @@ const RootRouteScreen = () => {
 
   return (
     <SafeAreaProvider initialMetrics={null}>
+
       {/* 沉浸式 */}
       <StatusBar
         barStyle='dark-content'

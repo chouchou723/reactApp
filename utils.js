@@ -192,37 +192,37 @@ export const postFetch = async (url = '', formdata, navigation) => {
       // LoadingUtil.dismissLoading();
     })
 }
-export const setCustomText = () => {
-  const TextRender = Text.render;
-  console.log(Platform.OS)
-  let customStyle = {};
-  // 重点，Fix Android 样式问题
-  if (Platform.OS === "android") {
-    customStyle = {
-      fontFamily: "HarmonyOS_Sans_SC_Regular",
-    };
-  }
-  // 为了方便演示，增加绿色字体
-  // if (Platform.OS === "web") {
-  //   customStyle = {
-  //     lineHeight: "1.5em",
-  //     fontSize: "1.125rem",
-  //     marginVertical: "1em",
-  //     textAlign: "center",
-  //     color: "#00ca20"
-  //   };
-  // }
-
-  Text.render = function render(props) {
-    let oldProps = props;
-    props = { ...props, style: [customStyle, props.style] };
-    try {
-      return TextRender.apply(this, arguments);
-    } finally {
-      props = oldProps;
-    }
-  };
-};
+// export const setCustomText = () => {
+//     const TextRender = Text.render;
+//   console.log(Platform.OS)
+//     let customStyle = {};
+//     // 重点，Fix Android 样式问题
+//     if (Platform.OS === "android") {
+//       customStyle = {
+//         fontFamily: "HarmonyOS_Sans_SC_Regular",
+//       };
+//     }
+//     // 为了方便演示，增加绿色字体
+//     // if (Platform.OS === "web") {
+//     //   customStyle = {
+//     //     lineHeight: "1.5em",
+//     //     fontSize: "1.125rem",
+//     //     marginVertical: "1em",
+//     //     textAlign: "center",
+//     //     color: "#00ca20"
+//     //   };
+//     // }
+  
+//     Text.render = function render(props) {
+//       let oldProps = props;
+//       props = { ...props, style: [customStyle, props.style] };
+//       try {
+//         return TextRender.apply(this, arguments);
+//       } finally {
+//         props = oldProps;
+//       }
+//     };
+//   };
 
 export const WarnningsColors = {
   Critical: "red",
