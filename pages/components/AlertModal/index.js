@@ -1,4 +1,4 @@
-import { reduce } from 'lodash';
+// import { reduce } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import {
   View, Text,

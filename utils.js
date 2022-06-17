@@ -1,4 +1,4 @@
-import _ from 'lodash'
+import {debounce} from 'lodash'
 import {
   Alert, Text, Platform
 } from "react-native";
@@ -53,7 +53,7 @@ const goLogin = () => {
   navigate('Login', '')
 }
 
-const alertInfo = _.debounce((info) => {
+const alertInfo = debounce((info) => {
   Alert.alert(
     '提示',
     info + '',

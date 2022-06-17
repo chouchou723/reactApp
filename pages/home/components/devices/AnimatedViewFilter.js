@@ -11,7 +11,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '../../../config/colors'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp } from '../../../../size'
+import { getWidthDp, getHeightDp,getFontDp } from '../../../../size'
 import AnimatedBaseView from '../../../components/AnimatedBaseView';
 import ModalBg from '../../../components/ModalBg'
 
@@ -91,7 +91,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: getHeightDp(30),
+              marginTop: getHeightDp(20),
             }}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
@@ -109,7 +109,7 @@ export default forwardRef(({
             <View style={{
               flexDirection: 'row',
               marginTop: getHeightDp(15),
-              borderColor: colors.grey5,
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -154,7 +154,7 @@ export default forwardRef(({
             <View style={{
               flexDirection: 'row',
               marginTop: getHeightDp(15),
-              borderColor: colors.grey5,
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -183,7 +183,7 @@ export default forwardRef(({
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
                 flex: 1,
-                backgroundColor: 'rgba(52,123,255,0.2)',
+                backgroundColor: colors.blue100,
                 justifyContent: 'center',
                 alignItems: 'center'
               }}>
@@ -227,7 +227,9 @@ const styles = StyleSheet.create({
     zIndex: 9,
     flexDirection: 'row',
     borderTopColor: colors.grey5,
-    borderTopWidth: 1
+    borderTopWidth: 1,
+    paddingLeft:getWidthDp(20),
+    paddingRight:getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -247,7 +249,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grey5,
   },
   title: {
-    fontSize: 14
+    fontSize: getFontDp(32),
   },
   datepicks: {
     flexDirection: 'row',

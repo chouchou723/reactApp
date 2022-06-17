@@ -1,11 +1,11 @@
 
 import React from 'react';
 import {
-  View,
+  View,StyleSheet
 } from 'react-native';
 import Left from '../components/CommonHeader/left'
 import Right from '../components/CommonHeader/right'
-import { getHeightDp } from '../../size'
+import { getHeightDp, getWidthDp } from '../../size'
 export default ({
   title,
   pathName,
@@ -18,33 +18,24 @@ export default ({
       // flexDirection: 'column',
       // height: '100%',
     }}>
-      <View
+      {/* <View
         style={{
           width: '100%',
-          marginTop: getHeightDp(15),
-        }}>
+          marginTop: getHeightDp(10),
+        }}> */}
         <View
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            width: '100%',
             alignItems: 'center',
           }}>
           <Left title={title} />
           <Right pathName={pathName} from={from} />
         </View>
 
-      </View>
+      {/* </View> */}
       <View
-        style={{
-          width: '95%',
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginTop: getHeightDp(18),
-          marginBottom: getHeightDp(10),
-          alignSelf: 'center',
-        }}
+        style={styles.tabFilter}
       >
         {HeaderTitleProps}
 
@@ -52,3 +43,16 @@ export default ({
     </View >
   )
 }
+const styles = StyleSheet.create({
+    tabFilter:{
+       width:'100%',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginTop: getHeightDp(30),
+        paddingLeft:getWidthDp(30),
+        paddingRight:getWidthDp(30),
+      //   marginBottom: getHeightDp(10),
+        // alignSelf: 'center',
+      }
+})

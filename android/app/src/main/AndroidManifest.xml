@@ -2,7 +2,7 @@
   package="com.app">
     <!-- Required -->
     <uses-permission android:name="android.permission.CAMERA"/>
-    <uses-feature android:name="android.permission.CAMERA" android:required="true"/>
+<!--    <uses-feature android:name="android.permission.CAMERA" android:required="true"/>-->
 
     <!-- Include this only if you are planning to use the camera roll -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />

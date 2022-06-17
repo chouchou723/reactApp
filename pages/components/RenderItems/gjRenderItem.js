@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   View,
-  TouchableHighlight,
+  TouchableHighlight,StyleSheet,
 } from 'react-native';
 import {
   Text,
@@ -9,14 +9,15 @@ import {
   Card,
 } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { getHeightDp ,getFontDp,getWidthDp} from '../../../size';
 import { navigate } from '../../../RootNavigation';
 
 const wcolors = {
-  Critical: "red",
-  Warning: "#DAA520",
-  Minor: "#FFDAB9",
+  Critical: colors.critical,
+  Warning: colors.warning,
+  Minor:colors.minor,
 }
 const warnTypeObj = {
   Critical: "严重",
@@ -32,48 +33,39 @@ export default (renderProps) => {
       underlayColor={colors.bg1}
       onPress={() => navigate('warnDetails', { item: renderProps })}>
       <Card
-        containerStyle={{
-          borderRadius: 10,
-          elevation: 5,
-          borderWidth: 0,
-          // backgroundColor: colors.bg1
-        }}
+        containerStyle={styles.cardTitle}
       >
         <View
-          style={{
-            marginBottom: getHeightDp(10),
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-
-          }}>
-          <Text numberOfLines={1} style={{ width: '75%' }}> {`${deviceName || objectName} ${ip ? `(IP:${ip})` : ''}`}</Text>
+          style={styles.contentView}>
+          <Text numberOfLines={1} style={styles.deviceNameText}> {`${deviceName || objectName}`}</Text>
           <Text
             style={{
               // width: '20%',
-              fontSize: 12,
-              color: colors.grey1
+              fontSize: getFontDp(26),
+              color:  wcolors[severity]
             }}
-          ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }} />&nbsp;{warnTypeObj[severity]}告警
+          ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }} 
+          textStyle={{color:  wcolors[severity]}} />{warnTypeObj[severity]}告警
           </Text>
 
         </View>
-        <Card.Divider />
+        <Card.Divider style={styles.divider}/>
         <View>
-          <View style={{
-            flexDirection: 'row',
-            alignItems: 'center'
-          }}>
-            <Icon name="alert-circle-outline" size={17} color={colors.primary2} />
-            <Text numberOfLines={1}
-              style={{ color: colors.grey1 }}>&nbsp;{message}</Text>
+            {ip?(  <View style={styles.ipView}>
+            <MaterialCommunityIcons name="ip" size={20} color={colors.blue} />
+            <Text style={styles.ipText}>{ip}</Text>
+            
+          </View>):(null)}
+      
+          <View style={styles.messageView}>
+            <Icon name="alert-circle-outline" size={20} color={wcolors[severity]} />
+            <Text numberOfLines={3}
+              style={styles.textColor}>{message}</Text>
           </View>
-          <View style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginTop: getHeightDp(5)
-          }}>
-            <Icon name="time-outline" size={18} color={colors.primary2} />
-            <Text style={{ color: colors.grey1 }}>&nbsp;{createTime}</Text>
+          <View style={styles.timeView}>
+            <Icon name="time-outline" size={20} color={colors.grey3} />
+            <Text style={styles.labelColor}>{createTime}</Text>
+            
           </View>
         </View>
       </Card>
@@ -82,5 +74,58 @@ export default (renderProps) => {
   );
 }
 
+const styles = StyleSheet.create({
+    cardTitle:{ borderRadius: 10, elevation: 5, borderWidth: 0, },
+    contentView:{
+        marginBottom: getHeightDp(10),
+        flexDirection: 'row',
+        justifyContent: 'space-between',
 
+      },
+      ipView:{
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingRight:getWidthDp(30),
+        marginBottom:getHeightDp(10)
+      },
+    ipText:{
+        // color: colors.grey3,
+        fontSize:getFontDp(30),
+        marginLeft:getWidthDp(20),
+    },
+
+    timeView:{
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: getHeightDp(5)
+      },
+    messageView:{
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingRight:getWidthDp(30),
+        marginBottom:getHeightDp(10)
+        // paddingLeft:getWidthDp(10),
+      },
+    divider:{
+        borderBottomColor:colors.grey100
+    },
+    
+  textColor: {
+    color: colors.grey500,
+    fontWeight:'bold',
+    fontSize:getFontDp(30),
+    marginLeft:getWidthDp(20)
+  },
+  labelColor: {
+    color: colors.grey3,
+    fontSize:getFontDp(30),
+    marginLeft:getWidthDp(20),
+  },
+  deviceNameText:{
+      fontSize:getFontDp(30),
+    //   fontWeight:'bold',
+      color:colors.grey200,
+      width:'75%'
+  }
+})
 

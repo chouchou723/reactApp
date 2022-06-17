@@ -28,7 +28,7 @@ import commonSty from '../config/commonSty'
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
-
+console.log('homeeeeeeeeeeee0')
   let compositeAnim = new Animated.Value(0);
   const [userInfo, setUserInfo] = useState('')
   const { userName = '' } = userInfo

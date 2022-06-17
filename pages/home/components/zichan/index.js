@@ -93,6 +93,7 @@ export default (props) => {
   }, [])
 
   const handleSearch = (init) => {
+      console.log('handleSearch')
     const getData = async () => {
 
       const { manufacturerId, productName, deviceType, assetStatus } = conditionRef.current
@@ -115,7 +116,7 @@ export default (props) => {
         url += `&deviceType=${deviceType}`
       }
 
-      LoadingUtil.showLoading()
+      LoadingUtil.showLoading('资产更新中...')
       const res = await getFetch(url, navigation)
       LoadingUtil.dismissLoading();
 
@@ -134,16 +135,22 @@ export default (props) => {
         setPage(1)
       }
       if (page === 1) {
+      console.log(page,'page')
+
         handleSearch(true)
       }
     }
   }, [opt])
 
   useEffect(() => {
+    console.log(2222222,'page')
+
     handleSearch(true)
   }, [createType])
 
   useEffect(() => {
+    console.log(333333,'page')
+
     if (page > 1) {
       handleSearch(false)
     }
@@ -239,7 +246,7 @@ export default (props) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                color="#ccc"
+                colors={[colors.blue200,colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)

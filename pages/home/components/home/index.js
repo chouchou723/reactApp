@@ -39,7 +39,7 @@ import { getFontDp, getHeightDp, getWidthDp } from '../../../../size';
 import { useFocusEffect } from '@react-navigation/native';
 import commonSty from '../../../config/commonSty'
 import ConfirmModal from '../../../components/ConfirmModal'
-import {check,PERMISSIONS} from 'react-native-permissions';
+import {check,PERMISSIONS,request} from 'react-native-permissions';
 
 const RenderItem = ({ index, item, total, colorList }) => {
 
@@ -105,6 +105,7 @@ export default ({ navigation }) => {
 
   // const headerHeight = useHeaderHeight();
   // const tabBarHeight = useBottomTabBarHeight();
+  const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
 //   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState({data:[{name:'健康',value:0},
@@ -118,7 +119,7 @@ export default ({ navigation }) => {
     const [modalVisable,setModalVisable] = useState(false);
     const [total,setTotal] = useState(0);
     const [healthCnt,setHealthCnt]= useState(0);
-    const [arrPre,setArrPre]= useState([]);
+    const [arrPre,setArrPre]= useState('');
     const [sources,setSources] = useState([
         { title: '资产总数', source: img1, total: 0 },
         { title: '设备纳管', source: img3, total:0 },
@@ -168,19 +169,27 @@ export default ({ navigation }) => {
 //     });
 //   }, [opt]);
 const checkScan = () => {//检查权限
-    check(PERMISSIONS.ANDROID.CAMERA)
-    .then((result) => {
+    request(PERMISSIONS.ANDROID.CAMERA).then((result) => {
         console.log(result);
-     if(result==='granted'){
+        if(result!=='granted'){
+            setModalVisable(true)
+        }else if(result==='granted'){
             navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
-        }else{
-                setModalVisable(true)
-    
         }
-      //   requestCameraPermission();
-    }).catch((error) => {
-      // …
-    });
+    })
+    // check(PERMISSIONS.ANDROID.CAMERA)
+    // .then((result) => {
+    //     console.log(result);
+    // //  if(result==='granted'){
+    // //         navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
+    // //     }else{
+    // //             setModalVisable(true)
+    
+    // //     }
+    //   //   requestCameraPermission();
+    // }).catch((error) => {
+    //   // …
+    // });
 
   }
   const jumpSystem = ()=>{//跳转到权限
@@ -219,21 +228,29 @@ const initChart = (res1,res2)=>{//设置上中数据
     { title: '机柜数量', source: img2, total: countDateCeter?.cabinet||0 },]);
     setTotal(res2.total);
     setHealthCnt(res2.data[0]?.value||0);
-    setArrPre( [{value:2*(res2.total)/98},...(res2.data)].map(item => (item.value / ((res2.total)+2*(res2.total)/98)) * 100))
+    let nowA = [{value:2*(res2.total)/98},...(res2.data)].map(item => (item.value / ((res2.total)+2*(res2.total)/98)) * 100);
+    setArrPre(nowA.join(','))
     // console.log(arrPre,'healthCnt')
 }
  
 
-useEffect(() => {//获取用户信息
-  const getUserInfo = async () => {
-    const res = await AsyncStorage.getItem('userInfo');
-    console.log(res,'user')
-    res && setUserInfo(JSON.parse(res))
-  }
-  getUserInfo()
-}, [])
+// useEffect(() => {//获取用户信息
+//   const getUserInfo = async () => {
+//     const res = await AsyncStorage.getItem('userInfo');
+//     console.log(res,'user')
+//     res && setUserInfo(JSON.parse(res))
+//   }
+//   getUserInfo()
+// }, [])
+// console.log('innnnnner')
 
 useEffect(() => {//初次获取数据
+    // console.log('innnnnner121212')
+    const getUserInfo = async () => {
+        const res = await AsyncStorage.getItem('userInfo');
+        console.log(res,'user')
+        res && setUserInfo(JSON.parse(res))
+      }
     const getHomeInfo = async () => {
         LoadingUtil.showLoading('数据加载中...');
 
@@ -244,15 +261,18 @@ useEffect(() => {//初次获取数据
         initChart(res1,res2)
         const res3 = await getFetch('/dataCenter/queryDeviceStatusGroupByDataCenter', navigation)
         // console.log(naguantotal)
-        setDClist(res3)
+        setDClist([...res3])
         LoadingUtil.dismissLoading();
         setIsrefresh(false);
       }
+      getUserInfo()
+
       getHomeInfo()
     //   console.log(BlurView,'BlurView')
   }, [])
 
 React.useLayoutEffect(() => {
+    // console.log('feishu'+(Math.floor(Math.random() * 10) + 1),'32323')
     navigation.setOptions({
         headerStyle: commonSty.headerStyleDashBoard,
         headerTitle: () => (
@@ -261,7 +281,7 @@ React.useLayoutEffect(() => {
             justifyContent: 'space-between',
             width: '100%',
             alignItems: 'center',
-            marginTop: getHeightDp(10),
+            marginTop: getHeightDp(10)
           }}>
             <View style={{
               flexDirection: 'row',
@@ -273,7 +293,7 @@ React.useLayoutEffect(() => {
                 onPress={() => navigation.openDrawer()}
                 rounded
                 title={userInfo.userName}
-                containerStyle={{ backgroundColor: colors.feishu12 }}
+                containerStyle={{ backgroundColor: colors[userInfo.color] }}
               />
               <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
             </View>
@@ -292,31 +312,35 @@ React.useLayoutEffect(() => {
         )
     });
   }, [userInfo]);
-
   useFocusEffect(
-    React.useCallback(() => {
-      const backAction = () => {
-        Alert.alert("提示", "确定要退出？", [
-          {
-            text: "取消",
-            onPress: () => null,
-            style: "cancel"
-          },
-          {
-            text: "确定", onPress: () => {
-              BackHandler.exitApp()
-            }
-          }
-        ]);
-        return true;
-      };
-      const backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
-        backAction
-      );
-      return () => backHandler.remove();
-    }, [])
+      ()=>{
+          scrollViewRef.current?.scrollTo({x:0,y: 0,animated: false});
+      }
   );
+//   useFocusEffect(
+//     React.useCallback(() => {
+//       const backAction = () => {
+//         Alert.alert("提示", "确定要退出？", [
+//           {
+//             text: "取消",
+//             onPress: () => null,
+//             style: "cancel"
+//           },
+//           {
+//             text: "确定", onPress: () => {
+//               BackHandler.exitApp()
+//             }
+//           }
+//         ]);
+//         return true;
+//       };
+//       const backHandler = BackHandler.addEventListener(
+//         "hardwareBackPress",
+//         backAction
+//       );
+//       return () => backHandler.remove();
+//     }, [])
+//   );
 
 
 //   const runOnPress = () => {
@@ -369,13 +393,32 @@ React.useLayoutEffect(() => {
   // 3: {name: '严重', value: 1}
   // 4: {name: '未知', value: 0}
 
+//  const  _onScroll =(event)=> {
+//     let y = event.nativeEvent.contentOffset.y;
+//     console.log(y,'yyyyyyyyyy')
+//  if(y>250) {
+//         navigation.setOptions({
+//             // header: null,
+//             // headerStyle: {opacity: 0,},
+//             headerTransparent : true
+//         })
 
+//     } else {
+//         navigation.setOptions({
+//             headerTransparent : false,
+//             // headerStyle: {opacity: 1-(y / 250)},
+//         })
+//     } 
+// }
   return (
     <ScrollView
+    ref={scrollViewRef}
       style={{
         flex: 1,
-        backgroundColor: '#f7f7f7',
+        // backgroundColor: colors.bg0,
       }}
+      showsVerticalScrollIndicator={false}
+    //   onScroll={(event) => _onScroll(event)}
     //   onScroll={Animated.event([
     //     {
     //       nativeEvent: {
@@ -397,23 +440,26 @@ React.useLayoutEffect(() => {
         />
       }
     >
-      <WaterMarkView>
+          {/* <WaterMarkView> */}
+
         <View style={[styles.container]}>
+
       <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} />
         {
               useMemo(() => {
                 return (
                     <>
+
                     <Necharts
             arrPre={arrPre}
             colorList={colorList}
             total={total}
             healthCnt={healthCnt}
           />
-          </>
+         </>
                 )
-            }, [total,arrPre])
+            }, [arrPre])
         }
         
 
@@ -482,9 +528,9 @@ React.useLayoutEffect(() => {
 
             )}
           </View>
-
+          <WaterMarkView>
           <DividerCom title="实时状况" style={{fontWeight:'bold'}}/>
-
+</WaterMarkView>
           <View style={styles.row2}>
             {sources.map(({ title, source, total }, index) =>
 
@@ -530,15 +576,17 @@ React.useLayoutEffect(() => {
             )}
           </View>
 
+          <WaterMarkView>
 
           <DividerCom title="数据中心" ps="(仅统计设备数)" />
+
           <View style={[styles.row3]}>
-            {dClist.map(({ health,warning, name }) =>
+            {dClist.map(({ health,warning, name },index) =>
 
               <LinearGradient
                 colors={[ '#fff','#fff','#00e9e370']}
                 locations={[0.1, 0.95, 1]}
-                style={[styles.item3, styles.yy]}
+                style={[styles.item3, styles.yy,{marginLeft:(index%3)===1?getWidthDp(20):0,marginRight:(index%3)===1?getWidthDp(20):0}]}
                 key={name+'dc'}
               >
 
@@ -579,9 +627,9 @@ React.useLayoutEffect(() => {
 
             )}
           </View>
-
+        </WaterMarkView>
         </View>
-      </WaterMarkView>
+        {/* </WaterMarkView> */}
 
 
     </ScrollView >
@@ -618,8 +666,9 @@ const styles = StyleSheet.create({
     width: '90%',
     flexDirection: "row",
     flexWrap: "wrap",
-    justifyContent: "space-between",
+    justifyContent: "flex-start",
     // marginBottom: getHeightDp(20),
+   
     marginTop: getHeightDp(40),
     alignSelf: 'center',
   },
@@ -627,7 +676,8 @@ const styles = StyleSheet.create({
   item3: {
     marginBottom: getHeightDp(60),
     width: "31%",
-    height: getHeightDp(180),
+    paddingBottom:getHeightDp(10),
+    height: getHeightDp(190),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',

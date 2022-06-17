@@ -109,7 +109,7 @@ function Login(props) {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
-          navigation.navigate('Home')
+          navigation.navigate('Home');
         }
       } finally {
         setTimeout(() => {
@@ -230,6 +230,7 @@ function Login(props) {
           roleName: res?.data?.user?.roleName,
           phone: res?.data?.user?.phone,
           mail: res?.data?.user?.mail,
+          color:'feishu'+(Math.floor(Math.random() * 12) + 1)
         }
       ))
 
@@ -243,17 +244,20 @@ function Login(props) {
         AsyncStorage.setItem('password', '')
         AsyncStorage.setItem('ischecked', '')
       }
-      navigation.navigate('Home')
+          navigation.replace('Home')
+    
     } else {
       // console.log(res?.resultDesc)
       setAlertModalFlag(true);
       setAlertMessage(res?.resultDesc);
+      LoadingUtil.dismissLoading();
+      setLoading(false)
       // setTimeout(() => {
       //     setAlertModalFlag(false);
       // }, 2000);
     }
-    LoadingUtil.dismissLoading();
-    setLoading(false)
+    // LoadingUtil.dismissLoading();
+    // setLoading(false)
   }
   const initIpPort = async () => {
     const ipValuev = await AsyncStorage.getItem('ipValue')
@@ -274,6 +278,7 @@ function Login(props) {
   if (!isinit) {
     return null
   }
+  console.log('loggggggggggggg')
   return (
     <View style={{
       height: Dimensions.get('screen').height,
@@ -554,7 +559,7 @@ function Login(props) {
               type="clear"
               title="取消"
               titleStyle={{
-                color: colors.blue,
+                color: colors.grey2,
               }}
               containerStyle={{ flex: 1, justifyContent: 'center' }}
               onPress={() => {

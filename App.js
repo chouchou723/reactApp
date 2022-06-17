@@ -31,7 +31,7 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
-
+console.log('roooooooooooooooot')
   React.useEffect(() => {
     SplashScreen.hide()
   }, [])
@@ -63,24 +63,30 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
-          component={Login}
+          component={React.useMemo(()=>Login)}
         />
 
         <Stack.Screen
           name="Home"
-          component={Home}
+        //   component={Home}
+          component={React.useMemo(()=>Home)}
+
           options={{ headerShown: false }}
         />
 
         <Stack.Screen
           name="ScanQRCode"
           options={{ headerShown: false }}
-          component={ScanQRCode}
+        //   component={ScanQRCode}
+          component={React.useMemo(()=>ScanQRCode)}
+
         />
 
         <Stack.Screen
           name="deviceDetails"
-          component={deviceDetails}
+        //   component={deviceDetails}
+          component={React.useMemo(()=>deviceDetails)}
+
           options={{
             title: '监控详情'
           }}
@@ -88,7 +94,9 @@ const RootRouteScreen = () => {
 
         <Stack.Screen
           name="warnDetails"
-          component={warnDetails}
+        //   component={warnDetails}
+          component={React.useMemo(()=>warnDetails)}
+
           options={{
             title: '告警详情',
 
@@ -97,7 +105,9 @@ const RootRouteScreen = () => {
         />
         <Stack.Screen
           name="search"
-          component={Search}
+        //   component={Search}
+          component={React.useMemo(()=>Search)}
+
           options={{
             title: '搜索',
             headerShown: false
@@ -106,7 +116,9 @@ const RootRouteScreen = () => {
 
         <Stack.Screen
           name="zichan_details"
-          component={zichanDetails}
+        //   component={zichanDetails}
+          component={React.useMemo(()=>zichanDetails)}
+
           options={{
             title: '资产详情',
             // headerShown: false
@@ -115,19 +127,23 @@ const RootRouteScreen = () => {
 
         <Stack.Screen
           name="zichan_add"
-          component={ZhiChanAdd}
+        //   component={ZhiChanAdd}
+          component={React.useMemo(()=>ZhiChanAdd)}
+
           options={{ headerShown: true, title: '资产新增' }}
         />
 
 
-        <Stack.Screen
+        {/* <Stack.Screen
           name="settings"
           component={Settings}
+          component={React.useMemo(()=>Settings)}
+
           options={{
             title: '个人信息',
             // gestureDirection: 'horizontal'
           }}
-        />
+        /> */}
       </Stack.Navigator>
 
     </SafeAreaProvider>

@@ -31,9 +31,9 @@ const ScanQRCode = (props) => {
     startAnimation();
   }, []);
 
-  //请求权限的方法
-  const requestCameraPermission = async()=> {
-}
+//   //请求权限的方法
+//   const requestCameraPermission = async()=> {
+// }
   /** 扫描框动画*/
   const startAnimation = () => {
     Animated.sequence([

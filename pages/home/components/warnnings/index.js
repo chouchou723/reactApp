@@ -109,7 +109,7 @@ export default (props) => {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
     console.log('url==============', url)
-    LoadingUtil.showLoading()
+    LoadingUtil.showLoading('告警获取中...')
     const res = await getFetch(url, navigation)
     LoadingUtil.dismissLoading();
 
@@ -219,7 +219,7 @@ export default (props) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                color="#ccc"
+                colors={[colors.blue200,colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)
