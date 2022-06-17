@@ -17,7 +17,6 @@ import {
 import LinearGradient from 'react-native-linear-gradient';
 import { Image, Text, Badge, Avatar } from 'react-native-elements'
 import Necharts from './components/necharts'
-import { DividerCom } from '@components'
 import { getFetch, LoadingUtil } from '@utils'
 import img1 from './imgs/top1.png'
 import img2 from './imgs/top6.png'
@@ -26,18 +25,17 @@ import img4 from './imgs/top2.png'
 import img5 from './imgs/top3.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
-import colors from '@config/colors';
 // import { BlurView } from "@react-native-community/blur";
 // import commonSty from '../../../config/commonSty';
 // import HeaderTool from '../../../components/HeaderTool';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 
-import { WaterMarkViewCom } from '@components'
+import { WaterMarkViewCom, DividerCom } from '@components'
 const windowWidth = Dimensions.get('window').width;
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useFocusEffect } from '@react-navigation/native';
-import { commonSty } from '@config'
+import { commonSty, colors } from '@config'
 import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS } from 'react-native-permissions';
 
@@ -193,7 +191,7 @@ export default ({ navigation }) => {
       console.log('call back data', data);
     });
   }
-  const { userName = '' } = userInfo;
+  // const { userName = '' } = userInfo;
 
   const getApi = async () => {//手动获取数据
     LoadingUtil.showLoading('数据加载中...');
@@ -276,7 +274,7 @@ export default ({ navigation }) => {
               titleStyle={{ fontSize: 12 }}
               onPress={() => navigation.openDrawer()}
               rounded
-              title={userName}
+              title={userInfo.userName}
               containerStyle={{ backgroundColor: colors.feishu12 }}
             />
             <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
@@ -285,33 +283,14 @@ export default ({ navigation }) => {
             flexDirection: 'row',
             justifyContent: 'space-around',
           }}>
-            <View style={{
-              flexDirection: 'row',
-              alignItems: "center",
-              justifyContent: 'space-around',
-            }}>
-              <Avatar
-                titleStyle={{ fontSize: 12 }}
-                onPress={() => navigation.openDrawer()}
-                rounded
-                title={userInfo.userName}
-                containerStyle={{ backgroundColor: colors.feishu12 }}
-              />
-              <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
-            </View>
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-around',
-            }}>
-              <MaterialIcons
-                name="qr-code-scanner"
-                size={25}
-                color='black'
-                onPress={checkScan}
-              />
-            </View>
-          </View >
-        </View >
+            <MaterialIcons
+              name="qr-code-scanner"
+              size={25}
+              color='black'
+              onPress={checkScan}
+            />
+          </View>
+        </View>
       )
     });
   }, [userInfo]);
@@ -391,6 +370,7 @@ export default ({ navigation }) => {
   // 2: {name: '警告', value: 0}
   // 3: {name: '严重', value: 1}
   // 4: {name: '未知', value: 0}
+
 
   return (
     <ScrollView
@@ -603,8 +583,8 @@ export default ({ navigation }) => {
             )}
           </View>
 
-        </View >
-      </WaterMarkViewCom >
+        </View>
+      </WaterMarkViewCom>
 
 
     </ScrollView >
