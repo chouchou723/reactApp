@@ -1,11 +1,5 @@
 import React from 'react';
-import DetailRenderItem from '../../../components/RenderItems/DetailRenderItem'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { ScrollView } from 'react-native-gesture-handler';
-import colors from '../../../config/colors';
-import { useCallback } from 'react';
-
-const Tab = createMaterialTopTabNavigator();
+import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 
 const Details = ({ info = {} }) => {
 
@@ -80,33 +74,14 @@ const Details = ({ info = {} }) => {
   ]
 
   return (
-    <Tab.Navigator
-      screenOptions={{
-        tabBarStyle: {
-          borderBottomWidth: 0,
-          elevation: 0
-        },
-      }}
-    >
-      {[
+    <TabNavigator
+      titleItem={[
         { name: "资产基本信息", data: data1 },
         { name: "资产状态信息", data: data2 },
         { name: "资产位置信息", data: data3 }
-      ].map(({ name, data }) =>
-        <Tab.Screen
-          key={name}
-          name={name}
-          component={useCallback(
-            () =>
-              <ScrollView
-                showsVerticalScrollIndicator={false}
-                style={{ flex: 1 }}>
-                <DetailRenderItem data={data} />
-              </ScrollView>
-            , [data])
-          } />
-      )}
-    </Tab.Navigator>
+      ]}
+      renderItem={data => <DetailRenderItem data={data} />}
+    />
   )
 }
 

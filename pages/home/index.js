@@ -13,18 +13,15 @@ import {
   Text,
   Avatar,
 } from 'react-native-elements'
-import Home from '../home/components/home'
-import Devices from '../home/components/devices'
-import Zichan from '../home/components/zichan'
-import Warnnings from '../home/components/warnnings'
-import colors from '../config/colors';
+import Home from '@/home/components/home'
+import Devices from '@/home/components/devices'
+import Zichan from '@/home/components/zichan'
+import Warnnings from '@/home/components/warnnings'
+import { colors, commonSty } from '@config';
 // import { GlobalContext } from '../../globalContext'
-// //import WaterMarkView from '../components/WaterMarkView'
 // const { width, height } = Dimensions.get("window"); //第一种写法
-import {ConfirmModal} from '../components/ConfirmModal'
-
-import { getWidthDp, getHeightDp } from '../../size';
-import commonSty from '../config/commonSty'
+import { ConfirmModal } from '@components/Modal'
+import { getWidthDp, getHeightDp } from '@size';
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
@@ -56,7 +53,7 @@ function MyTabs({ navigation }) {
       }),
     ]).start();
   }
- 
+
 
   const animatedStyles = [
     {
@@ -93,7 +90,7 @@ function MyTabs({ navigation }) {
                 <Icon name="home-sharp" size={size} color={color} />
             }</>
           },
-       
+
         }}
 
         component={Home}

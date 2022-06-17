@@ -8,8 +8,8 @@ import {
   Text,
   Card,
 } from 'react-native-elements';
-import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { colors } from '@config';
+import { getHeightDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
 export default (renderProps) => {

@@ -5,20 +5,13 @@ import {
   Animated,
   RefreshControl,
 } from 'react-native';
-import { getFetch, LoadingUtil } from '../../../../utils'
-import colors from '../../../config/colors'
-import HeaderTool from '../../../components/HeaderTool';
-import Empty from '../../../components/Empty';
-
-import jcRenderItem from '../../../components/RenderItems/jcRenderItem';
-import commonSty from '../../../config/commonSty';
-import AnimatedViewFilter from './AnimatedViewFilter';
-import RenderFooter from '../../../components/RenderFooter'
-import WaterMarkView from '../../../components/WaterMarkView'
-import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
-import useBackActionHooks from '../../../usehooks/useBackActionHooks';
-import useBackCloseOpen from '../../../usehooks/useBackCloseOpen';
-
+import { getFetch, LoadingUtil } from '@utils'
+import { colors, commonSty } from '@config'
+import { WaterMarkViewCom, Empty } from '@components'
+import AnimatedViewFilter from './AnimatedViewFilter'
+import { RenderFooter, JcRenderItem } from '@components/RenderItems'
+import { HeaderTitleRadio, HeaderTool } from '@components/Header'
+import { useBackActionHooks, useBackCloseOpen } from '@usehooks'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -206,7 +199,7 @@ export default ({ navigation }) => {
   }
 
   return (
-    <WaterMarkView>
+    <WaterMarkViewCom>
       <View style={{
         backgroundColor: colors.bg1,
         flex: 1
@@ -236,7 +229,7 @@ export default ({ navigation }) => {
             onEndReachedThreshold={0.08}
             ListEmptyComponent={<Empty />}
             data={searchResult?.data}
-            renderItem={jcRenderItem}
+            renderItem={JcRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
             refreshControl={
@@ -253,6 +246,6 @@ export default ({ navigation }) => {
 
         </View>
       </View>
-    </WaterMarkView>
+    </WaterMarkViewCom>
   );
 }

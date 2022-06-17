@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { getFetch, getFetchByUrl } from '../../../../../utils'
-import ZcGj from '../../../../pages/zcgj'
+import { getFetch, getFetchByUrl } from '@utils'
+import ZcGj from '@/pages/zcgj'
 
 export default (props) => {
   const guid = props.route.params.guid

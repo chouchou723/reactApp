@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import { Text } from 'react-native-elements';
 import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
-import { getHeightDp, getWidthDp } from '../../../../size';
+import { getHeightDp, getWidthDp } from '@size';
 
 export default () => {
 

@@ -4,8 +4,8 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import commonSty from '../../config/commonSty';
-import RNCascader from '../RNCascader';
+import { commonSty } from '@config';
+import RNCascader from '@components/Select/RNCascader';
 
 const HeaderTitleRadio = ({
   data = [],
@@ -20,7 +20,7 @@ const HeaderTitleRadio = ({
   return (
     <>
       {data.map(({ name, id }) =>
-        <TouchableOpacity key={id+'radio'} onPress={() => {
+        <TouchableOpacity key={id + 'radio'} onPress={() => {
           closeModal()
           setState(id)
         }}>

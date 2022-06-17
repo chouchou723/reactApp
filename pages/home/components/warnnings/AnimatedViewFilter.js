@@ -10,14 +10,14 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '../../../config/colors'
+import colors from '@config/colors'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp } from '../../../../size'
-import AnimatedBaseView from '../../../components/AnimatedBaseView';
-import commonSty from '../../../config/commonSty';
+import { getWidthDp, getHeightDp } from '@size'
+import { AnimatedBaseView } from '@components/Animated';
+import { commonSty } from '@config';
 import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
-import ModalBg from '../../../components/ModalBg';
+import { ModalBg } from '@components/Modal';
 
 const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDateSelect }) => {
   return (

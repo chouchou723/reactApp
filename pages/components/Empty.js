@@ -1,14 +1,14 @@
 import React from "react"
 import { View, Dimensions } from "react-native"
 import { Image, Text } from "react-native-elements"
-import colors from "../config/colors"
+import { colors } from "@config"
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 // const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
 import empty from '../images/empty.png'
-import { getWidthDp } from "../../size";
+import { getWidthDp } from "@size";
 
 
 export default ({ otherHeight = 0, isBottom = true }) => {

@@ -11,7 +11,7 @@ import {
   ScrollView
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import commonSty from '../config/commonSty';
+import { commonSty } from '@config';
 
 const RenderItem = ({
   data,
@@ -188,7 +188,7 @@ export default forwardRef(({
             return null
           }
 
-          return <View key={index="abv"} style={{
+          return <View key={index = "abv"} style={{
             minWidth: labelWidth[index]
           }}>
             <RenderItem

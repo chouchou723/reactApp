@@ -6,9 +6,9 @@ import {
   ScrollView
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import colors from '../config/colors'
-import { getWidthDp, getHeightDp } from '../../size'
-import commonSty from '../config/commonSty'
+import { colors } from '@config'
+import { getWidthDp, getHeightDp } from '@size'
+import { commonSty } from '@config'
 
 const getDaysInMonth = (year, month) => {
   month = parseInt(month, 10); //parseInt(number,type)这个函数后面如果不跟第2个参数来表示进制的话，默认是10进制。 

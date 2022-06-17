@@ -8,19 +8,14 @@ import {
   RefreshControl
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import { getFetch, LoadingUtil } from '../../../../utils'
-import HeaderTool from '../../../components/HeaderTool';
-import colors from '../../../config/colors'
-import Empty from '../../../components/Empty';
-import zcRenderItem from '../../../components/RenderItems/zcRenderItem';
+import { getFetch, LoadingUtil } from '@utils'
+import { HeaderTool, HeaderTitleRadio } from '@components/Header';
+import { colors, commonSty } from '@config'
 import AnimatedViewFilter from './AnimatedViewFilter';
-import RenderFooter from '../../../components/RenderFooter'
-import WaterMarkView from '../../../components/WaterMarkView'
-import commonSty from '../../../config/commonSty';
-import HeaderTitleRadio from '../../../components/Header/HeaderTitleRadio'
-import useBackActionHooks from '../../../usehooks/useBackActionHooks';
-import useBackCloseOpen from '../../../usehooks/useBackCloseOpen';
-import { getHeightDp, getWidthDp } from '../../../../size';
+import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
+import { WaterMarkViewCom, Empty } from '@components'
+import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
+import { getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -207,7 +202,7 @@ export default (props) => {
 
 
   return (
-    <WaterMarkView>
+    <WaterMarkViewCom>
       <View style={{
         backgroundColor: colors.bg1,
         flex: 1
@@ -233,7 +228,7 @@ export default (props) => {
             ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={zcRenderItem}
+            renderItem={ZcRenderItem}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={
@@ -267,6 +262,6 @@ export default (props) => {
           <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
         </View>
       </TouchableHighlight>
-    </WaterMarkView>
+    </WaterMarkViewCom>
   );
 }

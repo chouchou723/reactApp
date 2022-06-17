@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "baseUrl": ".",
+    "paths": {
+      "@/": [
+        "pages"
+      ],
+      "@usehooks": [
+        "pages/usehooks"
+      ],
+      "@components": [
+        "pages/components"
+      ],
+      "@config": [
+        "pages/config"
+      ],
+      "@utils": [
+        "utils.js"
+      ],
+      "@size": [
+        "size.js"
+      ],
+      "@imgs": [
+        "imgs"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -6,7 +6,7 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import commonSty from '../config/commonSty';
+import { commonSty } from '@config';
 
 export default ({
   name,

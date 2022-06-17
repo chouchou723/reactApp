@@ -9,8 +9,8 @@ import {
   Card,
 } from 'react-native-elements';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialIcons';
-import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { colors } from '@config';
+import { getHeightDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
 export default (renderProps) => {

@@ -23,11 +23,11 @@ import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 // const allInfo = require('../../../global');
-import { getLoginFetch, LoadingUtil } from '../../../utils'
-import colors from '../../config/colors'
+import { getLoginFetch, LoadingUtil } from '@utils'
+import { colors } from '@config'
 // import { GlobalContext } from '../../../globalContext'
-import { getWidthDp, getHeightDp, getFontDp } from '../../../size';
-import AlertModal from '../../components/AlertModal'
+import { getWidthDp, getHeightDp, getFontDp } from '@size';
+import { AlertModal } from '@components/Modal'
 import {
   useSafeAreaInsets,
   // useSafeAreaFrame,

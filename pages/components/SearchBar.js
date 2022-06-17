@@ -6,8 +6,8 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { getHeightDp, getWidthDp } from '../../size'
-import colors from '../config/colors'
+import { getHeightDp, getWidthDp } from '@size'
+import { colors } from '@config'
 import { useNavigation } from '@react-navigation/native';
 
 export default ({

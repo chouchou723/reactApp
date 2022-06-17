@@ -1,25 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { Button, TextInput, View, Image, StyleSheet, TouchableHighlight, Alert, Modal, ScrollView } from 'react-native';
-import { getFetch } from '../../../../../utils'
+import { getFetch } from '@utils'
 import { Text } from 'react-native-elements';
-import colors from '../../../../config/colors';
-import { getHeightDp, getWidthDp } from '../../../../../size';
+import colors from '@config/colors';
+import { getHeightDp, getWidthDp } from '@size';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 const Tab = createMaterialTopTabNavigator();
-const d = require('../../../../../imgs/d.png');
-const d1 = require('../../../../../imgs/d1.png');
-const d2 = require('../../../../../imgs/d2.png');
-const d3 = require('../../../../../imgs/d3.png');
-const d4 = require('../../../../../imgs/d4.png');
-const d5 = require('../../../../../imgs/d5.png');
-const d6 = require('../../../../../imgs/d6.png');
-const d7 = require('../../../../../imgs/d7.png');
-const d8 = require('../../../../../imgs/d8.png');
-const d9 = require('../../../../../imgs/d9.png');
-const d10 = require('../../../../../imgs/d10.png');
-const d11 = require('../../../../../imgs/d11.png');
-const d12 = require('../../../../../imgs/d12.png');
-const d13 = require('../../../../../imgs/d13.png');
+const d = require('@imgs/d.png');
+const d1 = require('@imgs/d1.png');
+const d2 = require('@imgs/d2.png');
+const d3 = require('@imgs/d3.png');
+const d4 = require('@imgs/d4.png');
+const d5 = require('@imgs/d5.png');
+const d6 = require('@imgs/d6.png');
+const d7 = require('@imgs/d7.png');
+const d8 = require('@imgs/d8.png');
+const d9 = require('@imgs/d9.png');
+const d10 = require('@imgs/d10.png');
+const d11 = require('@imgs/d11.png');
+const d12 = require('@imgs/d12.png');
+const d13 = require('@imgs/d13.png');
 
 const cunchu = [
   { name: '机柜', img: d },

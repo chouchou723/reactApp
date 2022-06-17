@@ -4,8 +4,8 @@ import {
   View,
   StyleSheet,
 } from 'react-native';
-import colors from '../../config/colors';
-import { getHeightDp } from '../../../size';
+import { colors } from '@config';
+import { getHeightDp } from '@size';
 
 
 const showString = (value) => {

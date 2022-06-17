@@ -5,7 +5,8 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import { getHeightDp } from '../../size';
+import { getHeightDp } from '@size';
+
 const RenderFooter = ({ showFoot }) => {
   if (showFoot === 1) {
     return (

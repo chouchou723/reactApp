@@ -7,10 +7,10 @@ import {
   Modal,
   ScrollView
 } from 'react-native';
-import { postFetch, WarnningsColors, WarnningsKeyToValue } from '../../../../../utils'
-import { getHeightDp, getWidthDp, getFontDp } from '../../../../../size';
-import colors from '../../../../config/colors'
-import DetailRenderItem from '../../../../components/RenderItems/DetailRenderItem';
+import { postFetch, WarnningsColors, WarnningsKeyToValue } from '@utils'
+import { getHeightDp, getWidthDp, getFontDp } from '@size';
+import { colors } from '@config'
+import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 const containerStyle = {

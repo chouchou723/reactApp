@@ -4,18 +4,19 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text,Button } from 'react-native-elements';
+import { Avatar, Text, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
-import colors from '../config/colors'
-import { getHeightDp, getWidthDp } from '../../size'
+import { colors } from '@config'
+import { getHeightDp, getWidthDp } from '@size'
 import {
   DrawerContentScrollView,
-//   DrawerItem,
+  //   DrawerItem,
   useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
-import WaterMarkView from './WaterMarkView'
+import WaterMarkViewCom from '../WaterMarkViewCom'
+console.log('WaterMarkViewCom===========================', WaterMarkViewCom)
 
 export default (props) => {
   const navigation = useNavigation();
@@ -34,50 +35,50 @@ export default (props) => {
   }, [isDrawerOpen])
 
   return (
-    <WaterMarkView>
+    <WaterMarkViewCom>
       <DrawerContentScrollView {...props}
-        style={{ backgroundColor: colors.bg1}}
+        style={{ backgroundColor: colors.bg1 }}
         scrollEnabled={false}
-       
+
       >
         {/* <DrawerItemList {...props} /> */}
-<View style={styles.drawBody}>
+        <View style={styles.drawBody}>
 
-        <Avatar
-          rounded
-          title={userName}
-          titleStyle={{ fontSize: 22 }}
-          size="large"
-          containerStyle={
-            [styles.itemLeft,
-            {
-              backgroundColor: colors.feishu12,
-            }]
-          }
-        />
+          <Avatar
+            rounded
+            title={userName}
+            titleStyle={{ fontSize: 22 }}
+            size="large"
+            containerStyle={
+              [styles.itemLeft,
+              {
+                backgroundColor: colors.feishu12,
+              }]
+            }
+          />
 
-        <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
-        <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
-        <Button
+          <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
+          <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
+          <Button
             onPress={() => {
-                AsyncStorage.removeItem('token',(e) => {
-                  navigation.navigate('Login')
-                })
-              }}
+              AsyncStorage.removeItem('token', (e) => {
+                navigation.navigate('Login')
+              })
+            }}
             title='退出'
-            icon={  <Icon
-                name="exit-run"
-                size={30}
-                color={colors.white}
-                style={{marginRight:getWidthDp(20)}}
-              />}
+            icon={<Icon
+              name="exit-run"
+              size={30}
+              color={colors.white}
+              style={{ marginRight: getWidthDp(20) }}
+            />}
             buttonStyle={styles.logoutButton1}
             containerStyle={styles.logoutButton}
             activeOpacity={0.8}
-            // titleStyle={styles.loginTextButton}
+          // titleStyle={styles.loginTextButton}
           />
-          
-</View>
+
+        </View>
 
         {/* <TouchableHighlight
           activeOpacity={0.6}
@@ -105,7 +106,7 @@ export default (props) => {
         </TouchableHighlight> */}
 
       </DrawerContentScrollView>
-    </WaterMarkView>
+    </WaterMarkViewCom>
   )
 }
 
@@ -113,18 +114,18 @@ const styles = StyleSheet.create({
   itemLeft: {
     marginLeft: getWidthDp(40)
   },
-  drawBody:{
-      height:getHeightDp(1334),
-      paddingTop:getHeightDp(40),
-},
-  logoutButton:{
-      position:'absolute',
-      bottom:0,
-      left:0,
-      width:'100%',
-    },
-    logoutButton1:{
-      backgroundColor:'red',
-      height:getHeightDp(120),
+  drawBody: {
+    height: getHeightDp(1334),
+    paddingTop: getHeightDp(40),
+  },
+  logoutButton: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    width: '100%',
+  },
+  logoutButton1: {
+    backgroundColor: 'red',
+    height: getHeightDp(120),
   },
 })

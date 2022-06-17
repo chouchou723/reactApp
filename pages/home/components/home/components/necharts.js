@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Canvas from 'react-native-canvas';
 import Ring from './yuanhuan'
 import { Dimensions } from 'react-native';
-import { getWidthDp, getHeightDp } from '../../../../../size';
+import { getWidthDp, getHeightDp } from '@size';
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -29,8 +29,8 @@ export default ({ arrPre, colorList, total }) => {
       style={{
         // alignSelf: 'center',
         // margin: 'auto',
-        marginTop:getHeightDp(20),
-        height:getHeightDp(450)
+        marginTop: getHeightDp(20),
+        height: getHeightDp(450)
       }}
       ref={c => handleCanvas(c)}
     />

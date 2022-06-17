@@ -1,10 +1,13 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React from 'react';
 import { WatermarkView } from 'react-native-watermark-component';
-import colors from '../config/colors';
-import UserInfoHooks from '../usehooks/userInfohooks';
+import { colors } from '@config';
+import { userInfohooks } from '@usehooks';
 
-const Watermark = ({ children }) => {
-  const { userName = '' } = UserInfoHooks()
+
+const WaterMarkViewCom = ({ children }) => {
+
+  const { userName = '' } = userInfohooks()
+
   return (
     <WatermarkView
       watermark={userName}
@@ -21,4 +24,4 @@ const Watermark = ({ children }) => {
   )
 }
 
-export default Watermark
+export default WaterMarkViewCom

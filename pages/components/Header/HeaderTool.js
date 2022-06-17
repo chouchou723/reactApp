@@ -3,9 +3,8 @@ import React from 'react';
 import {
   View,
 } from 'react-native';
-import Left from '../components/CommonHeader/left'
-import Right from '../components/CommonHeader/right'
-import { getHeightDp } from '../../size'
+import { HeaderLeft, HeaderRight } from '@components/Header'
+import { getHeightDp } from '@size'
 export default ({
   title,
   pathName,
@@ -30,8 +29,8 @@ export default ({
             width: '100%',
             alignItems: 'center',
           }}>
-          <Left title={title} />
-          <Right pathName={pathName} from={from} />
+          <HeaderLeft title={title} />
+          <HeaderRight pathName={pathName} from={from} />
         </View>
 
       </View>
