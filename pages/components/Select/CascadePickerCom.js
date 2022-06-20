@@ -5,6 +5,7 @@ import {
 import Modal from 'react-native-modal';
 import { CascadePicker } from "react-native-slidepicker";
 import { getHeightDp } from '@size';
+import { colors } from '@config';
 
 const CascadePickerCom = ({
   modalVisible,
@@ -49,9 +50,9 @@ const CascadePickerCom = ({
             headOptions={{
               cancelText: '取消',
               confirmText: '确认',
-              headHeight: getHeightDp(50),
+              headHeight: getHeightDp(80),
               //  borderTopRadius: 10,
-              backgroundColor: '#f4511e',
+              backgroundColor: colors.grey4,
               confirmStyle: { color: '#fff' },
               cancelStyle: { color: '#fff' },
             }}

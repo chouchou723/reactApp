@@ -4,7 +4,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { WarnningsColors } from '@utils'
-import { TabNavigator, DetailRenderItem } from '@/components/RenderItems';
+import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp } from '@size';
 import Card from './Card'
