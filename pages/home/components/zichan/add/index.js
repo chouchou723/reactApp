@@ -10,7 +10,7 @@ import { getFetch, postFetch } from '@utils'
 import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
-import { colors } from '@config';
+import { colors } from '@config/index';
 import { getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
@@ -144,7 +144,7 @@ const ZhiChanAdd = (props) => {
   return <View style={{ backgroundColor: colors.bg1, flex: 1 }} >
     <View style={{ margin: getHeightDp(15) }}>
       <View style={styles.inputSty}>
-        <View style={{ width: getWidthDp(65), flexDirection: 'row' }}>
+        <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
           <Text style={{ color: 'red' }}>*</Text>
           <Text>资产名称</Text>
         </View>
@@ -168,7 +168,7 @@ const ZhiChanAdd = (props) => {
       </View> : null}
 
       <View style={styles.inputSty}>
-        <View style={{ width: getWidthDp(65), flexDirection: 'row' }}>
+        <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
           <Text> </Text>
           <Text>序列号</Text>
         </View>
@@ -181,14 +181,14 @@ const ZhiChanAdd = (props) => {
         <Icon
           name="scan-outline"
           size={24}
-          color='black'
+          color={colors.grey3}
           style={{ alignSelf: 'flex-end' }}
           onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'zichan_add', fromTo: 'zichan_add' })}
         />
       </View>
 
       <View style={styles.inputSty}>
-        <View style={{ width: getWidthDp(65), flexDirection: 'row' }}>
+        <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
           <Text> </Text>
           <Text>资产IP</Text>
         </View>
@@ -213,7 +213,7 @@ const ZhiChanAdd = (props) => {
         <Icon
           name="chevron-forward-outline"
           size={24}
-          color='#808080'
+          color={colors.grey3}
           style={{ alignSelf: 'flex-end' }}
         />
       </View>
@@ -235,7 +235,7 @@ const ZhiChanAdd = (props) => {
         <Icon
           name="chevron-forward-outline"
           size={24}
-          color='#808080'
+          color={colors.grey3}
           style={{ alignSelf: 'flex-end' }}
         />
       </View>
@@ -271,8 +271,7 @@ const styles = StyleSheet.create({
   },
   inputBorder: {
     flex: 1,
-    borderColor: 'gray',
-    borderBottomColor: '#000000',
+    borderBottomColor: colors.grey3,
     borderBottomWidth: 1,
   },
   selectSty: {
