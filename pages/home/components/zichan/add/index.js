@@ -10,8 +10,9 @@ import { getFetch, postFetch } from '@utils'
 import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
-import { colors } from '@config/index';
+import { colors } from '@config';
 import { getHeightDp, getWidthDp } from '@size';
+
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {

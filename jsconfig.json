@@ -2,15 +2,17 @@
   "compilerOptions": {
     "target": "es6",
     "baseUrl": ".",
+    "module": "commonjs",
+    "allowSyntheticDefaultImports": true,
     "paths": {
-      "@/": [
-        "pages"
+      "@/*": [
+        "pages/*"
       ],
       "@usehooks": [
         "pages/usehooks"
       ],
-      "@components": [
-        "pages/components"
+      "@components/*": [
+        "pages/components/*"
       ],
       "@config": [
         "pages/config"
