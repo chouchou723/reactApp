@@ -15,7 +15,7 @@ import AnimatedViewFilter from './AnimatedViewFilter';
 import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
 import { WaterMarkViewCom, Empty } from '@components'
 import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
-import { getHeightDp, getWidthDp } from '@size';
+import { getFontDp, getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -258,15 +258,16 @@ export default (props) => {
           style={{
             position: 'absolute',
             bottom: getWidthDp(20),
-            right: getWidthDp(20),
-            width: getWidthDp(60),
-            height: getWidthDp(60),
-            backgroundColor: colors.feishu12,
+            right: getWidthDp(30),
+            width: getWidthDp(80),
+            height: getWidthDp(80),
+            
+            backgroundColor: colors.blue,
             justifyContent: 'center',
             alignItems: 'center',
-            borderRadius: 25
+            borderRadius: 25,
           }}>
-          <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
+          <Text style={{ color: 'white', fontSize: getFontDp(60) }}>+</Text>
         </View>
       </TouchableHighlight>
     </WaterMarkViewCom>

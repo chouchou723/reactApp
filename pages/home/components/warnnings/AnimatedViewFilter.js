@@ -155,13 +155,13 @@ export default forwardRef(({
         ]}
       >
         <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: getWidthDp(16), marginTop: getHeightDp(30), flex: 10 }}>
-            <Text style={[styles.title, {}]}>告警级别</Text>
+          <View style={{ marginHorizontal: getWidthDp(16), flex: 10 }}>
+            <Text style={[styles.title1]}>告警级别</Text>
             <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: getHeightDp(30)
+                // marginTop: getHeightDp(30)
               }}>
               {[{ name: "严重", id: 'Critical' },
               { name: "警告", id: 'Warning' },
@@ -183,6 +183,7 @@ export default forwardRef(({
                         //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center',
+                        marginTop: getHeightDp(30)
                         //    backgroundColor: 'rgba(22,18,48,0.1)'
                       }]}>
                       <Text
@@ -200,7 +201,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: getHeightDp(60),
+              marginTop: getHeightDp(30),
             }}>
               <Text style={[styles.title]}>设备类型</Text>
               <Icon
@@ -209,7 +210,7 @@ export default forwardRef(({
                   baseRef.current.handleClear()
                   deviceType.current = null
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -247,7 +248,7 @@ export default forwardRef(({
                   // setDate1(new Date())
                   // setDate2(new Date())
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -393,8 +394,12 @@ const styles = StyleSheet.create({
   noselectbg: {
     backgroundColor: colors.grey5,
   },
+  title1:{
+    fontSize: getFontDp(32),
+    marginTop:getHeightDp(30)
+  },
   title: {
-    fontSize: 14
+    fontSize: getFontDp(32),
   },
   datepicks: {
     flexDirection: 'row',

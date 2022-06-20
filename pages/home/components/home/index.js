@@ -38,7 +38,6 @@ import { useFocusEffect } from '@react-navigation/native';
 import { commonSty, colors } from '@config'
 import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS,request } from 'react-native-permissions';
-
 const RenderItem = ({ index, item, total, colorList }) => {
 
 
@@ -281,39 +280,18 @@ React.useLayoutEffect(() => {
           justifyContent: 'space-between',
           width: '100%',
           alignItems: 'center',
-          marginTop: getHeightDp(10),
+          marginTop: getHeightDp(1),
         }}>
-          <View style={{
-            flexDirection: 'row',
-            alignItems: "center",
-            justifyContent: 'space-around',
-          }}>
-            <Avatar
-              titleStyle={{ fontSize: 12 }}
-              onPress={() => navigation.openDrawer()}
-              rounded
-              title={userInfo.userName}
-              containerStyle={{ backgroundColor: colors.feishu12 }}
-            />
-            <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
-          </View>
-          <View style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            width: '100%',
-            alignItems: 'center',
-            marginTop: getHeightDp(10)
-          }}>
             <View style={{
               flexDirection: 'row',
               alignItems: "center",
               justifyContent: 'space-around',
             }}>
               <Avatar
-                titleStyle={{ fontSize: 12 }}
+                titleStyle={{ fontSize: getFontDp(50),marginTop:-getHeightDp(10) }}
                 onPress={() => navigation.openDrawer()}
                 rounded
-                title={userInfo.userName}
+                title={userInfo.userName.slice(0,1)}
                 containerStyle={{ backgroundColor: colors[userInfo.color] }}
               />
               <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
@@ -329,7 +307,6 @@ React.useLayoutEffect(() => {
                 onPress={checkScan}
               />
             </View>
-          </View>
         </View>
       )
     });
@@ -462,7 +439,7 @@ React.useLayoutEffect(() => {
         />
       }
     >
-          {/* <WaterMarkView> */}
+          {/* <WaterMarkViewCom> */}
 
         <View style={[styles.container]}>
 
@@ -550,9 +527,9 @@ React.useLayoutEffect(() => {
 
             )}
           </View>
-          <WaterMarkView>
+          <WaterMarkViewCom>
           <DividerCom title="实时状况" style={{fontWeight:'bold'}}/>
-</WaterMarkView>
+</WaterMarkViewCom>
           <View style={styles.row2}>
             {sources.map(({ title, source, total }, index) =>
 
@@ -599,7 +576,7 @@ React.useLayoutEffect(() => {
             )}
           </View>
 
-          <WaterMarkView>
+          <WaterMarkViewCom>
 
           <DividerCom title="数据中心" ps="(仅统计设备数)" />
 
@@ -650,9 +627,9 @@ React.useLayoutEffect(() => {
 
             )}
           </View>
-        </WaterMarkView>
+        </WaterMarkViewCom>
         </View>
-        {/* </WaterMarkView> */}
+        {/* </WaterMarkViewCom> */}
 
 
     </ScrollView >

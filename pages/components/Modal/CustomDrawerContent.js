@@ -8,7 +8,7 @@ import { Avatar, Text, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import { colors } from '@config'
-import { getHeightDp, getWidthDp } from '@size'
+import { getFontDp, getHeightDp, getWidthDp } from '@size'
 import {
   DrawerContentScrollView,
   //   DrawerItem,
@@ -46,13 +46,13 @@ export default (props) => {
 
           <Avatar
             rounded
-            title={userName}
-            titleStyle={{ fontSize: 22 }}
-            size="large"
+            title={userName.slice(0,1)}
+            titleStyle={{ fontSize: getFontDp(100),marginTop:-getHeightDp(20) }}
+            size={64}
             containerStyle={
               [styles.itemLeft,
               {
-                backgroundColor: colors.feishu12,
+                backgroundColor: colors[userInfo.color],
               }]
             }
           />
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     position: 'absolute',
-    bottom: 0,
+    top:'90%',
     left: 0,
     width: '100%',
   },

@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     itemView:{
         flexDirection:'row',
         alignItems:'center',
-        height:getHeightDp(50),
+        marginBottom:getHeightDp(10)
     },
   textColor: {
     color: colors.grey500,

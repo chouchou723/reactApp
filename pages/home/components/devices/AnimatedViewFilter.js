@@ -101,14 +101,14 @@ export default forwardRef(({
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
                 }}
-                size={15}
+                  size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
 
             <View style={{
               flexDirection: 'row',
-              marginTop: getHeightDp(15),
+              marginTop: getHeightDp(30),
               borderColor: colors.blue100,
               borderWidth: 1,
             }}>
@@ -146,14 +146,14 @@ export default forwardRef(({
                   conditions.current.fid = undefined
                   conditions.current.fid = undefined
                 }}
-                size={15}
+                  size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
 
             <View style={{
               flexDirection: 'row',
-              marginTop: getHeightDp(15),
+              marginTop: getHeightDp(30),
               borderColor: colors.blue100,
               borderWidth: 1,
             }}>

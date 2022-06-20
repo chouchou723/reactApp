@@ -82,13 +82,13 @@ export default {
   },
 
   headerStyle: {
-    height: getHeightDp(236),
+    height: getHeightDp(210),
     backgroundColor: colors.headerBg,
     borderBottomWidth: 0,
     elevation: 0
   },
   headerStyleDashBoard: {
-    height: getHeightDp(160),
+    height: getHeightDp(140),
     
     // backgroundColor: colors.headerBg,
     borderBottomWidth: 0,

@@ -44,7 +44,7 @@ export default ({
         style={{
           width: getWidthDp(600),
           height: getHeightDp(60),
-          backgroundColor: colors.grey5,
+          backgroundColor: colors.grey50,
           borderRadius: 10,
           flexDirection: 'row',
           alignItems: 'center',

@@ -9,9 +9,8 @@ import {
   Card,
 } from 'react-native-elements';
 import { colors } from '@config';
-import { getHeightDp, getHeightDp, getWidthDp } from '@size';
+import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
-
 export default (renderProps) => {
   const { deviceName, ip, serialNum,manufacturer,productName, deviceType,joinDeviceType, guid } = renderProps.item;
 //   {
@@ -118,7 +117,7 @@ const styles = StyleSheet.create({
     itemView:{
         flexDirection:'row',
         alignItems:'center',
-        height:getHeightDp(50),
+        marginBottom:getHeightDp(10)
     },
   textColor: {
     color: colors.grey500,

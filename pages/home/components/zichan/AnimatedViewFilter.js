@@ -22,7 +22,6 @@ const { width, height } = Dimensions.get('window')
 import { wdp, getHeightDp, getWidthDp,getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
-import { commonSty } from '@config';
 
 export default forwardRef(({
   isOpen,
@@ -173,7 +172,7 @@ export default forwardRef(({
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -214,7 +213,7 @@ export default forwardRef(({
                   baseRef2.current.handleClear()
                   conditions.current.deviceType = undefined
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>

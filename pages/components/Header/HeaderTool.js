@@ -4,7 +4,7 @@ import {
   View,StyleSheet
 } from 'react-native';
 import { HeaderLeft, HeaderRight } from '@components/Header'
-import { getHeightDp } from '@size'
+import { getHeightDp,getWidthDp } from '@size'
 export default ({
   title,
   pathName,
