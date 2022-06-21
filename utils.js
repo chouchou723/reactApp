@@ -1,4 +1,4 @@
-import {debounce} from 'lodash'
+import { debounce } from 'lodash'
 import {
   Alert, Text, Platform
 } from "react-native";
@@ -49,28 +49,28 @@ export const LoadingUtil = {
 };
 
 export const ConfirmUtil = {//确认框使用
-    showModal({title , message , confirmBtnName, fnConfirm}) {
-      global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm);
-    },
-    closeModal() {
-      global.confirmModalComponentRef && global.confirmModalComponentRef.closeModal();
-    },
-  };
+  showModal({ title, message, confirmBtnName, fnConfirm }) {
+    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm);
+  },
+  closeModal() {
+    global.confirmModalComponentRef && global.confirmModalComponentRef.closeModal();
+  },
+};
 
-  export const TopMessageUtil = {
-    showLoading({type,message,time}) {
-console.log(message,'1231132message')
-      global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type,message,time);
+export const TopMessageUtil = {
+  showLoading({ type, message, time }) {
+    console.log(message, '1231132message')
+    global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type, message, time);
     //   this.timerLoading1 = setTimeout(() => {
     //     this.dismissLoading();
     //   }, time);
-  
-    },
-    dismissLoading() {
-      global.mAlertModalComponentRef && global.mAlertModalComponentRef.dismissLoading();
+
+  },
+  dismissLoading() {
+    global.mAlertModalComponentRef && global.mAlertModalComponentRef.dismissLoading();
     //   this.timerLoading1 && clearTimeout(this.timerLoading1);
-    },
-  };
+  },
+};
 
 const goLogin = () => {
   AsyncStorage.removeItem('token');
@@ -139,14 +139,18 @@ export const getFetch = async (url = '', isAlert = true) => {
     }
   })
     .then((response) => {
-      return response?.json()
+      return response?.text()
     })
     .then((responseJson) => {
-      if (responseJson?.resultCode === 401) {
-        isAlert && alertInfo(responseJson?.resultDesc)
+      let res = {}
+      if (responseJson) {
+        res = JSON.parse(responseJson)
+      }
+      if (res?.resultCode === 401) {
+        isAlert && alertInfo(res?.resultDesc)
         goLogin()
       }
-      return responseJson;
+      return res;
     })
     .catch((error) => {
       alertInfo(error)
@@ -156,7 +160,7 @@ export const getFetch = async (url = '', isAlert = true) => {
     })
 }
 
-export const getFetchByUrl = async (url = '', navigation) => {
+export const getFetchByUrl = async (url = '') => {
   const token = await AsyncStorage.getItem('token') || ''
 
   // LoadingUtil.showLoading();
@@ -184,7 +188,7 @@ export const getFetchByUrl = async (url = '', navigation) => {
     })
 }
 
-export const postFetch = async (url = '', formdata, navigation) => {
+export const postFetch = async (url = '', formdata) => {
   const curip = await AsyncStorage.getItem('ip')
   const token = await AsyncStorage.getItem('token') || ''
 
@@ -196,7 +200,7 @@ export const postFetch = async (url = '', formdata, navigation) => {
     method: 'POST',
     headers: {
       'X-Auth-Token': token,
-    //   "Content-Type": "application/json"
+      //   "Content-Type": "application/json"
     },
     body: formdata
   })
@@ -216,17 +220,51 @@ export const postFetch = async (url = '', formdata, navigation) => {
     })
 }
 
-export const getByteLength =(str = '')=> {
-    let len = 0;
-    for (let i = 0; i < str.length; i++) {
-      if (str.charCodeAt(i) > 127 || str.charCodeAt(i) == 94) {
-        len += 2;
-      } else {
-        len++;
+export const request = async (url, method = 'GET', data = {}) => {
+  const curip = await AsyncStorage.getItem('ip')
+  const token = await AsyncStorage.getItem('token') || ''
+  const baseUrl = curip + url
+  return fetch(baseUrl, {
+    method: method,
+    headers: {
+      'X-Auth-Token': token,
+      // "Content-Type": "application/json"
+    },
+    body: data
+  })
+    .then((response) => {
+      return response?.text()
+    })
+    .then((responseJson) => {
+      let res = {}
+      if (responseJson) {
+        res = JSON.parse(responseJson)
       }
+      if (res?.resultCode === 401) {
+        isAlert && alertInfo(res?.resultDesc)
+        goLogin()
+      }
+      return res;
+    })
+    .catch((error) => {
+      alertInfo(error)
+      goLogin()
+    }).finally(() => {
+      // LoadingUtil.dismissLoading();
+    })
+}
+
+export const getByteLength = (str = '') => {
+  let len = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str.charCodeAt(i) > 127 || str.charCodeAt(i) == 94) {
+      len += 2;
+    } else {
+      len++;
     }
-    return len;
   }
+  return len;
+}
 // export const setCustomText = () => {
 //     const TextRender = Text.render;
 //   console.log(Platform.OS)
