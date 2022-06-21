@@ -12,7 +12,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '@config/colors'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp,getFontDp } from '@size'
+import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { commonSty } from '@config';
 import DatePicker from 'react-native-date-picker'
@@ -56,18 +56,18 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
       style={{
         transform: [{ scale: 0.65 }],
         alignSelf: 'center',
-        
+
       }}>
       <DatePicker
         date={date}
         onDateChange={setDate}
         mode='date'
         locale='zh-Hans'
-        
+
         // textColor={colors.grey500}
         maximumDate={maximumDate}
         minimumDate={minimumDate}
-        style={{ height: getHeightDp(300), width: getWidthDp(500),marginTop:getHeightDp(120)}}
+        style={{ height: getHeightDp(300), width: getWidthDp(500), marginTop: getHeightDp(120) }}
       />
     </View>
   )
@@ -191,7 +191,7 @@ export default forwardRef(({
                           commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
                       >
                         {name}</Text>
-                        {gjType === id ?(  <Icon name="ios-checkmark-circle"   size={getFontDp(30)} style={{color:colors.feishu7,position:'absolute',bottom:0,right:0}}></Icon>):
+                      {gjType === id ? (<Icon name="ios-checkmark-circle" size={getFontDp(30)} style={{ color: colors.feishu7, position: 'absolute', bottom: 0, right: 0 }}></Icon>) :
                         (null)}
                     </View>
                   </TouchableOpacity>
@@ -376,8 +376,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft:getWidthDp(20),
-    paddingRight:getWidthDp(20),
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -396,9 +396,9 @@ const styles = StyleSheet.create({
   noselectbg: {
     backgroundColor: colors.grey5,
   },
-  title1:{
+  title1: {
     fontSize: getFontDp(32),
-    marginTop:getHeightDp(30)
+    marginTop: getHeightDp(30)
   },
   title: {
     fontSize: getFontDp(32),

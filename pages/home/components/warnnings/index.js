@@ -110,7 +110,7 @@ export default (props) => {
     if (Array.isArray(deviceType) && deviceType[deviceType.length - 1]) {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-    console.log('url==============', url)
+
     LoadingUtil.showLoading('告警获取中...')
     const res = await fetchApi({ url })
     LoadingUtil.dismissLoading();

@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-import AsyncStorage from '@react-native-community/async-storage';
-import { useFocusEffect, CommonActions } from '@react-navigation/native';
-
 
 import {
   Animated,
@@ -14,41 +11,36 @@ import Home from '@/home/components/home'
 import Devices from '@/home/components/devices'
 import Zichan from '@/home/components/zichan'
 import Warnnings from '@/home/components/warnnings'
-import AnimatedBottomTab from '@/components/Animated/AnimatedBottomTab';
 
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
-  console.log('homeeeeeeeeeeee0')
+
   let compositeAnim = new Animated.Value(0);
-  const [userInfo, setUserInfo] = useState('')
-  const { userName = '' } = userInfo
+
+  const runDong = () => {
+    Animated.sequence([
+      Animated.timing(compositeAnim, {
+        toValue: -10,
+        easing: Easing.linear,
+        useNativeDriver: true
+      }),
+
+      Animated.timing(compositeAnim, {
+        toValue: 0,
+        easing: Easing.elastic(2),
+        useNativeDriver: true
+      }),
+    ]).start();
+  }
 
 
+  const animatedStyles = [{ translateY: compositeAnim }]
 
-  useEffect(() => {
-    const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo')
-      res && setUserInfo(JSON.parse(res))
-    }
-    getUserInfo()
-  }, [])
 
   return (
     <Tab.Navigator
       initialRouteName="home"
-    //   backBehavior={false}
-    //   screenOptions={{
-    //     headerStyle: {
-    //       backgroundColor: colors.headerBg,
-    //       borderBottomWidth: 0,
-    //       elevation: 0
-    //     },
-    //     headerTintColor: '#fff',
-    //     headerTitleStyle: {
-    //       backgroundColor: 'transparent'
-    //     },
-    //   }}
     >
       <Tab.Screen
         name="home"
@@ -56,7 +48,15 @@ function MyTabs({ navigation }) {
           tabBarLabel: '首页',
           title: '',
           tabBarIcon: ({ color, size, focused }) => {
-            return <AnimatedBottomTab index={1} />
+
+            focused && runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="home-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="home-sharp" size={size} color={color} />
+            }</>
           },
 
         }}
@@ -71,7 +71,14 @@ function MyTabs({ navigation }) {
           headerShown: true,
           title: '资产',
           tabBarIcon: ({ color, size, focused }) => {
-            return <AnimatedBottomTab index={2} />
+            focused && runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="layers-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="layers-sharp" size={size} color={color} />
+            }</>
           },
         }}
         component={Zichan}
@@ -84,7 +91,14 @@ function MyTabs({ navigation }) {
           headerShown: true,
           title: '监测',
           tabBarIcon: ({ color, size, focused }) => {
-            return <AnimatedBottomTab index={3} />
+            focused && runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="help-buoy-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="help-buoy-sharp" size={size} color={color} />
+            }</>
           },
         }}
         component={Devices}
@@ -97,7 +111,14 @@ function MyTabs({ navigation }) {
           title: '告警',
           headerShown: true,
           tabBarIcon: ({ color, size, focused }) => {
-            return <AnimatedBottomTab index={4} />
+            focused && runDong()
+            return <>{
+              focused ?
+                <Animated.View style={animatedStyles} >
+                  <Icon name="notifications-sharp" size={size} color={color} />
+                </Animated.View> :
+                <Icon name="notifications-sharp" size={size} color={color} />
+            }</>
           },
         }}
         component={Warnnings}

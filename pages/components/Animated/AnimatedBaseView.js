@@ -34,9 +34,9 @@ const RenderItem = ({
   return (
     <ScrollView style={[{
       height: height,
-    //   borderRadius: 10,
+      //   borderRadius: 10,
     }]}
-    showsVerticalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
     >
       {data?.map((it, index) => {
 
@@ -190,7 +190,7 @@ export default forwardRef(({
             return null
           }
 
-          return <View key={index+"abv"} style={{
+          return <View key={index + "abv"} style={{
             minWidth: labelWidth[index]
           }}>
             <RenderItem
