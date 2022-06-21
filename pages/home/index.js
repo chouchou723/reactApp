@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-community/async-storage';
+import { useFocusEffect, CommonActions } from '@react-navigation/native';
+
 
 import {
   Animated,
@@ -17,7 +19,8 @@ import AnimatedBottomTab from '@/components/Animated/AnimatedBottomTab';
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
-
+  console.log('homeeeeeeeeeeee0')
+  let compositeAnim = new Animated.Value(0);
   const [userInfo, setUserInfo] = useState('')
   const { userName = '' } = userInfo
 
@@ -33,7 +36,19 @@ function MyTabs({ navigation }) {
 
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="home"
+    //   backBehavior={false}
+    //   screenOptions={{
+    //     headerStyle: {
+    //       backgroundColor: colors.headerBg,
+    //       borderBottomWidth: 0,
+    //       elevation: 0
+    //     },
+    //     headerTintColor: '#fff',
+    //     headerTitleStyle: {
+    //       backgroundColor: 'transparent'
+    //     },
+    //   }}
     >
       <Tab.Screen
         name="home"

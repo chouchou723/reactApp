@@ -12,7 +12,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '@config/colors'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp } from '@size'
+import { getWidthDp, getHeightDp,getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { commonSty } from '@config';
 import DatePicker from 'react-native-date-picker'
@@ -33,14 +33,14 @@ const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDa
       <View
         style={{
           width: '100%',
-          height: getHeightDp(30),
+          height: getHeightDp(60),
           borderBottomColor: isShowDateSelect ? colors.primary : colors.grey5,
           borderBottomWidth: 1,
           justifyContent: 'center',
           alignItems: 'center'
         }}>
         <Text style={{
-          fontSize: 12,
+          fontSize: getFontDp(34),
           color: colors.primary
         }}>
           {date ? moment(date).format('YYYY-MM-DD') : null}
@@ -55,16 +55,19 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
     <View
       style={{
         transform: [{ scale: 0.65 }],
-        alignSelf: 'center'
+        alignSelf: 'center',
+        
       }}>
       <DatePicker
         date={date}
         onDateChange={setDate}
         mode='date'
         locale='zh-Hans'
+        
+        // textColor={colors.grey500}
         maximumDate={maximumDate}
         minimumDate={minimumDate}
-        style={{ height: getHeightDp(150), width: getWidthDp(460) }}
+        style={{ height: getHeightDp(300), width: getWidthDp(500),marginTop:getHeightDp(120)}}
       />
     </View>
   )
@@ -152,13 +155,13 @@ export default forwardRef(({
         ]}
       >
         <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: getWidthDp(16), marginTop: getHeightDp(30), flex: 10 }}>
-            <Text style={[styles.title, {}]}>告警级别</Text>
+          <View style={{ marginHorizontal: getWidthDp(16), flex: 10 }}>
+            <Text style={[styles.title1]}>告警级别</Text>
             <View
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: getHeightDp(30)
+                // marginTop: getHeightDp(30)
               }}>
               {[{ name: "严重", id: 'Critical' },
               { name: "警告", id: 'Warning' },
@@ -180,6 +183,7 @@ export default forwardRef(({
                         //  borderRadius: 10,
                         justifyContent: 'center',
                         alignItems: 'center',
+                        marginTop: getHeightDp(30)
                         //    backgroundColor: 'rgba(22,18,48,0.1)'
                       }]}>
                       <Text
@@ -187,6 +191,8 @@ export default forwardRef(({
                           commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
                       >
                         {name}</Text>
+                        {gjType === id ?(  <Icon name="ios-checkmark-circle"   size={getFontDp(30)} style={{color:colors.feishu7,position:'absolute',bottom:0,right:0}}></Icon>):
+                        (null)}
                     </View>
                   </TouchableOpacity>
                 )}
@@ -197,7 +203,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: getHeightDp(60),
+              marginTop: getHeightDp(30),
             }}>
               <Text style={[styles.title]}>设备类型</Text>
               <Icon
@@ -206,7 +212,7 @@ export default forwardRef(({
                   baseRef.current.handleClear()
                   deviceType.current = null
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -214,7 +220,7 @@ export default forwardRef(({
             <View style={{
               flexDirection: 'row',
               marginTop: getHeightDp(30),
-              borderColor: colors.grey5,
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -244,7 +250,7 @@ export default forwardRef(({
                   // setDate1(new Date())
                   // setDate2(new Date())
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -266,7 +272,7 @@ export default forwardRef(({
                 isShowDateSelect={isShowDateSelect}
               />
 
-              <Text style={{ fontSize: 12 }}>到</Text>
+              <Text style={{ fontSize: getFontDp(30) }}>到</Text>
 
               <DatePickerInput
                 curDate={date2}
@@ -293,7 +299,7 @@ export default forwardRef(({
 
                 <View
                   style={{
-                    height: getHeightDp(150),
+                    height: getHeightDp(200),
                     width: getWidthDp(20),
                     justifyContent: 'center',
                     alignItems: 'center'
@@ -325,7 +331,7 @@ export default forwardRef(({
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
                 flex: 1,
-                backgroundColor: 'rgba(52,123,255,0.2)',
+                backgroundColor: colors.blue100,
                 justifyContent: 'center',
                 alignItems: 'center'
               }}>
@@ -369,7 +375,9 @@ const styles = StyleSheet.create({
     zIndex: 9,
     flexDirection: 'row',
     borderTopColor: colors.grey5,
-    borderTopWidth: 1
+    borderTopWidth: 1,
+    paddingLeft:getWidthDp(20),
+    paddingRight:getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -388,8 +396,12 @@ const styles = StyleSheet.create({
   noselectbg: {
     backgroundColor: colors.grey5,
   },
+  title1:{
+    fontSize: getFontDp(32),
+    marginTop:getHeightDp(30)
+  },
   title: {
-    fontSize: 14
+    fontSize: getFontDp(32),
   },
   datepicks: {
     flexDirection: 'row',

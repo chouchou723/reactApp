@@ -7,11 +7,11 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-const { width, height } = Dimensions.get('window')
 import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
-import { getWidthDp, getHeightDp } from '@size'
+const { width, height } = Dimensions.get('window')
+import { getWidthDp, getHeightDp,getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 
@@ -91,7 +91,7 @@ export default forwardRef(({
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: getHeightDp(30),
+              marginTop: getHeightDp(20),
             }}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
@@ -101,15 +101,15 @@ export default forwardRef(({
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
                 }}
-                size={15}
+                  size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
 
             <View style={{
               flexDirection: 'row',
-              marginTop: getHeightDp(15),
-              borderColor: colors.grey5,
+              marginTop: getHeightDp(30),
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -146,15 +146,15 @@ export default forwardRef(({
                   conditions.current.fid = undefined
                   conditions.current.fid = undefined
                 }}
-                size={15}
+                  size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
 
             <View style={{
               flexDirection: 'row',
-              marginTop: getHeightDp(15),
-              borderColor: colors.grey5,
+              marginTop: getHeightDp(30),
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -183,7 +183,7 @@ export default forwardRef(({
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
                 flex: 1,
-                backgroundColor: 'rgba(52,123,255,0.2)',
+                backgroundColor: colors.blue100,
                 justifyContent: 'center',
                 alignItems: 'center'
               }}>
@@ -227,7 +227,9 @@ const styles = StyleSheet.create({
     zIndex: 9,
     flexDirection: 'row',
     borderTopColor: colors.grey5,
-    borderTopWidth: 1
+    borderTopWidth: 1,
+    paddingLeft:getWidthDp(20),
+    paddingRight:getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -247,7 +249,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.grey5,
   },
   title: {
-    fontSize: 14
+    fontSize: getFontDp(32),
   },
   datepicks: {
     flexDirection: 'row',

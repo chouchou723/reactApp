@@ -1,6 +1,6 @@
 import colors from "@config/colors";
 import { getWidthDp, getHeightDp } from '@size';
-import { first } from "lodash";
+// import { first } from "lodash";
 
 function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt) {
   this.radius = radius;    // 圆环半径
@@ -35,8 +35,8 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
       return item
     }
   })
-  console.log(percentArray)
-  let firstEle = null;
+  console.log(percentArray,'testcircle')
+let firstEle = null;
   ctx.lineWidth = this.lineWidth;
 
   // angle
@@ -118,9 +118,9 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
   ctx.fill();
   ctx.closePath();
   ctx.font = 'bold 28px Helvetica';
-  let colorSt = ((this.healthCnt / this.total) * 100).toFixed(0);
-
-  ctx.fillStyle = colorSt >= 60 ? colors.ok : colorSt >= 50 ? colors.minor : colorSt >= 40 ? colors.warning : colors.critical//colors.blue200;
+  let colorSt =(((this.healthCnt)/(this.total))*100).toFixed(0);
+  colorSt=(colorSt==='NaN')?0:colorSt;
+  ctx.fillStyle = colorSt>=60?colors.ok:colorSt>=50?colors.minor:colorSt>=40?colors.warning:colors.critical//colors.blue200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(colorSt + '%', criclex, cricley - 10);

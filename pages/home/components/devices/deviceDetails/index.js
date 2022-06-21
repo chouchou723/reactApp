@@ -21,10 +21,10 @@ export default (props) => {
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
   const info = Array.isArray(info_res?.data) ? info_res.data[0] : {}
 
-  const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?guid=${id}`)
+  const warningInfo ={critical:1,warning:2,minor:3}// useFetchHooks(`/warning/countWarningBySerialNum?guid=${id}`)
 
-  const partsList = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
-
+  const partsLista = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
+const partsList = Object.prototype.toString.call(partsLista) === '[object Object]'?partsLista:{}
   const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
 
   const data1 = [

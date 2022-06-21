@@ -19,7 +19,7 @@ import { Text, Chip, Button, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors, commonSty } from '@config'
 const { width, height } = Dimensions.get('window')
-import { wdp, getHeightDp, getWidthDp } from '@size'
+import { wdp, getHeightDp, getWidthDp,getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 
@@ -94,7 +94,7 @@ export default forwardRef(({
         <View style={{ height: height * 0.68, width: '100%' }}>
           <View style={{ marginHorizontal: getHeightDp(16), flex: 10 }}>
 
-            <Text style={[styles.title, { marginTop: getHeightDp(30) }]}>资产状态</Text>
+            <Text style={[styles.title1]}>资产状态</Text>
             <View
               style={{
                 flexDirection: 'row',
@@ -148,6 +148,9 @@ export default forwardRef(({
                           commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
                       >
                         {name}</Text>
+                        {assetStatus === id ?(  <Icon name="ios-checkmark-circle"   size={getFontDp(30)} style={{color:colors.feishu7,position:'absolute',bottom:0,right:0}}></Icon>):
+                        (null)}
+                      
                     </View>
                   </TouchableOpacity>
                 )}
@@ -172,7 +175,7 @@ export default forwardRef(({
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -180,7 +183,7 @@ export default forwardRef(({
             <View style={{
               flexDirection: 'row',
               marginTop: getHeightDp(30),
-              borderColor: colors.grey5,
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -213,7 +216,7 @@ export default forwardRef(({
                   baseRef2.current.handleClear()
                   conditions.current.deviceType = undefined
                 }}
-                size={15}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -221,7 +224,7 @@ export default forwardRef(({
             <View style={{
               flexDirection: 'row',
               marginTop: getHeightDp(15),
-              borderColor: colors.grey5,
+              borderColor: colors.blue100,
               borderWidth: 1,
             }}>
               <AnimatedBaseView
@@ -251,7 +254,7 @@ export default forwardRef(({
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
                 flex: 1,
-                backgroundColor: 'rgba(52,123,255,0.2)',
+                backgroundColor: colors.blue100,
                 justifyContent: 'center',
                 alignItems: 'center'
               }}>
@@ -294,7 +297,9 @@ const styles = StyleSheet.create({
     zIndex: 9,
     flexDirection: 'row',
     borderTopColor: colors.grey5,
-    borderTopWidth: 1
+    borderTopWidth: 1,
+    paddingLeft:getWidthDp(20),
+    paddingRight:getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -317,9 +322,13 @@ const styles = StyleSheet.create({
     // borderColor: colors.grey5,
     // borderWidth: 1
   },
+  title1:{
+    fontSize: getFontDp(32),
+    marginTop:getHeightDp(30)
+  },
   title: {
-    // fontWeight: 'bold'
-    fontSize: 14
+    // fontWeight: '500',
+    fontSize: getFontDp(32),
   },
   datepicks: {
     flexDirection: 'row',

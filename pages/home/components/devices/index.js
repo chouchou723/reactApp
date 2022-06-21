@@ -107,7 +107,7 @@ export default ({ navigation }) => {
         url += `&pid=${pid}`
       }
 
-      LoadingUtil.showLoading()
+      LoadingUtil.showLoading('监测更新中...')
       const res = await getFetch(url, navigation)
       LoadingUtil.dismissLoading();
 
@@ -235,7 +235,7 @@ export default ({ navigation }) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                color="#ccc"
+                colors={[colors.blue200,colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)

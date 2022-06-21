@@ -9,7 +9,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { colors } from '@config';
-import { getWidthDp } from '@size';
+import { getWidthDp,getFontDp,getHeightDp } from '@size';
 
 export default ({ title = '' }) => {
 
@@ -36,11 +36,11 @@ export default ({ title = '' }) => {
       // marginLeft: 10
     }}>
       <Avatar
-        titleStyle={{ fontSize: 12 }}
+        titleStyle={{ fontSize: getFontDp(50),marginTop:-getHeightDp(10) }}
         onPress={() => navigation.openDrawer()}
         rounded
-        title={userName}
-        containerStyle={{ backgroundColor: colors.feishu12 }}
+        title={userName.slice(0,1)}
+        containerStyle={{ backgroundColor: colors[userInfo.color] }}
       />
       <Text h4 style={{ marginLeft: getWidthDp(20) }}>{title}</Text>
     </View>

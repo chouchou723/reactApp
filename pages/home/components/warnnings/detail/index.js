@@ -5,93 +5,22 @@ import {
   View,
   Alert,
   Modal,
-  ScrollView
+  ScrollView,StyleSheet
 } from 'react-native';
-import { postFetch, WarnningsColors, WarnningsKeyToValue } from '@utils'
+import { ConfirmUtil, postFetch, TopMessageUtil, WarnningsColors, WarnningsKeyToValue } from '@utils'
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { colors } from '@config'
 import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-const containerStyle = {
-  width: getWidthDp(280),
-  height: getHeightDp(60)
-}
 
-const titleStyle = {
-  fontSize: getFontDp(25)
-}
-
-const iconContainerStyle = {
-  alignItems: 'center',
-  marginRight: 10,
-  backgroundColor: 'red'
-}
 
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
-  const { item } = route.params.item
+  const { item } = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
-
-  const onPressLearnMore = () => {
-    Alert.alert(
-      "提示",
-      "确定要屏蔽吗?",
-      [
-        {
-          text: "取消",
-          onPress: () => console.log("Cancel Pressed"),
-          style: "cancel"
-        },
-        {
-          text: "确定", onPress: async () => {
-            let formdata = new FormData();
-            formdata.append("ruleName", '默认');
-            formdata.append("warnId", id);
-            formdata.append("effectiveDateType", 'allDay');
-            formdata.append("effectiveTimeType", 'byDay');
-            const res = await postFetch('/warning/addUpdateShieldingRules', formdata, navigation)
-            if (res?.resultDesc === 'success') {
-              Alert.alert('屏蔽成功！')
-              navigation.navigate('warnnings', { opt: String(+new Date()) })
-            } else {
-              Alert.alert(res?.resultDesc)
-            }
-          }
-        }
-      ]
-    );
-  }
-  const jiepingbi = () => {
-    Alert.alert(
-      "提示",
-      "确定要取消屏蔽吗?",
-      [
-        {
-          text: "取消",
-          onPress: () => console.log("Cancel Pressed"),
-          style: "cancel"
-        },
-        {
-          text: "确定", onPress: async () => {
-            let formdata = new FormData();
-
-            formdata.append("id", id);
-            const res = await postFetch('/warning/cancelMasked', formdata, navigation)
-            if (res?.resultDesc === 'success') {
-              Alert.alert('取消屏蔽成功！')
-              navigation.navigate('warnnings', { opt: String(+new Date()) })
-            } else {
-              Alert.alert(res?.resultDesc)
-            }
-          }
-        }
-      ]
-    );
-  }
-
   const {
     severity,
     message,
@@ -103,7 +32,8 @@ export default (props) => {
     deviceType,
     warningTimes,
     manufacturer,
-    handlingSuggestion
+    handlingSuggestion,
+    treatmentPlan
   } = item
 
   const data_list = [
@@ -118,7 +48,118 @@ export default (props) => {
     { name: '告警设备厂商', value: manufacturer },
     { name: '首次发生时间', value: createTime },
     { name: '重复次数', value: warningTimes || 0 },
+    {name:'处理方案',value:treatmentPlan}
   ]
+
+
+  const blockAlarm = async () => {
+    let formdata = new FormData();
+    formdata.append("ruleName", '默认');
+    formdata.append("warnId", id);
+    formdata.append("effectiveDateType", 'allDay');
+    formdata.append("effectiveTimeType", 'byDay');
+    console.log(id,'id')
+    const res = await postFetch('/warning/addUpdateShieldingRules', formdata, navigation)
+    console.log(res,'res')
+    if (res?.resultDesc === 'success') {
+        TopMessageUtil.showLoading({type:'success',message:'屏蔽成功!',time:4000})
+    //   Alert.alert('屏蔽成功！')
+      navigation.navigate('warnnings', { opt: String(+new Date()) })
+    } else {
+        TopMessageUtil.showLoading({type:'error',message:res?.resultDesc,time:4000})
+
+    //   Alert.alert(res?.resultDesc)
+    }
+    ConfirmUtil.closeModal();
+  }
+  const onPressLearnMore = () => {
+      ConfirmUtil.showModal({title:'屏蔽告警',
+      message: '确定要屏蔽该告警吗?',
+      confirmBtnName: '确定',
+      fnConfirm: blockAlarm})
+    // Alert.alert(
+    //   "提示",
+    //   "确定要屏蔽吗?",
+    //   [
+    //     {
+    //       text: "取消",
+    //       onPress: () => console.log("Cancel Pressed"),
+    //       style: "cancel"
+    //     },
+    //     {
+    //       text: "确定", onPress: async () => {
+    //         let formdata = new FormData();
+    //         formdata.append("ruleName", '默认');
+    //         formdata.append("warnId", id);
+    //         formdata.append("effectiveDateType", 'allDay');
+    //         formdata.append("effectiveTimeType", 'byDay');
+    //         const res = await postFetch('/warning/addUpdateShieldingRules', formdata, navigation)
+    //         if (res?.resultDesc === 'success') {
+    //           Alert.alert('屏蔽成功！')
+    //           navigation.navigate('warnnings', { opt: String(+new Date()) })
+    //         } else {
+    //           Alert.alert(res?.resultDesc)
+    //         }
+    //       }
+    //     }
+    //   ]
+    // );
+  }
+  const cancelBlock =async () => {
+    let formdata = new FormData();
+
+    formdata.append("id", id);
+    const res = await postFetch('/warning/cancelMasked', formdata, navigation)
+    if (res?.resultDesc === 'success') {
+        TopMessageUtil.showLoading({type:'success',message:'取消屏蔽成功!',time:4000})
+    //   Alert.alert('取消屏蔽成功！')
+      navigation.navigate('warnnings', { opt: String(+new Date()) })
+    } else {
+        TopMessageUtil.showLoading({type:'error',message:res?.resultDesc,time:4000})
+    //   Alert.alert(res?.resultDesc)
+    }
+    ConfirmUtil.closeModal();
+  }
+  const jiepingbi = () => {
+    ConfirmUtil.showModal({title:'取消屏蔽',
+    message: '确定要取消屏蔽该告警吗?',
+    confirmBtnName: '确定',
+    fnConfirm: cancelBlock})
+    // Alert.alert(
+    //   "提示",
+    //   "确定要取消屏蔽吗?",
+    //   [
+    //     {
+    //       text: "取消",
+    //       onPress: () => console.log("Cancel Pressed"),
+    //       style: "cancel"
+    //     },
+    //     {
+    //       text: "确定", onPress: 
+    //     }
+    //   ]
+    // );
+  }
+
+ const submitProcess =async () => {
+    let formdata = new FormData();
+    formdata.append("TreatmentPlan", value);
+    formdata.append("id", id);
+    let type = state==='processed'?'update':'add'
+    formdata.append("type", type);
+    const res = await postFetch('/warning/addTreatmentPlan', formdata, navigation)
+    if (res?.resultDesc === 'success') {
+      setModalVisible(false);
+      onChangeText('')
+      TopMessageUtil.showLoading({type:'success',message:'处理成功!',time:4000});
+    //   Alert.alert('处理成功！')
+      navigation.navigate('warnnings', { opt: +new Date() })
+    } else {
+      TopMessageUtil.showLoading({type:'success',message:res?.resultDesc,time:4000});
+
+    //   Alert.alert(res?.resultDesc)
+    }
+  }
 
   return (
     <View
@@ -134,7 +175,7 @@ export default (props) => {
         }}>
 
         <DetailRenderItem
-          data={data_list}
+          data={state === 'processed'?data_list:data_list.filter(item=>item.name!=='处理方案')}
         />
 
         <Modal
@@ -154,22 +195,7 @@ export default (props) => {
               leftComponent={
                 <Button
                   type="clear"
-                  onPress={async () => {
-                    let formdata = new FormData();
-                    formdata.append("TreatmentPlan", value);
-                    formdata.append("id", id);
-                    formdata.append("type", 'add');
-                    const res = await postFetch('/warning/addTreatmentPlan', formdata, navigation)
-                    if (res?.resultDesc === 'success') {
-                      setModalVisible(false);
-                      onChangeText('')
-                      Alert.alert('处理成功！')
-                      navigation.navigate('warnnings', { opt: +new Date() })
-                      setV
-                    } else {
-                      Alert.alert(res?.resultDesc)
-                    }
-                  }}
+                  onPress={()=>submitProcess()}
                   title="确定"
                 />
               }
@@ -189,17 +215,19 @@ export default (props) => {
                   onPress={() => {
                     setModalVisible(false);
                   }}
+                  titleStyle={{color:colors.grey100}}
                   title="取消"
                 />
               }
             />
 
-            <View style={{
+            {/* <View style={{
               backgroundColor: 'white',
-              flex: 1
-            }}>
 
-              <View style={{ flex: 5 }}>
+              flex: 1
+            }}> */}
+
+              <View style={styles.processInput}>
                 <TextInput
                   // placeholderTextColor={colors.primary}
                   selectionColor={colors.primary}
@@ -207,41 +235,31 @@ export default (props) => {
                   maxLength={200}
                   autoFocus
                   multiline
-                  style={{
-                    textAlignVertical: 'top',
-                    margin: getHeightDp(10),
-                    borderColor: colors.grey5,
-                    borderWidth: 1
-                  }}
+                  style={styles.adviceInput}
+                  onSubmitEditing={submitProcess}
                   onChangeText={text => onChangeText(text)}
                   value={value}
                 />
               </View>
 
 
-            </View>
+            {/* </View> */}
           </View>
         </Modal>
       </ScrollView >
-      <View style={{
-        width: '100%',
-        height: getHeightDp(100),
-        backgroundColor: '#fff',
-        justifyContent: 'space-around',
-        flexDirection: 'row',
-        alignItems: 'center'
-      }}>
+      <View style={styles.scView}>
         {state === 'untreated' ?
           <>
             <Button
               onPress={() => setModalVisible(true)}
-              containerStyle={containerStyle}
-              titleStyle={titleStyle}
-              iconContainerStyle={iconContainerStyle}
+              containerStyle={styles.containerStyle1}
+              buttonStyle={{backgroundColor:colors.blue}}
+              titleStyle={styles.titleStyle}
+              iconContainerStyle={styles.iconContainerStyle}
               icon={
                 <Icon
                   style={{ marginRight: getWidthDp(10) }}
-                  name='desktop-outline'
+                  name='create-outline'
                   size={15}
                   color="#fff"
                 />
@@ -250,12 +268,10 @@ export default (props) => {
             />
             <Button
               onPress={() => onPressLearnMore()}
-              buttonStyle={{
-                backgroundColor: colors.grey4
-              }}
-              iconContainerStyle={iconContainerStyle}
-              containerStyle={containerStyle}
-              titleStyle={titleStyle}
+              iconContainerStyle={styles.iconContainerStyle}
+              buttonStyle={{backgroundColor:colors.critical}}
+              containerStyle={styles.containerStyle}
+              titleStyle={styles.titleStyle}
               icon={
                 <Icon
                   style={{ marginRight: getWidthDp(10) }}
@@ -268,11 +284,30 @@ export default (props) => {
             />
           </> : null
         }
+         {state === 'processed' ?
+           <Button
+           onPress={() => setModalVisible(true)}
+           containerStyle={styles.containerStyle}
+           buttonStyle={{backgroundColor:colors.blue}}
+           titleStyle={styles.titleStyle}
+           iconContainerStyle={styles.iconContainerStyle}
+           icon={
+             <Icon
+               style={{ marginRight: getWidthDp(10) }}
+               name='create-outline'
+               size={15}
+               color="#fff"
+             />
+           }
+           title="更新处理方案"
+         /> : null
+        }
         {state === 'masked' ?
           <Button
             onPress={() => jiepingbi()}
-            containerStyle={containerStyle}
-            titleStyle={titleStyle}
+            containerStyle={styles.containerStyle}
+            titleStyle={styles.titleStyle}
+            buttonStyle={{backgroundColor:colors.ok}}
 
             icon={
               <Icon
@@ -290,3 +325,45 @@ export default (props) => {
 
   )
 }
+const styles = StyleSheet.create({
+     containerStyle : {
+        //   width: getWidthDp(280),
+        flex:1,
+          height: getHeightDp(60),
+         
+        },
+        containerStyle1 : {
+            flex:1,
+          height: getHeightDp(60),
+          marginRight:getWidthDp(40)
+        },
+         titleStyle : {
+          fontSize: getFontDp(25)
+        },
+        
+         iconContainerStyle : {
+          alignItems: 'center',
+          marginRight: 10,
+          backgroundColor: 'red'
+        },
+        processInput:{ flex: 5, backgroundColor: 'white',paddingLeft:getWidthDp(30),
+        paddingRight:getWidthDp(30), },
+        adviceInput:{
+            textAlignVertical: 'top',
+            margin: getHeightDp(10),
+            borderColor: colors.grey5,
+            borderWidth: 1,
+            paddingLeft:getWidthDp(20),
+            paddingRight:getWidthDp(20),
+          },
+          scView:{
+            width: '100%',
+            paddingLeft:getWidthDp(40),
+            paddingRight:getWidthDp(40),
+            height: getHeightDp(100),
+            backgroundColor: '#fff',
+            justifyContent: 'space-around',
+            flexDirection: 'row',
+            alignItems: 'center'
+          },
+  })

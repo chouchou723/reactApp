@@ -2,12 +2,12 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  TouchableOpacity,
+  TouchableOpacity,StyleSheet,
   Dimensions
 } from 'react-native';
 import { Text, Header } from 'react-native-elements';
 import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
-import { getHeightDp, getWidthDp } from '@size';
+import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'
 import { Empty, SearchBar } from '@components';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -47,7 +47,9 @@ export default (props) => {
 
   useEffect(() => {
     getHistorySearchContent(from).then(result => {
-      setHistoryContent(result.split(','))
+        if(result){
+            setHistoryContent(result.split(','))
+        }
     })
   }, [])
 
@@ -149,7 +151,7 @@ export default (props) => {
               handleClearInput={handleClearInput}
             />}
         />
-        {count > 0 ?
+        {/* {count > 0 ?
           null :
           <View style={{
             width: '100%',
@@ -159,14 +161,14 @@ export default (props) => {
           }}>
             <View style={{
               width: '95%',
-              marginBottom: getHeightDp(5),
+              marginBottom: getHeightDp(20),
               alignSelf: 'center',
               justifyContent: 'space-between',
               flexDirection: "row",
               alignItems: 'center'
             }}>
-              <Text>搜索历史</Text>
-              <Icon onPress={handleDeleteHis} size={18} name="trash-outline" style={{ color: 'black' }} />
+              <Text style={styles.textHis}>搜索历史</Text>
+              <Icon onPress={handleDeleteHis} size={getFontDp(30)} name="trash-outline" style={{ color: 'black' }} />
             </View>
 
             <View style={{
@@ -183,8 +185,8 @@ export default (props) => {
                     <View style={{
                       padding: getHeightDp(5),
                       margin: '5%',
-                      backgroundColor: colors.grey4,
-                      borderRadius: 10,
+                      backgroundColor: colors.white,
+                      borderRadius: 5,
                       minWidth: getWidthDp(30),
                       justifyContent: 'center',
                       alignItems: 'center'
@@ -195,23 +197,26 @@ export default (props) => {
 
 
                 )}
-              <Icon
-                style={{ marginLeft: getWidthDp(5), color: 'black' }}
-                onPress={() => setIsOpen(!isOpen)}
-                size={20}
-                name={isOpen ? "chevron-up-sharp" : "chevron-down-sharp"}>
-
-              </Icon>
+                {
+                 historyContent.length>3?(   <Icon
+                    style={{ marginLeft: getWidthDp(5), color: 'black' }}
+                    onPress={() => setIsOpen(!isOpen)}
+                    size={20}
+                    name={isOpen ? "chevron-up-sharp" : "chevron-down-sharp"}>
+    
+                  </Icon>):(null)   
+                }
+           
             </View>
 
           </View>
-        }
+        } */}
 
 
         <FlatList
           showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
-          ListEmptyComponent={<Empty isBottom={false} />}
+          ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
           onEndReachedThreshold={0.08}
           data={data}
           renderItem={renderItem}
@@ -222,4 +227,10 @@ export default (props) => {
     </>
   );
 }
-
+const styles = StyleSheet.create({
+    textHis:{
+        fontSize:getFontDp(24),
+        fontWeight:'bold'
+    }
+  
+  })

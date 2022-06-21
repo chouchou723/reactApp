@@ -10,10 +10,12 @@ const WaterMarkViewCom = ({ children }) => {
 
   return (
     <WatermarkView
+    foreground={false}
       watermark={userName}
       itemWidth={160}
       itemHeight={100}
       rotateZ={-30}
+      
       watermarkTextStyle={{
         fontSize: 16,
         color: colors.grey5,

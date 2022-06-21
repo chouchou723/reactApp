@@ -15,7 +15,7 @@ import AnimatedViewFilter from './AnimatedViewFilter';
 import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
 import { WaterMarkViewCom, Empty } from '@components'
 import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
-import { getHeightDp, getWidthDp } from '@size';
+import { getFontDp, getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -88,6 +88,7 @@ export default (props) => {
   }, [])
 
   const handleSearch = (init) => {
+      console.log('handleSearch')
     const getData = async () => {
 
       const { manufacturerId, productName, deviceType, assetStatus } = conditionRef.current
@@ -110,7 +111,7 @@ export default (props) => {
         url += `&deviceType=${deviceType}`
       }
 
-      LoadingUtil.showLoading()
+      LoadingUtil.showLoading('资产更新中...')
       const res = await getFetch(url, navigation)
       LoadingUtil.dismissLoading();
 
@@ -129,16 +130,22 @@ export default (props) => {
         setPage(1)
       }
       if (page === 1) {
+      console.log(page,'page')
+
         handleSearch(true)
       }
     }
   }, [opt])
 
   useEffect(() => {
+    console.log(2222222,'page')
+
     handleSearch(true)
   }, [createType])
 
   useEffect(() => {
+    console.log(333333,'page')
+
     if (page > 1) {
       handleSearch(false)
     }
@@ -234,7 +241,7 @@ export default (props) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                color="#ccc"
+                colors={[colors.blue200,colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)
@@ -251,15 +258,16 @@ export default (props) => {
           style={{
             position: 'absolute',
             bottom: getWidthDp(20),
-            right: getWidthDp(20),
-            width: getWidthDp(60),
-            height: getWidthDp(60),
-            backgroundColor: colors.feishu12,
+            right: getWidthDp(30),
+            width: getWidthDp(80),
+            height: getWidthDp(80),
+            
+            backgroundColor: colors.blue,
             justifyContent: 'center',
             alignItems: 'center',
-            borderRadius: 25
+            borderRadius: 25,
           }}>
-          <Text style={{ color: 'white', fontSize: 20 }}>+</Text>
+          <Text style={{ color: 'white', fontSize: getFontDp(60) }}>+</Text>
         </View>
       </TouchableHighlight>
     </WaterMarkViewCom>
