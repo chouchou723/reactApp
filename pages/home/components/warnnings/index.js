@@ -84,6 +84,7 @@ export default (props) => {
     }
   }
 
+
   const handleSearch = async (init) => {
 
     const { startDate, endDate, warnType, deviceType } = conditionsRef.current

@@ -119,7 +119,6 @@ export const getFetch = async (url = '', isAlert = true) => {
     })
     .then((responseJson) => {
       if (responseJson?.resultCode === 401) {
-        console.log('responseJson?.resultDesc', responseJson?.resultDesc)
         isAlert && alertInfo(responseJson?.resultDesc)
         goLogin()
       }
@@ -212,7 +211,7 @@ export const postFetch = async (url = '', formdata, navigation) => {
 //     //     color: "#00ca20"
 //     //   };
 //     // }
-  
+
 //     Text.render = function render(props) {
 //       let oldProps = props;
 //       props = { ...props, style: [customStyle, props.style] };

@@ -13,7 +13,6 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
 import { getHeightDp, getWidthDp } from '@size';
 
-
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
