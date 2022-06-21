@@ -11,6 +11,7 @@ import com.facebook.soloader.SoLoader;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import com.app.opensettings.*;
+import com.app.backHome.*;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -29,7 +30,9 @@ public class MainApplication extends Application implements ReactApplication {
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MyReactNativePackage());
             packages.add(new OpenSettingsPackage());
-          return packages;
+            packages.add(new BackHomePackage());
+
+            return packages;
         }
 
         @Override

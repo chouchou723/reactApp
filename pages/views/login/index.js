@@ -23,11 +23,11 @@ import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 // const allInfo = require('../../../global');
-import { getLoginFetch, LoadingUtil } from '@utils'
+import { getLoginFetch, LoadingUtil,TopMessageUtil } from '@utils'
 import { colors } from '@config'
 // import { GlobalContext } from '../../../globalContext'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-import { AlertModal } from '@components/Modal'
+// import { AlertModal } from '@components/Modal'
 import {
   useSafeAreaInsets,
   // useSafeAreaFrame,
@@ -83,8 +83,8 @@ function Login(props) {
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
   const [portValue, setPortValue] = useState('');
-  const [alertMessage, setAlertMessage] = useState('');
-  const [alertModalFlag, setAlertModalFlag] = useState(false);
+//   const [alertMessage, setAlertMessage] = useState('');
+//   const [alertModalFlag, setAlertModalFlag] = useState(false);
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   //   const [isUserNameValid, setIsUserNameValid] = useState(true);
@@ -190,8 +190,9 @@ function Login(props) {
     }
 
     if (!ipValue || !portValue) {
-      setAlertModalFlag(true);
-      setAlertMessage('请先设置代理服务器!');
+        TopMessageUtil.showLoading({type:'error',message:'请先设置代理服务器!',time:3000})
+    //   setAlertModalFlag(true);
+    //   setAlertMessage('请先设置代理服务器!');
       //   Toast("IP不能为空")
       return
     }
@@ -234,7 +235,7 @@ function Login(props) {
         }
       ))
 
-      AsyncStorage.setItem('token', res?.data['X-Auth-Token'])
+      AsyncStorage.setItem('token', res?.data['X-Auth-Token']);
       AsyncStorage.setItem('ip', ip)
       if (!!ischecked) {
         AsyncStorage.setItem('userName', userName)
@@ -247,9 +248,11 @@ function Login(props) {
           navigation.replace('Home')
     
     } else {
+        TopMessageUtil.showLoading({type:'error',message:res?.resultDesc,time:3000})
+
       // console.log(res?.resultDesc)
-      setAlertModalFlag(true);
-      setAlertMessage(res?.resultDesc);
+    //   setAlertModalFlag(true);
+    //   setAlertMessage(res?.resultDesc);
       LoadingUtil.dismissLoading();
       setLoading(false)
       // setTimeout(() => {
@@ -292,7 +295,7 @@ function Login(props) {
         backgroundColor={(modalvisible || isVisible) ? "rgba(0, 0, 0, 0.8)" : "rgba(0, 0, 0, 0)"}
       >
       </StatusBar>
-      <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} />
+      {/* <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} /> */}
       <Modal
         testID={'modal1'}
         isVisible={modalvisible}

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginTop: getHeightDp(30),
+        marginTop: getHeightDp(21),
         paddingLeft:getWidthDp(30),
         paddingRight:getWidthDp(30),
       //   marginBottom: getHeightDp(10),

@@ -32,7 +32,7 @@ export default (renderProps) => {
     <TouchableHighlight
       activeOpacity={0.6}
       underlayColor={colors.bg1}
-      onPress={() => navigate('warnDetails', { item: renderProps })}>
+      onPress={() => navigate('warnDetails', { item: JSON.stringify(renderProps) })}>
       <Card
         containerStyle={styles.cardTitle}
       >

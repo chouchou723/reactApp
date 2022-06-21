@@ -6,13 +6,14 @@ const useFetchHooks = (url, init = {}) => {
 
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch(url)
+      const res = await getFetch(url);
+      console.log(res)
       setRes(res)
     }
     getApi()
   }, [url])
 
-  return res
+  return {}
 }
 
 export default useFetchHooks

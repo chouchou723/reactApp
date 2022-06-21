@@ -148,6 +148,9 @@ export default forwardRef(({
                           commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
                       >
                         {name}</Text>
+                        {assetStatus === id ?(  <Icon name="ios-checkmark-circle"   size={getFontDp(30)} style={{color:colors.feishu7,position:'absolute',bottom:0,right:0}}></Icon>):
+                        (null)}
+                      
                     </View>
                   </TouchableOpacity>
                 )}

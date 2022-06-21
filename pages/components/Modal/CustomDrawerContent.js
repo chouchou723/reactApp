@@ -21,13 +21,16 @@ console.log('WaterMarkViewCom===========================', WaterMarkViewCom)
 export default (props) => {
   const navigation = useNavigation();
   const [userInfo, setUserInfo] = useState('')
+  const [useColor, setUseColor] = useState('#fff')
   const isDrawerOpen = useDrawerStatus() === 'open';
   const { userName = '', roleName = '' } = userInfo
-
   useEffect(() => {
     const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo')
-      res && setUserInfo(JSON.parse(res))
+      const res = await AsyncStorage.getItem('userInfo');
+      const jres = JSON.parse(res);
+      res && setUserInfo(jres);
+      setUseColor(colors[jres.color]);
+
     }
     if (isDrawerOpen) {
       getUserInfo()
@@ -45,18 +48,18 @@ export default (props) => {
         <View style={styles.drawBody}>
 
           <Avatar
-            rounded
             title={userName.slice(0,1)}
             titleStyle={{ fontSize: getFontDp(100),marginTop:-getHeightDp(20) }}
             size={64}
             containerStyle={
               [styles.itemLeft,
               {
-                backgroundColor: colors[userInfo.color],
+                backgroundColor: useColor,
               }]
             }
+            rounded
           />
-
+           
           <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
           <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
           <Button
@@ -120,7 +123,7 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     position: 'absolute',
-    top:'90%',
+   bottom:0,
     left: 0,
     width: '100%',
   },

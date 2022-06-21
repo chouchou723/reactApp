@@ -45,5 +45,6 @@ green200:'#4ad991',
   warning:'#ff5f00',
   minor:'#fcd818',
   ok:'#1fd0a2',
-  unknow:'#cccccc'
+  unknow:'#cccccc',
+  green100:'#d1f7d5'
 };

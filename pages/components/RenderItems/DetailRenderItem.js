@@ -27,9 +27,9 @@ export default ({ data = [] }) => {
           key={index}
           style={{
             marginHorizontal: getHeightDp(20),
-            marginTop: getHeightDp(20),
+            marginTop: getHeightDp(10),
             marginBottom: index === data.length - 1 ? getHeightDp(20) : 0,
-            height: getHeightDp(65),
+            // height: getHeightDp(65),
             justifyContent: 'space-between',
           }}>
           <Text
@@ -39,7 +39,7 @@ export default ({ data = [] }) => {
             {name}
           </Text>
           <Text style={{
-            color: color ? color : 'black'
+            color: color ? color : 'black', marginTop: getHeightDp(5),
           }}>{showString(value)}</Text>
         </View>
       )}

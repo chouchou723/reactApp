@@ -48,6 +48,30 @@ export const LoadingUtil = {
   },
 };
 
+export const ConfirmUtil = {//确认框使用
+    showModal({title , message , confirmBtnName, fnConfirm}) {
+      global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm);
+    },
+    closeModal() {
+      global.confirmModalComponentRef && global.confirmModalComponentRef.closeModal();
+    },
+  };
+
+  export const TopMessageUtil = {
+    showLoading({type,message,time}) {
+console.log(message,'1231132message')
+      global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type,message,time);
+    //   this.timerLoading1 = setTimeout(() => {
+    //     this.dismissLoading();
+    //   }, time);
+  
+    },
+    dismissLoading() {
+      global.mAlertModalComponentRef && global.mAlertModalComponentRef.dismissLoading();
+    //   this.timerLoading1 && clearTimeout(this.timerLoading1);
+    },
+  };
+
 const goLogin = () => {
   AsyncStorage.removeItem('token');
   navigate('Login', '')
@@ -173,7 +197,7 @@ export const postFetch = async (url = '', formdata, navigation) => {
     method: 'POST',
     headers: {
       'X-Auth-Token': token,
-      "Content-Type": "application/json"
+    //   "Content-Type": "application/json"
     },
     body: formdata
   })
@@ -237,9 +261,9 @@ export const getByteLength =(str = '')=> {
 //   };
 
 export const WarnningsColors = {
-  Critical: "red",
-  Warning: "#DAA520",
-  Minor: "#FFDAB9",
+  Critical: "#f10000",
+  Warning: "#ff5f00",
+  Minor: "#fcd818",
 }
 export const WarnningsKeyToValue = {
   Critical: "严重",

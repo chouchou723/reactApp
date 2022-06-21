@@ -23,7 +23,7 @@ import { navigationRef } from './RootNavigation';
 import { GlobalProvider } from './globalContext'
 import { colors } from '@config';
 import { setCustomText } from '@utils'
-import { CustomDrawerContent, MyLoading } from '@components/Modal'
+import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
 
 
 const Stack = createNativeStackNavigator();
@@ -32,7 +32,7 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
-console.log('roooooooooooooooot')
+// console.log( global.token'roooooooooooooooot')
   React.useEffect(() => {
     SplashScreen.hide()
   }, [])
@@ -158,8 +158,9 @@ const App = () => {
           flex: 1,
         }}
       >
-        <NavigationContainer ref={navigationRef}>
+        <NavigationContainer ref={navigationRef} >
           <Drawer.Navigator
+          screenOptions={{swipeEnabled:false}}
             drawerType='slide'
             drawerContent={
               (props) =>
@@ -177,6 +178,18 @@ const App = () => {
             global.mLoadingComponentRef = ref;
           }}
         />}
+          {<AlertModal
+          ref={(ref) => {
+            global.mAlertModalComponentRef = ref;
+          }}
+        />}
+        {
+        <ConfirmModal
+        ref={(ref) => {
+            global.confirmModalComponentRef = ref;
+          }}>
+          </ConfirmModal>
+        }
       </View>
     </GlobalProvider>
   );

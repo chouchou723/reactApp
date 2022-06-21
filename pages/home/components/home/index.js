@@ -17,7 +17,7 @@ import {
 import LinearGradient from 'react-native-linear-gradient';
 import { Image, Text, Badge, Avatar } from 'react-native-elements'
 import Necharts from './components/necharts'
-import { getFetch, LoadingUtil } from '@utils'
+import { getFetch, LoadingUtil ,ConfirmUtil} from '@utils'
 import img1 from './imgs/top1.png'
 import img2 from './imgs/top6.png'
 import img3 from './imgs/rackicon.png'
@@ -36,7 +36,7 @@ const windowWidth = Dimensions.get('window').width;
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useFocusEffect } from '@react-navigation/native';
 import { commonSty, colors } from '@config'
-import { ConfirmModal } from '@components/Modal'
+// import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS,request } from 'react-native-permissions';
 const RenderItem = ({ index, item, total, colorList }) => {
 
@@ -171,7 +171,10 @@ const checkScan = () => {//检查权限
     request(PERMISSIONS.ANDROID.CAMERA).then((result) => {
         console.log(result);
         if(result!=='granted'){
-            setModalVisable(true)
+            console.log( ConfirmUtil.showModal)
+            ConfirmUtil.showModal({ title:'需要获得相机权限'
+            ,message:'请在设置中开启相机权限,以便扫描二维码', confirmBtnName:"设置" ,fnConfirm:jumpSystem})
+            // setModalVisable(true)
         }else if(result==='granted'){
             navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
         }
@@ -193,7 +196,8 @@ const checkScan = () => {//检查权限
   }
   const jumpSystem = () => {//跳转到权限
     NativeModules.OpenSettings.openNetworkSettings((data) => {
-      setModalVisable(false)
+    //   setModalVisable(false)
+    ConfirmUtil.closeModal();
       console.log('call back data', data);
     });
   }
@@ -316,30 +320,19 @@ React.useLayoutEffect(() => {
           scrollViewRef.current?.scrollTo({x:0,y: 0,animated: false});
       }
   );
-//   useFocusEffect(
-//     React.useCallback(() => {
-//       const backAction = () => {
-//         Alert.alert("提示", "确定要退出？", [
-//           {
-//             text: "取消",
-//             onPress: () => null,
-//             style: "cancel"
-//           },
-//           {
-//             text: "确定", onPress: () => {
-//               BackHandler.exitApp()
-//             }
-//           }
-//         ]);
-//         return true;
-//       };
-//       const backHandler = BackHandler.addEventListener(
-//         "hardwareBackPress",
-//         backAction
-//       );
-//       return () => backHandler.remove();
-//     }, [])
-//   );
+  useFocusEffect(
+    React.useCallback(() => {
+        const backAction = () => {
+            NativeModules.BackHome.go();
+            return true;
+          };
+      const backHandler = BackHandler.addEventListener(
+        "hardwareBackPress",
+        backAction
+      );
+      return () => backHandler.remove();
+    }, [])
+  );
 
 
   //   const runOnPress = () => {
@@ -443,8 +436,8 @@ React.useLayoutEffect(() => {
 
         <View style={[styles.container]}>
 
-      <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
-       message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} />
+      {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
+       message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
               useMemo(() => {
                 return (

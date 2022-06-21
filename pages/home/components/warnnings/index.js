@@ -28,7 +28,7 @@ const getList = (arr, arrList = []) => {
 }
 
 export default (props) => {
-  const { navigation } = props
+  const { navigation,route } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
   const [warnList, setWarnList] = useState([])
   const [count, setCount] = useState(0)
@@ -60,7 +60,6 @@ export default (props) => {
   }
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
-
   useEffect(() => {
     const getApi = async () => {
       const res = await getFetch('/assetManagement/queryDeviceCabinetClassify', navigation)
@@ -68,7 +67,14 @@ export default (props) => {
     }
     getApi()
   }, [])
+  React.useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      // do something
+    });
 
+    return unsubscribe;
+  }, [navigation]);
+  
   const onEndReached = () => {
 
     //如果是正在加载中或没有更多数据了，则返回
@@ -145,6 +151,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
+       
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='告警'

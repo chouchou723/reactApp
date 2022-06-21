@@ -3,6 +3,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AsyncStorage from '@react-native-community/async-storage';
+import { useFocusEffect ,CommonActions} from '@react-navigation/native';
+
 
 import {
   View,
@@ -62,7 +64,8 @@ console.log('homeeeeeeeeeeee0')
   ];
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="home"
+    //   backBehavior={false}
     //   screenOptions={{
     //     headerStyle: {
     //       backgroundColor: colors.headerBg,

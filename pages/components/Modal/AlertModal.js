@@ -9,43 +9,70 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import { colors } from '@config'
 
-const setInvisable = (time, fn) => {
-  setTimeout(() => {
-    fn(false);
-  }, time);
-}
-const AlertModal = ({ message = '网络错误', visable, time, fn }) => {
-  return (
-    <Modal
+export default class AlertModal extends React.Component {
+    constructor(props) {
+      super(props);
+      this.state = {
+          type:'error',
+        visable: false,
+        message:'网络错误',
+        time:3000,
+        colorsarr:{
+            error:[colors.danger,colors.red],
+            success:[colors.green100,colors.ok]
+        }
+      };
+    }
+  
+    showLoading = (type='error',message='网络错误',time=3000) => {
+        console.log(message,'13123message')
+        this.setState({
+            ...this.state,type,message,time,visable:true
+        })
+    };
+    dismissLoading = () => {
+        setTimeout(() => {
+            this.setState({
+                ...this.state,visable:false
+            })
+        }, this.state.time);
+  
+    };
+  
+    render() {
+      return (
+        <Modal
       animationIn="fadeIn"
       animationOut="fadeOut"
       animationInTiming={500}
       animationOutTiming={500}
-      onModalShow={setInvisable(time, fn)}
+      onModalShow={this.dismissLoading()}
       backdropOpacity={0}
       testID={'alertModal'}
-      isVisible={visable}
+      isVisible={this.state.visable}
       style={styles.modalView}
     >
-      <View style={styles.lineView}>
-        <Icon name="remove"
+      <View style={[styles.lineView,{
+          backgroundColor:this.state.colorsarr[this.state.type][0],
+      }]}>
+        <Icon name={this.state.type==='error'?"remove":'check'}
           size={20}
-          color={colors.red} />
-        <Text style={{ color: colors.red }} ellipsizeMode={'tail'} numberOfLines={1}>{message}</Text>
+          color={this.state.colorsarr[this.state.type][1]} />
+        <Text style={{ color: this.state.colorsarr[this.state.type][1] }} ellipsizeMode={'tail'} numberOfLines={1}>{this.state.message}</Text>
       </View>
 
     </Modal>
-  )
-}
-
-export default AlertModal
+      )
+    }
+  }
+  
 const styles = StyleSheet.create({
   modalView: {
     padding: 0, margin: 0, justifyContent: 'flex-start', alignItems: 'center'
   },
   lineView: {
     marginTop: getHeightDp(20), borderRadius: getWidthDp(10),
-    backgroundColor: colors.danger, maxWidth: getWidthDp(700),
+     maxWidth: getWidthDp(700),
     height: getHeightDp(60), flexDirection: 'row',
     alignItems: 'center', justifyContent: 'center',
     paddingLeft: getWidthDp(30),
