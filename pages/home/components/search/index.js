@@ -2,11 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  TouchableOpacity,StyleSheet,
+  TouchableOpacity, StyleSheet,
   Dimensions
 } from 'react-native';
 import { Text, Header } from 'react-native-elements';
-import { getFetch, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
+import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'
 import { Empty, SearchBar } from '@components';
@@ -47,9 +47,9 @@ export default (props) => {
 
   useEffect(() => {
     getHistorySearchContent(from).then(result => {
-        if(result){
-            setHistoryContent(result.split(','))
-        }
+      if (result) {
+        setHistoryContent(result.split(','))
+      }
     })
   }, [])
 
@@ -77,7 +77,7 @@ export default (props) => {
 
 
       LoadingUtil.showLoading()
-      const res = await getFetch(url, navigation)
+      const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
 
       setCount(res.count)
@@ -228,9 +228,9 @@ export default (props) => {
   );
 }
 const styles = StyleSheet.create({
-    textHis:{
-        fontSize:getFontDp(24),
-        fontWeight:'bold'
-    }
-  
-  })
+  textHis: {
+    fontSize: getFontDp(24),
+    fontWeight: 'bold'
+  }
+
+})

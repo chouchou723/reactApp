@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getFetch, getFetchByUrl } from '@utils'
+import { fetchApi } from '@utils'
 import ZcGj from '@/pages/zcgj'
 
 export default (props) => {
@@ -10,11 +10,11 @@ export default (props) => {
   const [info, setInfo] = useState({})
 
   const getApi = async (label, value) => {
-    const res = await getFetch(`/assetManagement/queryAssetsByCondition?${[label]}=${value}`, navigation)
+    const res = await fetchApi({ url: `/assetManagement/queryAssetsByCondition?${[label]}=${value}` })
     setInfo(res.data[0])
   }
   const getUrl = async (url) => {
-    const res = await getFetchByUrl(url, navigation)
+    const res = await fetchApi({ url })
     setInfo(res.data[0])
   }
 

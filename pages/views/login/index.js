@@ -23,7 +23,7 @@ import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-community/async-storage';
 // const allInfo = require('../../../global');
-import { getLoginFetch, LoadingUtil,TopMessageUtil } from '@utils'
+import { LoadingUtil, fetchApi, TopMessageUtil } from '@utils'
 import { colors } from '@config'
 // import { GlobalContext } from '../../../globalContext'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
@@ -83,8 +83,8 @@ function Login(props) {
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
   const [portValue, setPortValue] = useState('');
-//   const [alertMessage, setAlertMessage] = useState('');
-//   const [alertModalFlag, setAlertModalFlag] = useState(false);
+  //   const [alertMessage, setAlertMessage] = useState('');
+  //   const [alertModalFlag, setAlertModalFlag] = useState(false);
   const [ischecked, setIschecked] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   //   const [isUserNameValid, setIsUserNameValid] = useState(true);
@@ -190,9 +190,9 @@ function Login(props) {
     }
 
     if (!ipValue || !portValue) {
-        TopMessageUtil.showLoading({type:'error',message:'请先设置代理服务器!',time:3000})
-    //   setAlertModalFlag(true);
-    //   setAlertMessage('请先设置代理服务器!');
+      TopMessageUtil.showLoading({ type: 'error', message: '请先设置代理服务器!', time: 3000 })
+      //   setAlertModalFlag(true);
+      //   setAlertMessage('请先设置代理服务器!');
       //   Toast("IP不能为空")
       return
     }
@@ -203,15 +203,19 @@ function Login(props) {
 
     setLoading(true)
     const ip = selectedHttp + '://' + ipValue + ':' + portValue
-    const res = await getLoginFetch({
-      url: 'dcmLogin/appLogin',
-      userName,
-      password,
-      // http://172.16.5.27:5001
-      ip
-    })
 
-    console.log('res+++', res)
+    let formdata = new FormData();
+    formdata.append("userName", userName);
+    formdata.append("password", password);
+
+
+    const res = await fetchApi(
+      {
+        url: ip + '/dcmLogin/appLogin',
+        method: 'POST',
+        data: formdata
+      }
+    )
 
     // if (res?.resultCode === -2) {
     //   setIsUserNameValidMsg(res?.resultDesc)
@@ -231,7 +235,7 @@ function Login(props) {
           roleName: res?.data?.user?.roleName,
           phone: res?.data?.user?.phone,
           mail: res?.data?.user?.mail,
-          color:'feishu'+(Math.floor(Math.random() * 12) + 1)
+          color: 'feishu' + (Math.floor(Math.random() * 12) + 1)
         }
       ))
 
@@ -245,14 +249,14 @@ function Login(props) {
         AsyncStorage.setItem('password', '')
         AsyncStorage.setItem('ischecked', '')
       }
-          navigation.replace('Home')
-    
+      navigation.replace('Home')
+
     } else {
-        TopMessageUtil.showLoading({type:'error',message:res?.resultDesc,time:3000})
+      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
 
       // console.log(res?.resultDesc)
-    //   setAlertModalFlag(true);
-    //   setAlertMessage(res?.resultDesc);
+      //   setAlertModalFlag(true);
+      //   setAlertMessage(res?.resultDesc);
       LoadingUtil.dismissLoading();
       setLoading(false)
       // setTimeout(() => {

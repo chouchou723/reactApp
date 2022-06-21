@@ -8,26 +8,28 @@ import {
   RefreshControl
 } from 'react-native';
 import { Text } from 'react-native-elements';
-import { getFetch, LoadingUtil } from '@utils'
+import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import { colors, commonSty } from '@config'
 import AnimatedViewFilter from './AnimatedViewFilter';
 import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
 import { WaterMarkViewCom, Empty } from '@components'
-import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
+import { useBackActionHooks, useBackCloseOpen, useFetchHooks } from '@usehooks';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
-  arr.map(item => {
-    const obj = {}
-    obj.name = item.label
-    obj.id = item.id
-    arrList.push(obj)
-    if (item.children) {
-      obj.list = []
-      getList(item.children, obj.list)
-    }
-  })
+  if (Array.isArray(arr) && arr.length > 0) {
+    arr.map(item => {
+      const obj = {}
+      obj.name = item.label
+      obj.id = item.id
+      arrList.push(obj)
+      if (item.children) {
+        obj.list = []
+        getList(item.children, obj.list)
+      }
+    })
+  }
   return arrList
 }
 
@@ -36,8 +38,8 @@ export default (props) => {
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
   const [isOpen, setIsOpen] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
-  const [cascade1, setCascade1] = useState([])
-  const [cascade2, setCascade2] = useState([])
+  // const [cascade1, setCascade1] = useState([])
+  // const [cascade2, setCascade2] = useState([])
 
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -69,26 +71,14 @@ export default (props) => {
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
 
+  const list1 = useFetchHooks(`/assetManagement/queryManufacturerTree`, [])
+  const cascade1 = getList(list1)
 
-  useEffect(() => {
-    const getApi1 = async () => {
-      const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
-      const cs = getList(res)
-      setCascade1(cs)
-    }
-
-    const getApi2 = async () => {
-      const res = await getFetch(`/assetManagement/queryDeviceClassifyByRole`, navigation)
-      const cs = getList(res?.data)
-      setCascade2(cs)
-    }
-
-    getApi1()
-    getApi2()
-  }, [])
+  const list2 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
+  const cascade2 = getList(list2?.data)
 
   const handleSearch = (init) => {
-      console.log('handleSearch')
+
     const getData = async () => {
 
       const { manufacturerId, productName, deviceType, assetStatus } = conditionRef.current
@@ -112,7 +102,7 @@ export default (props) => {
       }
 
       LoadingUtil.showLoading('资产更新中...')
-      const res = await getFetch(url, navigation)
+      const res = await fetchApi({ url })
       LoadingUtil.dismissLoading();
 
       setCount(res.count)
@@ -130,7 +120,7 @@ export default (props) => {
         setPage(1)
       }
       if (page === 1) {
-      console.log(page,'page')
+        console.log(page, 'page')
 
         handleSearch(true)
       }
@@ -138,13 +128,13 @@ export default (props) => {
   }, [opt])
 
   useEffect(() => {
-    console.log(2222222,'page')
+    console.log(2222222, 'page')
 
     handleSearch(true)
   }, [createType])
 
   useEffect(() => {
-    console.log(333333,'page')
+    console.log(333333, 'page')
 
     if (page > 1) {
       handleSearch(false)
@@ -241,7 +231,7 @@ export default (props) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                colors={[colors.blue200,colors.blue]}
+                colors={[colors.blue200, colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)
@@ -261,7 +251,7 @@ export default (props) => {
             right: getWidthDp(30),
             width: getWidthDp(80),
             height: getWidthDp(80),
-            
+
             backgroundColor: colors.blue,
             justifyContent: 'center',
             alignItems: 'center',

@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { getFetch } from '@utils'
+import { fetchApi } from '@utils'
 
 const useFetchHooks = (url, init = {}) => {
   const [res, setRes] = useState(init)
 
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch(url);
+      const res = await fetchApi({ url });
       console.log(res)
       setRes(res)
     }
-    getApi()
+    url && getApi()
   }, [url])
 
-  return {}
+  return res
 }
 
 export default useFetchHooks

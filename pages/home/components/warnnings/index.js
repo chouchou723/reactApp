@@ -5,7 +5,7 @@ import {
   Animated,
   RefreshControl,
 } from 'react-native';
-import { getFetch, LoadingUtil } from '@utils'
+import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import AnimatedViewFilter from './AnimatedViewFilter';
 import { colors, commonSty } from '@config';
@@ -28,7 +28,7 @@ const getList = (arr, arrList = []) => {
 }
 
 export default (props) => {
-  const { navigation,route } = props
+  const { navigation, route } = props
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
   const [warnList, setWarnList] = useState([])
   const [count, setCount] = useState(0)
@@ -62,7 +62,7 @@ export default (props) => {
   useBackActionHooks(navigation, clearState)
   useEffect(() => {
     const getApi = async () => {
-      const res = await getFetch('/assetManagement/queryDeviceCabinetClassify', navigation)
+      const res = await fetchApi({ url: '/assetManagement/queryDeviceCabinetClassify' })
       setWarnList(res)
     }
     getApi()
@@ -74,7 +74,7 @@ export default (props) => {
 
     return unsubscribe;
   }, [navigation]);
-  
+
   const onEndReached = () => {
 
     //如果是正在加载中或没有更多数据了，则返回
@@ -112,7 +112,7 @@ export default (props) => {
     }
     console.log('url==============', url)
     LoadingUtil.showLoading('告警获取中...')
-    const res = await getFetch(url, navigation)
+    const res = await fetchApi({ url })
     LoadingUtil.dismissLoading();
 
     setCount(res.count)
@@ -152,7 +152,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-       
+
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='告警'
@@ -222,7 +222,7 @@ export default (props) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                colors={[colors.blue200,colors.blue]}
+                colors={[colors.blue200, colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)

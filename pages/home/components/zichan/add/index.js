@@ -6,12 +6,12 @@ import {
   TextInput,
   TouchableOpacity
 } from 'react-native';
-import { getFetch, postFetch } from '@utils'
+import { fetchApi } from '@utils'
 import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
-import { getHeightDp, getWidthDp } from '@size';
+import { getFontDp, getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -54,12 +54,12 @@ const ZhiChanAdd = (props) => {
 
   useEffect(() => {
     const getApi1 = async () => {
-      const res = await getFetch(`/assetManagement/queryDeviceClassifyByRole`, navigation)
+      const res = await fetchApi({ url: `/assetManagement/queryDeviceClassifyByRole` })
       const cs = getList(res.data)
       setzclxdata(cs)
     }
     const getApi2 = async () => {
-      const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
+      const res = await fetchApi({ url: `/assetManagement/queryManufacturerTree` })
       const cs = getList(res)
       setzccsdata(cs)
     }
@@ -124,7 +124,7 @@ const ZhiChanAdd = (props) => {
     formdata.append('bussinessStatus', 0)
     formdata.append('deploymentStatus', 0)
 
-    const res = await postFetch('/assetManagement/addOrUpdateAsset', formdata, navigation)
+    const res = await fetchApi({ url: '/assetManagement/addOrUpdateAsset', method: 'POST', data: formdata })
     navigation.navigate('zichan', { opt: String(+new Date()) })
   }
 
@@ -137,11 +137,11 @@ const ZhiChanAdd = (props) => {
         onPress={onPress}
       />
     });
-  }, []);
+  }, [zcmc, xlh, ip, zclx, zccs]);
 
 
 
-  return <View style={{ backgroundColor: colors.bg1, flex: 1 }} >
+  return <View style={{ backgroundColor: colors.white, flex: 1 }} >
     <View style={{ margin: getHeightDp(15) }}>
       <View style={styles.inputSty}>
         <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
@@ -163,9 +163,9 @@ const ZhiChanAdd = (props) => {
           errorMessage='ENTER A VALID ERROR HERE'
         />
       </View>
-      {err1 ? <View>
-        <Text style={{ color: 'red', marginLeft: getWidthDp(60) }}>{err1}</Text>
-      </View> : null}
+
+      <Text style={styles.errFontSize}>{err1}</Text>
+
 
       <View style={styles.inputSty}>
         <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
@@ -177,13 +177,6 @@ const ZhiChanAdd = (props) => {
           placeholder='请输入'
           onChangeText={text => setxlh(text)}
           value={xlh}
-        />
-        <Icon
-          name="scan-outline"
-          size={24}
-          color={colors.grey3}
-          style={{ alignSelf: 'flex-end' }}
-          onPress={() => navigation.navigate('ScanQRCode', { fromPath: 'zichan_add', fromTo: 'zichan_add' })}
         />
       </View>
 
@@ -213,13 +206,13 @@ const ZhiChanAdd = (props) => {
         <Icon
           name="chevron-forward-outline"
           size={24}
-          color={colors.grey3}
+          color={colors.grey4}
           style={{ alignSelf: 'flex-end' }}
         />
       </View>
-      {err2 ? <View>
-        <Text style={{ color: 'red', marginLeft: getWidthDp(60) }}>{err2}</Text>
-      </View> : null}
+
+      <Text style={styles.errFontSize}>{err2}</Text>
+
 
       <View style={styles.selectSty}>
         <View style={{ flexDirection: 'row' }}>
@@ -235,13 +228,13 @@ const ZhiChanAdd = (props) => {
         <Icon
           name="chevron-forward-outline"
           size={24}
-          color={colors.grey3}
+          color={colors.grey4}
           style={{ alignSelf: 'flex-end' }}
         />
       </View>
-      {err3 ? <View>
-        <Text style={{ color: 'red', marginLeft: getWidthDp(60) }}>{err3}</Text>
-      </View> : null}
+
+      <Text style={styles.errFontSize}>{err3}</Text>
+
 
       <View style={{ marginTop: getHeightDp(50) }}>
         <Text style={styles.fontSty}>说明:</Text>
@@ -264,18 +257,22 @@ const ZhiChanAdd = (props) => {
 export default ZhiChanAdd
 
 const styles = StyleSheet.create({
+
+  errFontSize: {
+    color: 'red',
+    fontSize: getFontDp(20),
+    marginTop: -getHeightDp(20)
+  },
   inputSty: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    marginVertical: getHeightDp(20)
   },
   inputBorder: {
-    flex: 1,
-    borderBottomColor: colors.grey3,
+    height: getHeightDp(60),
+    borderBottomColor: colors.grey4,
     borderBottomWidth: 1,
   },
   selectSty: {
-    marginTop: getHeightDp(20),
+    marginVertical: getHeightDp(20),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'

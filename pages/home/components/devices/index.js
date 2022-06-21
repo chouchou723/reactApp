@@ -5,13 +5,13 @@ import {
   Animated,
   RefreshControl,
 } from 'react-native';
-import { getFetch, LoadingUtil } from '@utils'
+import { fetchApi, LoadingUtil } from '@utils'
 import { colors, commonSty } from '@config'
 import { WaterMarkViewCom, Empty } from '@components'
 import AnimatedViewFilter from './AnimatedViewFilter'
 import { RenderFooter, JcRenderItem } from '@components/RenderItems'
 import { HeaderTitleRadio, HeaderTool } from '@components/Header'
-import { useBackActionHooks, useBackCloseOpen } from '@usehooks'
+import { useBackActionHooks, useBackCloseOpen, useFetchHooks } from '@usehooks'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -37,8 +37,6 @@ export default ({ navigation }) => {
     showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
   })
 
-  const [cascade1, setCascade1] = useState([])
-  const [cascade3, setCascade3] = useState([])
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const conditionRef = useRef({})
   const scrollRef = useRef(null)
@@ -63,21 +61,12 @@ export default ({ navigation }) => {
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
 
-  useEffect(() => {
-    const getApi1 = async () => {
-      const res = await getFetch(`/assetManagement/queryManufacturerTree`, navigation)
-      const cs = getList(res)
-      setCascade1(cs)
-    }
 
-    const getApi3 = async () => {
-      const res = await getFetch(`/dataCenter/queryDataCenterTreeByRole`, navigation)
-      const cs = getList(res[0].children)
-      setCascade3(cs)
-    }
-    getApi1()
-    getApi3()
-  }, [])
+  const cascade1List = useFetchHooks(`/assetManagement/queryManufacturerTree`, [])
+  const cascade1 = getList(cascade1List)
+
+  const cascade3List = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
+  const cascade3 = getList(cascade3List)
 
   const handleSearch = (init) => {
     const getData = async () => {
@@ -108,7 +97,7 @@ export default ({ navigation }) => {
       }
 
       LoadingUtil.showLoading('监测更新中...')
-      const res = await getFetch(url, navigation)
+      const res = await fetchApi({ url })
       LoadingUtil.dismissLoading();
 
       setSearchResult({
@@ -235,7 +224,7 @@ export default ({ navigation }) => {
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
-                colors={[colors.blue200,colors.blue]}
+                colors={[colors.blue200, colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
                   handleSearch(true)

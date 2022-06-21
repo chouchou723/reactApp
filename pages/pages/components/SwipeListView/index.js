@@ -6,12 +6,11 @@ import {
   View,
   TextInput
 } from 'react-native';
-import { getFetch, postFetch } from '@utils'
+import { fetchApi } from '@utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 
-export default function SwipeListViewCom(props) {
-  const { navigation, guid } = props
+export default function SwipeListViewCom({ guid }) {
   const [visible, setVisible] = useState(false);
   const [value, onChangeText] = useState('')
   const [count, setCount] = useState(0)
@@ -20,7 +19,7 @@ export default function SwipeListViewCom(props) {
   const [showFoot, setShowFoot] = useState(0)
   const [curRowMap, setcurRowMap] = useState('')
   const [curRowKey, setcurRowKey] = useState('')
-  const opt = false
+  // const opt = false
 
   const onRowDidOpen = rowKey => {
     console.log('This row opened', rowKey);
@@ -133,7 +132,7 @@ export default function SwipeListViewCom(props) {
       if (deviceGuid) {
         url += `&deviceGuid=${deviceGuid}`
       }
-      const res = await getFetch(url, navigation)
+      const res = await fetchApi({ url })
       setCount(res.count)
       setData(page === 1 ? res.data : [...data, ...res.data])
       setShowFoot(0)
@@ -166,7 +165,7 @@ export default function SwipeListViewCom(props) {
     formdata.append("ruleName", '默认');
     formdata.append("effectiveDateType", 'allDay');
     formdata.append("effectiveTimeType", 'byDay');
-    const res = await postFetch(url, formdata, navigation)
+    const res = await fetchApi({ url, method: "POST", data: formdata })
     if (res?.resultCode === 0) {
       if (rowMap[rowKey]) {
         rowMap[rowKey].closeRow();
@@ -186,7 +185,7 @@ export default function SwipeListViewCom(props) {
     formdata.append("type", 'add');
     formdata.append("id", curRowKey);
 
-    const res = await postFetch(url, formdata, navigation)
+    const res = await fetchApi({ url, method: 'POST', data: formdata })
     if (res?.resultCode === 0) {
       onChangeText('')
       if (curRowMap[curRowKey]) {

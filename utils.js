@@ -4,6 +4,7 @@ import {
 } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
+import { useScrollToTop } from '@react-navigation/native';
 const maxNum = 20
 export const saveHistorySearchContent = (key, inputv) => {
   AsyncStorage.getItem(key, (err, result) => {
@@ -91,150 +92,21 @@ const alertInfo = debounce((info) => {
   trailing: false
 })
 
-
-export const getLoginFetch = async ({
-  url = '',
-  userName = '',
-  password = '',
-  ip = '' }) => {
-  const baseUrl = `${ip}/` + url
-  let formdata = new FormData();
-  formdata.append("userName", userName);
-  formdata.append("password", password);
-
-  // LoadingUtil.showLoading();
-
-  return fetch(baseUrl, {
-    method: 'POST',
-    headers: {
-      // 'Content-Type': 'application/x-www-form-urlencoded'
-    },
-    body: formdata
-  })
-    .then((response) => {
-      return response.json()
-    })
-    .then((responseJson) => {
-      //console.log( responseJson)
-      return responseJson;
-    })
-    .catch((error) => {
-      console.error(error);
-    }).finally(() => {
-      //  LoadingUtil.dismissLoading();
-    })
-}
-
-export const getFetch = async (url = '', isAlert = true) => {
-  const curip = await AsyncStorage.getItem('ip')
+export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = true }) => {
+  const curip = await AsyncStorage.getItem('ip') || ''
   const token = await AsyncStorage.getItem('token') || ''
-  const baseUrl = curip + url
 
-  // LoadingUtil.showLoading();
-
-  return fetch(baseUrl, {
-    headers: {
-      'X-Auth-Token': token,
-      // "Content-Type": "application/json"
+  return fetch(
+    url.includes('/dcmLogin/appLogin') ? url : curip + url,
+    {
+      method,
+      body: data || undefined,
+      headers: {
+        'X-Auth-Token': token
+      }
     }
-  })
-    .then((response) => {
-      return response?.text()
-    })
-    .then((responseJson) => {
-      let res = {}
-      if (responseJson) {
-        res = JSON.parse(responseJson)
-      }
-      if (res?.resultCode === 401) {
-        isAlert && alertInfo(res?.resultDesc)
-        goLogin()
-      }
-      return res;
-    })
-    .catch((error) => {
-      alertInfo(error)
-      goLogin()
-    }).finally(() => {
-      // LoadingUtil.dismissLoading();
-    })
-}
-
-export const getFetchByUrl = async (url = '') => {
-  const token = await AsyncStorage.getItem('token') || ''
-
-  // LoadingUtil.showLoading();
-
-  return fetch(url, {
-    headers: {
-      'X-Auth-Token': token,
-      "Content-Type": "application/json"
-    }
-  })
-    .then((response) => response.json())
-    .then((responseJson) => {
-      console.log('responseJson2', responseJson)
-      if (responseJson?.resultCode === 401) {
-        alertInfo(responseJson?.resultDesc)
-        goLogin()
-      }
-      return responseJson;
-    })
-    .catch((error) => {
-      alertInfo(error)
-      goLogin()
-    }).finally(() => {
-      // LoadingUtil.dismissLoading();
-    })
-}
-
-export const postFetch = async (url = '', formdata) => {
-  const curip = await AsyncStorage.getItem('ip')
-  const token = await AsyncStorage.getItem('token') || ''
-
-  const baseUrl = curip + url
-
-  // LoadingUtil.showLoading();
-
-  return fetch(baseUrl, {
-    method: 'POST',
-    headers: {
-      'X-Auth-Token': token,
-      //   "Content-Type": "application/json"
-    },
-    body: formdata
-  })
-    .then((response) => response.json())
-    .then((responseJson) => {
-      if (responseJson?.resultCode === 401) {
-        alertInfo(responseJson?.resultDesc)
-        goLogin()
-      }
-      return responseJson;
-    })
-    .catch((error) => {
-      alertInfo(error)
-      goLogin()
-    }).finally(() => {
-      // LoadingUtil.dismissLoading();
-    })
-}
-
-export const request = async (url, method = 'GET', data = {}) => {
-  const curip = await AsyncStorage.getItem('ip')
-  const token = await AsyncStorage.getItem('token') || ''
-  const baseUrl = curip + url
-  return fetch(baseUrl, {
-    method: method,
-    headers: {
-      'X-Auth-Token': token,
-      // "Content-Type": "application/json"
-    },
-    body: data
-  })
-    .then((response) => {
-      return response?.text()
-    })
+  )
+    .then((response) => response?.text())
     .then((responseJson) => {
       let res = {}
       if (responseJson) {
