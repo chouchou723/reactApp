@@ -9,7 +9,6 @@ import { colors } from '@config';
 
 const CascadePickerCom = ({
   modalVisible,
-  setModalVisible,
   cascadesData,
   handleCancel,
   handleConfirm,
@@ -17,17 +16,12 @@ const CascadePickerCom = ({
 }) => {
   return (
     <Modal
-      animationType="slide"
-      transparent={true}
-      visible={modalVisible}
-      onRequestClose={() => {
-        Alert.alert("Modal has been closed.");
-        setModalVisible(!modalVisible);
-      }}
       style={{ flex: 1, margin: 0, justifyContent: 'flex-end' }}
+      testID={'modal'}
+      isVisible={modalVisible}
     >
 
-      <View style={{ backgroundColor: '#F5F5F5', color: 'black' }}>
+      <View style={{ backgroundColor: 'white' }}>
         {cascadesData && cascadesData.length > 0 ?
           <CascadePicker
             dataSource={cascadesData}
@@ -35,13 +29,11 @@ const CascadePickerCom = ({
             confirm={handleConfirm}
             pickerDeep={menuLevel}
             pickerStyle={{
-              itemHeight: getHeightDp(50),
               visibleNum: 5,
-              activeBgColor: '#FAF0E6',
+              activeBgColor: colors.grey5,
               activeBgOpacity: 0.5,
               activeFontSize: 19,
-              activeFontColor: '#f4511e',
-
+              activeFontColor: colors.primary2,
               normalBgColor: 'white',
               normalBgOpacity: 1,
               normalFontSize: 13,
@@ -50,11 +42,8 @@ const CascadePickerCom = ({
             headOptions={{
               cancelText: '取消',
               confirmText: '确认',
-              headHeight: getHeightDp(80),
-              //  borderTopRadius: 10,
-              backgroundColor: colors.grey4,
-              confirmStyle: { color: '#fff' },
-              cancelStyle: { color: '#fff' },
+              confirmStyle: { color: colors.primary },
+              cancelStyle: { color: colors.primary },
             }}
           /> : null}
       </View>

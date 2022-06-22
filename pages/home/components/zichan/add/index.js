@@ -6,6 +6,7 @@ import {
   TextInput,
   TouchableOpacity
 } from 'react-native';
+import Modal from "react-native-modal";
 import { fetchApi } from '@utils'
 import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
@@ -244,7 +245,6 @@ const ZhiChanAdd = (props) => {
 
       <CascadePickerCom
         modalVisible={isVisible}
-        setModalVisible={setIsVisible}
         cascadesData={cascadesData}
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}

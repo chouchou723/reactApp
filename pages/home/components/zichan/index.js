@@ -134,8 +134,6 @@ export default (props) => {
   }, [createType])
 
   useEffect(() => {
-    console.log(333333, 'page')
-
     if (page > 1) {
       handleSearch(false)
     }
@@ -247,7 +245,7 @@ export default (props) => {
         <View
           style={{
             position: 'absolute',
-            bottom: getWidthDp(20),
+            bottom: getWidthDp(30),
             right: getWidthDp(30),
             width: getWidthDp(80),
             height: getWidthDp(80),
