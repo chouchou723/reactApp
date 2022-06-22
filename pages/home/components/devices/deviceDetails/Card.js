@@ -7,6 +7,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Text, Badge } from 'react-native-elements';
 import { getFontDp, getWidthDp, getHeightDp } from '@size';
 import { colors } from '@config';
+import { deviceNameZh } from '@utils';
 
 const total = (list) => {
   if (Array.isArray(list)) {
@@ -51,18 +52,32 @@ export default ({ item }) => {
         backgroundColor: 'rgba(255,255,255,0.1)',
         alignItems: 'center',
       }}>
-        <Text style={{ fontSize: getFontDp(30), fontWeight: '500' }}>{item[0]}</Text>
-        {[
-          { name: '总数', value: item[1].length, state: 'primary', color: '' },
-          { name: '正常', value: total(item[1]), state: 'success', color: colors.ok },
-          { name: '异常', value: item[1].length - total(item[1]), state: 'error', color: 'red' },
-        ].map(it =>
-          <View style={{ flexDirection: 'row' }}>
-            <Text style={[styles.item, { color: it.color }]}>
-              <Badge status={it.state} />&nbsp;{it.name}: </Text>
-            <Text>{it.value}</Text>
-          </View>
-        )}
+        <Text style={{
+          //  width: '100%',
+          fontSize: getFontDp(30),
+          // backgroundColor: 'green',
+          fontWeight: '500'
+        }}>
+          {`${deviceNameZh[item[0]]}(${item[1].length})`}
+        </Text>
+        <View style={{
+          marginTop: getHeightDp(20),
+          width: '100%',
+          flexDirection: 'row',
+          justifyContent: 'space-around'
+        }}>
+          {[
+            { name: '正常', value: total(item[1]), state: 'success', color: colors.ok },
+            { name: '异常', value: item[1].length - total(item[1]), state: 'error', color: 'red' },
+          ].map((it, index) =>
+            <View key={index} style={{ flexDirection: 'row' }}>
+              <Text style={[styles.item, { color: it.color }]}>
+                <Badge status={it.state} />&nbsp;{it.name}: </Text>
+              <Text>{it.value}</Text>
+            </View>
+          )}
+        </View>
+
       </View>
     </LinearGradient>
   )

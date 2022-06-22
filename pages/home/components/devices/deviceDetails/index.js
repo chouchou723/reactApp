@@ -3,11 +3,14 @@ import {
   View,
   ScrollView,
 } from 'react-native';
-import { WarnningsColors } from '@utils'
+import { colors, Text, Tooltip, Avatar } from 'react-native-elements'
+import Icon from 'react-native-vector-icons/Ionicons';
+import { isType, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
-import { getWidthDp, getHeightDp } from '@size';
+import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import Card from './Card'
+import { Empty } from '@/components';
 
 export default (props) => {
   const { route } = props
@@ -23,8 +26,8 @@ export default (props) => {
 
   const warningInfo = { critical: 1, warning: 2, minor: 3 }// useFetchHooks(`/warning/countWarningBySerialNum?guid=${id}`)
 
-  const partsLista = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
-  const partsList = Object.prototype.toString.call(partsLista) === '[object Object]' ? partsLista : {}
+  const partsObj = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
+
   const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
 
   const data1 = [
@@ -59,35 +62,114 @@ export default (props) => {
     />
   }
 
-  return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      style={{ flex: 1 }}>
+  const show = (index, it) => {
+    if (index === 2) {
+      return Math.ceil(it / 1000 / 1000) + 'M'
+    }
+    if (index === 3) {
+      const names = {
+        down: "caret-down",
+        up: "caret-up"
+      }
+      const colors_up_down = {
+        down: "green",
+        up: "red"
+      }
+      return <Icon name={names[it]} size={15} color={colors_up_down[it]} />
+    }
+    return it
+  }
 
-      <View style={{
-        flexDirection: 'row',
-        justifyContent: 'space-around',
-        flexWrap: 'wrap',
-        marginHorizontal: getWidthDp(20),
-        marginTop: getHeightDp(30),
-      }}>
-        {Object.entries(partsList)
+  const items_list = () => {
+
+    if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
+      return <Empty isBottom={false} />
+    }
+    if (Object.keys(partsObj).length > 1) {
+      return <>
+        {Object.entries(partsObj)
           .filter(item => Array.isArray(item[1]))
           .map((item, index) =>
             <Card key={index} item={item} />
-          )}
+          )
+        }
 
-        {partsList.length % 2 !== 0 ?
+        {
+          Object.entries(partsObj)
+            .filter(item => Array.isArray(item[1])).length % 2 !== 0 ?
+            <View style={{
+              marginBottom: '4%',
+              width: "45%",
+              height: getHeightDp(150),
+            }}>
+            </View>
+            : null
+        }
+      </>
+    }
+    if (isType(partsObj?.inventory) === 'array') {// 网络
+      const w = ['35%', '30%', '15%', '10%']
+      const sty = {
+        flexDirection: 'row',
+        width: '100%',
+        marginBottom: getHeightDp(20),
+        justifyContent: 'space-between'
+      }
+      return <>
+        <View style={[sty,
+          {
+            borderBottomColor: colors.grey5,
+            borderBottomWidth: 1,
+            paddingBottom: getHeightDp(15)
+          }]} >
+          {['名称', 'MAC地址', '速率', '状态'].map((it, index) =>
+            <Text key={index} style={{ width: w[index] }}>{it}</Text>)}
+        </View>
+        {
+          partsObj.inventory
+            .map(({ name, mac, speed, status }, index) =>
+              <View key={index} style={sty}>
+                {[name, mac, speed, status].map((it, index) =>
+                  <Text
+                    key={index}
+                    numberOfLines={1}
+                    style={{
+                      width: w[index],
+                      // backgroundColor: colors.grey5
+                    }}
+                  >
+                    {show(index, it)}
+                  </Text>
+                )}
+              </View>)}
+      </>
+    }
+  }
+
+  return (
+    <>
+
+      {partsObj ?
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          style={{ flex: 1, backgroundColor: '#fff' }}
+        >
+
           <View style={{
-            marginBottom: '4%',
-            width: "45%",
-            height: getHeightDp(150),
+            flexDirection: 'row',
+            justifyContent: 'space-around',
+            flexWrap: 'wrap',
+            marginHorizontal: getWidthDp(20),
+            marginTop: getHeightDp(30),
           }}>
-          </View>
-          : null}
+            {items_list()}
 
-      </View>
-    </ScrollView>
+          </View>
+        </ScrollView> :
+        <Empty isBottom={false} />
+      }
+
+    </>
   )
 }
 

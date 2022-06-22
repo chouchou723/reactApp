@@ -5,6 +5,7 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 import { navigate, reset } from './RootNavigation';
 import { useScrollToTop } from '@react-navigation/native';
+import warnnings from '@/home/components/warnnings';
 const maxNum = 20
 export const saveHistorySearchContent = (key, inputv) => {
   AsyncStorage.getItem(key, (err, result) => {
@@ -169,6 +170,19 @@ export const getByteLength = (str = '') => {
 //     };
 //   };
 
+
+//number string boolean undefined null object array function symbol 
+export const isType = (obj) => {
+  let type = "";
+  if (typeof obj !== "object") {
+    type = typeof obj;
+  } else {
+    const tempStr = Object.prototype.toString.call(obj);
+    type = tempStr.match(/\[object (.*?)\]/)[1].toLowerCase();
+  }
+  return type
+};
+
 export const WarnningsColors = {
   Critical: "#f10000",
   Warning: "#ff5f00",
@@ -178,4 +192,32 @@ export const WarnningsKeyToValue = {
   Critical: "严重",
   Warning: "警告",
   Minor: "轻微",
+}
+
+export const deviceNameZh = {
+  PCIeDevices: 'PCIe',
+  boards: '主板',
+  chassis: '机箱风扇',
+  cpu: '处理器',
+  drive: '驱动',
+  fans: '风扇',
+  manager: '管理器',
+  memory: '内存',
+  networkadapters: '网络',
+  power: '电源',
+  storages: '存储',
+  system: '系统',
+  volumes: '容量',
+
+  backup_power: 'BBU',
+  controller: '控制器',
+  disk: '硬盘',
+  enclosure_info: '附件信息',
+  eth_port: 'eth端口',
+  fc_port: 'fc端口',
+  fcoe_port: 'fcoe端口',
+  filesystem: '文件系统',
+  ib_port: 'ib端端口',
+  intf_module: '',
+  lun: 'LUN'
 }

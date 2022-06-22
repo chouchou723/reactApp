@@ -9,6 +9,7 @@ import {
 import { fetchApi } from '@utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
+import Empty from '@components/Empty';
 
 export default function SwipeListViewCom({ guid }) {
   const [visible, setVisible] = useState(false);
@@ -269,6 +270,7 @@ export default function SwipeListViewCom({ guid }) {
         onEndReachedThreshold={0.08}
         keyExtractor={item => item.id}
         ListFooterComponent={renderFooter}
+        ListEmptyComponent={<Empty isBottom={false} />}
       />
     </View>
   );
