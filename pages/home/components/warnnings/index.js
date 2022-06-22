@@ -4,7 +4,6 @@ import {
   FlatList,
   Animated,
   RefreshControl,
-  Easing
 } from 'react-native';
 import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
@@ -12,9 +11,8 @@ import AnimatedViewFilter from './AnimatedViewFilter';
 import { colors, commonSty } from '@config';
 import { Empty, WaterMarkViewCom } from '@components';
 import { GjRenderItem, RenderFooter } from '@components/RenderItems';
-import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
-import Icon from 'react-native-vector-icons/Ionicons';
-import TabBarIcon from '../component/TabBarIcon';
+import { useBackActionHooks, useBackCloseOpen, useBottomAnimatedHooks } from '@usehooks';
+
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -31,7 +29,7 @@ const getList = (arr, arrList = []) => {
 
 export default (props) => {
   const { navigation, route } = props
-  const opt = props?.route?.params?.opt //详情处理跳转刷新页面
+  const opt = route?.params?.opt //详情处理跳转刷新页面
   const [warnList, setWarnList] = useState([])
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -49,13 +47,7 @@ export default (props) => {
   const scrollRef = useRef(null)
   const baseRef = useRef(null)
 
-
-
-  let compositeAnim = new Animated.Value(0);
-
-
-  const animatedStyles = [{ translateY: compositeAnim }]
-
+  const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(3)
 
   const clearState = () => {
     if (baseRef?.current?.handleReset) {
@@ -154,43 +146,9 @@ export default (props) => {
     }, 0)
   }
 
-
-  const run = () => {
-    Animated.sequence([
-      Animated.timing(compositeAnim, {
-        toValue: -10,
-        easing: Easing.linear,
-        useNativeDriver: true
-      }),
-
-      Animated.timing(compositeAnim, {
-        toValue: 0,
-        easing: Easing.elastic(2),
-        useNativeDriver: true
-      }),
-    ]).start();
-  }
-
-  useEffect(() => {// 第一次执行TODO
-    run()
-  }, [])
-
-  React.useEffect(() => {
-    const unsubscribe = navigation.addListener('tabPress', (e) => {
-      run()
-    });
-
-    return unsubscribe;
-  }, [navigation, compositeAnim])
-
-
-
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      tabBarIcon: ({ color, size, focused }) => <Animated.View style={animatedStyles} >
-        <Icon name="notifications-sharp" size={size} color={color} />
-      </Animated.View>,
-      //  tabBarIcon: props => <TabBarIcon {...props} />,
+      tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='告警'

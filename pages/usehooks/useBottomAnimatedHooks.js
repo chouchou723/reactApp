@@ -1,17 +1,22 @@
-
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect } from 'react';
 import {
   Animated,
   Easing
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useNavigationState } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-const TabBarIcon = ({ color, size }) => {
+const name = {
+  0: 'home-sharp',
+  1: 'layers-sharp',
+  2: 'help-buoy-sharp',
+  3: 'notifications-sharp'
+}
+
+const useBottomAnimatedHooks = (indexTab = 0) => {
+  const index = useNavigationState(state => state.index);
   const navigation = useNavigation()
   let compositeAnim = new Animated.Value(0);
-
-
   const animatedStyles = [{ translateY: compositeAnim }]
 
   const run = () => {
@@ -30,8 +35,11 @@ const TabBarIcon = ({ color, size }) => {
     ]).start();
   }
 
+  useEffect(() => {// 第一次执行
+    run()
+  }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     const unsubscribe = navigation.addListener('tabPress', (e) => {
       run()
     });
@@ -39,9 +47,12 @@ const TabBarIcon = ({ color, size }) => {
     return unsubscribe;
   }, [navigation, compositeAnim])
 
-  return <Animated.View style={animatedStyles} >
-    <Icon name="notifications-sharp" size={size} color={color} />
-  </Animated.View>
+  const TabBarIcon = ({ size, color }) =>
+    <Animated.View style={animatedStyles} >
+      <Icon name={name[indexTab]} size={size} color={color} />
+    </Animated.View>
+
+  return { compositeAnim, TabBarIcon }
 }
 
-export default TabBarIcon
+export default useBottomAnimatedHooks

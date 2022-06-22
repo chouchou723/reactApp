@@ -11,7 +11,7 @@ import { WaterMarkViewCom, Empty } from '@components'
 import AnimatedViewFilter from './AnimatedViewFilter'
 import { RenderFooter, JcRenderItem } from '@components/RenderItems'
 import { HeaderTitleRadio, HeaderTool } from '@components/Header'
-import { useBackActionHooks, useBackCloseOpen, useFetchHooks } from '@usehooks'
+import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks'
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -45,6 +45,7 @@ export default ({ navigation }) => {
   const [healthStatus, setHealthStatus] = useState(undefined)
   const [isOpen, setIsOpen] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
+  const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(2)
 
   const clearState = () => {
     setFilterNum(0)
@@ -143,6 +144,7 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
+      tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='监测'
@@ -165,7 +167,12 @@ export default ({ navigation }) => {
         }
       />
     });
-  }, [healthStatus, isOpen, filterNum]);
+  }, [
+    healthStatus,
+    isOpen,
+    filterNum,
+    compositeAnim
+  ]);
 
 
 

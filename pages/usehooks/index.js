@@ -3,11 +3,13 @@ import useBackCloseOpen from './useBackCloseOpen'
 import useCapsuleButton from './useCapsuleButton'
 import userInfohooks from './userInfohooks'
 import useFetchHooks from './useFetchHooks'
+import useBottomAnimatedHooks from './useBottomAnimatedHooks'
 
 export {
   useBackActionHooks,
   useBackCloseOpen,
   useCapsuleButton,
   userInfohooks,
-  useFetchHooks
+  useFetchHooks,
+  useBottomAnimatedHooks
 }

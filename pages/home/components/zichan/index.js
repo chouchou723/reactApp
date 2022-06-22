@@ -14,7 +14,7 @@ import { colors, commonSty } from '@config'
 import AnimatedViewFilter from './AnimatedViewFilter';
 import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
 import { WaterMarkViewCom, Empty } from '@components'
-import { useBackActionHooks, useBackCloseOpen, useFetchHooks } from '@usehooks';
+import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 
 const getList = (arr, arrList = []) => {
@@ -38,8 +38,6 @@ export default (props) => {
   const opt = props?.route?.params?.opt //详情处理跳转刷新页面
   const [isOpen, setIsOpen] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
-  // const [cascade1, setCascade1] = useState([])
-  // const [cascade2, setCascade2] = useState([])
 
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -54,7 +52,7 @@ export default (props) => {
   const baseRef = useRef(null)
 
   const [isrefresh, setIsrefresh] = useState(false)
-
+  const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(1)
 
   const clearState = () => {
     setFilterNum(0)
@@ -128,8 +126,6 @@ export default (props) => {
   }, [opt])
 
   useEffect(() => {
-    console.log(2222222, 'page')
-
     handleSearch(true)
   }, [createType])
 
@@ -171,6 +167,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
+      tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='资产'
@@ -193,7 +190,12 @@ export default (props) => {
         from='zichan'
       />
     });
-  }, [createType, isOpen, filterNum]);
+  }, [
+    createType,
+    isOpen,
+    filterNum,
+    compositeAnim
+  ]);
 
 
   return (

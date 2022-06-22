@@ -38,8 +38,9 @@ import { useFocusEffect } from '@react-navigation/native';
 import { commonSty, colors } from '@config'
 // import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS, request } from 'react-native-permissions';
-const RenderItem = ({ index, item, total, colorList }) => {
+import { useBottomAnimatedHooks } from '@usehooks';
 
+const RenderItem = ({ index, item, total, colorList }) => {
 
   const leftSty = {
     borderTopLeftRadius: 5,
@@ -106,7 +107,6 @@ export default ({ navigation }) => {
   // const tabBarHeight = useBottomTabBarHeight();
   const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
-  //   const [info, setInfo] = useState({})
   const [naguantotal, setnaguantotal] = useState({
     data: [{ name: '健康', value: 0 },
     { name: '轻微', value: 0 },
@@ -115,12 +115,11 @@ export default ({ navigation }) => {
     { name: '未知', value: 0 },]
   });
   const [dClist, setDClist] = useState([]);
-
   const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
-  const [modalVisable, setModalVisable] = useState(false);
   const [total, setTotal] = useState(0);
   const [healthCnt, setHealthCnt] = useState(0);
   const [arrPre, setArrPre] = useState('');
+  const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(0)
   const [sources, setSources] = useState([
     { title: '资产总数', source: img1, total: 0 },
     { title: '设备纳管', source: img3, total: 0 },
@@ -137,38 +136,14 @@ export default ({ navigation }) => {
     ['#e43a15', '#f10000'],
     ["#cccccc", "#cccccc"],
   ];
-  //   const statusColorList=[
-  //     '#00D6B90a','#6200EE0a','#FF6F0A0a','#f100000a','#49DB000a','#14C0FF0a',
-  //   ]
+
   const statusColorList = [
     '#0381ff70', '#fcd81870', '#f1000070', '#4ad99170', '#ff5f0070', '#ffc80070'
   ];
   const statusColorFontList = [
     '#0381ff', '#fcd818', '#f10000', '#4ad991', '#ff5f00', '#ffc800'
   ];
-  //   let anim = new Animated.Value(1)
-  //   const scrollY = useRef(new Animated.Value(0)).current;
-  //   const opt = scrollY.interpolate({
-  //     inputRange: [0, 30, 50, 80, 100],
-  //     outputRange: [
-  //       'rgba(232, 239, 253, 0.5)',
-  //       'rgba(232, 239, 253, 0.8)',
-  //       'rgba(232, 239, 253, 1)',
-  //       'rgba(255, 255, 255,0.8)',
-  //       'rgba(255, 255, 255,1)'
-  //     ],
-  //   });
 
-  //   React.useLayoutEffect(() => {
-
-  //     navigation.setOptions({
-  //       headerStyle: {
-  //         backgroundColor: opt,
-  //         borderBottomWidth: 0,
-  //         elevation: 0,
-  //       }
-  //     });
-  //   }, [opt]);
   const checkScan = () => {//检查权限
     request(PERMISSIONS.ANDROID.CAMERA).then((result) => {
       console.log(result);
@@ -183,19 +158,6 @@ export default ({ navigation }) => {
         navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
       }
     })
-    // check(PERMISSIONS.ANDROID.CAMERA)
-    // .then((result) => {
-    //     console.log(result);
-    // //  if(result==='granted'){
-    // //         navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
-    // //     }else{
-    // //             setModalVisable(true)
-
-    // //     }
-    //   //   requestCameraPermission();
-    // }).catch((error) => {
-    //   // …
-    // });
 
   }
   const jumpSystem = () => {//跳转到权限
@@ -237,22 +199,9 @@ export default ({ navigation }) => {
     setHealthCnt(res2.data[0]?.value || 0);
     let nowA = [{ value: 2 * (res2.total) / 98 }, ...(res2.data)].map(item => (item.value / ((res2.total) + 2 * (res2.total) / 98)) * 100);
     setArrPre(nowA.join(','))
-    // console.log(arrPre,'healthCnt')
   }
 
-
-  // useEffect(() => {//获取用户信息
-  //   const getUserInfo = async () => {
-  //     const res = await AsyncStorage.getItem('userInfo');
-  //     console.log(res,'user')
-  //     res && setUserInfo(JSON.parse(res))
-  //   }
-  //   getUserInfo()
-  // }, [])
-  // console.log('innnnnner')
-
   useEffect(() => {//初次获取数据
-    // console.log('innnnnner121212')
     const getUserInfo = async () => {
       const res = await AsyncStorage.getItem('userInfo');
       console.log(res, 'user')
@@ -279,8 +228,9 @@ export default ({ navigation }) => {
   }, [])
 
   React.useLayoutEffect(() => {
-    // console.log('feishu'+(Math.floor(Math.random() * 10) + 1),'32323')
+
     navigation.setOptions({
+      tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyleDashBoard,
       headerTitle: () => (
         <View style={{
@@ -318,12 +268,17 @@ export default ({ navigation }) => {
         </View>
       )
     });
-  }, [userInfo]);
+  }, [
+    userInfo,
+    compositeAnim
+  ]);
+
   useFocusEffect(
     () => {
       scrollViewRef.current?.scrollTo({ x: 0, y: 0, animated: false });
     }
   );
+
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
@@ -338,92 +293,14 @@ export default ({ navigation }) => {
     }, [])
   );
 
-
-  //   const runOnPress = () => {
-  //     Animated.spring(anim, {
-  //       toValue: 0,
-  //       velocity: 7,
-  //       tension: -20,
-  //       friction: 3,
-  //       useNativeDriver: false
-  //     }).start(({ finished }) => {
-  //       /* 动画完成的回调函数 */
-
-  //     });;
-  //   }
-
-  //   useFocusEffect(
-  //     useCallback(() => {
-  //       runOnPress()
-  //     })
-  //   )
-
-  // console.log('indextabBarHeight', tabBarHeight)
-  // console.log('indexheaderHeight', headerHeight, StatusBar.currentHeight)
-
-
-
-  //   const dataCenters = [
-  //     { title: '上海数据中心', source: sjzx, key: 1 },
-  //     { title: '北京数据中心', source: sjzx, key: 2 },
-  //     { title: '江苏数据中心', source: sjzx, key: 3 },
-  //   ]
-  //   const { data=[]  } = naguantotal
-  //   {data:[{name:'健康',value:10000},
-  //   {name:'轻微',value:20000},
-  //   {name:'警告',value:30000},
-  //   {name:'严重',value:40000},
-  //   {name:'未知',value:50000},]}//naguantotal
-
-  //   const total = data.reduce((x, y) => {
-  //     x = x + y.value
-  //     return x
-  //   }, 0)
-  //   const healthCnt = data[0].value;
-  //   console.log(healthCnt,'healthCnt')
-  //   const defatulV = 2*total/98;
-  //   const arrPre = [{value:defatulV},...data].map(item => (item.value / (total+defatulV)) * 100)
-  // 0: {name: '健康', value: 1}
-  // 1: {name: '轻微', value: 0}
-  // 2: {name: '警告', value: 0}
-  // 3: {name: '严重', value: 1}
-  // 4: {name: '未知', value: 0}
-
-  //  const  _onScroll =(event)=> {
-  //     let y = event.nativeEvent.contentOffset.y;
-  //     console.log(y,'yyyyyyyyyy')
-  //  if(y>250) {
-  //         navigation.setOptions({
-  //             // header: null,
-  //             // headerStyle: {opacity: 0,},
-  //             headerTransparent : true
-  //         })
-
-  //     } else {
-  //         navigation.setOptions({
-  //             headerTransparent : false,
-  //             // headerStyle: {opacity: 1-(y / 250)},
-  //         })
-  //     } 
-  // }
   return (
     <ScrollView
       ref={scrollViewRef}
       style={{
         flex: 1,
-        // backgroundColor: colors.bg0,
       }}
       showsVerticalScrollIndicator={false}
-      //   onScroll={(event) => _onScroll(event)}
-      //   onScroll={Animated.event([
-      //     {
-      //       nativeEvent: {
-      //         contentOffset: {
-      //           y: scrollY
-      //         }
-      //       },
-      //     }
-      //   ], { useNativeDriver: false })}
+
       refreshControl={
         <RefreshControl
           title="正在加载中……"
@@ -436,7 +313,6 @@ export default ({ navigation }) => {
         />
       }
     >
-      {/* <WaterMarkViewCom> */}
 
       <View style={[styles.container]}>
 
@@ -465,61 +341,12 @@ export default ({ navigation }) => {
           justifyContent: 'space-around',
           alignSelf: 'center',
           width: windowWidth * 0.9,
-          // marginTop:-getHeightDp(30),
-          // marginBottom:getHeightDp(10),
-          // backgroundColor: colors.grey5,
           borderRadius: 5,
         }]}>
 
 
           {naguantotal.data.map((item, index) => {
-            //   const len = {
-            //     0: -300,
-            //     1: -150,
-            //     2: 0,
-            //     3: 150,
-            //     4: 300
-            //   }
-
             return <RenderItem key={index + 'nt'} index={index} item={item} total={total} colorList={colorList} />
-            //   <Animated.View
-            //     key={index}
-            //     style={[{
-            //       transform: [
-            //         {
-            //           scale: anim.interpolate({
-            //             inputRange: [0, 1],
-            //             outputRange: [1, 2],
-            //           })
-            //         },
-            //         {
-            //           translateX: anim.interpolate({
-            //             inputRange: [0, 1],
-            //             outputRange: [0, len[index]],
-            //           })
-            //         },
-            //         {
-            //           rotateZ: anim.interpolate({
-            //             inputRange: [0, 1],
-            //             outputRange: [
-            //               '0deg', '180deg'
-            //             ],
-            //           })
-            //         },
-            //         {
-            //           rotateY: anim.interpolate({
-            //             inputRange: [0, 1],
-            //             outputRange: [
-            //               '0deg', '720deg'
-            //             ],
-            //           })
-            //         },
-            //       ]
-            //     }
-            //     ]}
-            //     >
-            //     <RenderItem key={index} index={index} item={item} total={total} colorList={colorList} />
-            //   </Animated.View>
           }
 
           )}
@@ -535,17 +362,10 @@ export default ({ navigation }) => {
               colors={['#ffffff', '#ffffff', statusColorList[index]]}
               locations={[0.1, 0.95, 1]}
               style={[styles.yy, {
-                //   paddingTop: getHeightDp(10),
-                //   paddingBottom:getHeightDp(20),
                 paddingLeft: getWidthDp(30),
                 marginBottom: '4%',
                 width: "48%",
                 height: getHeightDp(150),
-                //   elevation:5,
-                //   borderWidth:1,
-                //   borderColor:colors.grey100,
-                //   borderStyle:'dashed',
-                //   backgroundColor: 'rgba(255,255,255,0.1)',
                 flexDirection: 'column',
                 justifyContent: 'space-evenly',
                 borderRadius: 5
@@ -626,8 +446,6 @@ export default ({ navigation }) => {
           </View>
         </WaterMarkViewCom>
       </View>
-      {/* </WaterMarkViewCom> */}
-
 
     </ScrollView >
   );
@@ -664,7 +482,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "flex-start",
-    // marginBottom: getHeightDp(20),
 
     marginTop: getHeightDp(40),
     alignSelf: 'center',
@@ -696,12 +513,6 @@ const styles = StyleSheet.create({
   imgSty1: {
     width: getWidthDp(80),
     height: getWidthDp(80),
-    // position: "absolute",
-    // zIndex:1111,
-    // top: 0,
-    // left: 0,
-    // bottom: 0,
-    // right: 0
   },
   yy: {
     shadowColor: "#000",

@@ -15,9 +15,9 @@ const TabNavigator = ({ titleItem, renderItem }) => {
         },
       }}
     >
-      {titleItem.map(({ name, data }) =>
+      {titleItem.map(({ name, data }, index) =>
         <Tab.Screen
-          key={name}
+          key={index}
           name={name}
           component={useCallback(
             () =>
