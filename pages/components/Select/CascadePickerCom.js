@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   View,
 } from 'react-native';
 import Modal from 'react-native-modal';
 import { CascadePicker } from "react-native-slidepicker";
-import { getHeightDp } from '@size';
 import { colors } from '@config';
 
 const CascadePickerCom = ({
@@ -24,6 +23,7 @@ const CascadePickerCom = ({
       <View style={{ backgroundColor: 'white' }}>
         {cascadesData && cascadesData.length > 0 ?
           <CascadePicker
+            borderTopRadius={20}
             dataSource={cascadesData}
             cancel={handleCancel}
             confirm={handleConfirm}

@@ -3,7 +3,7 @@ import {
   Animated,
   Easing
 } from 'react-native';
-import { useNavigation, useNavigationState } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 const name = {
@@ -14,7 +14,6 @@ const name = {
 }
 
 const useBottomAnimatedHooks = (indexTab = 0) => {
-  const index = useNavigationState(state => state.index);
   const navigation = useNavigation()
   let compositeAnim = new Animated.Value(0);
   const animatedStyles = [{ translateY: compositeAnim }]

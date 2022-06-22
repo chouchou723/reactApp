@@ -6,7 +6,6 @@ import {
   TextInput,
   TouchableOpacity
 } from 'react-native';
-import Modal from "react-native-modal";
 import { fetchApi } from '@utils'
 import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
