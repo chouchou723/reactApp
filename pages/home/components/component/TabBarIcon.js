@@ -1,16 +1,20 @@
+
 import React, { useEffect, useState, useRef } from 'react';
 import {
   Animated,
   Easing
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/Ionicons';
 
-
-const useTabBarIcon = () => {
+const TabBarIcon = ({ color, size }) => {
   const navigation = useNavigation()
   let compositeAnim = new Animated.Value(0);
 
-  const runDong = () => {
+
+  const animatedStyles = [{ translateY: compositeAnim }]
+
+  const run = () => {
     Animated.sequence([
       Animated.timing(compositeAnim, {
         toValue: -10,
@@ -29,19 +33,15 @@ const useTabBarIcon = () => {
 
   React.useEffect(() => {
     const unsubscribe = navigation.addListener('tabPress', (e) => {
-      // Prevent default behavior
-      e.preventDefault();
-      runDong()
-      // alert('Default behavior prevented');
-      // Do something manually
-      // ...
+      run()
     });
 
     return unsubscribe;
-  }, [navigation]);
+  }, [navigation, compositeAnim])
 
-  return { compositeAnim }
-
+  return <Animated.View style={animatedStyles} >
+    <Icon name="notifications-sharp" size={size} color={color} />
+  </Animated.View>
 }
 
-export default useTabBarIcon
+export default TabBarIcon

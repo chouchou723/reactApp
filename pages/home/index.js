@@ -49,7 +49,7 @@ function MyTabs({ navigation }) {
           title: '',
           tabBarIcon: ({ color, size, focused }) => {
 
-            focused && runDong()
+            //   focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >
@@ -71,7 +71,7 @@ function MyTabs({ navigation }) {
           headerShown: true,
           title: '资产',
           tabBarIcon: ({ color, size, focused }) => {
-            focused && runDong()
+            //   focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >
@@ -91,7 +91,7 @@ function MyTabs({ navigation }) {
           headerShown: true,
           title: '监测',
           tabBarIcon: ({ color, size, focused }) => {
-            focused && runDong()
+            //  focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >
@@ -111,7 +111,7 @@ function MyTabs({ navigation }) {
           title: '告警',
           headerShown: true,
           tabBarIcon: ({ color, size, focused }) => {
-            focused && runDong()
+            // focused && runDong()
             return <>{
               focused ?
                 <Animated.View style={animatedStyles} >

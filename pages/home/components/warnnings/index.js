@@ -4,6 +4,7 @@ import {
   FlatList,
   Animated,
   RefreshControl,
+  Easing
 } from 'react-native';
 import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
@@ -12,7 +13,8 @@ import { colors, commonSty } from '@config';
 import { Empty, WaterMarkViewCom } from '@components';
 import { GjRenderItem, RenderFooter } from '@components/RenderItems';
 import { useBackActionHooks, useBackCloseOpen } from '@usehooks';
-
+import Icon from 'react-native-vector-icons/Ionicons';
+import TabBarIcon from '../component/TabBarIcon';
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -47,6 +49,14 @@ export default (props) => {
   const scrollRef = useRef(null)
   const baseRef = useRef(null)
 
+
+
+  let compositeAnim = new Animated.Value(0);
+
+
+  const animatedStyles = [{ translateY: compositeAnim }]
+
+
   const clearState = () => {
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
@@ -67,13 +77,7 @@ export default (props) => {
     }
     getApi()
   }, [])
-  React.useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      // do something
-    });
 
-    return unsubscribe;
-  }, [navigation]);
 
   const onEndReached = () => {
 
@@ -150,9 +154,43 @@ export default (props) => {
     }, 0)
   }
 
+
+  const run = () => {
+    Animated.sequence([
+      Animated.timing(compositeAnim, {
+        toValue: -10,
+        easing: Easing.linear,
+        useNativeDriver: true
+      }),
+
+      Animated.timing(compositeAnim, {
+        toValue: 0,
+        easing: Easing.elastic(2),
+        useNativeDriver: true
+      }),
+    ]).start();
+  }
+
+  useEffect(() => {// 第一次执行TODO
+    run()
+  }, [])
+
+  React.useEffect(() => {
+    const unsubscribe = navigation.addListener('tabPress', (e) => {
+      run()
+    });
+
+    return unsubscribe;
+  }, [navigation, compositeAnim])
+
+
+
   React.useLayoutEffect(() => {
     navigation.setOptions({
-
+      tabBarIcon: ({ color, size, focused }) => <Animated.View style={animatedStyles} >
+        <Icon name="notifications-sharp" size={size} color={color} />
+      </Animated.View>,
+      //  tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='告警'
@@ -173,7 +211,7 @@ export default (props) => {
         />}
       />
     });
-  }, [isOpen, state, filterNum]);
+  }, [isOpen, state, filterNum, compositeAnim]);
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
     setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
