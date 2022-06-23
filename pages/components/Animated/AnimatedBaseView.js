@@ -76,7 +76,7 @@ const RenderItem = ({
 }
 
 export default forwardRef(({
-  height = getHeightDp(60) * 3,
+  height = getHeightDp(180),
   isOpen,
   label = 'name',
   value = 'id',
@@ -100,7 +100,6 @@ export default forwardRef(({
   const [list3, setList3] = useState([])
 
   useEffect(() => {
-    // new
     if (selectItem[label] || selectItem1[label] || selectItem2[label] || selectItem3[label]) {
       handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
     }

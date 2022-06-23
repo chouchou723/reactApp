@@ -11,7 +11,7 @@ import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp,getFontDp } from '@size'
+import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 
@@ -101,7 +101,7 @@ export default forwardRef(({
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
                 }}
-                  size={getFontDp(30)}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -116,7 +116,6 @@ export default forwardRef(({
                 //  labelWidth1={getWidthDp(150)}
                 screenStyle={true}
                 ref={baseRef1}
-                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={cascade1}
@@ -146,7 +145,7 @@ export default forwardRef(({
                   conditions.current.fid = undefined
                   conditions.current.fid = undefined
                 }}
-                  size={getFontDp(30)}
+                size={getFontDp(30)}
                 name="trash-outline"
               />
             </View>
@@ -160,7 +159,6 @@ export default forwardRef(({
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef2}
-                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={cascade3}
@@ -228,8 +226,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft:getWidthDp(20),
-    paddingRight:getWidthDp(20),
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)

@@ -190,7 +190,6 @@ export default forwardRef(({
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef1}
-                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={cascade1}
@@ -231,7 +230,6 @@ export default forwardRef(({
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef2}
-                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={cascade2}

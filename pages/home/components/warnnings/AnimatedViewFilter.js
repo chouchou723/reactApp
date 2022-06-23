@@ -226,7 +226,6 @@ export default forwardRef(({
               <AnimatedBaseView
                 screenStyle={true}
                 ref={baseRef}
-                height={getHeightDp(180)}
                 isOpen={isOpen}
                 selectColor={''}
                 options={options}
@@ -247,8 +246,6 @@ export default forwardRef(({
                   setIsShowDateSelect(false)
                   setStartDate(null)
                   setEndDate(null)
-                  // setDate1(new Date())
-                  // setDate2(new Date())
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
