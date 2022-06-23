@@ -115,9 +115,12 @@ export default (props) => {
         justifyContent: 'space-between'
       }
       return <>
-        <Text style={{ paddingBottom: getHeightDp(15) }}>
-          网络({partsObj?.inventory.length})
-        </Text>
+        <View style={{ width: '100%' }}>
+          <Text style={{ paddingBottom: getHeightDp(15) }}>
+            网络({partsObj?.inventory.length})
+          </Text>
+        </View>
+
         <View style={[sty,
           {
             borderBottomColor: colors.grey5,
@@ -160,7 +163,8 @@ export default (props) => {
           <View style={{
             flexDirection: 'row',
             flexWrap: 'wrap',
-            margin: getWidthDp(35),
+            margin: getWidthDp(25),
+            justifyContent: 'space-around'
           }}>
             {items_list()}
 
