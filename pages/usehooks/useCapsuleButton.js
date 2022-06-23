@@ -44,7 +44,7 @@ const useCapsuleButton = (data = []) => {
           }}>
             {
               data.map((name, index) =>
-                <TouchableOpacity onPress={() => setSindex(index)}>
+                <TouchableOpacity onPress={() => setSindex(index)} key={'assetDetail'+index}>
                   <View style={[{
                     width: getWidthDp(160),
                     height: getHeightDp(60),

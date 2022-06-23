@@ -45,7 +45,7 @@ export default (renderProps) => {
             { name: '厂商', value: manufacturer||'暂无' },
             { name: '型号', value: productName||'暂无' },
           ].map(({ name, value }, index) =>
-            <Text key={index} style={styles.itemView}>
+            <Text key={index+'jcrab'} style={styles.itemView}>
              <Text style={styles.textColor}>{name}:</Text>
               <Text style={styles.labelColor}>{value}</Text>
             </Text>

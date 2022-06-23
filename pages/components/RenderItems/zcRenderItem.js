@@ -81,7 +81,7 @@ const dt = deviceType.split('-')[0];
             { name: '序列号', value: serialNum||'暂无' },
             { name: '厂商', value: manufacturer||'暂无' },
             { name: '型号', value: productName||'暂无' },
-          ].map(({ name, value }, index) =><View style={styles.itemView} key={index}>
+          ].map(({ name, value }, index) =><View style={styles.itemView} key={index+'zcrit'}>
            
               <Text style={styles.textColor}>{name}:</Text>
               <Text style={styles.labelColor}>{value}</Text>

@@ -187,6 +187,7 @@ export const WarnningsColors = {
   Critical: "#f10000",
   Warning: "#ff5f00",
   Minor: "#fcd818",
+  OK:'#1fd0a2'
 }
 export const WarnningsKeyToValue = {
   Critical: "严重",

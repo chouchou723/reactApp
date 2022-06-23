@@ -46,9 +46,11 @@ export default (props) => {
   ]
 
   const data3 = [
-    { name: '严重告警', value: warningInfo.critical, titleColor: WarnningsColors['Critical'] },
-    { name: '警告告警', value: warningInfo.warning, titleColor: WarnningsColors['Minor'] },
-    { name: '轻微告警', value: warningInfo.minor, titleColor: WarnningsColors['Warning'] },
+      { name: '网络状态', value: info?.monitState==='0'?'离线':'在线', color:info.monitState==='0'? WarnningsColors['Critical']: WarnningsColors['OK'] },
+      { name: '电源状态', value: info.powerState==='On'?'已上电':'已下电', color: info.powerState!=='On'? WarnningsColors['Critical']: WarnningsColors['OK'] },
+    { name: '严重告警', value: warningInfo.critical, titleColor: WarnningsColors['Critical'], color: WarnningsColors['Critical'] },
+    { name: '警告告警', value: warningInfo.warning, titleColor: WarnningsColors['Warning'], color: WarnningsColors['Warning'] },
+    { name: '轻微告警', value: warningInfo.minor, titleColor: WarnningsColors['Minor'] ,color: WarnningsColors['Minor'] },
   ]
 
   if (index === 0) {
@@ -90,10 +92,11 @@ export default (props) => {
         {Object.entries(partsObj)
           .filter(item => Array.isArray(item[1]))
           .map((item, index) =>
-            <Card key={index} item={item} />
+            <Card key={index+'lcard'} item={item}  rowIndex={index} length={Object.entries(partsObj)
+                .filter(item => Array.isArray(item[1])).length}/>
           )
         }
-        {
+        {/* {
           Object.entries(partsObj)
             .filter(item => Array.isArray(item[1])).length % 2 !== 0 ?
             <View style={{
@@ -103,7 +106,7 @@ export default (props) => {
             }}>
             </View>
             : null
-        }
+        } */}
       </>
     }
     if (isType(partsObj?.inventory) === 'array') {// 网络
@@ -112,12 +115,16 @@ export default (props) => {
         flexDirection: 'row',
         width: '100%',
         marginBottom: getHeightDp(20),
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        paddingLeft:getWidthDp(20),
+        paddingRight:getWidthDp(20),
       }
       return <>
-        <View style={{ width: '100%' }}>
-          <Text style={{ paddingBottom: getHeightDp(15) }}>
-            网络({partsObj?.inventory.length})
+        <View style={{ width: '100%',backgroundColor:'white',alignItems:'center',justifyContent:'center',paddingBottom: getHeightDp(15),
+   marginBottom: getHeightDp(15),borderBottomColor: colors.grey5,
+    borderBottomWidth: 1, }}>
+          <Text style={{fontSize:getFontDp(32),fontWeight:'bold'}}>
+            网络端口({partsObj?.inventory.length})
           </Text>
         </View>
 
@@ -128,16 +135,16 @@ export default (props) => {
             paddingBottom: getHeightDp(15)
           }]} >
           {['名称', 'MAC地址', '速率', '状态'].map((it, index) =>
-            <Text key={index} style={{ width: w[index] }}>{it}</Text>)}
+            <Text key={index+'fgh'} style={{ width: w[index] }}>{it}</Text>)}
         </View>
         {
           partsObj.inventory
             .map(({ name, mac, speed, status }, index) =>
-              <View key={index} style={sty}>
+              <View key={index+'abc'} style={sty}>
                 {[name, mac, speed, status].map((it, index) =>
                   <Text
-                    key={index}
-                    numberOfLines={1}
+                    key={index+'def'}
+                    // numberOfLines={1}
                     style={{
                       width: w[index],
                       // backgroundColor: colors.grey5

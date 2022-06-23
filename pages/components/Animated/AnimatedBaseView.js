@@ -41,7 +41,7 @@ const RenderItem = ({
       {data?.map((it, index) => {
 
         return <TouchableOpacity
-          key={index}
+          key={index+'aane'}
           onPress={() => {
             handleClick(it)
           }}
