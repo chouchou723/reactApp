@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Text } from 'react-native-elements';
 import { commonSty } from '@config';
+import { getHeightDp } from '@size';
 
 const RenderItem = ({
   data,
@@ -32,10 +33,11 @@ const RenderItem = ({
   }
 
   return (
-    <ScrollView style={[{
-      height: height,
-      //   borderRadius: 10,
-    }]}
+    <ScrollView
+      snapToInterval={getHeightDp(60)}
+      style={[{
+        height: height,
+      }]}
       showsVerticalScrollIndicator={false}
     >
       {data?.map((it, index) => {
@@ -50,7 +52,7 @@ const RenderItem = ({
             style={[
               handleSelectBgColor(selectItem, it),
               {
-                ...labelSty
+                ...labelSty,
               },
             ]}
           >
@@ -74,7 +76,7 @@ const RenderItem = ({
 }
 
 export default forwardRef(({
-  height,
+  height = getHeightDp(60) * 3,
   isOpen,
   label = 'name',
   value = 'id',

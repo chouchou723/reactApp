@@ -19,7 +19,7 @@ import { Text, Chip, Button, Card } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors, commonSty } from '@config'
 const { width, height } = Dimensions.get('window')
-import { wdp, getHeightDp, getWidthDp,getFontDp } from '@size'
+import { wdp, getHeightDp, getWidthDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 
@@ -79,6 +79,7 @@ export default forwardRef(({
     conditions.current.assetStatus = undefined
     setAssetStatus(null)
   }
+
   useImperativeHandle(ref, () => ({
     handleReset,
   }));
@@ -148,9 +149,9 @@ export default forwardRef(({
                           commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
                       >
                         {name}</Text>
-                        {assetStatus === id ?(  <Icon name="ios-checkmark-circle"   size={getFontDp(30)} style={{color:colors.feishu7,position:'absolute',bottom:0,right:0}}></Icon>):
+                      {assetStatus === id ? (<Icon name="ios-checkmark-circle" size={getFontDp(30)} style={{ color: colors.feishu7, position: 'absolute', bottom: 0, right: 0 }}></Icon>) :
                         (null)}
-                      
+
                     </View>
                   </TouchableOpacity>
                 )}
@@ -298,8 +299,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft:getWidthDp(20),
-    paddingRight:getWidthDp(20),
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -322,9 +323,9 @@ const styles = StyleSheet.create({
     // borderColor: colors.grey5,
     // borderWidth: 1
   },
-  title1:{
+  title1: {
     fontSize: getFontDp(32),
-    marginTop:getHeightDp(30)
+    marginTop: getHeightDp(30)
   },
   title: {
     // fontWeight: '500',
