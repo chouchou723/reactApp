@@ -141,116 +141,121 @@ const ZhiChanAdd = (props) => {
 
 
 
-  return <View style={{ backgroundColor: colors.white, flex: 1 }} >
-    <View style={{ margin: getHeightDp(15) }}>
-      <View style={styles.inputSty}>
-        <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
-          <Text>资产名称</Text>
-        </View>
-        <TextInput
-          style={styles.inputBorder}
-          placeholder='请输入'
-          onChangeText={text => {
-            if (text) {
-              seterr1('')
-            } else {
-              seterr1('资产名称必填')
-            }
-            setzcmc(text)
-          }}
-          value={zcmc}
-          errorMessage='ENTER A VALID ERROR HERE'
-        />
-      </View>
-
-      <Text style={styles.errFontSize}>{err1}</Text>
-
-
-      <View style={styles.inputSty}>
-        <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
-          <Text> </Text>
-          <Text>序列号</Text>
-        </View>
-        <TextInput
-          style={styles.inputBorder}
-          placeholder='请输入'
-          onChangeText={text => setxlh(text)}
-          value={xlh}
-        />
-      </View>
-
-      <View style={styles.inputSty}>
-        <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
-          <Text> </Text>
-          <Text>资产IP</Text>
-        </View>
-        <TextInput
-          style={styles.inputBorder}
-          placeholder='请输入'
-          onChangeText={text => setip(text)}
-          value={ip}
-        />
-      </View>
-
-      <View style={styles.selectSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
-          <Text>资产类型</Text>
-          <TouchableOpacity onPress={() => onselect(1)}>
-            <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
-              {(zclx || []).map(it => it?.name).join('/') || '请选择'}
-            </Text>
-          </TouchableOpacity>
-        </View>
-        <Icon
-          name="chevron-forward-outline"
-          size={24}
-          color={colors.grey4}
-          style={{ alignSelf: 'flex-end' }}
-        />
-      </View>
-
-      <Text style={styles.errFontSize}>{err2}</Text>
-
-
-      <View style={styles.selectSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
-          <Text>资产厂商</Text>
-          <TouchableOpacity onPress={() => onselect(2)}>
-            <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
-              {(zccs || []).map(it => it?.name).join('/') || '请选择'}
-            </Text>
-          </TouchableOpacity>
+  return <>
+    <View style={{ backgroundColor: colors.white, flex: 1 }} >
+      <View style={{ margin: getHeightDp(15) }}>
+        <View style={styles.inputSty}>
+          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
+            <Text style={{ color: 'red' }}>*</Text>
+            <Text>资产名称</Text>
+          </View>
+          <TextInput
+            style={styles.inputBorder}
+            placeholder='请输入'
+            onChangeText={text => {
+              if (text) {
+                seterr1('')
+              } else {
+                seterr1('资产名称必填')
+              }
+              setzcmc(text)
+            }}
+            value={zcmc}
+            errorMessage='ENTER A VALID ERROR HERE'
+          />
         </View>
 
-        <Icon
-          name="chevron-forward-outline"
-          size={24}
-          color={colors.grey4}
-          style={{ alignSelf: 'flex-end' }}
-        />
+        <Text style={styles.errFontSize}>{err1}</Text>
+
+
+        <View style={styles.inputSty}>
+          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
+            <Text> </Text>
+            <Text>序列号</Text>
+          </View>
+          <TextInput
+            style={styles.inputBorder}
+            placeholder='请输入'
+            onChangeText={text => setxlh(text)}
+            value={xlh}
+          />
+        </View>
+
+        <View style={styles.inputSty}>
+          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
+            <Text> </Text>
+            <Text>资产IP</Text>
+          </View>
+          <TextInput
+            style={styles.inputBorder}
+            placeholder='请输入'
+            onChangeText={text => setip(text)}
+            value={ip}
+          />
+        </View>
+
+        <View style={styles.selectSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={{ color: 'red' }}>*</Text>
+            <Text>资产类型</Text>
+            <TouchableOpacity onPress={() => onselect(1)}>
+              <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
+                {(zclx || []).map(it => it?.name).join('/') || '请选择'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <Icon
+            name="chevron-forward-outline"
+            size={24}
+            color={colors.grey4}
+            style={{ alignSelf: 'flex-end' }}
+          />
+        </View>
+
+        <Text style={styles.errFontSize}>{err2}</Text>
+
+
+        <View style={styles.selectSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={{ color: 'red' }}>*</Text>
+            <Text>资产厂商</Text>
+            <TouchableOpacity onPress={() => onselect(2)}>
+              <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
+                {(zccs || []).map(it => it?.name).join('/') || '请选择'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <Icon
+            name="chevron-forward-outline"
+            size={24}
+            color={colors.grey4}
+            style={{ alignSelf: 'flex-end' }}
+          />
+        </View>
+
+        <Text style={styles.errFontSize}>{err3}</Text>
+
+
+        <View style={{ marginTop: getHeightDp(50) }}>
+          <Text style={styles.fontSty}>说明:</Text>
+          <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
+          <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
+        </View>
+
+
       </View>
-
-      <Text style={styles.errFontSize}>{err3}</Text>
-
-
-      <View style={{ marginTop: getHeightDp(50) }}>
-        <Text style={styles.fontSty}>说明:</Text>
-        <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-        <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
-      </View>
-
-      <CascadePickerCom
-        modalVisible={isVisible}
-        cascadesData={cascadesData}
-        handleCancel={handleCancel}
-        handleConfirm={handleConfirm}
-        menuLevel={menuLevel}
-      />
     </View>
-  </View>
+    <CascadePickerCom
+      modalVisible={isVisible}
+      cascadesData={cascadesData}
+      handleCancel={handleCancel}
+      handleConfirm={handleConfirm}
+      menuLevel={menuLevel}
+      setIsVisible={setIsVisible}
+    />
+  </>
+
 }
 
 export default ZhiChanAdd

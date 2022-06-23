@@ -3,7 +3,7 @@ import {
   View,
   ScrollView,
 } from 'react-native';
-import { colors, Text, Tooltip, Avatar } from 'react-native-elements'
+import { colors, Text } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
@@ -93,7 +93,6 @@ export default (props) => {
             <Card key={index} item={item} />
           )
         }
-
         {
           Object.entries(partsObj)
             .filter(item => Array.isArray(item[1])).length % 2 !== 0 ?
@@ -116,6 +115,9 @@ export default (props) => {
         justifyContent: 'space-between'
       }
       return <>
+        <Text style={{ paddingBottom: getHeightDp(15) }}>
+          网络({partsObj?.inventory.length})
+        </Text>
         <View style={[sty,
           {
             borderBottomColor: colors.grey5,
@@ -157,10 +159,8 @@ export default (props) => {
 
           <View style={{
             flexDirection: 'row',
-            justifyContent: 'space-around',
             flexWrap: 'wrap',
-            marginHorizontal: getWidthDp(20),
-            marginTop: getHeightDp(30),
+            margin: getWidthDp(35),
           }}>
             {items_list()}
 

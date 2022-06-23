@@ -18,6 +18,7 @@ const CascadePickerCom = ({
       style={{ flex: 1, margin: 0, justifyContent: 'flex-end' }}
       testID={'modal'}
       isVisible={modalVisible}
+      coverScreen={false}
     >
 
       <View style={{ backgroundColor: 'white' }}>
