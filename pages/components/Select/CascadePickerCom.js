@@ -5,6 +5,7 @@ import {
 import Modal from 'react-native-modal';
 import { CascadePicker } from "react-native-slidepicker";
 import { colors } from '@config';
+import { getHeightDp } from '@size';
 
 const CascadePickerCom = ({
   modalVisible,
@@ -30,7 +31,7 @@ const CascadePickerCom = ({
             confirm={handleConfirm}
             pickerDeep={menuLevel}
             pickerStyle={{
-              visibleNum: 5,
+              visibleNum: 3,
               activeBgColor: colors.grey5,
               activeBgOpacity: 0.5,
               activeFontSize: 19,
@@ -47,6 +48,7 @@ const CascadePickerCom = ({
               cancelStyle: { color: colors.primary },
             }}
           /> : null}
+        <View style={{ height: getHeightDp(60) }}></View>
       </View>
     </Modal>
   )
