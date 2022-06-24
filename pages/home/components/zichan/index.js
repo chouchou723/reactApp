@@ -65,7 +65,7 @@ export default (props) => {
     if (scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
-    handleSearch();
+    handleSearch(true);
   }
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)

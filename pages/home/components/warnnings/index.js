@@ -59,7 +59,7 @@ export default (props) => {
     conditionsRef.current = {}
     setFilterNum(0)
     setState('untreated');
-    handleSearch();
+    handleSearch(true);
   }
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
