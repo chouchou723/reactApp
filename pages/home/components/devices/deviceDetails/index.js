@@ -91,7 +91,10 @@ export default (props) => {
     }
 
     if (Object.keys(partsObj).length > 1) {
-      const obj = deviceType.split('-')[0] === 1 ? nameByServer : nameByStoragesgitr
+
+      const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
+      console.log('partsObj', partsObj)
+      console.log('obj', obj, deviceType.split('-')[0])
       return Object.entries(obj).map(([en, zh]) => {
         const item = Object.entries(partsObj)
           .filter(item => Array.isArray(item[1]))
