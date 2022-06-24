@@ -204,32 +204,33 @@ export const nameByServer = {
   fans: '风扇',
   PCIeDevices: 'PCIe',
 }
-
+export const nameByStorages = {
+  enclosure_info: '机框',
+  controller: '控制器',
+  storages: '存储',
+  power: '电源',
+  backup_power: 'BBU',
+  fans: '风扇',
+  intf_module: '接口模块',
+  // port: '接口',
+  // eth_port: 'eth端口',
+  // fc_port: 'fc端口',
+  // fcoe_port: 'fcoe端口',
+  // ib_port: 'ib端端口',
+  filesystem: '文件系统',
+}
 export const deviceNameZh = {
   cpu: '处理器',
   memory: '内存',
   storages: '存储',
   networkadapters: '网络',
-  power: '电源',
-  fans: '风扇',
   PCIeDevices: 'PCIe',
-
   boards: '主板',
   chassis: '机箱风扇',
   drive: '驱动',
   manager: '管理器',
   system: '系统',
   volumes: '容量',
-
-  backup_power: 'BBU',
-  controller: '控制器',
   disk: '硬盘',
-  enclosure_info: '附件信息',
-  eth_port: 'eth端口',
-  fc_port: 'fc端口',
-  fcoe_port: 'fcoe端口',
-  filesystem: '文件系统',
-  ib_port: 'ib端端口',
-  intf_module: '',
   lun: 'LUN'
 }

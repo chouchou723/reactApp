@@ -20,7 +20,7 @@ const total = (list) => {
   return 0
 }
 
-export default ({ item, rowIndex, length }) => {
+export default ({ item }) => {
   return (
     <LinearGradient
       key={1}

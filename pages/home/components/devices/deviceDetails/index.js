@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { colors, Text } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
-import { isType, nameByServer, WarnningsColors } from '@utils'
+import { isType, nameByServer, nameByStorages, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
@@ -14,7 +14,7 @@ import { Empty } from '@/components';
 
 export default (props) => {
   const { route } = props
-  const id = route.params.id
+  const { id, deviceType } = route.params
 
   const index = useCapsuleButton([
     '基础信息',
@@ -91,15 +91,18 @@ export default (props) => {
     }
 
     if (Object.keys(partsObj).length > 1) {
-      return Object.entries(nameByServer).map(([en, zh]) => {
+      const obj = deviceType.split('-')[0] === 1 ? nameByServer : nameByStorages
+      return Object.entries(obj).map(([en, zh]) => {
         const item = Object.entries(partsObj)
           .filter(item => Array.isArray(item[1]))
           .find(item => item[0] === en)
+
+        if (!item) {
+          return
+        }
         return <Card
           key={en + 'lcard'}
           item={{ ...item, zname: zh }}
-          rowIndex={index}
-          length={item[1].length}
         />
       })
     }
