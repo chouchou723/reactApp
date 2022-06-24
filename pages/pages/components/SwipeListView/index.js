@@ -10,6 +10,11 @@ import { fetchApi } from '@utils'
 import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
+import { getHeightDp, getWidthDp,getFontDp } from '@size';
+import Icon from 'react-native-vector-icons/Ionicons';
+import { colors } from '@config';
+import { navigate } from '../../../../RootNavigation';
+
 
 export default function SwipeListViewCom({ guid }) {
   const [visible, setVisible] = useState(false);
@@ -30,23 +35,30 @@ export default function SwipeListViewCom({ guid }) {
     setVisible(!visible);
   };
 
-
-  const colors = {
-    Critical: "red",
-    Warning: "#DAA520",
-    Minor: "#FFDAB9",
+  const wcolors = {
+    Critical: colors.critical,
+    Warning: colors.warning,
+    Minor:colors.minor,
   }
+//   const colors = {
+//     Critical: "red",
+//     Warning: "#DAA520",
+//     Minor: "#FFDAB9",
+//   }
   const renderItem = data => (
     <TouchableHighlight
-      onPress={() => console.log('You touched me')}
+    activeOpacity={0.6}
+    underlayColor={colors.bg1}
+    onPress={() => navigate('warnDetails', { item: JSON.stringify(data) })}
       style={styles.rowFront}
-      underlayColor={'#AAA'}
     >
-      <View style={{ justifyContent: 'space-around', height: 50 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <View style={{
-            backgroundColor: colors[data?.item?.severity],
-            padding: 3,
+      <View style={{ alignItems: 'flex-start' }}>
+          {/* <View style={{
+            backgroundColor: wcolors[data?.item?.severity],
+            paddingLeft:getWidthDp(15),
+            paddingRight:getWidthDp(15),
+            paddingTop:getHeightDp(5),
+            paddingBottom:getHeightDp(5),
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 6
@@ -61,13 +73,34 @@ export default function SwipeListViewCom({ guid }) {
                   Minor: "轻微",
                 }[data?.item?.severity]
               }</Text>
+          </View> */}
+          {/* <View>    
+          <Text>({data?.item?.id})</Text>
           </View>
-          <Text>&nbsp;{data?.item?.id}{data?.item?.message?.slice(0, 30)}</Text>
+          <View>    
+          <Text>{data?.item?.message}</Text>
+          </View> */}
+          <View style={{flexDirection:'row'}}>
+            <Icon name="information-circle-sharp" size={20} color={colors.blue} />
+
+            
+            <Text style={styles.idLabel}>{data?.item?.id}</Text>
+          </View>
+             <View style={styles.messageView}>
+            <Icon name="alert-circle-outline" size={20} color={wcolors[data?.item?.severity]} />
+            <Text numberOfLines={3}
+              style={styles.textColor}>{data?.item?.message}</Text>
+          </View>
+          <View style={styles.timeView}>
+            <Icon name="time-outline" size={20} color={colors.grey3} />
+            <Text style={styles.labelColor}>{data?.item?.createTime}</Text>
+            
+
         </View>
 
-        <View>
+        {/* <View>
           <Text style={{ fontSize: 12, color: '#888888' }}>{data?.item?.createTime}</Text>
-        </View>
+        </View> */}
       </View>
     </TouchableHighlight>
   );
@@ -108,13 +141,13 @@ export default function SwipeListViewCom({ guid }) {
     if (showFoot === 1) {
       return (
         <View style={styles.footer}>
-          <Text>没有更多数据了</Text>
+          <Text style={{color:colors.grey100}}>没有更多数据了</Text>
         </View>
       );
     } else if (showFoot === 2) {
       return (
         <View style={styles.footer}>
-          <Text>正在加载更多数据...</Text>
+          <Text  style={{color:colors.grey100}}>正在加载更多数据...</Text>
         </View>
       );
     } else if (showFoot === 0) {
@@ -290,8 +323,11 @@ const styles = StyleSheet.create({
     borderBottomColor: '#DDDDDD',
     borderBottomWidth: 1,
     justifyContent: 'center',
-    height: 60,
-    padding: 15
+    // height:getHeightDp(150),
+    paddingLeft:getWidthDp(50),
+    paddingRight:getWidthDp(50),
+    paddingTop:getHeightDp(20),
+    paddingBottom:getHeightDp(20),
   },
   rowBack: {
     height: 60,
@@ -321,5 +357,33 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
+    marginTop:getHeightDp(20),
   },
+  timeView:{
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: getHeightDp(5)
+  },
+messageView:{
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingRight:getWidthDp(30),
+    marginBottom:getHeightDp(10)
+    // paddingLeft:getWidthDp(10),
+  },
+  textColor: {
+    color: colors.grey500,
+    fontWeight:'bold',
+    fontSize:getFontDp(30),
+    marginLeft:getWidthDp(20)
+  },
+  labelColor: {
+    color: colors.grey3,
+    fontSize:getFontDp(30),
+    marginLeft:getWidthDp(20),
+  },
+  idLabel:{
+    marginLeft:getWidthDp(20),
+
+  }
 });

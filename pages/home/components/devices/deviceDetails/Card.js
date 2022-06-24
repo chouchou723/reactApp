@@ -30,20 +30,22 @@ function change() {
   return color;
 }
 
-export default ({ item }) => {
+export default ({ item,rowIndex,length }) => {
   return (
     <LinearGradient
       key={1}
-      colors={['#ffffff', '#ffffff', change()]}
-      locations={[0.1, 0.95, 1]}
+      colors={['#ffffff', '#ffffff']}
+      locations={[0.95, 1]}
       style={[styles.yy, {
         paddingLeft: getWidthDp(30),
         marginBottom: '4%',
         width: "45%",
         height: getHeightDp(150),
-        flexDirection: 'column',
+        // flexDirection: 'column',
         justifyContent: 'space-evenly',
-        borderRadius: 5
+        borderRadius: 5,
+        alignSelf:'center'
+        // justi:rowIndex===(length-1)?'red':'blue'
       }]}>
       <View style={{
         flexDirection: 'column',
@@ -70,7 +72,7 @@ export default ({ item }) => {
             { name: '正常', value: total(item[1]), state: 'success', color: colors.ok },
             { name: '异常', value: item[1].length - total(item[1]), state: 'error', color: 'red' },
           ].map((it, index) =>
-            <View key={index} style={{ flexDirection: 'row' }}>
+            <View key={index+'aaefje'} style={{ flexDirection: 'row' }}>
               <Text style={[styles.item, { color: it.color }]}>
                 <Badge status={it.state} />&nbsp;{it.name}: </Text>
               <Text>{it.value}</Text>

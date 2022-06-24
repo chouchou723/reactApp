@@ -16,8 +16,8 @@ const Details = ({ info = {} }) => {
     tag,
     usefulLife,
     description,
-    bussinessChinese,
-    restfulName
+    joinBussiness,
+    chargePerson
   } = info
 
   const data1 = [
@@ -32,12 +32,11 @@ const Details = ({ info = {} }) => {
     { name: '资产额定功率(W)', value: deviceRatedPower },
     { name: '资产智能标签', value: tag },
     { name: '投入使用日期', value: productionDate },
-    { name: '使用年限', value: usefulLife },
+    // { name: '使用年限', value: usefulLife },
     { name: '描述', value: description },
   ]
   const data2 = [
-    { name: '关联业务', value: bussinessChinese },
-    { name: '资产责任人', value: restfulName },
+   
     {
       name: '资产状态信息', value: [{
         label: '已接收',
@@ -56,12 +55,14 @@ const Details = ({ info = {} }) => {
         value: 'emigrate'
       }].find(item => item.value === info?.assetStatus)?.label
     },
-    { name: '业务状态', value: +info?.bussinessStatus == 1 ? '已上线' : '未上线' },
-    { name: '资产序列号', value: serialNum },
-    { name: '资产类型', value: joinDeviceType },
-    { name: '纳管状态', value: +info?.incorporateManagementStatus == 1 ? '已纳管' : '未纳管' },
-    { name: '维保信息', value: +info?.maintenanceStatus == 1 ? '已填写' : '未填写' },
     { name: '供电状态', value: +info?.powerSupplyStatus === 1 ? '已上电' : '未上电' },
+    { name: '纳管状态', value: +info?.incorporateManagementStatus == 1 ? '已纳管' : '未纳管' },
+    { name: '业务状态', value: +info?.bussinessStatus == 1 ? '已上线' : '未上线' },
+    { name: '关联业务', value: joinBussiness },
+    // { name: '资产序列号', value: serialNum },
+    // { name: '资产类型', value: joinDeviceType },
+    { name: '维保信息', value: +info?.maintenanceStatus == 1 ? '已填写' : '未填写' },
+    { name: '资产责任人', value: chargePerson },
   ]
 
   const data3 = [
@@ -74,11 +75,11 @@ const Details = ({ info = {} }) => {
   ]
 
   return (
-    <TabNavigator
+    <TabNavigator key="zidee"
       titleItem={[
-        { name: "资产基本信息", data: data1 },
-        { name: "资产状态信息", data: data2 },
-        { name: "资产位置信息", data: data3 }
+        { name: "资产基本信息", data: data1,key:'zjx1' },
+        { name: "资产状态信息", data: data2,key:'zjx2' },
+        { name: "资产位置信息", data: data3,key:'zjx3' }
       ]}
       renderItem={data => <DetailRenderItem data={data} />}
     />

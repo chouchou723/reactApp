@@ -70,7 +70,7 @@ export default forwardRef(({
         <ScrollView style={{ flex: 1, height: sHeight }}>
           {date.map((v, index) =>
             <TouchableOpacity
-              key={index}
+              key={index+'ddtt'}
               onPress={() => setDate(v)}
             >
               <View style={[

@@ -24,22 +24,22 @@ export default ({ data = [] }) => {
     <View style={styles.container}>
       {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
-          key={index}
+          key={'zzdl'+index}
           style={{
-            marginHorizontal: getHeightDp(20),
-            marginTop: getHeightDp(10),
+            marginHorizontal: getHeightDp(30),
+            marginTop: getHeightDp(20),
             marginBottom: index === data.length - 1 ? getHeightDp(20) : 0,
             // height: getHeightDp(65),
             justifyContent: 'space-between',
           }}>
           <Text
             style={{
-              color: titleColor ? titleColor : colors.grey2
+              color: titleColor ? titleColor : colors.grey500
             }}>
             {name}
           </Text>
           <Text style={{
-            color: color ? color : 'black', marginTop: getHeightDp(5),
+            color: color ? color :  colors.grey3, marginTop: getHeightDp(5),
           }}>{showString(value)}</Text>
         </View>
       )}
