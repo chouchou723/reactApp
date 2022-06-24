@@ -7,7 +7,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Text, Badge } from 'react-native-elements';
 import { getFontDp, getWidthDp, getHeightDp } from '@size';
 import { colors } from '@config';
-import { deviceNameZh } from '@utils';
 
 const total = (list) => {
   if (Array.isArray(list)) {
@@ -21,16 +20,7 @@ const total = (list) => {
   return 0
 }
 
-function change() {
-  var color = "#";
-  var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];//这是颜色构成的所有情况
-  for (var i = 0; i < 6; i++) {
-    color += randomArr[parseInt(Math.random() * 15)];
-  }
-  return color;
-}
-
-export default ({ item,rowIndex,length }) => {
+export default ({ item, rowIndex, length }) => {
   return (
     <LinearGradient
       key={1}
@@ -44,7 +34,7 @@ export default ({ item,rowIndex,length }) => {
         // flexDirection: 'column',
         justifyContent: 'space-evenly',
         borderRadius: 5,
-        alignSelf:'center'
+        alignSelf: 'center'
         // justi:rowIndex===(length-1)?'red':'blue'
       }]}>
       <View style={{
@@ -60,7 +50,7 @@ export default ({ item,rowIndex,length }) => {
           // backgroundColor: 'green',
           fontWeight: '500'
         }}>
-          {`${deviceNameZh[item[0]]}(${item[1].length})`}
+          {`${item.zname}(${item[1].length})`}
         </Text>
         <View style={{
           marginTop: getHeightDp(20),
@@ -72,7 +62,7 @@ export default ({ item,rowIndex,length }) => {
             { name: '正常', value: total(item[1]), state: 'success', color: colors.ok },
             { name: '异常', value: item[1].length - total(item[1]), state: 'error', color: 'red' },
           ].map((it, index) =>
-            <View key={index+'aaefje'} style={{ flexDirection: 'row' }}>
+            <View key={index + 'aaefje'} style={{ flexDirection: 'row' }}>
               <Text style={[styles.item, { color: it.color }]}>
                 <Badge status={it.state} />&nbsp;{it.name}: </Text>
               <Text>{it.value}</Text>

@@ -187,7 +187,7 @@ export const WarnningsColors = {
   Critical: "#f10000",
   Warning: "#ff5f00",
   Minor: "#fcd818",
-  OK:'#1fd0a2'
+  OK: '#1fd0a2'
 }
 export const WarnningsKeyToValue = {
   Critical: "严重",
@@ -195,18 +195,29 @@ export const WarnningsKeyToValue = {
   Minor: "轻微",
 }
 
-export const deviceNameZh = {
-  PCIeDevices: 'PCIe',
-  boards: '主板',
-  chassis: '机箱风扇',
+export const nameByServer = {
   cpu: '处理器',
-  drive: '驱动',
-  fans: '风扇',
-  manager: '管理器',
   memory: '内存',
+  storages: '存储',
   networkadapters: '网络',
   power: '电源',
+  fans: '风扇',
+  PCIeDevices: 'PCIe',
+}
+
+export const deviceNameZh = {
+  cpu: '处理器',
+  memory: '内存',
   storages: '存储',
+  networkadapters: '网络',
+  power: '电源',
+  fans: '风扇',
+  PCIeDevices: 'PCIe',
+
+  boards: '主板',
+  chassis: '机箱风扇',
+  drive: '驱动',
+  manager: '管理器',
   system: '系统',
   volumes: '容量',
 

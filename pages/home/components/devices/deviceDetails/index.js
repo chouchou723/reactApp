@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { colors, Text } from 'react-native-elements'
 import Icon from 'react-native-vector-icons/Ionicons';
-import { isType, WarnningsColors } from '@utils'
+import { isType, nameByServer, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
@@ -82,33 +82,28 @@ export default (props) => {
     return it
   }
 
+
+
   const items_list = () => {
 
     if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
       return <Empty isBottom={false} />
     }
+
     if (Object.keys(partsObj).length > 1) {
-      return <>
-        {Object.entries(partsObj)
+      return Object.entries(nameByServer).map(([en, zh]) => {
+        const item = Object.entries(partsObj)
           .filter(item => Array.isArray(item[1]))
-          .map((item, index) =>
-            <Card key={index + 'lcard'} item={item} rowIndex={index} length={Object.entries(partsObj)
-              .filter(item => Array.isArray(item[1])).length} />
-          )
-        }
-        {/* {
-          Object.entries(partsObj)
-            .filter(item => Array.isArray(item[1])).length % 2 !== 0 ?
-            <View style={{
-              marginBottom: '4%',
-              width: "45%",
-              height: getHeightDp(150),
-            }}>
-            </View>
-            : null
-        } */}
-      </>
+          .find(item => item[0] === en)
+        return <Card
+          key={en + 'lcard'}
+          item={{ ...item, zname: zh }}
+          rowIndex={index}
+          length={item[1].length}
+        />
+      })
     }
+
     if (isType(partsObj?.inventory) === 'array') {// 网络
       const w = ['35%', '30%', '15%', '10%']
       const sty = {
