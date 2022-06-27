@@ -38,7 +38,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { commonSty, colors } from '@config'
 // import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS, request } from 'react-native-permissions';
-import { useBottomAnimatedHooks } from '@usehooks';
+import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
 
 const RenderItem = ({ index, item, total, colorList }) => {
 
@@ -115,7 +115,6 @@ export default ({ navigation }) => {
     { name: '未知', value: 0 },]
   });
   const [dClist, setDClist] = useState([]);
-  const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
   const [total, setTotal] = useState(0);
   const [healthCnt, setHealthCnt] = useState(0);
   const [arrPre, setArrPre] = useState('');
@@ -128,6 +127,9 @@ export default ({ navigation }) => {
     { title: '机房数量', source: img5, total: 0 },
     { title: '机柜数量', source: img2, total: 0 },
   ]);
+
+  const userInfo = userInfohooks()
+
   const colorList = [
     ["transparent", "transparent"],
     ['#60d6b7', '#1fd0a2'],
@@ -167,7 +169,7 @@ export default ({ navigation }) => {
       console.log('call back data', data);
     });
   }
-  // const { userName = '' } = userInfo;
+
 
   const getApi = async () => {//手动获取数据
     LoadingUtil.showLoading('数据加载中...');
@@ -202,11 +204,7 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {//初次获取数据
-    const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo');
-      console.log(res, 'user')
-      res && setUserInfo(JSON.parse(res))
-    }
+
     const getHomeInfo = async () => {
       LoadingUtil.showLoading('数据加载中...');
 
@@ -221,7 +219,6 @@ export default ({ navigation }) => {
       LoadingUtil.dismissLoading();
       setIsrefresh(false);
     }
-    getUserInfo()
 
     getHomeInfo()
     //   console.log(BlurView,'BlurView')

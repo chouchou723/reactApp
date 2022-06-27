@@ -16,26 +16,16 @@ import {
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import WaterMarkViewCom from '../WaterMarkViewCom'
-console.log('WaterMarkViewCom===========================', WaterMarkViewCom)
+import { userInfohooks } from '@usehooks';
+
 
 export default (props) => {
   const navigation = useNavigation();
-  const [userInfo, setUserInfo] = useState('')
-  const [useColor, setUseColor] = useState('#fff')
-  const isDrawerOpen = useDrawerStatus() === 'open';
-  const { userName = '', roleName = '' } = userInfo
-  useEffect(() => {
-    const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo');
-      const jres = JSON.parse(res);
-      res && setUserInfo(jres);
-      setUseColor(colors[jres.color]);
 
-    }
-    if (isDrawerOpen) {
-      getUserInfo()
-    }
-  }, [isDrawerOpen])
+  const userInfo = userInfohooks()
+
+  const { userName = '', roleName = '', color = 'white' } = userInfo
+
 
   return (
     <WaterMarkViewCom>
@@ -48,18 +38,18 @@ export default (props) => {
         <View style={styles.drawBody}>
 
           <Avatar
-            title={userName.slice(0,1)}
-            titleStyle={{ fontSize: getFontDp(100),marginTop:-getHeightDp(20) }}
+            title={userName.slice(0, 1)}
+            titleStyle={{ fontSize: getFontDp(100), marginTop: -getHeightDp(20) }}
             size={64}
             containerStyle={
               [styles.itemLeft,
               {
-                backgroundColor: useColor,
+                backgroundColor: colors[color],
               }]
             }
             rounded
           />
-           
+
           <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
           <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
           <Button
@@ -83,31 +73,6 @@ export default (props) => {
 
         </View>
 
-        {/* <TouchableHighlight
-          activeOpacity={0.6}
-          underlayColor="white"
-          onPress={() => {
-            AsyncStorage.clear(() => {
-              navigation.navigate('Login')
-            })
-          }}
-        >
-          <View style={[styles.itemLeft, {
-            marginTop: getHeightDp(950),
-            marginBottom: 10,
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center'
-          }]}>
-            <Icon
-              name="sign-out"
-              size={20}
-              color={colors.feishu10}
-            />
-            <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: getWidthDp(5) }]}>退出</Text>
-          </View>
-        </TouchableHighlight> */}
-
       </DrawerContentScrollView>
     </WaterMarkViewCom>
   )
@@ -123,7 +88,7 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     position: 'absolute',
-   bottom:0,
+    bottom: 0,
     left: 0,
     width: '100%',
   },

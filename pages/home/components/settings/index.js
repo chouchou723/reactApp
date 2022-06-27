@@ -5,19 +5,11 @@ import { Text } from 'react-native-elements';
 import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
 import { getHeightDp, getWidthDp } from '@size';
+import { userInfohooks } from '@usehooks';
 
 export default () => {
 
-  const [userInfo, setUserInfo] = useState('')
-
-  useEffect(() => {
-    const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo')
-      res && setUserInfo(JSON.parse(res))
-    }
-    getUserInfo()
-  }, [])
-
+  const userInfo = userInfohooks()
 
   const loginOut = () => {
     AsyncStorage.removeItem('token', (error) => {

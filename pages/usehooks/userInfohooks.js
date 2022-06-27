@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-community/async-storage';
 
 const UserInfoHooks = () => {
-  const [userInfo, setUserInfo] = useState('')
+  const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
 
   useEffect(() => {
     const getUserInfo = async () => {
