@@ -105,7 +105,14 @@ export default (props) => {
 
   if (isType(partsObj?.inventory) === 'array') { // 网络
 
-    const titleData = ['名称', 'MAC地址', '速率', '状态', '类型', '流量监控']
+    const titleData = [
+      '名称',
+      'MAC地址',
+      '速率',
+      '状态',
+      '类型',
+      // '流量监控'
+    ]
 
     const data = partsObj.inventory
       .map(({ name, mac, speed, status, typeDesc, monitState }, index) => {
@@ -120,7 +127,7 @@ export default (props) => {
             color={status === 'down' ? 'green' : 'red'}
           />,
           typeDesc,
-          monitState === 0 ? '未启用' : '已启用'
+          //monitState === 0 ? '未启用' : '已启用'
         ]
       })
 
