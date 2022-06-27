@@ -9,6 +9,7 @@ import { isType, nameByServer, nameByStorages, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
+import LockTableView from 'react-native-locktable';
 import Card from './Card'
 import { Empty } from '@/components';
 
@@ -64,25 +65,6 @@ export default (props) => {
     />
   }
 
-  const show = (index, it) => {
-    if (index === 2) {
-      return Math.ceil(it / 1000 / 1000) + 'M'
-    }
-    if (index === 3) {
-      const names = {
-        down: "caret-down",
-        up: "caret-up"
-      }
-      const colors_up_down = {
-        down: "green",
-        up: "red"
-      }
-      return <Icon name={names[it]} size={15} color={colors_up_down[it]} />
-    }
-    return it
-  }
-
-
 
   const items_list = () => {
 
@@ -93,95 +75,85 @@ export default (props) => {
     if (Object.keys(partsObj).length > 1) {
 
       const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
-      return Object.entries(obj).map(([en, zh]) => {
-        const item = Object.entries(partsObj)
-          .filter(item => Array.isArray(item[1]))
-          .find(item => item[0] === en)
 
-        if (!item) {
-          return
+
+      return <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{ flex: 1, backgroundColor: '#fff' }
         }
-        return <Card
-          key={en + 'lcard'}
-          item={{ ...item, zname: zh }}
-        />
-      })
+      >
+
+        <View style={{
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          margin: getWidthDp(25),
+          justifyContent: 'space-around'
+        }}>
+          {Object.entries(obj).map(([en, zh]) => {
+            const item = Object.entries(partsObj)
+              .filter(item => Array.isArray(item[1]))
+              .find(item => item[0] === en)
+
+            if (!item) {
+              return
+            }
+
+            return <Card
+              key={en + 'lcard'}
+              item={{ ...item, zname: zh }}
+            />
+          })}
+        </View>
+      </ScrollView>
+
+
     }
 
-    if (isType(partsObj?.inventory) === 'array') {// 网络
-      const w = ['35%', '30%', '15%', '10%']
-      const sty = {
-        flexDirection: 'row',
-        width: '100%',
-        marginBottom: getHeightDp(20),
-        justifyContent: 'space-between',
-        paddingLeft: getWidthDp(20),
-        paddingRight: getWidthDp(20),
-      }
-      return <>
-        <View style={{
-          width: '100%', backgroundColor: 'white', alignItems: 'center', justifyContent: 'center', paddingBottom: getHeightDp(15),
-          marginBottom: getHeightDp(15), borderBottomColor: colors.grey5,
-          borderBottomWidth: 1,
-        }}>
-          <Text style={{ fontSize: getFontDp(32), fontWeight: 'bold' }}>
+    if (isType(partsObj?.inventory) === 'array') { // 网络
+
+      const titleData = ['名称', 'MAC地址', '速率', '状态']
+      const data = partsObj.inventory
+        .map(({ name, mac, speed, status }) => {
+          return [
+            name,
+            mac,
+            Math.ceil(speed / 1000 / 1000) + 'M',
+            <Icon
+              name={'caret-' + status}
+              size={15}
+              color={status === 'down' ? 'green' : 'red'}
+            />
+          ]
+        })
+
+      return (
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: colors.white
+          }}>
+
+          <Text
+            style={{
+              fontSize: getFontDp(32),
+              fontWeight: 'bold',
+              alignSelf: 'center',
+              marginVertical: getHeightDp(10)
+            }}>
             网络端口({partsObj?.inventory.length})
           </Text>
-        </View>
 
-        <View style={[sty,
-          {
-            borderBottomColor: colors.grey5,
-            borderBottomWidth: 1,
-            paddingBottom: getHeightDp(15)
-          }]} >
-          {['名称', 'MAC地址', '速率', '状态'].map((it, index) =>
-            <Text key={index + 'fgh'} style={{ width: w[index] }}>{it}</Text>)}
+          <LockTableView
+            isLockTable={true}
+            tableData={data}
+            titleData={titleData}
+          // cellMaxWidth={200}
+          />
         </View>
-        {
-          partsObj.inventory
-            .map(({ name, mac, speed, status }, index) =>
-              <View key={index + 'abc'} style={sty}>
-                {[name, mac, speed, status].map((it, index) =>
-                  <Text
-                    key={index + 'def'}
-                    // numberOfLines={1}
-                    style={{
-                      width: w[index],
-                      // backgroundColor: colors.grey5
-                    }}
-                  >
-                    {show(index, it)}
-                  </Text>
-                )}
-              </View>)}
-      </>
+      )
     }
   }
 
-  return (
-    <>
-
-      {partsObj ?
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={{ flex: 1, backgroundColor: '#fff' }}
-        >
-
-          <View style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            margin: getWidthDp(25),
-            justifyContent: 'space-around'
-          }}>
-            {items_list()}
-
-          </View>
-        </ScrollView> :
-        <Empty isBottom={false} />
-      }
-
-    </>
-  )
+  return items_list()
 }
 
