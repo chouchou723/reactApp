@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -65,95 +65,92 @@ export default (props) => {
     />
   }
 
-
-  const items_list = () => {
-
-    if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
-      return <Empty isBottom={false} />
-    }
-
-    if (Object.keys(partsObj).length > 1) {
-
-      const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
-
-
-      return <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={{ flex: 1, backgroundColor: '#fff' }
-        }
-      >
-
-        <View style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          margin: getWidthDp(25),
-          justifyContent: 'space-around'
-        }}>
-          {Object.entries(obj).map(([en, zh]) => {
-            const item = Object.entries(partsObj)
-              .filter(item => Array.isArray(item[1]))
-              .find(item => item[0] === en)
-
-            if (!item) {
-              return
-            }
-
-            return <Card
-              key={en + 'lcard'}
-              item={{ ...item, zname: zh }}
-            />
-          })}
-        </View>
-      </ScrollView>
-
-
-    }
-
-    if (isType(partsObj?.inventory) === 'array') { // 网络
-
-      const titleData = ['名称', 'MAC地址', '速率', '状态']
-      const data = partsObj.inventory
-        .map(({ name, mac, speed, status }) => {
-          return [
-            name,
-            mac,
-            Math.ceil(speed / 1000 / 1000) + 'M',
-            <Icon
-              name={'caret-' + status}
-              size={15}
-              color={status === 'down' ? 'green' : 'red'}
-            />
-          ]
-        })
-
-      return (
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: colors.white
-          }}>
-
-          <Text
-            style={{
-              fontSize: getFontDp(32),
-              fontWeight: 'bold',
-              alignSelf: 'center',
-              marginVertical: getHeightDp(10)
-            }}>
-            网络端口({partsObj?.inventory.length})
-          </Text>
-
-          <LockTableView
-            isLockTable={true}
-            tableData={data}
-            titleData={titleData}
-          // cellMaxWidth={200}
-          />
-        </View>
-      )
-    }
+  if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
+    return <Empty isBottom={false} />
   }
 
-  return items_list()
+  if (Object.keys(partsObj).length > 1) {
+
+    const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
+
+    return <ScrollView
+      showsVerticalScrollIndicator={false}
+      style={{ flex: 1, backgroundColor: '#fff' }
+      }
+    >
+
+      <View style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        margin: getWidthDp(25),
+        justifyContent: 'space-around'
+      }}>
+        {Object.entries(obj).map(([en, zh]) => {
+          const item = Object.entries(partsObj)
+            .filter(item => Array.isArray(item[1]))
+            .find(item => item[0] === en)
+
+          if (!item) {
+            return
+          }
+
+          return <Card
+            key={en + 'lcard'}
+            item={{ ...item, zname: zh }}
+          />
+        })}
+      </View>
+    </ScrollView>
+  }
+
+  if (isType(partsObj?.inventory) === 'array') { // 网络
+
+    const titleData = ['名称', 'MAC地址', '速率', '状态', '类型', '流量监控']
+
+    const data = partsObj.inventory
+      .map(({ name, mac, speed, status, typeDesc, monitState }, index) => {
+        return [
+          name,
+          mac,
+          Math.ceil(speed / 1000 / 1000) + 'M',
+          <Icon
+            key={index}
+            name={'caret-' + status}
+            size={15}
+            color={status === 'down' ? 'green' : 'red'}
+          />,
+          typeDesc,
+          monitState === 0 ? '未启用' : '已启用'
+        ]
+      })
+
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.white
+        }}>
+
+        <Text
+          style={{
+            fontSize: getFontDp(32),
+            fontWeight: 'bold',
+            alignSelf: 'center',
+            marginVertical: getHeightDp(10)
+          }}>
+          网络端口({partsObj?.inventory.length})
+        </Text>
+
+
+        <LockTableView
+          isLockTable={true}
+          tableData={data}
+          titleData={titleData}
+        // cellMaxWidth={200}
+        />
+
+      </View>
+    )
+  }
 }
 
