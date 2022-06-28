@@ -243,22 +243,24 @@ export default (props) => {
         </View>
       </View>
       <TouchableHighlight
-        onPress={() => navigation.navigate('zichan_add')}
+        activeOpacity={0.6}
+        underlayColor={colors.bg1}
+        onPressIn={() => navigation.navigate('zichan_add')}
       >
         <View
           style={{
             position: 'absolute',
             bottom: getWidthDp(30),
             right: getWidthDp(30),
-            width: getWidthDp(80),
-            height: getWidthDp(80),
+            width: getWidthDp(100),
+            height: getWidthDp(100),
 
             backgroundColor: colors.blue,
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 25,
           }}>
-          <Text style={{ color: 'white', fontSize: getFontDp(60) }}>+</Text>
+          <Text style={{ color: 'white', fontSize: getFontDp(60),marginTop:-getHeightDp(5) }}>+</Text>
         </View>
       </TouchableHighlight>
     </WaterMarkViewCom>

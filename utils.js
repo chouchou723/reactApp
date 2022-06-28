@@ -114,14 +114,16 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
         res = JSON.parse(responseJson)
       }
       if (res?.resultCode === 401) {
-        isAlert && alertInfo(res?.resultDesc)
-        goLogin()
+        isAlert && TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
+        // isAlert && alertInfo(res?.resultDesc)
+        // goLogin()
       }
       return res;
     })
     .catch((error) => {
-      alertInfo(error)
-      goLogin()
+    //   alertInfo(error)
+      TopMessageUtil.showLoading({ type: 'error', message:error, time: 3000 })
+    //   goLogin()
     }).finally(() => {
       // LoadingUtil.dismissLoading();
     })
@@ -187,7 +189,8 @@ export const WarnningsColors = {
   Critical: "#f10000",
   Warning: "#ff5f00",
   Minor: "#fcd818",
-  OK: '#1fd0a2'
+  OK: '#1fd0a2',
+  unknow:'#cccccc'
 }
 export const WarnningsKeyToValue = {
   Critical: "严重",

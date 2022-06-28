@@ -27,20 +27,22 @@ export default ({ item }) => {
       colors={['#ffffff', '#ffffff']}
       locations={[0.95, 1]}
       style={[styles.yy, {
-        paddingLeft: getWidthDp(30),
-        marginBottom: '4%',
-        width: "45%",
-        height: getHeightDp(150),
+        marginBottom: getHeightDp(30),
+        width: "90%",
+        paddingTop:getHeightDp(30),
+        paddingBottom:getHeightDp(30),
+        paddingLeft:getWidthDp(30),
+        paddingRight:getWidthDp(30),
+        // height: getHeightDp(150),
         // flexDirection: 'column',
-        justifyContent: 'space-evenly',
+        // justifyContent: 'space-evenly',
         borderRadius: 5,
         alignSelf: 'center'
         // justi:rowIndex===(length-1)?'red':'blue'
       }]}>
       <View style={{
         flexDirection: 'column',
-        paddingRight: getWidthDp(40),
-        paddingBottom: getHeightDp(10),
+     
         backgroundColor: 'rgba(255,255,255,0.1)',
         alignItems: 'center',
       }}>
