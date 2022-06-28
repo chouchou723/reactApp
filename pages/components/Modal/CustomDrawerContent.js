@@ -21,8 +21,16 @@ import { userInfohooks } from '@usehooks';
 
 export default (props) => {
   const navigation = useNavigation();
-
-  const userInfo = userInfohooks()
+  const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
+  const isDrawerOpen = useDrawerStatus()
+  useEffect(() => {
+    const getUserInfo = async () => {
+      const res = await AsyncStorage.getItem('userInfo')
+      res && setUserInfo(JSON.parse(res))
+      console.log(isDrawerOpen)
+    }
+    !roleName&&getUserInfo();
+  }, [isDrawerOpen])
 
   const { userName = '', roleName = '', color = 'white' } = userInfo
 

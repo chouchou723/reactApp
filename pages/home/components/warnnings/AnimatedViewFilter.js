@@ -195,11 +195,11 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ? height * 0.68 : 0 },
+          { height: isOpen ?'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.68 }}>
+        <View>
           <View style={{
             marginHorizontal: getWidthDp(16),
             flex: 10,
@@ -282,12 +282,12 @@ export default forwardRef(({
                 handleClickBySelectSubmit={handleClickBySelectSubmit}
               />
             </View>
-
+<View style={{ marginTop: getHeightDp(30),height:getHeightDp(360)}}>
+    
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: getHeightDp(30),
             }}>
               <Text style={[styles.title]}>发生时间</Text>
               <Icon
@@ -365,13 +365,15 @@ export default forwardRef(({
 
               </View> : null
             }
+</View>
 
 
           </View>
           <View style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            flex: 1
+            flex: 1,
+            height:getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{

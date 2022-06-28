@@ -9,7 +9,7 @@ const UserInfoHooks = () => {
       const res = await AsyncStorage.getItem('userInfo')
       res && setUserInfo(JSON.parse(res))
     }
-    getUserInfo()
+    getUserInfo();
   }, [])
 
   return userInfo;
