@@ -3,7 +3,8 @@ import {
   View,
   ScrollView,
 } from 'react-native';
-import { colors, Text } from 'react-native-elements'
+import {  Text } from 'react-native-elements'
+import {colors} from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
@@ -129,7 +130,7 @@ export default (props) => {
             key={index}
             name={'caret-' + status}
             size={15}
-            color={status === 'down' ? 'green' : 'red'}
+            color={status === 'down' ?colors.ok : colors.critical}
           />,
           typeDesc,
           //monitState === 0 ? '未启用' : '已启用'
@@ -140,7 +141,9 @@ export default (props) => {
       <View
         style={{
           flex: 1,
-          backgroundColor: colors.white
+          backgroundColor: colors.white,
+          paddingLeft:getWidthDp(40),
+          paddingRight:getWidthDp(40),
         }}>
 
         <Text
@@ -148,7 +151,8 @@ export default (props) => {
             fontSize: getFontDp(32),
             fontWeight: 'bold',
             alignSelf: 'center',
-            marginVertical: getHeightDp(10)
+            marginTop: getHeightDp(20),
+            marginBottom: getHeightDp(20),
           }}>
           网络端口({partsObj?.inventory.length})
         </Text>
@@ -156,7 +160,11 @@ export default (props) => {
 
         <LockTableView
           isLockTable={true}
+          firstRowBackGroundColor={colors.grey50}
+          firstColumnBackGroundColor={colors.blue100}
           tableData={data}
+          textSize={getFontDp(26)}
+        //   cellHeight={getHeightDp(80)}
           titleData={titleData}
         // cellMaxWidth={200}
         />

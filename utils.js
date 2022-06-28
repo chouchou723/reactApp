@@ -61,7 +61,7 @@ export const ConfirmUtil = {//确认框使用
 
 export const TopMessageUtil = {
   showLoading({ type, message, time }) {
-    console.log(message, '1231132message')
+    // console.log(message, '1231132message')
     global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type, message, time);
     //   this.timerLoading1 = setTimeout(() => {
     //     this.dismissLoading();
@@ -122,7 +122,7 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
     })
     .catch((error) => {
     //   alertInfo(error)
-      TopMessageUtil.showLoading({ type: 'error', message:error, time: 3000 })
+      TopMessageUtil.showLoading({ type: 'error', message:error+'', time: 3000 })
     //   goLogin()
     }).finally(() => {
       // LoadingUtil.dismissLoading();
