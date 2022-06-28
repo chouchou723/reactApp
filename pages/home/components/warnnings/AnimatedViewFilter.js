@@ -19,14 +19,14 @@ import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
 import { ModalBg } from '@components/Modal';
 
-const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDateSelect }) => {
+const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect }) => {
   return (
     <TouchableHighlight
-      style={{ width: '45%' }}
+      style={{ width: '45%', zIndex: 99 }}
       activeOpacity={0.6}
       underlayColor="#DDDDDD"
       onPress={() => {
-        setIsShowDateSelect(true)
+        console.log('curDate', curDate)
         setDate(curDate)
       }}
     >
@@ -43,7 +43,7 @@ const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect, setIsShowDa
           fontSize: getFontDp(34),
           color: colors.primary
         }}>
-          {date ? moment(date).format('YYYY-MM-DD') : null}
+          {date ? moment(date).format('YYYY-MM-DD') : ''}
         </Text>
       </View>
     </TouchableHighlight>
@@ -78,7 +78,7 @@ export default forwardRef(({
   options,
   fadeAnim,
   handleSubmitSearch,
-  handleSubmitReset
+
 }, ref) => {
   const baseRef = useRef();
   const deviceType = useRef(null)
@@ -90,6 +90,13 @@ export default forwardRef(({
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
   const [isShowDateSelect, setIsShowDateSelect] = useState(false)
+
+  const searchConditions = useRef({})
+  const state = useRef({})
+  const select = useRef({})
+  const selectStartDate = useRef('')
+  const selectEndDate = useRef('')
+
 
   useEffect(() => {
     setTimeout(() => {
@@ -112,6 +119,23 @@ export default forwardRef(({
     } else {
       fade(-height, 0)
     }
+    if (!isOpen) {
+      // 还原值
+      baseRef.current.handelSetState(searchConditions.current.select || {})
+      setgjType(state.current || null)
+
+      if (!selectStartDate.current && !selectEndDate.current) {
+        setIsShowDateSelect(false)
+      }
+      if (selectStartDate.current) {
+        setDate1(selectStartDate.current)
+      }
+      if (selectEndDate.current) {
+        setDate2(selectEndDate.current)
+      }
+      setStartDate(selectStartDate.current || '')
+      setEndDate(selectEndDate.current || '')
+    }
   }, [isOpen])
 
   useEffect(() => {
@@ -122,25 +146,46 @@ export default forwardRef(({
     setEndDate(date2)
   }, [date2])
 
+  useEffect(() => {
+    if (startDate || endDate) {
+      setIsShowDateSelect(true)
+    } else {
+      setIsShowDateSelect(false)
+    }
+  }, [startDate, endDate])
+
   const handleClickBySelectSubmit = (obj) => {
+    select.current = obj
     deviceType.current = obj
   }
 
   const handleSubmit = () => {
-    const start_Date = startDate ? moment(startDate).format('YYYY-MM-DD') : '';
-    const end_Date = endDate ? moment(endDate).format('YYYY-MM-DD') : '';
-    handleSubmitSearch(gjType, deviceType.current, start_Date, end_Date)
+    handleSubmitSearch(
+      gjType,
+      deviceType.current,
+      startDate ? moment(startDate).format('YYYY-MM-DD') : '',
+      endDate ? moment(endDate).format('YYYY-MM-DD') : ''
+    )
+
+    searchConditions.current.select = select.current
+    state.current = gjType
+    selectStartDate.current = startDate
+    selectEndDate.current = endDate
   }
 
   const handleReset = () => {
-    console.log('handleReset++++')
     setIsShowDateSelect(false)
     setgjType(null)
     setStartDate('')
     setEndDate('')
     baseRef.current.handleClear()
     deviceType.current = null
-    handleSubmitReset()
+    //
+    searchConditions.current.select = {}
+    select.current = {}
+    state.current = null
+    selectStartDate.current = ''
+    selectStartDate.current = ''
   }
   useImperativeHandle(ref, () => ({
     handleReset,
@@ -154,8 +199,13 @@ export default forwardRef(({
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: getWidthDp(16), flex: 10 }}>
+        <View style={{ height: height * 0.68 }}>
+          <View style={{
+            marginHorizontal: getWidthDp(16),
+            flex: 10,
+            paddingLeft: getWidthDp(20),
+            paddingRight: getWidthDp(20),
+          }}>
             <Text style={[styles.title1]}>告警级别</Text>
             <View
               style={{
@@ -265,7 +315,6 @@ export default forwardRef(({
                 curDate={date1}
                 date={startDate}
                 setDate={setStartDate}
-                setIsShowDateSelect={setIsShowDateSelect}
                 isShowDateSelect={isShowDateSelect}
               />
 
@@ -275,7 +324,6 @@ export default forwardRef(({
                 curDate={date2}
                 date={endDate}
                 setDate={setEndDate}
-                setIsShowDateSelect={setIsShowDateSelect}
                 isShowDateSelect={isShowDateSelect}
               />
             </View>
@@ -373,8 +421,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft: getWidthDp(20),
-    paddingRight: getWidthDp(20),
+    // paddingLeft: getWidthDp(20),
+    // paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)

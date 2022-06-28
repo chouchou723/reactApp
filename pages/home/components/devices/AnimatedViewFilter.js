@@ -27,6 +27,9 @@ export default forwardRef(({
   const baseRef1 = useRef();
   const baseRef2 = useRef();
   const conditions = useRef({})
+  const select1 = useRef({})
+  const select3 = useRef({})
+  const searchConditions = useRef({})
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -43,15 +46,22 @@ export default forwardRef(({
       fade(-height, 0)
       //  handleReset()
     }
+    if (!isOpen) {
+      // 还原值
+      baseRef1.current.handelSetState(searchConditions.current.select1 || {})
+      baseRef2.current.handelSetState(searchConditions.current.select3 || {})
+    }
   }, [isOpen])
 
   const handleClickBySelectSubmit1 = (selects) => {
+    select1.current = selects
     const [{ id: id1 }, { name: name2 }] = selects
     conditions.current.manufacturerId = id1
     conditions.current.productName = name2
   }
 
   const handleClickBySelectSubmit3 = (selects) => {
+    select3.current = selects
     const [{ id: gid }, { id: fid }, { id: pid }] = selects
     conditions.current.gid = gid
     conditions.current.fid = fid
@@ -60,6 +70,8 @@ export default forwardRef(({
 
   const handleSubmit = () => {
     handleSubmitSearch(conditions.current)
+    searchConditions.current.select1 = select1.current
+    searchConditions.current.select3 = select3.current
   }
 
   const handleReset = () => {
@@ -71,10 +83,15 @@ export default forwardRef(({
     conditions.current.manufacturerId = undefined
     conditions.current.productName = undefined
     // handleSubmitReset()
+    searchConditions.current.select1 = {}
+    searchConditions.current.select3 = {}
+    select1.current = {}
+    select3.current = {}
   }
   useImperativeHandle(ref, () => ({
     handleReset,
   }));
+
   return (
     <>
       <Animated.View
@@ -84,8 +101,13 @@ export default forwardRef(({
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: getWidthDp(16), marginTop: getHeightDp(15), flex: 10 }}>
+        <View style={{ height: height * 0.68 }}>
+          <View style={{
+            marginHorizontal: getWidthDp(16),
+            flex: 10,
+            paddingLeft: getWidthDp(20),
+            paddingRight: getWidthDp(20),
+          }}>
 
             <View style={{
               flexDirection: 'row',
@@ -226,8 +248,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft: getWidthDp(20),
-    paddingRight: getWidthDp(20),
+    // paddingLeft: getWidthDp(20),
+    // paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)

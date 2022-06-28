@@ -38,6 +38,10 @@ export default forwardRef(({
   const baseRef2 = useRef();
   const conditions = useRef({})
   const [assetStatus, setAssetStatus] = useState('')
+  const select1 = useRef({})
+  const select2 = useRef({})
+  const searchConditions = useRef({})
+  const state = useRef({})
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -54,20 +58,31 @@ export default forwardRef(({
       fade(-height, 0)
       //  handleReset()
     }
+    if (!isOpen) {
+      // 还原值
+      baseRef1.current.handelSetState(searchConditions.current.select1 || {})
+      baseRef2.current.handelSetState(searchConditions.current.select2 || {})
+      setAssetStatus(state.current || null)
+    }
   }, [isOpen])
 
   const handleClickBySelectSubmit1 = (selects) => {
+    select1.current = selects
     const [{ id: id1 }, { name: name2 }] = selects
     conditions.current.manufacturerId = id1
     conditions.current.productName = name2
   }
 
   const handleClickBySelectSubmit2 = (selects) => {
+    select2.current = selects
     conditions.current.deviceType = selects.map(it => it.id).join('-')
   }
 
   const handleSubmit = () => {
     handleSubmitSearch(conditions.current)
+    searchConditions.current.select1 = select1.current
+    searchConditions.current.select2 = select2.current
+    state.current = assetStatus
   }
 
   const handleReset = () => {
@@ -78,6 +93,12 @@ export default forwardRef(({
     conditions.current.productName = undefined
     conditions.current.assetStatus = undefined
     setAssetStatus(null)
+
+    searchConditions.current.select1 = {}
+    searchConditions.current.select2 = {}
+    select1.current = {}
+    select2.current = {}
+    state.current = null
   }
 
   useImperativeHandle(ref, () => ({
@@ -92,8 +113,13 @@ export default forwardRef(({
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: getHeightDp(16), flex: 10 }}>
+        <View style={{ height: height * 0.68 }}>
+          <View style={{
+            marginHorizontal: getWidthDp(16),
+            flex: 10,
+            paddingLeft: getWidthDp(20),
+            paddingRight: getWidthDp(20),
+          }}>
 
             <Text style={[styles.title1]}>资产状态</Text>
             <View
@@ -297,8 +323,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft: getWidthDp(20),
-    paddingRight: getWidthDp(20),
+    // paddingLeft: getWidthDp(20),
+    // paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)

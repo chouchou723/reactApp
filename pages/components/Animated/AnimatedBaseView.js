@@ -43,7 +43,7 @@ const RenderItem = ({
       {data?.map((it, index) => {
 
         return <TouchableOpacity
-          key={index+'aane'}
+          key={index + 'aane'}
           onPress={() => {
             handleClick(it)
           }}
@@ -106,6 +106,22 @@ export default forwardRef(({
 
   }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
 
+  const handelSetState = (item) => {
+    if (!item) {
+      return
+    }
+    setSelectItem(item[0] || {})
+
+    setList1(item[0]?.list || [])
+    setList2(item[1]?.list || [])
+    setList3(item[2]?.list || [])
+
+    setTimeout(() => {
+      setSelectItem1(item[1] || {})
+      setSelectItem2(item[2] || {})
+      setSelectItem3(item[3] || {})
+    }, 10)
+  }
 
   const handleClear = () => {
     setSelectItem && setSelectItem({})
@@ -119,6 +135,7 @@ export default forwardRef(({
 
   useImperativeHandle(ref, () => ({
     handleClear,
+    handelSetState
   }));
 
   const handleClick = (item) => {

@@ -182,10 +182,6 @@ export default (props) => {
     handleSearch(true)
   }
 
-  const handleSubmitReset = () => {
-    conditionsRef.current = {}
-  }
-
   return (
     <WaterMarkViewCom>
       <View
@@ -202,7 +198,6 @@ export default (props) => {
             fadeAnim={fadeAnim}
             options={getList(warnList)}
             handleSubmitSearch={handleSubmitSearch}
-            handleSubmitReset={handleSubmitReset}
           />
         </View>
         <View>
