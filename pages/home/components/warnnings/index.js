@@ -57,7 +57,8 @@ export default (props) => {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
     conditionsRef.current = {}
-    setFilterNum(0)
+    setFilterNum(0);
+    setIsOpen(false);
     setState('untreated');
     handleSearch(true);
   }
