@@ -419,7 +419,7 @@ function Login(props) {
               right: 0,
             }}
             name="gear"
-            size={28}
+            size={getFontDp(50)}
             color={colors.grey500}
             onPress={switchModal}
           />

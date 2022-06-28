@@ -3,7 +3,8 @@ import {
   View,
   ScrollView,
 } from 'react-native';
-import { colors, Text } from 'react-native-elements'
+import {  Text } from 'react-native-elements'
+import {colors} from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages, WarnningsColors } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
@@ -23,7 +24,7 @@ export default (props) => {
   ])
 
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
-  const info = Array.isArray(info_res?.data) ? info_res.data[0] : {}
+  const info = Array.isArray(info_res?.data) ? info_res.data[0] : {policyArray:[]}
 
   const warningInfo = { critical: 1, warning: 2, minor: 3 }// useFetchHooks(`/warning/countWarningBySerialNum?guid=${id}`)
 
@@ -43,15 +44,15 @@ export default (props) => {
     { name: '所在数据中心', value: loaction1 },
     { name: '所在机房', value: loaction2 },
     { name: '所在机柜', value: loaction3 },
-    { name: '所在U位', value: `${info?.startU}~${info?.endU}` },
+    { name: '所在U位', value: info.startU?info.startU+'~'+info?.endU:'' },
   ]
 
   const data3 = [
-    { name: '网络状态', value: info?.monitState === '0' ? '离线' : '在线', color: info.monitState === '0' ? WarnningsColors['Critical'] : WarnningsColors['OK'] },
-    { name: '电源状态', value: info.powerState === 'On' ? '已上电' : '已下电', color: info.powerState !== 'On' ? WarnningsColors['Critical'] : WarnningsColors['OK'] },
-    { name: '严重告警', value: warningInfo.critical, titleColor: WarnningsColors['Critical'], color: WarnningsColors['Critical'] },
-    { name: '警告告警', value: warningInfo.warning, titleColor: WarnningsColors['Warning'], color: WarnningsColors['Warning'] },
-    { name: '轻微告警', value: warningInfo.minor, titleColor: WarnningsColors['Minor'], color: WarnningsColors['Minor'] },
+    { name: '网络状态', value: (info.policyArray.length===0)?'未知':info?.monitState === 0 ? '离线' : '在线', color:  (info.policyArray.length===0)?WarnningsColors['unknow']:info.monitState === 0 ? WarnningsColors['Critical'] : WarnningsColors['OK'] },
+    { name: '电源状态', value:  (info.policyArray.length===0)||info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length===0)||info.powerState === 'Off' ? WarnningsColors['Critical'] : WarnningsColors['OK'] },
+    { name: '严重告警', value: warningInfo.critical, color: WarnningsColors['Critical'] },
+    { name: '警告告警', value: warningInfo.warning, color: WarnningsColors['Warning'] },
+    { name: '轻微告警', value: warningInfo.minor, color: WarnningsColors['Minor'] },
   ]
 
   if (index === 0) {
@@ -82,8 +83,9 @@ export default (props) => {
       <View style={{
         flexDirection: 'row',
         flexWrap: 'wrap',
-        margin: getWidthDp(25),
-        justifyContent: 'space-around'
+        padding: getWidthDp(25),
+        paddingTop:getHeightDp(40),
+        justifyContent: 'flex-start'
       }}>
         {Object.entries(obj).map(([en, zh]) => {
           const item = Object.entries(partsObj)
@@ -94,10 +96,14 @@ export default (props) => {
             return
           }
 
-          return <Card
-            key={en + 'lcard'}
-            item={{ ...item, zname: zh }}
-          />
+          return <View style={{flexBasis:'50%'}}>
+              <Card
+                key={en + 'lcard'}
+                item={{ ...item, zname: zh }}
+              />
+
+          </View>
+          
         })}
       </View>
     </ScrollView>
@@ -124,7 +130,7 @@ export default (props) => {
             key={index}
             name={'caret-' + status}
             size={15}
-            color={status === 'down' ? 'green' : 'red'}
+            color={status === 'down' ?colors.ok : colors.critical}
           />,
           typeDesc,
           //monitState === 0 ? '未启用' : '已启用'
@@ -135,7 +141,9 @@ export default (props) => {
       <View
         style={{
           flex: 1,
-          backgroundColor: colors.white
+          backgroundColor: colors.white,
+          paddingLeft:getWidthDp(40),
+          paddingRight:getWidthDp(40),
         }}>
 
         <Text
@@ -143,7 +151,8 @@ export default (props) => {
             fontSize: getFontDp(32),
             fontWeight: 'bold',
             alignSelf: 'center',
-            marginVertical: getHeightDp(10)
+            marginTop: getHeightDp(20),
+            marginBottom: getHeightDp(20),
           }}>
           网络端口({partsObj?.inventory.length})
         </Text>
@@ -151,7 +160,11 @@ export default (props) => {
 
         <LockTableView
           isLockTable={true}
+          firstRowBackGroundColor={colors.grey50}
+          firstColumnBackGroundColor={colors.blue100}
           tableData={data}
+          textSize={getFontDp(26)}
+        //   cellHeight={getHeightDp(80)}
           titleData={titleData}
         // cellMaxWidth={200}
         />

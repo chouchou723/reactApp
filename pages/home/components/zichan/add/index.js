@@ -142,16 +142,16 @@ const ZhiChanAdd = (props) => {
 
 
   return <>
-    <View style={{ backgroundColor: colors.white, flex: 1 }} >
-      <View style={{ margin: getHeightDp(15) }}>
+    <View style={{ backgroundColor: colors.white, flex: 1,paddingLeft:getWidthDp(50),paddingRight:getWidthDp(50),paddingTop:getHeightDp(10) }} >
+    
         <View style={styles.inputSty}>
           <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
             <Text style={{ color: 'red' }}>*</Text>
-            <Text>资产名称</Text>
+            <Text style={{fontSize:getFontDp(30)}}>资产名称</Text>
           </View>
           <TextInput
             style={styles.inputBorder}
-            placeholder='请输入'
+            placeholder='请输入资产名称'
             onChangeText={text => {
               if (text) {
                 seterr1('')
@@ -171,11 +171,11 @@ const ZhiChanAdd = (props) => {
         <View style={styles.inputSty}>
           <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
             <Text> </Text>
-            <Text>序列号</Text>
+            <Text style={{fontSize:getFontDp(30)}}>序列号</Text>
           </View>
           <TextInput
             style={styles.inputBorder}
-            placeholder='请输入'
+            placeholder='请输入资产序列号'
             onChangeText={text => setxlh(text)}
             value={xlh}
           />
@@ -184,11 +184,12 @@ const ZhiChanAdd = (props) => {
         <View style={styles.inputSty}>
           <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
             <Text> </Text>
-            <Text>资产IP</Text>
+            <Text style={{fontSize:getFontDp(30)}}>资产IP</Text>
           </View>
           <TextInput
             style={styles.inputBorder}
-            placeholder='请输入'
+            
+            placeholder='请输入资产IP'
             onChangeText={text => setip(text)}
             value={ip}
           />
@@ -197,19 +198,22 @@ const ZhiChanAdd = (props) => {
         <View style={styles.selectSty}>
           <View style={{ flexDirection: 'row' }}>
             <Text style={{ color: 'red' }}>*</Text>
-            <Text>资产类型</Text>
-            <TouchableOpacity onPress={() => onselect(1)}>
-              <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
+            <Text style={{fontSize:getFontDp(30)}}>资产类型</Text>
+            <TouchableOpacity onPressIn={() => onselect(1)}>
+                <View style={{height:getHeightDp(30),flexDirection:'row',alignItems:'center',justifyContent:'space-between',width:getWidthDp(450),marginLeft:getWidthDp(50)}}>
+              <Text style={{ color: '#888888',fontSize:getFontDp(30)}}>
                 {(zclx || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
-            </TouchableOpacity>
-          </View>
           <Icon
             name="chevron-forward-outline"
-            size={24}
+            size={getFontDp(40)}
             color={colors.grey4}
             style={{ alignSelf: 'flex-end' }}
           />
+
+                </View>
+            </TouchableOpacity>
+          </View>
         </View>
 
         <Text style={styles.errFontSize}>{err2}</Text>
@@ -218,20 +222,24 @@ const ZhiChanAdd = (props) => {
         <View style={styles.selectSty}>
           <View style={{ flexDirection: 'row' }}>
             <Text style={{ color: 'red' }}>*</Text>
-            <Text>资产厂商</Text>
-            <TouchableOpacity onPress={() => onselect(2)}>
-              <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
+            <Text  style={{fontSize:getFontDp(30)}}>资产厂商</Text>
+            <TouchableOpacity onPressIn={() => onselect(2)}>
+            <View style={{height:getHeightDp(30),flexDirection:'row',alignItems:'center',justifyContent:'space-between',width:getWidthDp(450),marginLeft:getWidthDp(50)}}>
+
+              <Text style={{ color: '#888888',fontSize:getFontDp(30) }}>
                 {(zccs || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
-            </TouchableOpacity>
-          </View>
-
-          <Icon
+              <Icon
             name="chevron-forward-outline"
-            size={24}
+            size={getFontDp(40)}
             color={colors.grey4}
             style={{ alignSelf: 'flex-end' }}
           />
+              </View>
+            </TouchableOpacity>
+          </View>
+
+        
         </View>
 
         <Text style={styles.errFontSize}>{err3}</Text>
@@ -244,7 +252,6 @@ const ZhiChanAdd = (props) => {
         </View>
 
 
-      </View>
     </View>
     <CascadePickerCom
       modalVisible={isVisible}
@@ -271,18 +278,19 @@ const styles = StyleSheet.create({
     marginVertical: getHeightDp(20)
   },
   inputBorder: {
-    height: getHeightDp(60),
-    borderBottomColor: colors.grey4,
+    height: getHeightDp(80),
+    borderBottomColor: colors.greyOutline,
     borderBottomWidth: 1,
   },
   selectSty: {
     marginVertical: getHeightDp(20),
+    marginTop:getHeightDp(30),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
   },
   fontSty: {
-    fontSize: 10,
-    color: '#888888'
+    fontSize: getFontDp(24),
+    color:colors.grey100
   }
 })
