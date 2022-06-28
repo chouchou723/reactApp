@@ -96,7 +96,7 @@ export default (props) => {
             return
           }
 
-          return <View style={{flexBasis:'50%'}}>
+          return <View style={{flexBasis:'50%'}}  key={en + 'aalcard'}>
               <Card
                 key={en + 'lcard'}
                 item={{ ...item, zname: zh }}

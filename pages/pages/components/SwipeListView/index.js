@@ -80,19 +80,19 @@ export default function SwipeListViewCom({ guid }) {
           <View>    
           <Text>{data?.item?.message}</Text>
           </View> */}
-          <View style={{flexDirection:'row'}}>
-            <Icon name="information-circle-sharp" size={20} color={colors.blue} />
+          <View style={styles.idView}>
+            <Icon style={{marginLeft:-getWidthDp(2)}} name="information-circle-sharp" size={getFontDp(40)} color={colors.blue} />
 
             
             <Text style={styles.idLabel}>{data?.item?.id}</Text>
           </View>
              <View style={styles.messageView}>
-            <Icon name="alert-circle-outline" size={20} color={wcolors[data?.item?.severity]} />
+            <Icon name="alert-circle-outline" size={getFontDp(36)} color={wcolors[data?.item?.severity]} />
             <Text numberOfLines={3}
               style={styles.textColor}>{data?.item?.message}</Text>
           </View>
           <View style={styles.timeView}>
-            <Icon name="time-outline" size={20} color={colors.grey3} />
+            <Icon name="time-outline" size={getFontDp(36)} color={colors.grey3} />
             <Text style={styles.labelColor}>{data?.item?.createTime}</Text>
             
 
@@ -382,8 +382,11 @@ messageView:{
     fontSize:getFontDp(30),
     marginLeft:getWidthDp(20),
   },
+  idView:{flexDirection:'row',
+marginBottom:getHeightDp(15)
+},
   idLabel:{
     marginLeft:getWidthDp(20),
-
+    fontSize:getFontDp(30),
   }
 });

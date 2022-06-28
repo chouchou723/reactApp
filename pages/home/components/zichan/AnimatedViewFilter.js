@@ -109,11 +109,11 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ? height * 0.68 : 0 },
+          { height: isOpen ?'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.68 }}>
+        <View >
           <View style={{
             marginHorizontal: getWidthDp(16),
             flex: 10,
@@ -274,7 +274,9 @@ export default forwardRef(({
           <View style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            flex: 1
+            flex: 1,
+            marginTop:getHeightDp(80),
+            height:getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
