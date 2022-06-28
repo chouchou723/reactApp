@@ -3,9 +3,10 @@ import { StatusBar, View } from 'react-native';
 // import { Text } from 'react-native-elements'
 import {
   NavigationContainer,
-  //   DefaultTheme,
-  //   DarkTheme,
+  DefaultTheme,
+  DarkTheme,
 } from '@react-navigation/native';
+
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import SplashScreen from 'react-native-splash-screen'
@@ -150,6 +151,16 @@ const RootRouteScreen = () => {
     </SafeAreaProvider>
   );
 }
+
+const MyTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    //  primary: 'rgb(255, 45, 85)',
+
+  },
+};
+
 const App = () => {
   return (
     <GlobalProvider>
@@ -158,7 +169,7 @@ const App = () => {
           flex: 1,
         }}
       >
-        <NavigationContainer ref={navigationRef}  >
+        <NavigationContainer ref={navigationRef} theme={MyTheme}>
           <Drawer.Navigator
             screenOptions={{ swipeEnabled: false }}
             drawerType='slide'
