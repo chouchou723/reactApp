@@ -13,8 +13,13 @@ import { RenderFooter, JcRenderItem } from '@components/RenderItems'
 import { HeaderTitleRadio, HeaderTool } from '@components/Header'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks'
 
-const getList = (arr, arrList = []) => {
-  arr.map(item => {
+const getList = (arr = [], arrList = [], type = '') => {
+
+  let curArr = arr
+  if (type === 'dc') {
+    curArr = arr[0]?.children || []
+  }
+  curArr.map(item => {
     const obj = {}
     obj.name = item.label
     obj.id = item.id
@@ -68,7 +73,9 @@ export default ({ navigation }) => {
   const cascade1 = getList(cascade1List)
 
   const cascade3List = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
-  const cascade3 = getList(cascade3List)
+
+  const cascade3 = getList(cascade3List, [], 'dc')
+
 
   const handleSearch = (init) => {
     const getData = async () => {
