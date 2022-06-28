@@ -187,7 +187,7 @@ export default forwardRef(({
                 handleClickBySelectSubmit={handleClickBySelectSubmit3}
                 labelWidth1='33%'
                 labelWidth2='33%'
-                labelWidth3='33%'
+                labelWidth3='34%'
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: getWidthDp(60),
