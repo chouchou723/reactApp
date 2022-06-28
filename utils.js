@@ -116,7 +116,7 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
       if (res?.resultCode === 401) {
         isAlert && TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
         // isAlert && alertInfo(res?.resultDesc)
-        // goLogin()
+        goLogin()
       }
       return res;
     })

@@ -109,7 +109,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ?'auto' : 0 },
+          { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
@@ -201,6 +201,8 @@ export default forwardRef(({
                   baseRef1.current.handleClear()
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
+                  searchConditions.current.select1 = {}
+                  select1.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -241,6 +243,8 @@ export default forwardRef(({
                 onPress={() => {
                   baseRef2.current.handleClear()
                   conditions.current.deviceType = undefined
+                  searchConditions.current.select2 = {}
+                  select2.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -275,8 +279,8 @@ export default forwardRef(({
             flexDirection: 'row',
             justifyContent: 'space-between',
             flex: 1,
-            marginTop:getHeightDp(80),
-            height:getHeightDp(90)
+            marginTop: getHeightDp(80),
+            height: getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{

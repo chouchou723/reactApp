@@ -195,7 +195,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ?'auto' : 0 },
+          { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
@@ -261,6 +261,8 @@ export default forwardRef(({
                 onPress={() => {
                   baseRef.current.handleClear()
                   deviceType.current = null
+                  searchConditions.current.select = {}
+                  select.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -282,90 +284,90 @@ export default forwardRef(({
                 handleClickBySelectSubmit={handleClickBySelectSubmit}
               />
             </View>
-<View style={{ marginTop: getHeightDp(30),height:getHeightDp(360)}}>
-    
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}>
-              <Text style={[styles.title]}>发生时间</Text>
-              <Icon
-                style={{ color: 'black' }}
-                onPress={() => {
-                  setIsShowDateSelect(false)
-                  setStartDate(null)
-                  setEndDate(null)
-                }}
-                size={getFontDp(30)}
-                name="trash-outline"
-              />
-            </View>
+            <View style={{ marginTop: getHeightDp(30), height: getHeightDp(360) }}>
 
-            <View
-              style={{
-                marginTop: getHeightDp(30),
-                height: getHeightDp(30),
-                flexDirection: 'row',
-                justifyContent: 'space-around',
-                alignItems: 'center'
-              }}>
-
-              <DatePickerInput
-                curDate={date1}
-                date={startDate}
-                setDate={setStartDate}
-                isShowDateSelect={isShowDateSelect}
-              />
-
-              <Text style={{ fontSize: getFontDp(30) }}>到</Text>
-
-              <DatePickerInput
-                curDate={date2}
-                date={endDate}
-                setDate={setEndDate}
-                isShowDateSelect={isShowDateSelect}
-              />
-            </View>
-
-            {isShowDateSelect ?
               <View style={{
-                marginTop: getHeightDp(10),
                 flexDirection: 'row',
-                justifyContent: 'space-evenly',
-                height: getHeightDp(150)
+                justifyContent: 'space-between',
+                alignItems: 'center',
               }}>
-
-                <DatePickerSelect
-                  date={date1}
-                  setDate={setDate1}
-                  maximumDate={new Date(moment(date2).format('YYYY-MM-DD'))}
-                />
-
-                <View
-                  style={{
-                    height: getHeightDp(200),
-                    width: getWidthDp(20),
-                    justifyContent: 'center',
-                    alignItems: 'center'
+                <Text style={[styles.title]}>发生时间</Text>
+                <Icon
+                  style={{ color: 'black' }}
+                  onPress={() => {
+                    setIsShowDateSelect(false)
+                    setStartDate(null)
+                    setEndDate(null)
                   }}
-                >
-                  <Icon
-                    style={{ color: 'black' }}
-                    size={15}
-                    name="chevron-forward-outline"
-                  />
-                </View>
+                  size={getFontDp(30)}
+                  name="trash-outline"
+                />
+              </View>
 
-                <DatePickerSelect
-                  date={date2}
-                  setDate={setDate2}
-                  minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
+              <View
+                style={{
+                  marginTop: getHeightDp(30),
+                  height: getHeightDp(30),
+                  flexDirection: 'row',
+                  justifyContent: 'space-around',
+                  alignItems: 'center'
+                }}>
+
+                <DatePickerInput
+                  curDate={date1}
+                  date={startDate}
+                  setDate={setStartDate}
+                  isShowDateSelect={isShowDateSelect}
                 />
 
-              </View> : null
-            }
-</View>
+                <Text style={{ fontSize: getFontDp(30) }}>到</Text>
+
+                <DatePickerInput
+                  curDate={date2}
+                  date={endDate}
+                  setDate={setEndDate}
+                  isShowDateSelect={isShowDateSelect}
+                />
+              </View>
+
+              {isShowDateSelect ?
+                <View style={{
+                  marginTop: getHeightDp(10),
+                  flexDirection: 'row',
+                  justifyContent: 'space-evenly',
+                  height: getHeightDp(150)
+                }}>
+
+                  <DatePickerSelect
+                    date={date1}
+                    setDate={setDate1}
+                    maximumDate={new Date(moment(date2).format('YYYY-MM-DD'))}
+                  />
+
+                  <View
+                    style={{
+                      height: getHeightDp(200),
+                      width: getWidthDp(20),
+                      justifyContent: 'center',
+                      alignItems: 'center'
+                    }}
+                  >
+                    <Icon
+                      style={{ color: 'black' }}
+                      size={15}
+                      name="chevron-forward-outline"
+                    />
+                  </View>
+
+                  <DatePickerSelect
+                    date={date2}
+                    setDate={setDate2}
+                    minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
+                  />
+
+                </View> : null
+              }
+            </View>
 
 
           </View>
@@ -373,7 +375,7 @@ export default forwardRef(({
             flexDirection: 'row',
             justifyContent: 'space-between',
             flex: 1,
-            height:getHeightDp(90)
+            height: getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
