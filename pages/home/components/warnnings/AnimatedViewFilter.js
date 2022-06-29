@@ -92,8 +92,8 @@ export default forwardRef(({
   const [isShowDateSelect, setIsShowDateSelect] = useState(false)
 
   const searchConditions = useRef({})
-  const state = useRef({})
-  const select = useRef({})
+  const state = useRef(undefined)
+  const select = useRef([])
   const selectStartDate = useRef('')
   const selectEndDate = useRef('')
 

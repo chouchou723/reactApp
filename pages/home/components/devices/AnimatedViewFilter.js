@@ -27,8 +27,8 @@ export default forwardRef(({
   const baseRef1 = useRef();
   const baseRef2 = useRef();
   const conditions = useRef({})
-  const select1 = useRef({})
-  const select3 = useRef({})
+  const select1 = useRef([])
+  const select3 = useRef([])
   const searchConditions = useRef({})
 
   useEffect(() => {
