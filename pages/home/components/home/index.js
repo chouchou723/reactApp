@@ -172,6 +172,7 @@ export default ({ navigation }) => {
 
 
   const getApi = async () => {//手动获取数据
+
     LoadingUtil.showLoading('数据加载中...');
 
     const res1 = await fetchApi({ url: '/statisticalReport/statisticalHeader' })
@@ -204,7 +205,6 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {//初次获取数据
-
     const getHomeInfo = async () => {
       LoadingUtil.showLoading('数据加载中...');
 

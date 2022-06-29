@@ -167,7 +167,8 @@ function Login(props) {
 
     AsyncStorage.setItem('ipValue', ipValue)
     AsyncStorage.setItem('portValue', portValue)
-    AsyncStorage.setItem('selectedHttp', selectedHttp)
+    AsyncStorage.setItem('selectedHttp', selectedHttp);
+    Keyboard.dismiss();
     setIsVisible(false)
   }
 

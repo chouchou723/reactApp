@@ -14,11 +14,13 @@ import Login from '@/views/login'
 import Home from '@/home'
 import deviceDetails from '@/home/components/devices/deviceDetails'
 import warnDetails from '@/home/components/warnnings/detail'
+import aboutApp from '@/home/components/aboutApp'
 import { ScanQRCode } from '@components'
-import Settings from '@/home/components/settings'
+// import Settings from '@/home/components/settings'
 import Search from '@/home/components/search';
 import zichanDetails from '@/home/components/zichan/deviceDetails'
 import ZhiChanAdd from '@/home/components/zichan/add'
+import EditPwd from  '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
 import { GlobalProvider } from './globalContext'
 import { colors } from '@config';
@@ -133,7 +135,20 @@ const RootRouteScreen = () => {
 
           options={{ headerShown: true, title: '资产新增' }}
         />
+         <Stack.Screen
+          name="EditPwd"
+        //   component={ZhiChanAdd}
+          component={React.useMemo(()=>EditPwd)}
 
+          options={{ headerShown: true, title: '修改密码' }}
+        />
+ <Stack.Screen
+          name="aboutApp"
+        //   component={ZhiChanAdd}
+          component={React.useMemo(()=>aboutApp)}
+
+          options={{ headerShown: true, title: '关于程序' }}
+        />
 
         {/* <Stack.Screen
           name="settings"

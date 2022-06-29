@@ -107,7 +107,10 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
       }
     }
   )
-    .then((response) => response?.text())
+    .then((response) => {
+        console.log(response,'responseresponseresponse')
+        return response?.text()
+    })
     .then((responseJson) => {
       let res = {}
       if (responseJson) {
