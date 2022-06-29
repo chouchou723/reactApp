@@ -71,8 +71,6 @@ const RenderItem = ({
       }
     </ScrollView >
   )
-
-
 }
 
 export default forwardRef(({
@@ -82,7 +80,6 @@ export default forwardRef(({
   value = 'id',
   children = 'list',
   options,
-  handleClickBySelectSubmit,
   labelWidth1 = '25%',
   labelWidth2 = '25%',
   labelWidth3 = '25%',
@@ -98,10 +95,6 @@ export default forwardRef(({
   const [list1, setList1] = useState([])
   const [list2, setList2] = useState([])
   const [list3, setList3] = useState([])
-
-  useEffect(() => {
-    handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
-  }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
 
   const handelSetState = (item) => {
     if (!item) {
@@ -119,7 +112,7 @@ export default forwardRef(({
 
   }
 
-  const handleClear = () => {
+  const handleClearState = () => {
     setSelectItem && setSelectItem({})
     setSelectItem1 && setSelectItem1({})
     setSelectItem2 && setSelectItem2({})
@@ -129,9 +122,14 @@ export default forwardRef(({
     setList3 && setList3([])
   }
 
+  const handleGetState = () => {
+    return [selectItem, selectItem1, selectItem2, selectItem3]
+  }
+
   useImperativeHandle(ref, () => ({
-    handleClear,
-    handelSetState
+    handleClearState,
+    handelSetState,
+    handleGetState
   }));
 
   const handleClick = (item) => {
@@ -180,7 +178,11 @@ export default forwardRef(({
   }
 
   const handleClick3 = (item) => {
-    setSelectItem3(item)
+    if (item[value] === selectItem3[value]) {
+      setSelectItem3({})
+    } else {
+      setSelectItem3(item)
+    }
   }
 
   const labelWidth = {

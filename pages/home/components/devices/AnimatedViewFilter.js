@@ -20,16 +20,13 @@ export default forwardRef(({
   setIsOpen,
   fadeAnim,
   handleSubmitSearch,
-  handleSubmitReset,
-  cascade1, // 厂商型号
-  cascade3 // 上架位置
+  manufacturerCascade, // 厂商型号
+  dataCenterTreeCascade, // 上架位置
+  conditions
 }, ref) => {
-  const baseRef1 = useRef();
-  const baseRef2 = useRef();
-  const conditions = useRef({})
-  const select1 = useRef([])
-  const select3 = useRef([])
-  const searchConditions = useRef({})
+
+  const manufacturerRef = useRef();
+  const locationRef = useRef();
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -48,46 +45,22 @@ export default forwardRef(({
     }
     if (!isOpen) {
       // 还原值
-      baseRef1.current.handelSetState(searchConditions.current.select1 || {})
-      baseRef2.current.handelSetState(searchConditions.current.select3 || {})
+      manufacturerRef.current.handelSetState(conditions.manufacturer || {})
+      locationRef.current.handelSetState(conditions.location || {})
     }
   }, [isOpen])
 
-  const handleClickBySelectSubmit1 = (selects) => {
-    select1.current = selects
-    const [{ id: id1 }, { name: name2 }] = selects
-    conditions.current.manufacturerId = id1
-    conditions.current.productName = name2
-  }
-
-  const handleClickBySelectSubmit3 = (selects) => {
-    select3.current = selects
-    const [{ id: gid }, { id: fid }, { id: pid }] = selects
-    conditions.current.gid = gid
-    conditions.current.fid = fid
-    conditions.current.pid = pid
-  }
-
   const handleSubmit = () => {
-    handleSubmitSearch(conditions.current)
-    searchConditions.current.select1 = select1.current
-    searchConditions.current.select3 = select3.current
+    conditions.manufacturer = manufacturerRef.current.handleGetState()
+    conditions.location = locationRef.current.handleGetState()
+    handleSubmitSearch()
   }
 
   const handleReset = () => {
-    baseRef1.current.handleClear()
-    baseRef2.current.handleClear()
-    conditions.current.gid = undefined
-    conditions.current.fid = undefined
-    conditions.current.pid = undefined
-    conditions.current.manufacturerId = undefined
-    conditions.current.productName = undefined
-    // handleSubmitReset()
-    searchConditions.current.select1 = {}
-    searchConditions.current.select3 = {}
-    select1.current = {}
-    select3.current = {}
+    manufacturerRef.current.handleClearState()
+    locationRef.current.handleClearState()
   }
+
   useImperativeHandle(ref, () => ({
     handleReset,
   }));
@@ -119,11 +92,7 @@ export default forwardRef(({
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
-                  baseRef1.current.handleClear()
-                  conditions.current.manufacturerId = undefined
-                  conditions.current.productName = undefined
-
-                  select1.current = {}
+                  manufacturerRef.current.handleClearState()
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -137,19 +106,16 @@ export default forwardRef(({
               borderWidth: 1,
             }}>
               <AnimatedBaseView
-                //  labelWidth1={getWidthDp(150)}
                 screenStyle={true}
-                ref={baseRef1}
+                ref={manufacturerRef}
                 isOpen={isOpen}
                 selectColor={''}
-                options={cascade1}
-                handleClickBySelectSubmit={handleClickBySelectSubmit1}
+                options={manufacturerCascade}
                 labelWidth1='33%'
                 labelWidth2='67%'
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: getWidthDp(60),
-                  // backgroundColor: 'red'
                 }}
               />
             </View>
@@ -164,11 +130,7 @@ export default forwardRef(({
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
-                  baseRef2.current.handleClear()
-                  conditions.current.gid = undefined
-                  conditions.current.fid = undefined
-                  conditions.current.fid = undefined
-                  select3.current = {}
+                  locationRef.current.handleClearState()
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -183,11 +145,10 @@ export default forwardRef(({
             }}>
               <AnimatedBaseView
                 screenStyle={true}
-                ref={baseRef2}
+                ref={locationRef}
                 isOpen={isOpen}
                 selectColor={''}
-                options={cascade3}
-                handleClickBySelectSubmit={handleClickBySelectSubmit3}
+                options={dataCenterTreeCascade}
                 labelWidth1='33%'
                 labelWidth2='33%'
                 labelWidth3='34%'
@@ -253,8 +214,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    // paddingLeft: getWidthDp(20),
-    // paddingRight: getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)

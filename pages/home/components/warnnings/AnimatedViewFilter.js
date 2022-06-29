@@ -1,5 +1,10 @@
-
-import React, { useEffect, useState, useRef, useImperativeHandle, forwardRef } from 'react';
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useImperativeHandle,
+  forwardRef
+} from 'react';
 import {
   View,
   StyleSheet,
@@ -14,96 +19,23 @@ import colors from '@config/colors'
 const { width, height } = Dimensions.get('window')
 import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
-import { commonSty } from '@config';
-import DatePicker from 'react-native-date-picker'
-import moment from 'moment'
 import { ModalBg } from '@components/Modal';
+import RadioPicker from '@/components/Select/RadioPicker';
+import DatePickers from './components/DatePickers';
 
-const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect }) => {
-  return (
-    <TouchableHighlight
-      style={{ width: '45%', zIndex: 99 }}
-      activeOpacity={0.6}
-      underlayColor="#DDDDDD"
-      onPress={() => {
-        console.log('curDate', curDate)
-        setDate(curDate)
-      }}
-    >
-      <View
-        style={{
-          width: '100%',
-          height: getHeightDp(60),
-          borderBottomColor: isShowDateSelect ? colors.primary : colors.grey5,
-          borderBottomWidth: 1,
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}>
-        <Text style={{
-          fontSize: getFontDp(34),
-          color: colors.primary
-        }}>
-          {date ? moment(date).format('YYYY-MM-DD') : ''}
-        </Text>
-      </View>
-    </TouchableHighlight>
-  )
-}
-
-const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate = new Date("1900-01-01") }) => {
-  return (
-    <View
-      style={{
-        transform: [{ scale: 0.65 }],
-        alignSelf: 'center',
-
-      }}>
-      <DatePicker
-        date={date}
-        onDateChange={setDate}
-        mode='date'
-        locale='zh-Hans'
-
-        // textColor={colors.grey500}
-        maximumDate={maximumDate}
-        minimumDate={minimumDate}
-        style={{ height: getHeightDp(300), width: getWidthDp(500), marginTop: getHeightDp(120) }}
-      />
-    </View>
-  )
-}
 export default forwardRef(({
   isOpen,
   setIsOpen,
   options,
   fadeAnim,
   handleSubmitSearch,
-
+  conditions
 }, ref) => {
-  const baseRef = useRef();
-  const deviceType = useRef(undefined)
-  const [gjType, setgjType] = useState(undefined)
 
-  const [date1, setDate1] = useState(new Date())
-  const [date2, setDate2] = useState(new Date())
+  const deviceTypeRef = useRef()
+  const warnLevelRef = useRef()
+  const dateRef = useRef()
 
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
-  const [isShowDateSelect, setIsShowDateSelect] = useState(false)
-
-  const searchConditions = useRef({})
-  const state = useRef(undefined)
-  const select = useRef([])
-  const selectStartDate = useRef('')
-  const selectEndDate = useRef('')
-
-
-  useEffect(() => {
-    setTimeout(() => {
-      setStartDate('')
-      setEndDate('')
-    }, 100)
-  }, [])
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -121,75 +53,32 @@ export default forwardRef(({
     }
     if (!isOpen) {
       // 还原值
-      baseRef.current.handelSetState(searchConditions.current.select || {})
-      setgjType(state.current || undefined)
-
-      if (!selectStartDate.current && !selectEndDate.current) {
-        setIsShowDateSelect(false)
-      }
-      if (selectStartDate.current) {
-        setDate1(selectStartDate.current)
-      }
-      if (selectEndDate.current) {
-        setDate2(selectEndDate.current)
-      }
-      setStartDate(selectStartDate.current || '')
-      setEndDate(selectEndDate.current || '')
+      deviceTypeRef.current.handelSetState(conditions.deviceType || {})
+      dateRef.current.handelSetState(conditions.startDate, conditions.endDate)
+      warnLevelRef.current.handelSetState(conditions.warnLevel)
     }
   }, [isOpen])
 
-  useEffect(() => {
-    setStartDate(date1)
-  }, [date1])
-
-  useEffect(() => {
-    setEndDate(date2)
-  }, [date2])
-
-  useEffect(() => {
-    if (startDate || endDate) {
-      setIsShowDateSelect(true)
-    } else {
-      setIsShowDateSelect(false)
-    }
-  }, [startDate, endDate])
-
-  const handleClickBySelectSubmit = (obj) => {
-    select.current = obj
-    deviceType.current = obj
-  }
 
   const handleSubmit = () => {
-    handleSubmitSearch(
-      gjType,
-      deviceType.current?.filter(s => s.name).map(it => it.id).join('-'),
-      startDate ? moment(startDate).format('YYYY-MM-DD') : '',
-      endDate ? moment(endDate).format('YYYY-MM-DD') : ''
-    )
-
-    searchConditions.current.select = select.current
-    state.current = gjType
-    selectStartDate.current = startDate
-    selectEndDate.current = endDate
+    conditions.warnLevel = warnLevelRef.current.handleGetState()
+    const [start_Date, end_Date] = dateRef.current.handleGetState()
+    conditions.startDate = start_Date
+    conditions.endDate = end_Date
+    conditions.deviceType = deviceTypeRef.current.handleGetState()
+    handleSubmitSearch()
   }
 
   const handleReset = () => {
-    setIsShowDateSelect(false)
-    setgjType(undefined)
-    setStartDate('')
-    setEndDate('')
-    baseRef.current.handleClear()
-    deviceType.current = undefined
-    //
-    searchConditions.current.select = {}
-    select.current = {}
-    state.current = undefined
-    selectStartDate.current = ''
-    selectStartDate.current = ''
+    warnLevelRef.current.handleClearState()
+    dateRef.current.handleClearState()
+    deviceTypeRef.current.handleClearState()
   }
+
   useImperativeHandle(ref, () => ({
     handleReset,
   }));
+
   return (
     <>
       <Animated.View
@@ -206,48 +95,15 @@ export default forwardRef(({
             paddingLeft: getWidthDp(20),
             paddingRight: getWidthDp(20),
           }}>
-            <Text style={[styles.title1]}>告警级别</Text>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                // marginTop: getHeightDp(30)
-              }}>
-              {[{ name: "严重", id: 'Critical' },
-              { name: "警告", id: 'Warning' },
-              { name: "轻微", id: 'Minor' }]
-                .map(({ name, id }) =>
-                  <TouchableOpacity key={id} onPress={() => {
-                    if (id === gjType) {
-                      setgjType(undefined)
-                    } else {
-                      setgjType(id)
-                    }
-                  }}>
-                    <View style={[
-                      gjType === id ?
-                        commonSty.gjcascadeselectbydiv : commonSty.gjcascadenoselectbydiv,
-                      {
-                        width: getWidthDp(200),
-                        height: getHeightDp(60),
-                        //  borderRadius: 10,
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        marginTop: getHeightDp(30)
-                        //    backgroundColor: 'rgba(22,18,48,0.1)'
-                      }]}>
-                      <Text
-                        style={gjType === id ?
-                          commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
-                      >
-                        {name}</Text>
-                      {gjType === id ? (<Icon name="ios-checkmark-circle" size={getFontDp(30)} style={{ color: colors.feishu7, position: 'absolute', bottom: 0, right: 0 }}></Icon>) :
-                        (null)}
-                    </View>
-                  </TouchableOpacity>
-                )}
-            </View>
 
+
+            <RadioPicker
+              ref={warnLevelRef}
+              title='告警级别'
+              data={[{ name: "严重", id: 'Critical' },
+              { name: "警告", id: 'Warning' },
+              { name: "轻微", id: 'Minor' }]}
+            />
 
             <View style={{
               flexDirection: 'row',
@@ -259,9 +115,7 @@ export default forwardRef(({
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
-                  baseRef.current.handleClear()
-                  deviceType.current = undefined
-                  select.current = {}
+                  deviceTypeRef.current.handleClearState()
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -276,100 +130,17 @@ export default forwardRef(({
             }}>
               <AnimatedBaseView
                 screenStyle={true}
-                ref={baseRef}
+                ref={deviceTypeRef}
                 isOpen={isOpen}
                 selectColor={''}
                 options={options}
-                handleClickBySelectSubmit={handleClickBySelectSubmit}
               />
             </View>
-            <View style={{ marginTop: getHeightDp(30), height: getHeightDp(360) }}>
 
-              <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}>
-                <Text style={[styles.title]}>发生时间</Text>
-                <Icon
-                  style={{ color: 'black' }}
-                  onPress={() => {
-                    setIsShowDateSelect(false)
-                    setStartDate(undefined)
-                    setEndDate(undefined)
-                  }}
-                  size={getFontDp(30)}
-                  name="trash-outline"
-                />
-              </View>
-
-              <View
-                style={{
-                  marginTop: getHeightDp(30),
-                  height: getHeightDp(30),
-                  flexDirection: 'row',
-                  justifyContent: 'space-around',
-                  alignItems: 'center'
-                }}>
-
-                <DatePickerInput
-                  curDate={date1}
-                  date={startDate}
-                  setDate={setStartDate}
-                  isShowDateSelect={isShowDateSelect}
-                />
-
-                <Text style={{ fontSize: getFontDp(30) }}>到</Text>
-
-                <DatePickerInput
-                  curDate={date2}
-                  date={endDate}
-                  setDate={setEndDate}
-                  isShowDateSelect={isShowDateSelect}
-                />
-              </View>
-
-              {isShowDateSelect ?
-                <View style={{
-                  marginTop: getHeightDp(10),
-                  flexDirection: 'row',
-                  justifyContent: 'space-evenly',
-                  height: getHeightDp(150)
-                }}>
-
-                  <DatePickerSelect
-                    date={date1}
-                    setDate={setDate1}
-                    maximumDate={new Date(moment(date2).format('YYYY-MM-DD'))}
-                  />
-
-                  <View
-                    style={{
-                      height: getHeightDp(200),
-                      width: getWidthDp(20),
-                      justifyContent: 'center',
-                      alignItems: 'center'
-                    }}
-                  >
-                    <Icon
-                      style={{ color: 'black' }}
-                      size={15}
-                      name="chevron-forward-outline"
-                    />
-                  </View>
-
-                  <DatePickerSelect
-                    date={date2}
-                    setDate={setDate2}
-                    minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
-                  />
-
-                </View> : null
-              }
-            </View>
-
+            <DatePickers ref={dateRef} />
 
           </View>
+
           <View style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
