@@ -38,6 +38,7 @@ export default forwardRef(({
 
 
   useEffect(() => {
+    console.log(isOpen,'fefefeopen')
     const fade = (v, t) => {
       Animated.timing(fadeAnim, {
         toValue: v,

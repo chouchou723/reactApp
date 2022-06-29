@@ -159,7 +159,7 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      tabBarIcon: props => <TabBarIcon {...props} />,
+    //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='监测'
