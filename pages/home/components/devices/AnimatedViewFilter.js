@@ -123,7 +123,6 @@ export default forwardRef(({
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
 
-                  searchConditions.current.select1 = {}
                   select1.current = {}
                 }}
                 size={getFontDp(30)}
@@ -169,7 +168,6 @@ export default forwardRef(({
                   conditions.current.gid = undefined
                   conditions.current.fid = undefined
                   conditions.current.fid = undefined
-                  searchConditions.current.select3 = {}
                   select3.current = {}
                 }}
                 size={getFontDp(30)}

@@ -100,10 +100,7 @@ export default forwardRef(({
   const [list3, setList3] = useState([])
 
   useEffect(() => {
-    if (selectItem[label] || selectItem1[label] || selectItem2[label] || selectItem3[label]) {
-      handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
-    }
-
+    handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
   }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
 
   const handelSetState = (item) => {

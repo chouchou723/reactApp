@@ -81,8 +81,8 @@ export default forwardRef(({
 
 }, ref) => {
   const baseRef = useRef();
-  const deviceType = useRef(null)
-  const [gjType, setgjType] = useState(null)
+  const deviceType = useRef(undefined)
+  const [gjType, setgjType] = useState(undefined)
 
   const [date1, setDate1] = useState(new Date())
   const [date2, setDate2] = useState(new Date())
@@ -122,7 +122,7 @@ export default forwardRef(({
     if (!isOpen) {
       // 还原值
       baseRef.current.handelSetState(searchConditions.current.select || {})
-      setgjType(state.current || null)
+      setgjType(state.current || undefined)
 
       if (!selectStartDate.current && !selectEndDate.current) {
         setIsShowDateSelect(false)
@@ -162,7 +162,7 @@ export default forwardRef(({
   const handleSubmit = () => {
     handleSubmitSearch(
       gjType,
-      deviceType.current,
+      deviceType.current.filter(s => s.name).map(it => it.id).join('-'),
       startDate ? moment(startDate).format('YYYY-MM-DD') : '',
       endDate ? moment(endDate).format('YYYY-MM-DD') : ''
     )
@@ -175,15 +175,15 @@ export default forwardRef(({
 
   const handleReset = () => {
     setIsShowDateSelect(false)
-    setgjType(null)
+    setgjType(undefined)
     setStartDate('')
     setEndDate('')
     baseRef.current.handleClear()
-    deviceType.current = null
+    deviceType.current = undefined
     //
     searchConditions.current.select = {}
     select.current = {}
-    state.current = null
+    state.current = undefined
     selectStartDate.current = ''
     selectStartDate.current = ''
   }
@@ -219,7 +219,7 @@ export default forwardRef(({
                 .map(({ name, id }) =>
                   <TouchableOpacity key={id} onPress={() => {
                     if (id === gjType) {
-                      setgjType(null)
+                      setgjType(undefined)
                     } else {
                       setgjType(id)
                     }
@@ -260,8 +260,7 @@ export default forwardRef(({
                 style={{ color: 'black' }}
                 onPress={() => {
                   baseRef.current.handleClear()
-                  deviceType.current = null
-                  searchConditions.current.select = {}
+                  deviceType.current = undefined
                   select.current = {}
                 }}
                 size={getFontDp(30)}
@@ -296,8 +295,8 @@ export default forwardRef(({
                   style={{ color: 'black' }}
                   onPress={() => {
                     setIsShowDateSelect(false)
-                    setStartDate(null)
-                    setEndDate(null)
+                    setStartDate(undefined)
+                    setEndDate(undefined)
                   }}
                   size={getFontDp(30)}
                   name="trash-outline"

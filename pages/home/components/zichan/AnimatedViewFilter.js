@@ -62,11 +62,12 @@ export default forwardRef(({
       // 还原值
       baseRef1.current.handelSetState(searchConditions.current.select1 || {})
       baseRef2.current.handelSetState(searchConditions.current.select2 || {})
-      setAssetStatus(state.current || null)
+      setAssetStatus(state.current || undefined)
     }
   }, [isOpen])
 
   const handleClickBySelectSubmit1 = (selects) => {
+    console.log('selects', selects)
     select1.current = selects
     const [{ id: id1 }, { name: name2 }] = selects
     conditions.current.manufacturerId = id1
@@ -79,6 +80,7 @@ export default forwardRef(({
   }
 
   const handleSubmit = () => {
+    conditions.current.assetStatus = assetStatus
     handleSubmitSearch(conditions.current)
     searchConditions.current.select1 = select1.current
     searchConditions.current.select2 = select2.current
@@ -92,13 +94,13 @@ export default forwardRef(({
     conditions.current.manufacturerId = undefined
     conditions.current.productName = undefined
     conditions.current.assetStatus = undefined
-    setAssetStatus(null)
+    setAssetStatus(undefined)
 
     searchConditions.current.select1 = {}
     searchConditions.current.select2 = {}
     select1.current = {}
     select2.current = {}
-    state.current = null
+    state.current = undefined
   }
 
   useImperativeHandle(ref, () => ({
@@ -153,11 +155,9 @@ export default forwardRef(({
                   <TouchableOpacity key={id} onPress={() => {
 
                     if (id === assetStatus) {
-                      setAssetStatus(null)
-                      conditions.current.assetStatus = undefined
+                      setAssetStatus(undefined)
                     } else {
                       setAssetStatus(id)
-                      conditions.current.assetStatus = id
                     }
                   }}>
                     <View style={[
@@ -201,7 +201,6 @@ export default forwardRef(({
                   baseRef1.current.handleClear()
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
-                  searchConditions.current.select1 = {}
                   select1.current = {}
                 }}
                 size={getFontDp(30)}
@@ -243,7 +242,6 @@ export default forwardRef(({
                 onPress={() => {
                   baseRef2.current.handleClear()
                   conditions.current.deviceType = undefined
-                  searchConditions.current.select2 = {}
                   select2.current = {}
                 }}
                 size={getFontDp(30)}
