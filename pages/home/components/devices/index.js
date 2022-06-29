@@ -191,8 +191,8 @@ export default ({ navigation }) => {
 
   const handleSubmitSearch = () => {
 
-    const [{ id: id }, { name: name }] = conditionRef.manufacturer || [{ id: undefined }, { name: undefined }]
-    const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
+    const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
+    const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.current.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
     const num = !!(id || name) + !!(gid || fid || pid)
 
     setIsOpen(false)
