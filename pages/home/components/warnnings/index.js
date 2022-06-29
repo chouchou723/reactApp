@@ -108,7 +108,7 @@ export default (props) => {
     if (Array.isArray(deviceType) && deviceType[deviceType.length - 1]) {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-    console.log('url', url)
+
     LoadingUtil.showLoading('告警获取中...')
     const res = await fetchApi({ url })
     LoadingUtil.dismissLoading();
@@ -174,7 +174,6 @@ export default (props) => {
   }, [isOpen, state, filterNum, compositeAnim]);
 
   const handleSubmitSearch = (v2, v3, v4, v5) => {
-    console.log(11111111, v2, v3, v4, v5)
     setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
     conditionsRef.current.warnType = v2
     conditionsRef.current.deviceType = v3

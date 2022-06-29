@@ -162,7 +162,7 @@ export default forwardRef(({
   const handleSubmit = () => {
     handleSubmitSearch(
       gjType,
-      deviceType.current.filter(s => s.name).map(it => it.id).join('-'),
+      deviceType.current?.filter(s => s.name).map(it => it.id).join('-'),
       startDate ? moment(startDate).format('YYYY-MM-DD') : '',
       endDate ? moment(endDate).format('YYYY-MM-DD') : ''
     )
