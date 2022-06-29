@@ -62,12 +62,11 @@ export default forwardRef(({
       // 还原值
       baseRef1.current.handelSetState(searchConditions.current.select1 || {})
       baseRef2.current.handelSetState(searchConditions.current.select2 || {})
-      setAssetStatus(state.current || undefined)
+      setAssetStatus(state.current || null)
     }
   }, [isOpen])
 
   const handleClickBySelectSubmit1 = (selects) => {
-    console.log('selects', selects)
     select1.current = selects
     const [{ id: id1 }, { name: name2 }] = selects
     conditions.current.manufacturerId = id1
@@ -76,11 +75,10 @@ export default forwardRef(({
 
   const handleClickBySelectSubmit2 = (selects) => {
     select2.current = selects
-    conditions.current.deviceType = selects.filter(s => s.name).map(it => it.id).join('-')
+    conditions.current.deviceType = selects.map(it => it.id).join('-')
   }
 
   const handleSubmit = () => {
-    conditions.current.assetStatus = assetStatus
     handleSubmitSearch(conditions.current)
     searchConditions.current.select1 = select1.current
     searchConditions.current.select2 = select2.current
@@ -94,13 +92,13 @@ export default forwardRef(({
     conditions.current.manufacturerId = undefined
     conditions.current.productName = undefined
     conditions.current.assetStatus = undefined
-    setAssetStatus(undefined)
+    setAssetStatus(null)
 
     searchConditions.current.select1 = {}
     searchConditions.current.select2 = {}
     select1.current = {}
     select2.current = {}
-    state.current = undefined
+    state.current = null
   }
 
   useImperativeHandle(ref, () => ({
@@ -111,7 +109,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ? 'auto' : 0 },
+          { height: isOpen ?'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
@@ -155,9 +153,11 @@ export default forwardRef(({
                   <TouchableOpacity key={id} onPress={() => {
 
                     if (id === assetStatus) {
-                      setAssetStatus(undefined)
+                      setAssetStatus(null)
+                      conditions.current.assetStatus = undefined
                     } else {
                       setAssetStatus(id)
+                      conditions.current.assetStatus = id
                     }
                   }}>
                     <View style={[
@@ -201,7 +201,6 @@ export default forwardRef(({
                   baseRef1.current.handleClear()
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
-                  select1.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -242,7 +241,6 @@ export default forwardRef(({
                 onPress={() => {
                   baseRef2.current.handleClear()
                   conditions.current.deviceType = undefined
-                  select2.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -277,8 +275,8 @@ export default forwardRef(({
             flexDirection: 'row',
             justifyContent: 'space-between',
             flex: 1,
-            marginTop: getHeightDp(80),
-            height: getHeightDp(90)
+            marginTop:getHeightDp(80),
+            height:getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{

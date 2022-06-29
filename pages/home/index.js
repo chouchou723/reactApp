@@ -6,12 +6,16 @@ import {
   Animated,
   Easing
 } from 'react-native';
-
+import Lottie from 'lottie-react-native';
 import Home from '@/home/components/home'
 import Devices from '@/home/components/devices'
 import Zichan from '@/home/components/zichan'
 import Warnnings from '@/home/components/warnnings'
-
+import HomeIcon from '@/home/components/homeIcon'
+import MonitorIcon from '@/home/components/monitorIcon'
+import AlarmIcon from '@/home/components/alarmIcon'
+import AssetIcon from '@/home/components/assetIcon'
+import { getHeightDp } from '@size';
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
@@ -36,27 +40,39 @@ function MyTabs({ navigation }) {
 
 
   const animatedStyles = [{ translateY: compositeAnim }]
+//   const animationRef = React.useRef(null)
+//   const animationProgress =React.useRef(new Animated.Value(1))
+//   const testAni = () => {
+//     Animated.timing(animationProgress.current, {
+//       toValue: 100,
+//       duration: 1000,
+//       easing: Easing.linear,
+//       useNativeDriver: false
+//     }).start();
+//   }
 
 
   return (
     <Tab.Navigator
+    screenOptions={{
+        tabBarStyle: {height: getHeightDp(110)},
+      }}
       initialRouteName="home"
     >
       <Tab.Screen
         name="home"
         options={{
           tabBarLabel: '首页',
-          title: '',
+        //   headerShown: true,
+
+          title: '首页',
           tabBarIcon: ({ color, size, focused }) => {
 
             //   focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="home-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="home-sharp" size={size} color={color} />
-            }</>
+            return focused?<HomeIcon focused={focused} />    : <Lottie 
+            source={require('./home.json')}
+            progress={1}
+          />
           },
 
         }}
@@ -68,17 +84,18 @@ function MyTabs({ navigation }) {
         name="zichan"
         options={{
           tabBarLabel: '资产',
-          headerShown: true,
+        //   headerShown: true,
           title: '资产',
+          
           tabBarIcon: ({ color, size, focused }) => {
+            // focused?testAni():'';
             //   focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="layers-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="layers-sharp" size={size} color={color} />
-            }</>
+            return  focused?<AssetIcon focused={focused} />    : <Lottie 
+          source={require('./asset.json')}
+          progress={1}
+        />
+               
+               
           },
         }}
         component={Zichan}
@@ -88,17 +105,18 @@ function MyTabs({ navigation }) {
         name="devices"
         options={{
           tabBarLabel: '监测',
-          headerShown: true,
+        //   headerShown: true,
           title: '监测',
+          tabBarIconStyle:{
+            height:200
+          },
           tabBarIcon: ({ color, size, focused }) => {
-            //  focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="help-buoy-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="help-buoy-sharp" size={size} color={color} />
-            }</>
+
+            //   focused && runDong()
+            return focused?<MonitorIcon focused={focused}  />    : <Lottie 
+            source={require('./monitor.json')}
+            progress={1}
+          />
           },
         }}
         component={Devices}
@@ -109,16 +127,14 @@ function MyTabs({ navigation }) {
         options={{
           tabBarLabel: '告警',
           title: '告警',
-          headerShown: true,
+        //   headerShown: true,
           tabBarIcon: ({ color, size, focused }) => {
-            // focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="notifications-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="notifications-sharp" size={size} color={color} />
-            }</>
+
+            //   focused && runDong()
+            return focused?<AlarmIcon focused={focused}  />    : <Lottie 
+            source={require('./alarm.json')}
+            progress={1}
+          />
           },
         }}
         component={Warnnings}
