@@ -11,7 +11,7 @@ import { colors } from '@config'
 import { getFontDp, getHeightDp, getWidthDp } from '@size'
 import {
   DrawerContentScrollView,
-  //   DrawerItem,
+    DrawerItem,
   useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
@@ -60,7 +60,53 @@ export default (props) => {
 
           <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
           <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
-          <Button
+          <View style={{borderTopColor:colors.grey50,borderTopWidth:1,marginTop:getHeightDp(40),paddingTop:getHeightDp(40),paddingLeft:getWidthDp(40)}}>
+            <Text style={{fontSize:getFontDp(30),color:colors.grey100,marginBottom:getHeightDp(40),}}>
+                系统设置
+                </Text>
+          </View>
+          <DrawerItem
+          label="修改密码"
+          icon={()=>{return (<Icon
+            name="comment-edit-outline"
+            size={30}
+            color={colors.grey300}
+            style={{ marginRight: getWidthDp(20) }}
+          />)}}
+          onPress={() => {
+            navigation.navigate('EditPwd')
+          }}
+           >
+          </DrawerItem>
+          <DrawerItem
+          label="关于程序"
+          icon={()=>{return (<Icon
+            name="cellphone-information"
+            size={30}
+            color={colors.feishu1}
+            style={{ marginRight: getWidthDp(20) }}
+          />)}}
+          onPress={() => {
+              navigation.navigate('aboutApp')
+          }}
+           >
+          </DrawerItem>
+          <DrawerItem
+          label="退出账号"
+          icon={()=>{return (<Icon
+            name="exit-run"
+            size={30}
+            color={colors.critical}
+            style={{ marginRight: getWidthDp(20) }}
+          />)}}
+          onPress={() => {
+            AsyncStorage.removeItem('token', (e) => {
+              navigation.navigate('Login')
+            })
+          }}
+           >
+          </DrawerItem>
+          {/* <Button
             onPress={() => {
               AsyncStorage.removeItem('token', (e) => {
                 navigation.navigate('Login')
@@ -76,8 +122,7 @@ export default (props) => {
             buttonStyle={styles.logoutButton1}
             containerStyle={styles.logoutButton}
             activeOpacity={0.8}
-          // titleStyle={styles.loginTextButton}
-          />
+          /> */}
 
         </View>
 

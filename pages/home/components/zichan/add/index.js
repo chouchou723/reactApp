@@ -125,7 +125,9 @@ const ZhiChanAdd = (props) => {
     formdata.append('deploymentStatus', 0)
 
     const res = await fetchApi({ url: '/assetManagement/addOrUpdateAsset', method: 'POST', data: formdata })
-    navigation.navigate('zichan', { opt: String(+new Date()) })
+    console.log(res)
+    // navigation.navigate('zichan', { opt: String(+new Date()) }
+    // )
   }
 
 
@@ -145,7 +147,7 @@ const ZhiChanAdd = (props) => {
     <View style={{ backgroundColor: colors.white, flex: 1,paddingLeft:getWidthDp(50),paddingRight:getWidthDp(50),paddingTop:getHeightDp(10) }} >
     
         <View style={styles.inputSty}>
-          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
+          <View style={{ flexDirection: 'row' }}>
             <Text style={{ color: 'red' }}>*</Text>
             <Text style={{fontSize:getFontDp(30)}}>资产名称</Text>
           </View>
@@ -169,7 +171,7 @@ const ZhiChanAdd = (props) => {
 
 
         <View style={styles.inputSty}>
-          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
+          <View style={{  flexDirection: 'row' }}>
             <Text> </Text>
             <Text style={{fontSize:getFontDp(30)}}>序列号</Text>
           </View>
@@ -182,7 +184,7 @@ const ZhiChanAdd = (props) => {
         </View>
 
         <View style={styles.inputSty}>
-          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
+          <View style={{ flexDirection: 'row' }}>
             <Text> </Text>
             <Text style={{fontSize:getFontDp(30)}}>资产IP</Text>
           </View>
