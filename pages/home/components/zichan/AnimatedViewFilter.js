@@ -38,10 +38,10 @@ export default forwardRef(({
   const baseRef2 = useRef();
   const conditions = useRef({})
   const [assetStatus, setAssetStatus] = useState('')
-  const select1 = useRef({})
-  const select2 = useRef({})
+  const select1 = useRef([])
+  const select2 = useRef([])
   const searchConditions = useRef({})
-  const state = useRef({})
+  const state = useRef(undefined)
 
   useEffect(() => {
     const fade = (v, t) => {

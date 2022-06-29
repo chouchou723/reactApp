@@ -153,6 +153,7 @@ export default (props) => {
   }
 
   const handleSubmitSearch = (conditions) => {
+    console.log('conditions', conditions)
     conditionRef.current = conditions
     const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
       + !!(conditionRef.current.deviceType) + !!(conditionRef.current.assetStatus)
