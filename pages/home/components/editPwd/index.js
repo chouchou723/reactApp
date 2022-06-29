@@ -110,9 +110,9 @@ const isValidNewPwd = ()=>{
     <View style={styles.outContent} >
     
         <View style={styles.inputSty}>
-          <View style={{ flexDirection: 'row' }}>
-            <Text style={{ color: 'red' }}>*</Text>
-            <Text style={{fontSize:getFontDp(30)}}>原密码</Text>
+          <View style={styles.titleView}>
+            <Text style={{ color: colors.Critical }}>*</Text>
+            <Text style={styles.inputStyle}>原密码</Text>
           </View>
           <Input
               secureTextEntry={true}
@@ -140,9 +140,9 @@ const isValidNewPwd = ()=>{
 
 
         <View style={styles.inputSty}>
-          <View style={{  flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
-            <Text style={{fontSize:getFontDp(30)}}>新密码</Text>
+          <View style={styles.titleView}>
+          <Text style={{ color: colors.Critical }}>*</Text>
+            <Text style={styles.inputStyle}>新密码</Text>
           </View>
           <Input
               secureTextEntry={true}
@@ -161,9 +161,9 @@ const isValidNewPwd = ()=>{
 
 
         <View style={styles.inputSty}>
-          <View style={{ flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
-            <Text style={{fontSize:getFontDp(30)}}>确认新密码</Text>
+          <View style={styles.titleView}>
+          <Text style={{ color: colors.Critical }}>*</Text>
+            <Text style={styles.inputStyle}>确认新密码</Text>
           </View>
           <Input
               secureTextEntry={true}
@@ -195,39 +195,26 @@ export default EditPwd
 const styles = StyleSheet.create({
 outContent:{ backgroundColor: colors.white, flex: 1,
     paddingLeft:getWidthDp(50),paddingRight:getWidthDp(50),
-    paddingTop:getHeightDp(10) },
+    paddingTop:getHeightDp(40) },
   errFontSize: {
     color: colors.critical,
     fontSize: getFontDp(20),
-    marginTop: -getHeightDp(20)
+    marginTop: -getHeightDp(20),
+    marginLeft:getWidthDp(20)
   },
   inputSty: {
     marginVertical: getHeightDp(20)
   },
-  inputBorder: {
-    height: getHeightDp(80),
-    borderBottomColor: colors.greyOutline,
-    borderBottomWidth: 1,
-  },
-  selectSty: {
-    marginVertical: getHeightDp(20),
-    marginTop:getHeightDp(30),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between'
-  },
-  fontSty: {
-    fontSize: getFontDp(24),
-    color:colors.grey100
-  },
   inputUserPwd: { borderBottomColor: colors.greyOutline, height: getHeightDp(60), borderBottomWidth: 0.5 },
   text_input2: {
     height: getHeightDp(70),
-    marginTop: getHeightDp(30),
+    marginTop: getHeightDp(10),
   },
   inputStyle: {
+    fontSize:getFontDp(30),
     // height: getHeightDp(70),
     padding: 0,
     // paddingLeft: getWidthDp(5)
   },
+  titleView:{ flexDirection: 'row',marginLeft:getWidthDp(15) }
 })

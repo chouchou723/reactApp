@@ -21,7 +21,6 @@ export default function MonitorIcon(focused) {
      key="testlottie"
       source={require('../../monitor.json')}
       progress={animationProgress.current}
-      style={{height:getHeightDp(90)}}
     />
   );
 }

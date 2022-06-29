@@ -21,7 +21,6 @@ export default function AssetIcon(focused) {
      key="testlottie"
       source={require('../../asset.json')}
       progress={animationProgress.current}
-      style={{height:getHeightDp(90)}}
     />
   );
 }

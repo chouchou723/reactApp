@@ -21,7 +21,6 @@ export default function AlarmIcon(focused) {
      key="testlottie"
       source={require('../../alarm.json')}
       progress={animationProgress.current}
-      style={{height:getHeightDp(90)}}
     />
   );
 }

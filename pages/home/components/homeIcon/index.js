@@ -9,7 +9,7 @@ export default function HomeIcon(focused) {
     // animationProgress.current = dd;
    Animated.timing(animationProgress.current, {
       toValue: 1,
-      duration: 3000,
+      duration: 1000,
       easing: Easing.bounce,
       useNativeDriver: false,
     }).start();
@@ -21,7 +21,6 @@ export default function HomeIcon(focused) {
      key="testlottie"
       source={require('../../home.json')}
       progress={animationProgress.current}
-      style={{height:getHeightDp(90)}}
 
     />
   );

@@ -15,7 +15,7 @@ import HomeIcon from '@/home/components/homeIcon'
 import MonitorIcon from '@/home/components/monitorIcon'
 import AlarmIcon from '@/home/components/alarmIcon'
 import AssetIcon from '@/home/components/assetIcon'
-import { getHeightDp } from '@size';
+import { getFontDp, getHeightDp } from '@size';
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
@@ -63,6 +63,12 @@ function MyTabs({ navigation }) {
         name="home"
         options={{
           tabBarLabel: '首页',
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+          },
         //   headerShown: true,
 
           title: '首页',
@@ -84,6 +90,13 @@ function MyTabs({ navigation }) {
         name="zichan"
         options={{
           tabBarLabel: '资产',
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+
+          },
         //   headerShown: true,
           title: '资产',
           
@@ -105,6 +118,13 @@ function MyTabs({ navigation }) {
         name="devices"
         options={{
           tabBarLabel: '监测',
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+
+          },
         //   headerShown: true,
           title: '监测',
           tabBarIconStyle:{
@@ -126,6 +146,13 @@ function MyTabs({ navigation }) {
         name="warnnings"
         options={{
           tabBarLabel: '告警',
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+
+          },
           title: '告警',
         //   headerShown: true,
           tabBarIcon: ({ color, size, focused }) => {
