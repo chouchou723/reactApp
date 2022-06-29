@@ -55,7 +55,7 @@ function MyTabs({ navigation }) {
   return (
     <Tab.Navigator
     screenOptions={{
-        tabBarStyle: {height: getHeightDp(110)},
+        tabBarStyle: {height: getHeightDp(100),paddingTop:getHeightDp(10)},
       }}
       initialRouteName="home"
     >

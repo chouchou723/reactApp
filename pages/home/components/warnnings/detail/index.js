@@ -196,7 +196,7 @@ export default (props) => {
             <Header
               backgroundColor='#fff'
               placement="center"
-              leftComponent={
+              rightComponent={
                 <Button
                   type="clear"
                   onPress={() => submitProcess()}
@@ -213,7 +213,7 @@ export default (props) => {
                 />
 
               }
-              rightComponent={
+              leftComponent={
                 <Button
                   type="clear"
                   onPress={() => {

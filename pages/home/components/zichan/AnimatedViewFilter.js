@@ -132,6 +132,7 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(30),
+              paddingRight:getWidthDp(10),
             }}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
@@ -139,7 +140,7 @@ export default forwardRef(({
                 onPress={() => {
                   manufacturerRef.current.handleClearState()
                 }}
-                size={getFontDp(30)}
+                size={getFontDp(35)}
                 name="trash-outline"
               />
             </View>
@@ -170,6 +171,7 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(30),
+              paddingRight:getWidthDp(10),
             }}>
               <Text style={[styles.title]}>资产类型</Text>
               <Icon
@@ -177,7 +179,7 @@ export default forwardRef(({
                 onPress={() => {
                   deviceTypeRef.current.handleClearState()
                 }}
-                size={getFontDp(30)}
+                size={getFontDp(35)}
                 name="trash-outline"
               />
             </View>

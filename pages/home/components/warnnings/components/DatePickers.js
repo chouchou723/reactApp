@@ -149,6 +149,7 @@ export default forwardRef(({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        paddingRight:getWidthDp(10),
       }}>
         <Text style={[styles.title]}>发生时间</Text>
         <Icon
@@ -158,7 +159,7 @@ export default forwardRef(({
             setStartDate(undefined)
             setEndDate(undefined)
           }}
-          size={getFontDp(30)}
+          size={getFontDp(35)}
           name="trash-outline"
         />
       </View>
