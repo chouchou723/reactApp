@@ -342,7 +342,7 @@ export default ({ navigation }) => {
         }]}>
 
 
-          {naguantotal.data.map((item, index) => {
+          {naguantotal?.data?.map((item, index) => {
             return <RenderItem key={index + 'nt'} index={index} item={item} total={total} colorList={colorList} />
           }
 

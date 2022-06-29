@@ -119,14 +119,14 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
       if (res?.resultCode === 401) {
         isAlert && TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
         // isAlert && alertInfo(res?.resultDesc)
-        // goLogin()
+        goLogin()
       }
       return res;
     })
     .catch((error) => {
-    //   alertInfo(error)
-      TopMessageUtil.showLoading({ type: 'error', message:error+'', time: 3000 })
-    //   goLogin()
+      //   alertInfo(error)
+      TopMessageUtil.showLoading({ type: 'error', message: error + '', time: 3000 })
+      //   goLogin()
     }).finally(() => {
       // LoadingUtil.dismissLoading();
     })
@@ -188,13 +188,7 @@ export const isType = (obj) => {
   return type
 };
 
-export const WarnningsColors = {
-  Critical: "#f10000",
-  Warning: "#ff5f00",
-  Minor: "#fcd818",
-  OK: '#1fd0a2',
-  unknow:'#cccccc'
-}
+
 export const WarnningsKeyToValue = {
   Critical: "严重",
   Warning: "警告",

@@ -101,7 +101,7 @@ export default (props) => {
       if (deviceType !== undefined) {
         url += `&deviceType=${deviceType}`
       }
-
+      console.log('url', url)
       LoadingUtil.showLoading('资产更新中...')
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading();
@@ -262,7 +262,7 @@ export default (props) => {
             alignItems: 'center',
             borderRadius: 25,
           }}>
-          <Text style={{ color: 'white', fontSize: getFontDp(60),marginTop:-getHeightDp(5) }}>+</Text>
+          <Text style={{ color: 'white', fontSize: getFontDp(60), marginTop: -getHeightDp(5) }}>+</Text>
         </View>
       </TouchableHighlight>
     </WaterMarkViewCom>

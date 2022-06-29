@@ -97,7 +97,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ?'auto': 0 },
+          { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
@@ -122,6 +122,8 @@ export default forwardRef(({
                   baseRef1.current.handleClear()
                   conditions.current.manufacturerId = undefined
                   conditions.current.productName = undefined
+
+                  select1.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -166,6 +168,7 @@ export default forwardRef(({
                   conditions.current.gid = undefined
                   conditions.current.fid = undefined
                   conditions.current.fid = undefined
+                  select3.current = {}
                 }}
                 size={getFontDp(30)}
                 name="trash-outline"
@@ -187,7 +190,7 @@ export default forwardRef(({
                 handleClickBySelectSubmit={handleClickBySelectSubmit3}
                 labelWidth1='33%'
                 labelWidth2='33%'
-                labelWidth3='33%'
+                labelWidth3='34%'
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: getWidthDp(60),
@@ -199,8 +202,8 @@ export default forwardRef(({
             flexDirection: 'row',
             justifyContent: 'space-between',
             flex: 1,
-            marginTop:getHeightDp(80),
-            height:getHeightDp(90)
+            marginTop: getHeightDp(80),
+            height: getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
