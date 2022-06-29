@@ -116,11 +116,10 @@ export default forwardRef(({
     setList2(item[1]?.list || [])
     setList3(item[2]?.list || [])
 
-    setTimeout(() => {
-      setSelectItem1(item[1] || {})
-      setSelectItem2(item[2] || {})
-      setSelectItem3(item[3] || {})
-    }, 10)
+    setSelectItem1(item[1] || {})
+    setSelectItem2(item[2] || {})
+    setSelectItem3(item[3] || {})
+
   }
 
   const handleClear = () => {
@@ -146,25 +145,29 @@ export default forwardRef(({
 
     setList1(list[children])
 
-    if (item[value] !== selectItem[value]) {
-      setSelectItem1({})
-      setSelectItem2({})
-      setSelectItem3({})
-      // setList1([])
-      setList2([])
-      setList3([])
+    if (item[value] === selectItem[value]) {
+      setSelectItem({})
+      setList1([])
     }
+    setSelectItem1({})
+    setSelectItem2({})
+    setSelectItem3({})
+    setList2([])
+    setList3([])
   }
+
   const handleClick1 = (item) => {
     setSelectItem1(item)
     const list = list1.find(obj => obj[value] === item[value])
     setList2(list[children])
 
-    if (item[value] !== selectItem1[value]) {
-      setSelectItem2({})
-      setSelectItem3({})
-      setList3([])
+    if (item[value] === selectItem1[value]) {
+      setSelectItem1({})
+      setList2([])
     }
+    setSelectItem2({})
+    setSelectItem3({})
+    setList3([])
   }
 
   const handleClick2 = (item) => {
@@ -172,10 +175,13 @@ export default forwardRef(({
     const list = list2.find(obj => obj[value] === item[value])
     setList3(list[children])
 
-    if (item[value] !== selectItem2[value]) {
-      setSelectItem3({})
+    if (item[value] === selectItem2[value]) {
+      setSelectItem2({})
+      setList3([])
     }
+    setSelectItem3({})
   }
+
   const handleClick3 = (item) => {
     setSelectItem3(item)
   }

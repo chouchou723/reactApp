@@ -75,7 +75,7 @@ export default forwardRef(({
 
   const handleClickBySelectSubmit2 = (selects) => {
     select2.current = selects
-    conditions.current.deviceType = selects.map(it => it.id).join('-')
+    conditions.current.deviceType = selects.filter(s => s.name).map(it => it.id).join('-')
   }
 
   const handleSubmit = () => {
