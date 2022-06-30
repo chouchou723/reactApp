@@ -20,6 +20,8 @@
     "@react-navigation/material-top-tabs": "^6.2.1",
     "@react-navigation/native": "^6.0.10",
     "@react-navigation/native-stack": "^6.2.5",
+    "@rneui/base": "^4.0.0-rc.5",
+    "@rneui/themed": "^4.0.0-rc.5",
     "babel-plugin-root-import": "^6.6.0",
     "expo-asset": "^8.4.3",
     "expo-constants": "^12.1.3",

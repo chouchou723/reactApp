@@ -15,7 +15,8 @@ import {
 // import { useHeaderHeight } from '@react-navigation/elements';
 // import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
-import { Image, Text, Badge, Avatar } from 'react-native-elements'
+import { Image, Badge, Avatar } from 'react-native-elements'
+import { Text } from '@rneui/themed';
 import Necharts from './components/necharts'
 import { fetchApi, LoadingUtil, ConfirmUtil } from '@utils'
 import img1 from './imgs/top1.png'
@@ -227,7 +228,7 @@ export default ({ navigation }) => {
   React.useLayoutEffect(() => {
 
     navigation.setOptions({
-    //   tabBarIcon: props => <TabBarIcon {...props} />,
+      //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyleDashBoard,
       headerTitle: () => (
         <View style={{

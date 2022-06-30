@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { StatusBar, View } from 'react-native';
+import { StatusBar, View, useColorScheme } from 'react-native';
 // import { Text } from 'react-native-elements'
 import {
   NavigationContainer,
@@ -21,12 +21,13 @@ import { ScanQRCode } from '@components'
 import Search from '@/home/components/search';
 import zichanDetails from '@/home/components/zichan/deviceDetails'
 import ZhiChanAdd from '@/home/components/zichan/add'
-import EditPwd from  '@/home/components/editPwd'
+import EditPwd from '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
 import { GlobalProvider } from './globalContext'
 import { colors } from '@config';
 import { setCustomText } from '@utils'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
+import { ThemeProvider, createTheme } from '@rneui/themed';
 
 
 const Stack = createNativeStackNavigator();
@@ -136,17 +137,17 @@ const RootRouteScreen = () => {
 
           options={{ headerShown: true, title: '资产新增' }}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="EditPwd"
-        //   component={ZhiChanAdd}
-          component={React.useMemo(()=>EditPwd)}
+          //   component={ZhiChanAdd}
+          component={React.useMemo(() => EditPwd)}
 
           options={{ headerShown: true, title: '修改密码' }}
         />
- <Stack.Screen
+        <Stack.Screen
           name="aboutApp"
-        //   component={ZhiChanAdd}
-          component={React.useMemo(()=>aboutApp)}
+          //   component={ZhiChanAdd}
+          component={React.useMemo(() => aboutApp)}
 
           options={{ headerShown: true, title: '关于程序' }}
         />
@@ -167,56 +168,81 @@ const RootRouteScreen = () => {
   );
 }
 
-const MyTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    //  primary: 'rgb(255, 45, 85)',
 
-  },
-};
+
 
 const App = () => {
+  const colorScheme = useColorScheme();
+
+  const darkTheme = createTheme({
+    Text: {
+      style: {
+        color: colors.white,
+      }
+    },
+  })
+
+  const lightTheme = createTheme({
+    Text: {
+      style: {
+        color: colors.black,
+      }
+    },
+  })
+
+  const theme = colorScheme === 'light' ? lightTheme : darkTheme
+
+  const MyTheme = {
+    ...DefaultTheme,
+    colors: {
+      ...DefaultTheme.colors,
+      //  primary: 'rgb(255, 45, 85)',
+    },
+  };
+
   return (
     <GlobalProvider>
-      <View
-        style={{
-          flex: 1,
-        }}
-      >
-        <NavigationContainer ref={navigationRef} theme={MyTheme}>
-          <Drawer.Navigator
-            screenOptions={{ swipeEnabled: false }}
-            drawerType='slide'
-            drawerContent={
-              (props) =>
-                <CustomDrawerContent {...props} />
-            }
-          >
-            <Drawer.Screen name='root'
-              options={{ headerShown: false }}
-              component={RootRouteScreen} />
-            {/* <Drawer.Screen name='Setting' component={<></>} /> */}
-          </Drawer.Navigator>
-        </NavigationContainer>
-        {<MyLoading
-          ref={(ref) => {
-            global.mLoadingComponentRef = ref;
+      <ThemeProvider theme={theme}>
+        <View
+          style={{
+            flex: 1,
           }}
-        />}
-        {<AlertModal
-          ref={(ref) => {
-            global.mAlertModalComponentRef = ref;
-          }}
-        />}
-        {
-          <ConfirmModal
+        >
+          <NavigationContainer ref={navigationRef} theme={MyTheme}>
+            <Drawer.Navigator
+              screenOptions={{ swipeEnabled: false }}
+              drawerType='slide'
+              drawerContent={
+                (props) =>
+                  <CustomDrawerContent {...props} />
+              }
+            >
+              <Drawer.Screen name='root'
+                options={{ headerShown: false }}
+                component={RootRouteScreen} />
+              {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+            </Drawer.Navigator>
+          </NavigationContainer>
+          {<MyLoading
             ref={(ref) => {
-              global.confirmModalComponentRef = ref;
-            }}>
-          </ConfirmModal>
-        }
-      </View>
+              global.mLoadingComponentRef = ref;
+            }}
+          />}
+          {<AlertModal
+            ref={(ref) => {
+              global.mAlertModalComponentRef = ref;
+            }}
+          />}
+          {
+            <ConfirmModal
+              ref={(ref) => {
+                global.confirmModalComponentRef = ref;
+              }}>
+            </ConfirmModal>
+          }
+
+        </View>
+      </ThemeProvider>
     </GlobalProvider>
   );
 }
