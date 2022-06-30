@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import {
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import { useNavigation } from '@react-navigation/native';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 
@@ -49,13 +49,13 @@ const useCapsuleButton = (data = []) => {
           }}>
             {
               data.map((name, index) =>
-                <TouchableOpacity onPress={() => setSindex(index)} key={'assetDetail'+index}>
+                <TouchableOpacity onPress={() => setSindex(index)} key={'assetDetail' + index}>
                   <View style={[{
                     width: getWidthDp(160),
                     height: getHeightDp(60),
                     justifyContent: 'center',
                     alignItems: 'center'
-                  }, index === 0 ? left : index === 1 ?middle: right,
+                  }, index === 0 ? left : index === 1 ? middle : right,
                   ]}>
                     <Text style={[{ color: sindex === index ? colors.white : colors.primary2 },
                     { fontSize: getFontDp(25) }]}>{name}</Text>

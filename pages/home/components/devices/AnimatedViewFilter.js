@@ -7,7 +7,7 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
@@ -87,7 +87,7 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(20),
-              paddingRight:getWidthDp(10),
+              paddingRight: getWidthDp(10),
             }}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
@@ -126,7 +126,7 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(30),
-              paddingRight:getWidthDp(10),
+              paddingRight: getWidthDp(10),
             }}>
               <Text style={[styles.title]}>上架位置</Text>
               <Icon

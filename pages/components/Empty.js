@@ -1,6 +1,6 @@
 import React from "react"
 import { View, Dimensions } from "react-native"
-import { Image, Text } from "react-native-elements"
+import {  Text } from "@rneui/themed"
 import { colors } from "@config"
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -10,8 +10,8 @@ import { getHeightDp } from '@size';
 
 import Lottie from 'lottie-react-native';
 
-import empty from '../images/nodata.png'
-import { getWidthDp } from "@size";
+// import empty from '../images/nodata.png'
+// import { getWidthDp } from "@size";
 
 
 export default ({ otherHeight = 0, isBottom = true }) => {

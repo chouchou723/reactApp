@@ -3,7 +3,7 @@ import {
   View,
   ScrollView,
 } from 'react-native';
-import { Text } from 'react-native-elements'
+import { Text } from '@rneui/themed'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages } from '@utils'
@@ -66,15 +66,15 @@ export default (props) => {
       ]}
       renderItem={data => <DetailRenderItem data={data} />}
     />
-  }else if(index===2){
-     return <SwipeListViewCom guid={id} />
+  } else if (index === 2) {
+    return <SwipeListViewCom guid={id} />
   }
 
   if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
     return <Empty isBottom={false} />
   }
 
-  if (index===1&&Object.keys(partsObj).length > 1) {
+  if (index === 1 && Object.keys(partsObj).length > 1) {
 
     const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
 
@@ -113,7 +113,7 @@ export default (props) => {
     </ScrollView>
   }
 
-  if (index===1&&isType(partsObj?.inventory) === 'array') { // 网络
+  if (index === 1 && isType(partsObj?.inventory) === 'array') { // 网络
 
     const titleData = [
       '名称',

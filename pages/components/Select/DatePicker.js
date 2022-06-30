@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   ScrollView
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import { colors } from '@config'
 import { getWidthDp, getHeightDp } from '@size'
 import { commonSty } from '@config'
@@ -70,7 +70,7 @@ export default forwardRef(({
         <ScrollView style={{ flex: 1, height: sHeight }}>
           {date.map((v, index) =>
             <TouchableOpacity
-              key={index+'ddtt'}
+              key={index + 'ddtt'}
               onPress={() => setDate(v)}
             >
               <View style={[

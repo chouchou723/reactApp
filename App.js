@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { StatusBar, View, useColorScheme } from 'react-native';
-// import { Text } from 'react-native-elements'
 import {
   NavigationContainer,
   DefaultTheme,

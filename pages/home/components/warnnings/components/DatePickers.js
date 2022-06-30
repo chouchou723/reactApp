@@ -5,7 +5,7 @@ import {
   TouchableHighlight,
   StyleSheet
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '@config/colors'
 import { getWidthDp, getHeightDp, getFontDp } from '@size'
@@ -149,7 +149,7 @@ export default forwardRef(({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingRight:getWidthDp(10),
+        paddingRight: getWidthDp(10),
       }}>
         <Text style={[styles.title]}>发生时间</Text>
         <Icon

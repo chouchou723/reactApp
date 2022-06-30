@@ -4,7 +4,7 @@ import {
   StyleSheet
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Text, Badge } from 'react-native-elements';
+import { Text, Badge } from '@rneui/themed';
 import { getFontDp, getWidthDp, getHeightDp } from '@size';
 import { colors } from '@config';
 
@@ -29,10 +29,10 @@ export default ({ item }) => {
       style={[styles.yy, {
         marginBottom: getHeightDp(30),
         width: "90%",
-        paddingTop:getHeightDp(30),
-        paddingBottom:getHeightDp(30),
-        paddingLeft:getWidthDp(30),
-        paddingRight:getWidthDp(30),
+        paddingTop: getHeightDp(30),
+        paddingBottom: getHeightDp(30),
+        paddingLeft: getWidthDp(30),
+        paddingRight: getWidthDp(30),
         // height: getHeightDp(150),
         // flexDirection: 'column',
         // justifyContent: 'space-evenly',
@@ -42,7 +42,7 @@ export default ({ item }) => {
       }]}>
       <View style={{
         flexDirection: 'column',
-     
+
         backgroundColor: 'rgba(255,255,255,0.1)',
         alignItems: 'center',
       }}>

@@ -7,10 +7,10 @@ import {
   TextInput
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Overlay, Button } from 'react-native-elements';
+import { Text, Overlay, Button } from '@rneui/themed';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
-import { getHeightDp, getWidthDp,getFontDp } from '@size';
+import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
 import { navigate } from '../../../../RootNavigation';
@@ -38,22 +38,22 @@ export default function SwipeListViewCom({ guid }) {
   const wcolors = {
     Critical: colors.critical,
     Warning: colors.warning,
-    Minor:colors.minor,
+    Minor: colors.minor,
   }
-//   const colors = {
-//     Critical: "red",
-//     Warning: "#DAA520",
-//     Minor: "#FFDAB9",
-//   }
+  //   const colors = {
+  //     Critical: "red",
+  //     Warning: "#DAA520",
+  //     Minor: "#FFDAB9",
+  //   }
   const renderItem = data => (
     <TouchableHighlight
-    activeOpacity={0.6}
-    underlayColor={colors.bg1}
-    onPress={() => navigate('warnDetails', { item: JSON.stringify(data) })}
+      activeOpacity={0.6}
+      underlayColor={colors.bg1}
+      onPress={() => navigate('warnDetails', { item: JSON.stringify(data) })}
       style={styles.rowFront}
     >
       <View style={{ alignItems: 'flex-start' }}>
-          {/* <View style={{
+        {/* <View style={{
             backgroundColor: wcolors[data?.item?.severity],
             paddingLeft:getWidthDp(15),
             paddingRight:getWidthDp(15),
@@ -74,27 +74,27 @@ export default function SwipeListViewCom({ guid }) {
                 }[data?.item?.severity]
               }</Text>
           </View> */}
-          {/* <View>    
+        {/* <View>    
           <Text>({data?.item?.id})</Text>
           </View>
           <View>    
           <Text>{data?.item?.message}</Text>
           </View> */}
-          <View style={styles.idView}>
-            <Icon style={{marginLeft:-getWidthDp(2)}} name="information-circle-sharp" size={getFontDp(40)} color={colors.blue} />
+        <View style={styles.idView}>
+          <Icon style={{ marginLeft: -getWidthDp(2) }} name="information-circle-sharp" size={getFontDp(40)} color={colors.blue} />
 
-            
-            <Text style={styles.idLabel}>{data?.item?.id}</Text>
-          </View>
-             <View style={styles.messageView}>
-            <Icon name="alert-circle-outline" size={getFontDp(36)} color={wcolors[data?.item?.severity]} />
-            <Text numberOfLines={3}
-              style={styles.textColor}>{data?.item?.message}</Text>
-          </View>
-          <View style={styles.timeView}>
-            <Icon name="time-outline" size={getFontDp(36)} color={colors.grey3} />
-            <Text style={styles.labelColor}>{data?.item?.createTime}</Text>
-            
+
+          <Text style={styles.idLabel}>{data?.item?.id}</Text>
+        </View>
+        <View style={styles.messageView}>
+          <Icon name="alert-circle-outline" size={getFontDp(36)} color={wcolors[data?.item?.severity]} />
+          <Text numberOfLines={3}
+            style={styles.textColor}>{data?.item?.message}</Text>
+        </View>
+        <View style={styles.timeView}>
+          <Icon name="time-outline" size={getFontDp(36)} color={colors.grey3} />
+          <Text style={styles.labelColor}>{data?.item?.createTime}</Text>
+
 
         </View>
 
@@ -141,13 +141,13 @@ export default function SwipeListViewCom({ guid }) {
     if (showFoot === 1) {
       return (
         <View style={styles.footer}>
-          <Text style={{color:colors.grey100}}>没有更多数据了</Text>
+          <Text style={{ color: colors.grey100 }}>没有更多数据了</Text>
         </View>
       );
     } else if (showFoot === 2) {
       return (
         <View style={styles.footer}>
-          <Text  style={{color:colors.grey100}}>正在加载更多数据...</Text>
+          <Text style={{ color: colors.grey100 }}>正在加载更多数据...</Text>
         </View>
       );
     } else if (showFoot === 0) {
@@ -324,10 +324,10 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     justifyContent: 'center',
     // height:getHeightDp(150),
-    paddingLeft:getWidthDp(50),
-    paddingRight:getWidthDp(50),
-    paddingTop:getHeightDp(20),
-    paddingBottom:getHeightDp(20),
+    paddingLeft: getWidthDp(50),
+    paddingRight: getWidthDp(50),
+    paddingTop: getHeightDp(20),
+    paddingBottom: getHeightDp(20),
   },
   rowBack: {
     height: 60,
@@ -357,36 +357,37 @@ const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop:getHeightDp(20),
+    marginTop: getHeightDp(20),
   },
-  timeView:{
+  timeView: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: getHeightDp(5)
   },
-messageView:{
+  messageView: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingRight:getWidthDp(30),
-    marginBottom:getHeightDp(10)
+    paddingRight: getWidthDp(30),
+    marginBottom: getHeightDp(10)
     // paddingLeft:getWidthDp(10),
   },
   textColor: {
     color: colors.grey500,
-    fontWeight:'bold',
-    fontSize:getFontDp(30),
-    marginLeft:getWidthDp(20)
+    fontWeight: 'bold',
+    fontSize: getFontDp(30),
+    marginLeft: getWidthDp(20)
   },
   labelColor: {
     color: colors.grey3,
-    fontSize:getFontDp(30),
-    marginLeft:getWidthDp(20),
+    fontSize: getFontDp(30),
+    marginLeft: getWidthDp(20),
   },
-  idView:{flexDirection:'row',
-marginBottom:getHeightDp(15)
-},
-  idLabel:{
-    marginLeft:getWidthDp(20),
-    fontSize:getFontDp(30),
+  idView: {
+    flexDirection: 'row',
+    marginBottom: getHeightDp(15)
+  },
+  idLabel: {
+    marginLeft: getWidthDp(20),
+    fontSize: getFontDp(30),
   }
 });
