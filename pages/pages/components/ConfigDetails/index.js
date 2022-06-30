@@ -6,43 +6,51 @@ import { Empty } from '@/components';
 import ConfigRenderItem from '@/components/RenderItems/ConfigRenderItem'
 
 const ConfigDetails = ({ info = {} }) => {
-    const info_res = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${info.guid}`)
-  const serverData = info_res.cpu?info_res:{};
+  const info_res = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${info.guid}`)
+  const serverData = info_res.cpu ? info_res : {};
+  console.log('info_res', info_res)
   const server = [
     // { name: '基本信息',key:'server1', data: {manager:serverData?.manager,system:serverData?.system} },
-    { name: 'CPU',type:'config',key:'server2', data: serverData?.cpu },
-    { name: '内存',type:'config',key:'server3', data: serverData?.memory },
-    { name: '硬盘',type:'config',key:'server4', data: serverData?.drive },
-    { name: '网络',type:'config',key:'server5', data: serverData?.networkadapters },
-    { name: '电源',type:'config',key:'server6', data: serverData?.power },
-    { name: '风扇',type:'config',key:'server7', data: serverData?.fans },
-    { name: 'PCIe',type:'config',key:'server8', data: serverData?.PCIeDevices },
-    { name: 'RAID卡',type:'config',key:'server9', data: serverData?.storages },
-    { name: '其他',type:'config',key:'server10', data: serverData?.boards },
+    { name: 'CPU', type: 'config', key: 'server2', data: serverData?.cpu },
+    { name: '内存', type: 'config', key: 'server3', data: serverData?.memory },
+    { name: '硬盘', type: 'config', key: 'server4', data: serverData?.drive },
+    { name: '网络', type: 'config', key: 'server5', data: serverData?.networkadapters },
+    { name: '电源', type: 'config', key: 'server6', data: serverData?.power },
+    { name: '风扇', type: 'config', key: 'server7', data: serverData?.fans },
+    { name: 'PCIe', type: 'config', key: 'server8', data: serverData?.PCIeDevices },
+    { name: 'RAID卡', type: 'config', key: 'server9', data: serverData?.storages },
+    { name: '其他', type: 'config', key: 'server10', data: serverData?.boards },
   ]
-  const netDeviceData =  info_res.inventory? info_res.inventory:[];
-  const  netDevice = [
-    { name: '网络端口',type:'config',key:'netDevice1', data: netDeviceData },
+  const netDeviceData = info_res.inventory ? info_res.inventory : [];
+  const netDevice = [
+    { name: '网络端口', type: 'config', key: 'netDevice1', data: netDeviceData },
   ]
-  const storageData = info_res.filesystem?info_res:{};
-  const  storage = [
+  const storageData = info_res.filesystem ? info_res : {};
+  const storage = [
     // { name: '基本信息',type:'config',key:'storage1', data: {system:storageData?.system} },
-    { name: '机框',type:'config',key:'storage2', data: storageData?.enclosure_info },
-    { name: '控制器',type:'config',key:'storage3', data: storageData?.controller },
-    { name: '硬盘',type:'config',key:'storage4', data: storageData?.disk },
-    { name: '电源',type:'config',key:'storage5', data: storageData?.power },
-    { name: '风扇',type:'config',key:'storage6', data: storageData?.fans },
-    { name: 'BBU',type:'config',key:'storage7', data: storageData?.backup_power },
+    { name: '机框', type: 'config', key: 'storage2', data: storageData?.enclosure_info },
+    { name: '控制器', type: 'config', key: 'storage3', data: storageData?.controller },
+    { name: '硬盘', type: 'config', key: 'storage4', data: storageData?.disk },
+    { name: '电源', type: 'config', key: 'storage5', data: storageData?.power },
+    { name: '风扇', type: 'config', key: 'storage6', data: storageData?.fans },
+    { name: 'BBU', type: 'config', key: 'storage7', data: storageData?.backup_power },
   ]
 
-  const tabItem = info.deviceType.indexOf('2')===0?netDevice:( info.protocolType==='ipmi'||info.redfishVersion||info.deviceType.indexOf('1')===0)?server:
- (info.deviceType.indexOf('3')===0&&info.deviceType!=='3-14-16')?storage:[];
-  return (  tabItem.length>0?
- 
-(  <TabNavigator key="zideecd"  
-    titleItem={tabItem}
-    renderItem={(data,key) => {return <ConfigRenderItem key={key} data={data} tabtype={key}/>}}
-  />):( <Empty isBottom={false} />)
+  const tabItem = info.deviceType.indexOf('2') === 0 ? netDevice : (info.protocolType === 'ipmi' || info.redfishVersion || info.deviceType.indexOf('1') === 0) ? server :
+    (info.deviceType.indexOf('3') === 0 && info.deviceType !== '3-14-16') ? storage : [];
+  return (tabItem.length > 0 ?
+
+    (<TabNavigator
+      key="zideecd"
+      titleItem={tabItem}
+      renderItem={
+        (data, key) => {
+          console.log('data, key', data, key)
+          return <ConfigRenderItem key={key} data={data} tabtype={key} />
+        }}
+    />)
+    :
+    (<Empty isBottom={false} />)
 
   )
 }
