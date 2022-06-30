@@ -1,5 +1,5 @@
 import React from 'react';
-import { Divider, Text } from 'react-native-elements'
+import { Divider, Text } from '@rneui/themed';
 import { View, StyleSheet } from 'react-native';
 import { getWidthDp, getFontDp, getHeightDp } from '@size';
 import { colors } from '@config';

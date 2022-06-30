@@ -4,7 +4,7 @@ import {
   TextInput,
   TouchableOpacity,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getHeightDp, getWidthDp } from '@size'
 import { colors } from '@config'

@@ -13,7 +13,7 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import colors from '@config/colors'
 const { width, height } = Dimensions.get('window')
@@ -38,7 +38,7 @@ export default forwardRef(({
 
 
   useEffect(() => {
-    console.log(isOpen,'fefefeopen')
+    console.log(isOpen, 'fefefeopen')
     const fade = (v, t) => {
       Animated.timing(fadeAnim, {
         toValue: v,
@@ -111,7 +111,7 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(30),
-              paddingRight:getWidthDp(10),
+              paddingRight: getWidthDp(10),
             }}>
               <Text style={[styles.title]}>设备类型</Text>
               <Icon

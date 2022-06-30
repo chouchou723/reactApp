@@ -11,11 +11,11 @@ import {
   RefreshControl,
   NativeModules
 } from 'react-native';
-// import { Image, } from 'react-native-elements';
+// import { Image, } from '@rneui/themed';
 // import { useHeaderHeight } from '@react-navigation/elements';
 // import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
-import { Image, Badge, Avatar } from 'react-native-elements'
+import { Image, Badge, Avatar } from '@rneui/themed'
 import { Text } from '@rneui/themed';
 import Necharts from './components/necharts'
 import { fetchApi, LoadingUtil, ConfirmUtil } from '@utils'
