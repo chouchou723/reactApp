@@ -16,6 +16,7 @@ import MonitorIcon from '@/home/components/monitorIcon'
 import AlarmIcon from '@/home/components/alarmIcon'
 import AssetIcon from '@/home/components/assetIcon'
 import { getFontDp, getHeightDp } from '@size';
+import { colors } from '@/config';
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
@@ -55,7 +56,8 @@ function MyTabs({ navigation }) {
   return (
     <Tab.Navigator
     screenOptions={{
-        tabBarStyle: {height: getHeightDp(110)},
+        tabBarStyle: {height: getHeightDp(100),paddingTop:getHeightDp(10)},
+        tabBarActiveTintColor:colors.feishu1
       }}
       initialRouteName="home"
     >

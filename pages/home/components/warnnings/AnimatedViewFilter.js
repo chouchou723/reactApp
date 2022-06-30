@@ -111,14 +111,15 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(30),
+              paddingRight:getWidthDp(10),
             }}>
               <Text style={[styles.title]}>设备类型</Text>
               <Icon
-                style={{ color: 'black' }}
+                style={{ color: 'black', }}
                 onPress={() => {
                   deviceTypeRef.current.handleClearState()
                 }}
-                size={getFontDp(30)}
+                size={getFontDp(35)}
                 name="trash-outline"
               />
             </View>

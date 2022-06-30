@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   labelColor: {
     color: colors.grey3,
     fontSize:getFontDp(30),
-    marginLeft:getWidthDp(20),
+    marginLeft:getWidthDp(10),
   },
   deviceNameText:{
       fontSize:getFontDp(36),

@@ -13,6 +13,7 @@ import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import LockTableView from 'react-native-locktable';
 import Card from './Card'
 import { Empty } from '@/components';
+import SwipeListViewCom from '@/pages/components/SwipeListView';
 
 export default (props) => {
   const { route } = props
@@ -21,6 +22,7 @@ export default (props) => {
   const index = useCapsuleButton([
     '基础信息',
     '监控信息',
+    '告警信息'
   ])
 
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
@@ -64,13 +66,15 @@ export default (props) => {
       ]}
       renderItem={data => <DetailRenderItem data={data} />}
     />
+  }else if(index===2){
+     return <SwipeListViewCom guid={id} />
   }
 
   if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
     return <Empty isBottom={false} />
   }
 
-  if (Object.keys(partsObj).length > 1) {
+  if (index===1&&Object.keys(partsObj).length > 1) {
 
     const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
 
@@ -109,7 +113,7 @@ export default (props) => {
     </ScrollView>
   }
 
-  if (isType(partsObj?.inventory) === 'array') { // 网络
+  if (index===1&&isType(partsObj?.inventory) === 'array') { // 网络
 
     const titleData = [
       '名称',

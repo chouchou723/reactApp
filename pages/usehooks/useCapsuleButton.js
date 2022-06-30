@@ -22,10 +22,15 @@ const useCapsuleButton = (data = []) => {
     borderBottomLeftRadius: borderRadiusValue,
     backgroundColor: sindex === 0 ? colors.primary2 : colors.white
   }
+  const middle = {
+    // borderTopLeftRadius: borderRadiusValue,
+    // borderBottomLeftRadius: borderRadiusValue,
+    backgroundColor: sindex === 1 ? colors.primary2 : colors.white
+  }
   const right = {
     borderTopRightRadius: borderRadiusValue,
     borderBottomRightRadius: borderRadiusValue,
-    backgroundColor: sindex === 1 ? colors.primary2 : colors.white
+    backgroundColor: sindex === 2 ? colors.primary2 : colors.white
   }
   React.useLayoutEffect(() => {
     navigation.setOptions({
@@ -50,7 +55,7 @@ const useCapsuleButton = (data = []) => {
                     height: getHeightDp(60),
                     justifyContent: 'center',
                     alignItems: 'center'
-                  }, index === 0 ? left : right,
+                  }, index === 0 ? left : index === 1 ?middle: right,
                   ]}>
                     <Text style={[{ color: sindex === index ? colors.white : colors.primary2 },
                     { fontSize: getFontDp(25) }]}>{name}</Text>

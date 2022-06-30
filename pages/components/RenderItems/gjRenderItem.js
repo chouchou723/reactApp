@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     ipText:{
         // color: colors.grey3,
         fontSize:getFontDp(30),
-        marginLeft:getWidthDp(20),
+        marginLeft:getWidthDp(10),
     },
 
     timeView:{
@@ -115,12 +115,12 @@ const styles = StyleSheet.create({
     color: colors.grey500,
     fontWeight:'bold',
     fontSize:getFontDp(30),
-    marginLeft:getWidthDp(20)
+    marginLeft:getWidthDp(10)
   },
   labelColor: {
     color: colors.grey3,
     fontSize:getFontDp(30),
-    marginLeft:getWidthDp(20),
+    marginLeft:getWidthDp(10),
   },
   deviceNameText:{
       fontSize:getFontDp(30),
