@@ -45,10 +45,10 @@ export default (renderProps) => {
             { name: '厂商', value: manufacturer || '暂无' },
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) =>
-            <Text key={index + 'jcrab'} style={styles.itemView}>
+            <View key={index + 'jcrab'} style={styles.itemView}>
               <Text style={styles.textColor}>{name}:</Text>
               <Text style={styles.labelColor}>{value}</Text>
-            </Text>
+            </View>
           )}
         </View>
       </Card>
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   labelColor: {
     color: colors.grey3,
     fontSize: getFontDp(30),
-    marginLeft: getWidthDp(20),
+    marginLeft: getWidthDp(10),
   },
   deviceNameText: {
     fontSize: getFontDp(36),
