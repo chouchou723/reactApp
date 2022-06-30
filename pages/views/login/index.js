@@ -105,7 +105,7 @@ function Login(props) {
   // const {x, y, width, height} = useSafeAreaFrame();
   // console.log( useSafeAreaInsets(),statusBarHeight,'top')
   useEffect(() => {
-    AsyncStorage.removeItem('userInfo');
+    // AsyncStorage.removeItem('userInfo');
     const getTokenFun = async () => {
       try {
         const token = await AsyncStorage.getItem('token')

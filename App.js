@@ -27,6 +27,7 @@ import { colors } from '@config';
 import { setCustomText } from '@utils'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
 import { ThemeProvider, createTheme } from '@rneui/themed';
+import AsyncStorage from '@react-native-community/async-storage';
 
 
 const Stack = createNativeStackNavigator();
@@ -35,9 +36,15 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
+    const [token, setToken] = React.useState('')
   // console.log( global.token'roooooooooooooooot')
   React.useEffect(() => {
-    SplashScreen.hide()
+    const getUserInfo = async () => {
+        const res = await AsyncStorage.getItem('token')
+        res && setToken(res)
+      }
+      getUserInfo();
+      SplashScreen.hide()
   }, [])
 
   return (
@@ -52,7 +59,7 @@ const RootRouteScreen = () => {
       </StatusBar>
 
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName={token?'Home':"Login"}
       // screenOptions={{
       //   headerStyle: {
       //     backgroundColor: colors.headerBg,

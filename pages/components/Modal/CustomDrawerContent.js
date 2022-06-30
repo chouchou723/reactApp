@@ -107,6 +107,7 @@ export default (props) => {
             }}
             onPress={() => {
               AsyncStorage.removeItem('token', (e) => {
+                AsyncStorage.removeItem('userInfo');
                 navigation.navigate('Login')
               })
             }}
