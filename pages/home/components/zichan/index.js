@@ -123,6 +123,9 @@ export default (props) => {
       setIsrefresh(false)
     }
     getData()
+    if (scrollRef?.current?.scrollToOffset) {
+      scrollRef.current.scrollToOffset({ offset: 0 })
+    }
   }
 
   useEffect(() => {

@@ -137,7 +137,10 @@ export default (props) => {
     setData(init ? res.data : [...data, ...res.data])
     setShowFoot(0)
     setPage(init ? 1 : page)
-    setIsrefresh(false)
+    setIsrefresh(false);
+    if (scrollRef?.current?.scrollToOffset) {
+        scrollRef.current.scrollToOffset({ offset: 0 })
+      }
   }
 
   useEffect(() => {

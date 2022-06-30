@@ -1,6 +1,7 @@
 import React from 'react';
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import moment from 'moment';
+import { colors } from '@config';
 const Details = ({ info = {} }) => {
 
   const {
@@ -109,6 +110,10 @@ const Details = ({ info = {} }) => {
     // { name: '资产序列号', value: serialNum },
     // { name: '资产类型', value: joinDeviceType },
     { name: '维保信息', value: +info?.maintenanceStatus == 1 ? '已填写' : '未填写' },
+    { name: '维保状态',color:info.maintenanceDeadLineStatus==='passed'?colors.critical:
+    info.maintenanceDeadLineStatus==='unknown'?'':colors.ok,
+     value: info.maintenanceDeadLineStatus==='unknown'? '未知' :info.maintenanceDeadLineStatus==='passed'? `已过保(过保${info.maintenanceSurplusDay}天)`:`未过保(剩余${info.maintenanceSurplusDay}天)` },
+    
     { name: '资产责任人', value: chargePerson },
   ]
 

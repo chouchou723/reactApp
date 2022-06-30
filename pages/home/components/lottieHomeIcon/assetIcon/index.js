@@ -3,7 +3,7 @@ import { Animated, Easing } from 'react-native';
 import Lottie from 'lottie-react-native';
 import { getHeightDp } from '@size';
 
-export default function MonitorIcon(focused) {
+export default function AssetIcon(focused) {
     const animationProgress = useRef(new Animated.Value(0))
   useEffect(() => {
     // animationProgress.current = dd;
@@ -19,7 +19,7 @@ export default function MonitorIcon(focused) {
   return (
      <Lottie 
      key="testlottie"
-      source={require('../../monitor.json')}
+      source={require('../icon/asset.json')}
       progress={animationProgress.current}
     />
   );

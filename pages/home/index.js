@@ -11,10 +11,10 @@ import Home from '@/home/components/home'
 import Devices from '@/home/components/devices'
 import Zichan from '@/home/components/zichan'
 import Warnnings from '@/home/components/warnnings'
-import HomeIcon from '@/home/components/homeIcon'
-import MonitorIcon from '@/home/components/monitorIcon'
-import AlarmIcon from '@/home/components/alarmIcon'
-import AssetIcon from '@/home/components/assetIcon'
+import HomeIcon from '@/home/components/lottieHomeIcon/homeIcon'
+import MonitorIcon from '@/home/components/lottieHomeIcon/monitorIcon'
+import AlarmIcon from '@/home/components/lottieHomeIcon/alarmIcon'
+import AssetIcon from '@/home/components/lottieHomeIcon/assetIcon'
 import { getFontDp, getHeightDp } from '@size';
 import { colors } from '@/config';
 const Tab = createBottomTabNavigator();
@@ -78,7 +78,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused?<HomeIcon focused={focused} />    : <Lottie 
-            source={require('./home.json')}
+            source={require('./components/lottieHomeIcon/icon/home.json')}
             progress={1}
           />
           },
@@ -106,7 +106,7 @@ function MyTabs({ navigation }) {
             // focused?testAni():'';
             //   focused && runDong()
             return  focused?<AssetIcon focused={focused} />    : <Lottie 
-          source={require('./asset.json')}
+          source={require('./components/lottieHomeIcon/icon/asset.json')}
           progress={1}
         />
                
@@ -136,7 +136,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused?<MonitorIcon focused={focused}  />    : <Lottie 
-            source={require('./monitor.json')}
+            source={require('./components/lottieHomeIcon/icon/monitor.json')}
             progress={1}
           />
           },
@@ -161,7 +161,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused?<AlarmIcon focused={focused}  />    : <Lottie 
-            source={require('./alarm.json')}
+            source={require('./components/lottieHomeIcon/icon/alarm.json')}
             progress={1}
           />
           },

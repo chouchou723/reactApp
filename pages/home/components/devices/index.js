@@ -123,8 +123,12 @@ export default ({ navigation }) => {
         page: init ? 1 : searchResult.page
       })
     }
+    
     setIsrefresh(false)
-    getData()
+    getData();
+    if (scrollRef?.current?.scrollToOffset) {
+        scrollRef.current.scrollToOffset({ offset: 0 })
+      }
   }
 
   useEffect(() => {

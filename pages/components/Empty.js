@@ -32,7 +32,7 @@ export default ({ otherHeight = 0, isBottom = true }) => {
       /> */}
         <Lottie 
      key="testlottie"
-      source={require('../home/empyt.json')}
+      source={require('../home/components/lottieHomeIcon/icon/empyt.json')}
       loop={false}
       autoPlay
       style={{height:getHeightDp(300),backgroundColor:'transparent'}}
