@@ -215,7 +215,7 @@ const logoUri = new DynamicValue(DarkTheme, DarkTheme)
             flex: 1,
           }}
         >
-          <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
+          <NavigationContainer ref={navigationRef}  >
             <Drawer.Navigator
               screenOptions={{ swipeEnabled: false }}
               drawerType='slide'

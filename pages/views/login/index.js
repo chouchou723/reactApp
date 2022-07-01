@@ -29,7 +29,7 @@ import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 // import { AlertModal } from '@components/Modal'
 import {
-  useSafeAreaInsets,
+  useSafeAreaInsets,useSafeAreaFrame
   // useSafeAreaFrame,
   // SafeAreaInsetsContext,SafeAreaView
 } from 'react-native-safe-area-context';
@@ -103,9 +103,10 @@ function Login(props) {
   const { top,bottom } = useSafeAreaInsets();
   const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2;
   // const {x, y, width, height} = useSafeAreaFrame();
-  console.log( useSafeAreaInsets(),Dimensions.get('screen').height,'top')
+//   const {x, y, width, height,} = useSafeAreaFrame();
+//   console.log( x,y,width,height,useSafeAreaInsets(),'top')
+
   useEffect(() => {
-    AsyncStorage.removeItem('ipValue')
     const getTokenFun = async () => {
       try {
         const token = await AsyncStorage.getItem('token')
@@ -167,8 +168,7 @@ function Login(props) {
 
     AsyncStorage.setItem('ipValue', ipValue)
     AsyncStorage.setItem('portValue', portValue)
-    AsyncStorage.setItem('selectedHttp', selectedHttp);
-    Keyboard.dismiss();
+    AsyncStorage.setItem('selectedHttp', selectedHttp)
     setIsVisible(false)
   }
 
@@ -282,6 +282,11 @@ function Login(props) {
     initIpPort();
     setIsIpValid(true);
     setIsPortValid(true);
+  }
+  const openIpModal = () => {
+    initIpPort();
+    setIsIpValid(true);
+    setIsPortValid(true);
     setIsVisible(true);
   }
   if (!isinit) {
@@ -303,133 +308,7 @@ function Login(props) {
       </StatusBar>
       {/* <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} /> */}
       <Modal
-        testID={'modal1'}
-        isVisible={modalvisible}
-        backdropOpacity={0.8}
-        animationIn="fadeIn"
-        animationOut="fadeOut"
-        animationInTiming={500}
-        animationOutTiming={500}
-        backdropTransitionInTiming={500}
-        backdropTransitionOutTiming={500}
-        style={{
-          alignItems: 'center',
-          margin: 0, padding: 0,
-          justifyContent: 'flex-start'
-        }}
-      >
-        <View style={{
-          width: getWidthDp(650), marginTop: mtpx - top,
-          height: getHeightDp(1000),
-        }}>
-          <Icon
-            style={{
-              color: 'white',
-              position: 'absolute',
-              bottom: getHeightDp(20),
-              right: getWidthDp(50),
-            }}
-            name="gear"
-            size={28}
-            color={colors.grey500}
-            onPress={switchModal}
-          />
-          <View style={styles.guideTEXT}>
-            <Text >请先设置代理地址!</Text>
-            <Icon
-              name="hand-o-right"
-              size={28}
-              color={colors.grey500} />
-          </View >
-        </View >
-      </Modal >
-      <View style={styles.containerBody}>
-        <Image source={require('./images/bg.png')} style={styles.style_image} />
-        <Text style={styles.title}>HALO</Text>
-        <View style={{ height: getHeightDp(500) }} >
-          <View style={styles.containerMain}>
-            <Input
-              // inputContainerStyle={{ borderBottomColor: colors.grey4 }}
-              ref={userNameInput}
-              containerStyle={styles.text_input}
-              inputContainerStyle={styles.inputUserPwd}
-              inputStyle={styles.inputStyle}
-              placeholder={'请输入账号'}
-              placeholderTextColor={colors.grey100}
-              returnKeyType={"next"}
-              onSubmitEditing={() => passwordInput.current.focus()}
-              onChangeText={userName => setUserName(userName)}
-              value={userName}
-              errorMessage={userName ? '' : isUserNameValidMsg}
-            />
-            <Input
-              ref={passwordInput}
-              secureTextEntry={true}
-              containerStyle={styles.text_input2}
-              inputContainerStyle={styles.inputUserPwd}
-              inputStyle={styles.inputStyle}
-              placeholder={'请输入密码'}
-              onSubmitEditing={login}
-              placeholderTextColor={colors.grey100}
-              onChangeText={password => setPassWord(password)}
-              value={password}
-              textContentType={'password'}
-              errorMessage={password ? '' : isPassWordValidMsg}
-            />
-            <CheckBox
-              title='记住密码'
-              checked={ischecked}
-              checkedIcon={<Icon
-                name="check-square"
-                size={getFontDp(38)}
-                color={colors.feishu3}
-              />}
-              uncheckedIcon={
-                <Icon
-                  name="square-o"
-                  size={getFontDp(40)}
-
-                  color={colors.greyOutline}
-                />
-              }
-              onPress={() => setIschecked(!ischecked)}
-              containerStyle={{
-                backgroundColor: 'transparent',
-                borderColor: 'transparent',
-                marginLeft: getWidthDp(30),
-                // marginTop:getHeightDp(30),
-                alignSelf: 'flex-start'
-                // marginTop:-20
-              }}
-            />
-
-          </View>
-          <Button
-            onPress={login}
-            title='登     录'
-            buttonStyle={styles.loginButton}
-            // containerStyle={{ marginTop: getHeightDp(80) }}
-            activeOpacity={0.8}
-            titleStyle={styles.loginTextButton}
-            loading={isLoading}
-            disabled={isLoading}
-          />
-          <Icon
-            style={{
-              position: 'absolute',
-              bottom: getHeightDp(20),
-              right: 0,
-            }}
-            name="gear"
-            size={getFontDp(50)}
-            color={colors.grey500}
-            onPress={switchModal}
-          />
-        </View>
-      </View>
-
-      <Modal
-        testID={'modal'}
+        key='modalIp'
         isVisible={isVisible}
         backdropOpacity={0.8}
         animationIn="zoomInDown"
@@ -594,6 +473,134 @@ function Login(props) {
 
         </View >
       </Modal >
+      <Modal
+        key="modalhint"
+        isVisible={modalvisible}
+        onModalHide={()=>{setIsVisible(true)}}
+        backdropOpacity={0.8}
+        animationIn="fadeIn"
+        animationOut="fadeOut"
+        animationInTiming={500}
+        animationOutTiming={500}
+        backdropTransitionInTiming={500}
+        backdropTransitionOutTiming={500}
+        style={{
+          alignItems: 'center',
+          margin: 0, padding: 0,
+          justifyContent: 'flex-start'
+        }}
+      >
+        <View style={{
+          width: getWidthDp(650), marginTop: mtpx - top,
+          height: getHeightDp(1000),
+        }}>
+          <Icon
+            style={{
+              color: 'white',
+              position: 'absolute',
+              bottom: getHeightDp(20),
+              right: getWidthDp(50),
+            }}
+            name="gear"
+            size={28}
+            color={colors.grey500}
+            onPress={switchModal}
+          />
+          <View style={styles.guideTEXT}>
+            <Text >请先设置代理地址!</Text>
+            <Icon
+              name="hand-o-right"
+              size={28}
+              color={colors.grey500} />
+          </View >
+        </View >
+      </Modal >
+      <View style={styles.containerBody}>
+        <Image source={require('./images/bg.png')} style={styles.style_image} />
+        <Text style={styles.title}>HALO</Text>
+        <View style={{ height: getHeightDp(500) }} >
+          <View style={styles.containerMain}>
+            <Input
+              // inputContainerStyle={{ borderBottomColor: colors.grey4 }}
+              ref={userNameInput}
+              containerStyle={styles.text_input}
+              inputContainerStyle={styles.inputUserPwd}
+              inputStyle={styles.inputStyle}
+              placeholder={'请输入账号'}
+              placeholderTextColor={colors.grey100}
+              returnKeyType={"next"}
+              onSubmitEditing={() => passwordInput.current.focus()}
+              onChangeText={userName => setUserName(userName)}
+              value={userName}
+              errorMessage={userName ? '' : isUserNameValidMsg}
+            />
+            <Input
+              ref={passwordInput}
+              secureTextEntry={true}
+              containerStyle={styles.text_input2}
+              inputContainerStyle={styles.inputUserPwd}
+              inputStyle={styles.inputStyle}
+              placeholder={'请输入密码'}
+              onSubmitEditing={login}
+              placeholderTextColor={colors.grey100}
+              onChangeText={password => setPassWord(password)}
+              value={password}
+              textContentType={'password'}
+              errorMessage={password ? '' : isPassWordValidMsg}
+            />
+            <CheckBox
+              title='记住密码'
+              checked={ischecked}
+              checkedIcon={<Icon
+                name="check-square"
+                size={getFontDp(38)}
+                color={colors.feishu3}
+              />}
+              uncheckedIcon={
+                <Icon
+                  name="square-o"
+                  size={getFontDp(40)}
+
+                  color={colors.greyOutline}
+                />
+              }
+              onPress={() => setIschecked(!ischecked)}
+              containerStyle={{
+                backgroundColor: 'transparent',
+                borderColor: 'transparent',
+                marginLeft: getWidthDp(30),
+                // marginTop:getHeightDp(30),
+                alignSelf: 'flex-start'
+                // marginTop:-20
+              }}
+            />
+
+          </View>
+          <Button
+            onPress={login}
+            title='登     录'
+            buttonStyle={styles.loginButton}
+            // containerStyle={{ marginTop: getHeightDp(80) }}
+            activeOpacity={0.8}
+            titleStyle={styles.loginTextButton}
+            loading={isLoading}
+            disabled={isLoading}
+          />
+          <Icon
+            style={{
+              position: 'absolute',
+              bottom: getHeightDp(20),
+              right: 0,
+            }}
+            name="gear"
+            size={28}
+            color={colors.grey500}
+            onPress={openIpModal}
+          />
+        </View>
+      </View>
+
+    
 
     </View >
   );
