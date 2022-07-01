@@ -18,7 +18,7 @@ import {
   CheckBox,
   //   Overlay,
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -102,12 +102,11 @@ function Login(props) {
   const [isinit, setIsInit] = useState(false)
   //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
   const { top,bottom } = useSafeAreaInsets();
-  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2;
+  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
-  const {x, y, width, height,} = useSafeAreaFrame();
-  console.log( x,y,width,height,useSafeAreaInsets(),'top')
+//   const {x, y, width, height,} = useSafeAreaFrame();
+//   console.log( x,y,width,height,useSafeAreaInsets(),'top')
 const platform = Platform.OS;
-console.log(platform)
   useEffect(() => {
     const getTokenFun = async () => {
       try {
@@ -441,7 +440,7 @@ console.log(platform)
               height: getHeightDp(80),
               flexDirection: 'row',
               justifyContent: 'space-around',
-              backgroundColor: colors.white,
+              backgroundColor: 'white',
               borderRadius: 5
             }}>
             <Button
