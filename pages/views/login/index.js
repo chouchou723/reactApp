@@ -9,7 +9,8 @@ import {
   //   BackHandler,
   //   TouchableHighlight,
   Dimensions,
-  Keyboard
+  Keyboard,
+  Platform
 } from 'react-native';
 import {
   Input,
@@ -105,7 +106,8 @@ function Login(props) {
   // const {x, y, width, height} = useSafeAreaFrame();
   const {x, y, width, height,} = useSafeAreaFrame();
   console.log( x,y,width,height,useSafeAreaInsets(),'top')
-
+const platform = Platform.OS;
+console.log(platform)
   useEffect(() => {
     const getTokenFun = async () => {
       try {
@@ -400,11 +402,10 @@ function Login(props) {
                 ref={ipInput}
               />
             </View>
-            <View style={{
-              width: getWidthDp(50), height: getHeightDp(40),
-            }}>
-              <Text>:</Text>
-            </View>
+          <View style={platform==='ios'?{height:getHeightDp(40),width:getWidthDp(40),justifyContent:'center'}:{width:getWidthDp(40),height:getHeightDp(40),}}>
+            <Text>:</Text>
+
+              </View>
             <View >
               <Input
                 //   containerStyle={{
@@ -624,6 +625,13 @@ const styles = StyleSheet.create({
     // marginTop:getHeightDp(150),
     backgroundColor: 'white',
     elevation: 15,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 2,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
     alignItems: 'center',
   },
   guideView: {
@@ -657,7 +665,15 @@ const styles = StyleSheet.create({
     padding: getWidthDp(20),
     // justifyContent: 'space-around',
     elevation: 10,
-    alignItems: 'center'
+    alignItems: 'center',
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 2,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
   inputUserPwd: { borderBottomColor: colors.greyOutline, height: getHeightDp(60), borderBottomWidth: 0.5 },
   loginButton: {
@@ -742,7 +758,7 @@ const styles = StyleSheet.create({
   //   },
   dropdown: {
     // height: getHeightDp(30),
-    height: getHeightDp(32),
+    height: getHeightDp(40),
 
     width: getWidthDp(180),
     marginLeft: getWidthDp(20),
