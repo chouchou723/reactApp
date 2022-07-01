@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react';
+import React, { useEffect, useState, useRef, useMemo, useContext } from 'react';
 
 import {
   View,
@@ -11,9 +11,7 @@ import {
   RefreshControl,
   NativeModules
 } from 'react-native';
-// import { Image, } from '@rneui/themed';
-// import { useHeaderHeight } from '@react-navigation/elements';
-// import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+
 import LinearGradient from 'react-native-linear-gradient';
 import { Image, Badge, Avatar } from '@rneui/themed'
 import { Text } from '@rneui/themed';
@@ -26,23 +24,18 @@ import img4 from './imgs/top2.png'
 import img5 from './imgs/top3.png'
 import img6 from './imgs/6.png'
 import sjzx from './imgs/7.png'
-// import { BlurView } from "@react-native-community/blur";
-// import commonSty from '../../../config/commonSty';
-// import HeaderTool from '../../../components/HeaderTool';
+
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import AsyncStorage from '@react-native-community/async-storage';
 
 import { WaterMarkViewCom, DividerCom } from '@components'
 const windowWidth = Dimensions.get('window').width;
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useFocusEffect } from '@react-navigation/native';
-import { commonSty, colors } from '@config'
-// import { ConfirmModal } from '@components/Modal'
-import { check, PERMISSIONS, request } from 'react-native-permissions';
-import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
-import { DynamicStyleSheet, DynamicValue, useDynamicValue } from 'react-native-dynamic'
-const RenderItem = ({ index, item, total, colorList }) => {
+import { commonSty } from '@config'
+import { PERMISSIONS, request } from 'react-native-permissions';
+import { useBottomAnimatedHooks, userInfohooks, useThemeColorsHooks } from '@usehooks';
 
+const RenderItem = ({ index, item, total, colorList }) => {
   const leftSty = {
     borderTopLeftRadius: 5,
     borderBottomLeftRadius: 5,
@@ -58,33 +51,21 @@ const RenderItem = ({ index, item, total, colorList }) => {
   } else if (index === 4) {
     curSty = rightSty
   }
+
   return (
     <LinearGradient
       colors={['#fff', '#cccccc']}
-      //   ,'#fff','#fff','#fff','#fff','#fff','#cccccc'
       locations={[0.95, 1]}
       style={[
-        // styles.yy
-        {
-          flex: 1,
-          backgroundColor: 'white',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: getHeightDp(100),
-          ...curSty
-        }]}>
+        styles.linearGradientContainer,
+        curSty
+      ]}>
 
-      <View style={{
-        flexDirection: "row",
-        justifyContent: 'center',
-        alignItems: 'center',
-
-      }}>
+      <View style={styles.linearGradientItem}>
         <View style={{
           width: getWidthDp(30),
           height: getWidthDp(30),
           backgroundColor: colorList[index + 1][1],
-          // marginRight: getWidthDp(5),
           borderRadius: 5,
         }}></View>
         <Text style={{
@@ -103,8 +84,8 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
-  // const headerHeight = useHeaderHeight();
-  // const tabBarHeight = useBottomTabBarHeight();
+  const colors = useThemeColorsHooks()
+
   const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
   const [naguantotal, setnaguantotal] = useState({
@@ -155,7 +136,6 @@ export default ({ navigation }) => {
           title: '需要获得相机权限'
           , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem
         })
-        // setModalVisable(true)
       } else if (result === 'granted') {
         navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
       }
@@ -164,30 +144,21 @@ export default ({ navigation }) => {
   }
   const jumpSystem = () => {//跳转到权限
     NativeModules.OpenSettings.openNetworkSettings((data) => {
-      //   setModalVisable(false)
       ConfirmUtil.closeModal();
       console.log('call back data', data);
     });
   }
 
-
   const getApi = async () => {//手动获取数据
 
     LoadingUtil.showLoading('数据加载中...');
-
     const res1 = await fetchApi({ url: '/statisticalReport/statisticalHeader' })
-    // setInfo(res1);
-
     const res2 = await fetchApi({ url: '/statisticalReport/countServerHealth' })
-    // console.log(res2)
     initChart(res1, res2)
     const res3 = await fetchApi({ url: '/dataCenter/queryDeviceStatusGroupByDataCenter' })
-    // console.log(naguantotal)
     setDClist(res3)
     LoadingUtil.dismissLoading();
     setIsrefresh(false);
-
-    // const arrPre =
   }
   const initChart = (res1, res2) => {//设置上中数据
     const { asset, countDateCeter, warning } = res1;
@@ -207,43 +178,26 @@ export default ({ navigation }) => {
   useEffect(() => {//初次获取数据
     const getHomeInfo = async () => {
       LoadingUtil.showLoading('数据加载中...');
-
       const res1 = await fetchApi({ url: '/statisticalReport/statisticalHeader' })
-      // setInfo(res1);
-
       const res2 = await fetchApi({ url: '/statisticalReport/countServerHealth' })
       initChart(res1, res2)
       const res3 = await fetchApi({ url: '/dataCenter/queryDeviceStatusGroupByDataCenter' })
-      // console.log(naguantotal)
       setDClist([...res3])
       LoadingUtil.dismissLoading();
       setIsrefresh(false);
     }
-
     getHomeInfo()
-    //   console.log(BlurView,'BlurView')
   }, [])
 
   React.useLayoutEffect(() => {
 
     navigation.setOptions({
-      //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyleDashBoard,
       headerTitle: () => (
-        <View style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          width: '100%',
-          alignItems: 'center',
-          marginTop: getHeightDp(1),
-        }}>
-          <View style={{
-            flexDirection: 'row',
-            alignItems: "center",
-            justifyContent: 'space-around',
-          }}>
+        <View style={styles.headerTitleView}>
+          <View style={styles.AvatarView}>
             <Avatar
-              titleStyle={{ fontSize: getFontDp(50), marginTop: -getHeightDp(10) }}
+              titleStyle={styles.AvatarTitleStyle}
               onPress={() => navigation.openDrawer()}
               rounded
               title={userInfo.userName.slice(0, 1)}
@@ -289,7 +243,7 @@ export default ({ navigation }) => {
       return () => backHandler.remove();
     }, [])
   );
-  const styles = useDynamicValue(dynamicStyles)
+
   return (
     <ScrollView
       ref={scrollViewRef}
@@ -301,7 +255,6 @@ export default ({ navigation }) => {
       refreshControl={
         <RefreshControl
           title="正在加载中……"
-          //   color="#ccc"
           refreshing={isrefresh}
           colors={[colors.blue200, colors.blue]}
           onRefresh={() => {
@@ -310,8 +263,7 @@ export default ({ navigation }) => {
         />
       }
     >
-
-      <View style={[styles.container]}>
+      <View style={{ backgroundColor: colors.bg1 }}>
         {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
@@ -331,15 +283,10 @@ export default ({ navigation }) => {
         }
 
 
-        <View style={[styles.yy,
-        {
-          flexDirection: "row",
-          justifyContent: 'space-around',
-          alignSelf: 'center',
-          width: windowWidth * 0.9,
-          borderRadius: 5,
-        }]}>
-
+        <View
+          style={[styles.yy,
+          styles.RenderItemViewSty
+          ]}>
 
           {naguantotal?.data?.map((item, index) => {
             return <RenderItem key={index + 'nt'} index={index} item={item} total={total} colorList={colorList} />
@@ -357,28 +304,11 @@ export default ({ navigation }) => {
               key={index + 'ss'}
               colors={['#ffffff', '#ffffff', statusColorList[index]]}
               locations={[0.1, 0.95, 1]}
-              style={[styles.yy, {
-                paddingLeft: getWidthDp(30),
-                marginBottom: '4%',
-                width: "48%",
-                height: getHeightDp(150),
-                flexDirection: 'column',
-                justifyContent: 'space-evenly',
-                borderRadius: 5
-              }]}>
-              <View style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                paddingRight: getWidthDp(40),
-                paddingBottom: getHeightDp(10),
-                backgroundColor: 'rgba(255,255,255,0.1)',
-                alignItems: 'center',
-              }}>
+              style={[styles.yy, styles.realTimeStatus]}>
+              <View style={styles.realTimeStatusView}>
                 <View>
                   <Text style={{ color: statusColorFontList[index], fontSize: getFontDp(60), fontWeight: '500' }}>{total > 99999 ? '99999+' : total}</Text>
-                  <Text style={{
-                    color: colors.grey2, paddingLeft: getWidthDp(10),
-                  }}>{title}</Text>
+                  <Text style={[styles.realTimeStatusTitle, { color: colors.grey2 }]}>{title}</Text>
                 </View>
                 <Image
                   style={index === 1 ? styles.imgSpc : styles.imgSty}
@@ -403,18 +333,7 @@ export default ({ navigation }) => {
                 key={name + 'dc'}
               >
 
-                <View style={{
-                  // backgroundColor: colors.grey4,
-                  elevation: 10,
-                  width: getWidthDp(80),
-                  height: getWidthDp(80),
-                  backgroundColor: 'white',
-                  borderRadius: getWidthDp(40),
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  position: 'absolute',
-                  top: -getHeightDp(40),
-                }}>
+                <View style={styles.dataCenterView}>
                   <Image
                     style={styles.imgSty1}
                     source={sjzx}
@@ -447,10 +366,7 @@ export default ({ navigation }) => {
   );
 }
 
-const dynamicStyles = new DynamicStyleSheet({
-  container: {
-    backgroundColor: colors.bg1,
-  },
+const styles = StyleSheet.create({
   absolute: {
     position: "absolute",
     top: 0,
@@ -482,7 +398,6 @@ const dynamicStyles = new DynamicStyleSheet({
     marginTop: getHeightDp(40),
     alignSelf: 'center',
   },
-
   item3: {
     marginBottom: getHeightDp(60),
     width: "31%",
@@ -492,7 +407,6 @@ const dynamicStyles = new DynamicStyleSheet({
     justifyContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-
   },
   imgSty: {
     width: getWidthDp(80),
@@ -520,11 +434,72 @@ const dynamicStyles = new DynamicStyleSheet({
     shadowRadius: 3.84,
 
     elevation: 15,
+  },
+  linearGradientContainer: {
+    flex: 1,
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: getHeightDp(100),
+  },
+  linearGradientItem: {
+    flexDirection: "row",
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  headerTitleView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    alignItems: 'center',
+    marginTop: getHeightDp(1),
+  },
+  AvatarView: {
+    flexDirection: 'row',
+    alignItems: "center",
+    justifyContent: 'space-around',
+  },
+  AvatarTitleStyle: {
+    fontSize: getFontDp(50),
+    marginTop: -getHeightDp(10)
+  },
+  RenderItemViewSty: {
+    flexDirection: "row",
+    justifyContent: 'space-around',
+    alignSelf: 'center',
+    width: windowWidth * 0.9,
+    borderRadius: 5,
+  },
+  realTimeStatus: {
+    paddingLeft: getWidthDp(30),
+    marginBottom: '4%',
+    width: "48%",
+    height: getHeightDp(150),
+    flexDirection: 'column',
+    justifyContent: 'space-evenly',
+    borderRadius: 5
+  },
+  realTimeStatusView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingRight: getWidthDp(40),
+    paddingBottom: getHeightDp(10),
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    alignItems: 'center',
+  },
+  realTimeStatusTitle: {
+    paddingLeft: getWidthDp(10),
+  },
+  dataCenterView: {
+    elevation: 10,
+    width: getWidthDp(80),
+    height: getWidthDp(80),
+    backgroundColor: 'white',
+    borderRadius: getWidthDp(40),
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    top: -getHeightDp(40),
   }
 });
-// const dynamicStyles = new DynamicStyleSheet({
-// 	text: {
-// 		color:colors.white,
-// 		textAlign: 'center',
-// 	},
-// })
+
