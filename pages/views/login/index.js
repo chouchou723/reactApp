@@ -105,7 +105,7 @@ function Login(props) {
   const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
 //   const {x, y, width, height,} = useSafeAreaFrame();
-//   console.log( x,y,width,height,useSafeAreaInsets(),'top')
+  console.log( useSafeAreaInsets(),'top')
 const platform = Platform.OS;
   useEffect(() => {
     const getTokenFun = async () => {
