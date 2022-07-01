@@ -446,7 +446,6 @@ export default ({ navigation }) => {
     </ScrollView >
   );
 }
-
 const dynamicStyles = new DynamicStyleSheet({
   container: {
     backgroundColor: colors.bg1,

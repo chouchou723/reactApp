@@ -100,12 +100,12 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
   //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-  const { top } = useSafeAreaInsets();
+  const { top,bottom } = useSafeAreaInsets();
   const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2;
   // const {x, y, width, height} = useSafeAreaFrame();
-  // console.log( useSafeAreaInsets(),statusBarHeight,'top')
+  console.log( useSafeAreaInsets(),Dimensions.get('screen').height,'top')
   useEffect(() => {
-    // AsyncStorage.removeItem('userInfo');
+    AsyncStorage.removeItem('ipValue')
     const getTokenFun = async () => {
       try {
         const token = await AsyncStorage.getItem('token')
@@ -294,7 +294,7 @@ function Login(props) {
       backgroundColor: colors.feishu3,
       alignItems: 'center',
       justifyContent: 'flex-start',
-      paddingTop: mtpx
+      paddingTop: mtpx-(bottom*1.5)
     }}>
       <StatusBar
         barStyle='dark-content'
@@ -324,7 +324,7 @@ function Login(props) {
         }}>
           <Icon
             style={{
-              color: colors.white,
+              color: 'white',
               position: 'absolute',
               bottom: getHeightDp(20),
               right: getWidthDp(50),
@@ -522,7 +522,7 @@ function Login(props) {
               />
             </View>
             <View style={{
-              width: getWidthDp(50), height: getHeightDp(40),
+              width: getWidthDp(50)
             }}>
               <Text>:</Text>
             </View>
@@ -561,7 +561,7 @@ function Login(props) {
               height: getHeightDp(80),
               flexDirection: 'row',
               justifyContent: 'space-around',
-              backgroundColor: colors.white,
+              backgroundColor: 'white',
               borderRadius: 5
             }}>
             <Button
@@ -631,7 +631,7 @@ const styles = StyleSheet.create({
     height: getHeightDp(100),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.white,
+    backgroundColor: 'white',
     position: 'absolute',
     bottom: 0,
     alignSelf: 'center'
