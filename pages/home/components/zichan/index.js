@@ -2,12 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  TouchableOpacity,
   TouchableHighlight,
   Animated,
   RefreshControl
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import { colors, commonSty } from '@config'
@@ -47,7 +46,12 @@ export default (props) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
 
-  const conditionRef = useRef({})
+  const conditionRef = useRef({
+    manufacturer: undefined,
+    deviceType: undefined,
+    assetStatus: undefined
+  })
+
   const scrollRef = useRef(null)
   const baseRef = useRef(null)
 
@@ -56,31 +60,36 @@ export default (props) => {
 
   const clearState = () => {
     setFilterNum(0)
-    // setIsOpen(false)
     setCreateType(undefined)
-    conditionRef.current = {}
+    conditionRef.current = {
+      manufacturer: undefined,
+      deviceType: undefined,
+      assetStatus: undefined
+    }
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
     }
     if (scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
-    handleSearch();
+    setIsOpen(false);
+    handleSearch(true);
   }
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
 
   const list1 = useFetchHooks(`/assetManagement/queryManufacturerTree`, [])
-  const cascade1 = getList(list1)
+  const manufacturerCascade = getList(list1)
 
   const list2 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
-  const cascade2 = getList(list2?.data)
+  const deviceClassCascade = getList(list2?.data)
 
   const handleSearch = (init) => {
-
     const getData = async () => {
 
-      const { manufacturerId, productName, deviceType, assetStatus } = conditionRef.current
+      const { manufacturer, deviceType, assetStatus } = conditionRef.current
+
+      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
 
@@ -97,9 +106,12 @@ export default (props) => {
         url += `&assetStatus=${assetStatus}`
       }
       if (deviceType !== undefined) {
-        url += `&deviceType=${deviceType}`
+        const deviceTypeList = deviceType.filter(item => item?.name)
+        if (deviceTypeList.length > 0) {
+          url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
+        }
       }
-
+      console.log('url', url)
       LoadingUtil.showLoading('资产更新中...')
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading();
@@ -111,6 +123,9 @@ export default (props) => {
       setIsrefresh(false)
     }
     getData()
+    if (scrollRef?.current?.scrollToOffset) {
+      scrollRef.current.scrollToOffset({ offset: 0 })
+    }
   }
 
   useEffect(() => {
@@ -150,14 +165,18 @@ export default (props) => {
     }
   }
 
-  const handleSubmitSearch = (conditions) => {
-    conditionRef.current = conditions
-    const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
-      + !!(conditionRef.current.deviceType) + !!(conditionRef.current.assetStatus)
+  const handleSubmitSearch = () => {
+
+    const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
+
+    const num =
+      !!(id || name)
+      + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
+      + !!(conditionRef.current.assetStatus)
 
     setIsOpen(false)
-    handleSearch(true)
     setFilterNum(num)
+    handleSearch(true)
   }
 
   const handleClickMenu = () => {
@@ -168,7 +187,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      tabBarIcon: props => <TabBarIcon {...props} />,
+      //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='资产'
@@ -209,13 +228,11 @@ export default (props) => {
           ref={baseRef}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
-          label='label'
-          value='value'
-          children='children'
-          cascade1={cascade1}
-          cascade2={cascade2}
+          manufacturerCascade={manufacturerCascade}
+          deviceClassCascade={deviceClassCascade}
           fadeAnim={fadeAnim}
           handleSubmitSearch={handleSubmitSearch}
+          conditions={conditionRef.current}
         />
 
         <View style={[{ width: '100%' }]}>
@@ -243,22 +260,24 @@ export default (props) => {
         </View>
       </View>
       <TouchableHighlight
-        onPress={() => navigation.navigate('zichan_add')}
+        activeOpacity={0.6}
+        underlayColor={colors.bg1}
+        onPressIn={() => navigation.navigate('zichan_add')}
       >
         <View
           style={{
             position: 'absolute',
             bottom: getWidthDp(30),
             right: getWidthDp(30),
-            width: getWidthDp(80),
-            height: getWidthDp(80),
+            width: getWidthDp(100),
+            height: getWidthDp(100),
 
             backgroundColor: colors.blue,
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 25,
           }}>
-          <Text style={{ color: 'white', fontSize: getFontDp(60) }}>+</Text>
+          <Text style={{ color: 'white', fontSize: getFontDp(60), marginTop: -getHeightDp(5) }}>+</Text>
         </View>
       </TouchableHighlight>
     </WaterMarkViewCom>

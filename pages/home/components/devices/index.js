@@ -13,8 +13,13 @@ import { RenderFooter, JcRenderItem } from '@components/RenderItems'
 import { HeaderTitleRadio, HeaderTool } from '@components/Header'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks'
 
-const getList = (arr, arrList = []) => {
-  arr.map(item => {
+const getList = (arr = [], arrList = [], type = '') => {
+
+  let curArr = arr
+  if (type === 'dc') {
+    curArr = arr[0]?.children || []
+  }
+  curArr.map(item => {
     const obj = {}
     obj.name = item.label
     obj.id = item.id
@@ -38,7 +43,12 @@ export default ({ navigation }) => {
   })
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const conditionRef = useRef({})
+
+  const conditionRef = useRef({
+    manufacturer: undefined,
+    location: undefined
+  })
+
   const scrollRef = useRef(null)
   const baseRef = useRef(null)
   const [isrefresh, setIsrefresh] = useState(false)
@@ -49,33 +59,38 @@ export default ({ navigation }) => {
 
   const clearState = () => {
     setFilterNum(0)
-    // setIsOpen(false)
     setHealthStatus(undefined)
-    conditionRef.current = {}
+    conditionRef.current = {
+      manufacturer: undefined,
+      location: undefined
+    }
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
     }
     if (scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
-    handleSearch();
+    setIsOpen(false);
+    handleSearch(true);
   }
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
 
 
-  const cascade1List = useFetchHooks(`/assetManagement/queryManufacturerTree`, [])
-  const cascade1 = getList(cascade1List)
+  const list1 = useFetchHooks(`/assetManagement/queryManufacturerTree`, [])
+  const manufacturerCascade = getList(list1)
 
-  const cascade3List = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
-  const cascade3 = getList(cascade3List)
+  const list2 = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
+  const dataCenterTreeCascade = getList(list2, [], 'dc')
+
 
   const handleSearch = (init) => {
     const getData = async () => {
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
-
-      const { manufacturerId, productName, gid, fid, pid } = conditionRef.current
+      const { manufacturer, location } = conditionRef.current
+      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
 
       if (manufacturerId !== undefined) {
         url += `&manufacturerId=${manufacturerId}`
@@ -86,7 +101,6 @@ export default ({ navigation }) => {
       if (productName !== undefined) {
         url += `&productName=${productName}`
       }
-      // location
 
       if (gid !== undefined) {
         url += `&gid=${gid}`
@@ -97,7 +111,7 @@ export default ({ navigation }) => {
       if (pid !== undefined) {
         url += `&pid=${pid}`
       }
-
+      console.log('url', url)
       LoadingUtil.showLoading('监测更新中...')
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading();
@@ -109,8 +123,12 @@ export default ({ navigation }) => {
         page: init ? 1 : searchResult.page
       })
     }
+    
     setIsrefresh(false)
-    getData()
+    getData();
+    if (scrollRef?.current?.scrollToOffset) {
+        scrollRef.current.scrollToOffset({ offset: 0 })
+      }
   }
 
   useEffect(() => {
@@ -145,7 +163,7 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      tabBarIcon: props => <TabBarIcon {...props} />,
+    //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='监测'
@@ -175,24 +193,15 @@ export default ({ navigation }) => {
     compositeAnim
   ]);
 
+  const handleSubmitSearch = () => {
 
-
-  const handleSubmitSearch = (conditions) => {
-    conditionRef.current = conditions
-    const num = !!(conditionRef.current.manufacturerId || conditionRef.current.productName)
-      + !!(conditionRef.current.gid || conditionRef.current.fid || conditionRef.current.pid)
+    const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
+    const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.current.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
+    const num = !!(id || name) + !!(gid || fid || pid)
 
     setIsOpen(false)
     handleSearch(true)
     setFilterNum(num)
-  }
-
-  const handleSubmitReset = () => {
-    conditionRef.current.manufacturerId = undefined
-    conditionRef.current.productName = undefined
-    conditionRef.current.gid = undefined
-    conditionRef.current.fid = undefined
-    conditionRef.current.pid = undefined
   }
 
   return (
@@ -205,14 +214,11 @@ export default ({ navigation }) => {
           ref={baseRef}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
-          label='label'
-          value='value'
-          children='children'
-          cascade1={cascade1}
-          cascade3={cascade3}
+          manufacturerCascade={manufacturerCascade}
+          dataCenterTreeCascade={dataCenterTreeCascade}
           fadeAnim={fadeAnim}
           handleSubmitSearch={handleSubmitSearch}
-          handleSubmitReset={handleSubmitReset}
+          conditions={conditionRef.current}
         />
 
         <View style={[

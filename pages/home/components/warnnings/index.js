@@ -5,6 +5,7 @@ import {
   Animated,
   RefreshControl,
 } from 'react-native';
+import moment from 'moment'
 import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import AnimatedViewFilter from './AnimatedViewFilter';
@@ -36,7 +37,13 @@ export default (props) => {
   const [data, setData] = useState([])
   const [showFoot, setShowFoot] = useState(0)
 
-  const conditionsRef = useRef({})
+  const conditionsRef = useRef({
+    warnLevel: undefined,
+    deviceType: undefined,
+    startDate: undefined,
+    endDate: undefined
+  })
+
   const [state, setState] = useState('untreated')
   const [isOpen, setIsOpen] = useState(false)
 
@@ -56,10 +63,16 @@ export default (props) => {
     if (scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
-    conditionsRef.current = {}
-    setFilterNum(0)
+    conditionsRef.current = {
+      warnLevel: undefined,
+      deviceType: undefined,
+      startDate: undefined,
+      endDate: undefined
+    }
+    setFilterNum(0);
+    setIsOpen(false);
     setState('untreated');
-    handleSearch();
+    handleSearch(true);
   }
   useBackCloseOpen(isOpen, setIsOpen)
   useBackActionHooks(navigation, clearState)
@@ -90,24 +103,32 @@ export default (props) => {
 
   const handleSearch = async (init) => {
 
-    const { startDate, endDate, warnType, deviceType } = conditionsRef.current
+    const { startDate, endDate, warnLevel, deviceType } = conditionsRef.current
+
     let url = `/warning/queryAllWarning?page=${init ? 1 : page}`
     if (state) {
       url += `&state=${state}`
     }
-    if (startDate && endDate) {
-      url += `&startTime=${startDate}&endTime=${endDate}`
+
+    if (startDate) {
+      url += `&startTime=${moment(startDate).format('YYYY-MM-DD')}`
     }
-    if (warnType) {
-      url += `&severity=${warnType}`
+    if (endDate) {
+      url += `&endTime=${moment(endDate).format('YYYY-MM-DD')}`
+    }
+
+    if (warnLevel) {
+      url += `&severity=${warnLevel}`
     }
     if (Array.isArray(deviceType) && deviceType[0]) {
       url += `&type=${deviceType[0].id}`
     }
-    if (Array.isArray(deviceType) && deviceType[deviceType.length - 1]) {
+
+    if (Array.isArray(deviceType) && deviceType[deviceType.length - 1].id) {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-
+    console.log('conditionsRef.current', conditionsRef.current)
+    console.log('url', url)
     LoadingUtil.showLoading('告警获取中...')
     const res = await fetchApi({ url })
     LoadingUtil.dismissLoading();
@@ -116,7 +137,10 @@ export default (props) => {
     setData(init ? res.data : [...data, ...res.data])
     setShowFoot(0)
     setPage(init ? 1 : page)
-    setIsrefresh(false)
+    setIsrefresh(false);
+    if (scrollRef?.current?.scrollToOffset) {
+        scrollRef.current.scrollToOffset({ offset: 0 })
+      }
   }
 
   useEffect(() => {
@@ -149,7 +173,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      tabBarIcon: props => <TabBarIcon {...props} />,
+    //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='告警'
@@ -172,18 +196,14 @@ export default (props) => {
     });
   }, [isOpen, state, filterNum, compositeAnim]);
 
-  const handleSubmitSearch = (v2, v3, v4, v5) => {
-    setFilterNum(!!v2 + !!v3 + !!v4 + !!v5)
-    conditionsRef.current.warnType = v2
-    conditionsRef.current.deviceType = v3
-    conditionsRef.current.startDate = v4
-    conditionsRef.current.endDate = v5
+  const handleSubmitSearch = () => {
+    const num = !!conditionsRef.current.warnLevel
+      + !!(conditionsRef.current.deviceType.filter(it => it?.name).length > 0)
+      + !!conditionsRef.current.startDate
+      + !!conditionsRef.current.endDate
+    setFilterNum(num)
     setIsOpen(false)
     handleSearch(true)
-  }
-
-  const handleSubmitReset = () => {
-    conditionsRef.current = {}
   }
 
   return (
@@ -202,7 +222,7 @@ export default (props) => {
             fadeAnim={fadeAnim}
             options={getList(warnList)}
             handleSubmitSearch={handleSubmitSearch}
-            handleSubmitReset={handleSubmitReset}
+            conditions={conditionsRef.current}
           />
         </View>
         <View>

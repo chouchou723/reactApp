@@ -7,7 +7,7 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Button } from 'react-native-elements'
+import { Text, Button } from '@rneui/themed'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
@@ -125,7 +125,9 @@ const ZhiChanAdd = (props) => {
     formdata.append('deploymentStatus', 0)
 
     const res = await fetchApi({ url: '/assetManagement/addOrUpdateAsset', method: 'POST', data: formdata })
-    navigation.navigate('zichan', { opt: String(+new Date()) })
+    console.log(res)
+    // navigation.navigate('zichan', { opt: String(+new Date()) }
+    // )
   }
 
 
@@ -142,109 +144,116 @@ const ZhiChanAdd = (props) => {
 
 
   return <>
-    <View style={{ backgroundColor: colors.white, flex: 1 }} >
-      <View style={{ margin: getHeightDp(15) }}>
-        <View style={styles.inputSty}>
-          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
-            <Text style={{ color: 'red' }}>*</Text>
-            <Text>资产名称</Text>
-          </View>
-          <TextInput
-            style={styles.inputBorder}
-            placeholder='请输入'
-            onChangeText={text => {
-              if (text) {
-                seterr1('')
-              } else {
-                seterr1('资产名称必填')
-              }
-              setzcmc(text)
-            }}
-            value={zcmc}
-            errorMessage='ENTER A VALID ERROR HERE'
-          />
+    <View style={{ backgroundColor: colors.white, flex: 1, paddingLeft: getWidthDp(50), paddingRight: getWidthDp(50), paddingTop: getHeightDp(10) }} >
+
+      <View style={styles.inputSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={{ fontSize: getFontDp(30) }}>资产名称</Text>
         </View>
+        <TextInput
+          style={styles.inputBorder}
+          placeholder='请输入资产名称'
+          onChangeText={text => {
+            if (text) {
+              seterr1('')
+            } else {
+              seterr1('资产名称必填')
+            }
+            setzcmc(text)
+          }}
+          value={zcmc}
+          errorMessage='ENTER A VALID ERROR HERE'
+        />
+      </View>
 
-        <Text style={styles.errFontSize}>{err1}</Text>
+      <Text style={styles.errFontSize}>{err1}</Text>
 
 
-        <View style={styles.inputSty}>
-          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
-            <Text> </Text>
-            <Text>序列号</Text>
-          </View>
-          <TextInput
-            style={styles.inputBorder}
-            placeholder='请输入'
-            onChangeText={text => setxlh(text)}
-            value={xlh}
-          />
+      <View style={styles.inputSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text> </Text>
+          <Text style={{ fontSize: getFontDp(30) }}>序列号</Text>
         </View>
+        <TextInput
+          style={styles.inputBorder}
+          placeholder='请输入资产序列号'
+          onChangeText={text => setxlh(text)}
+          value={xlh}
+        />
+      </View>
 
-        <View style={styles.inputSty}>
-          <View style={{ width: getWidthDp(120), flexDirection: 'row' }}>
-            <Text> </Text>
-            <Text>资产IP</Text>
-          </View>
-          <TextInput
-            style={styles.inputBorder}
-            placeholder='请输入'
-            onChangeText={text => setip(text)}
-            value={ip}
-          />
+      <View style={styles.inputSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text> </Text>
+          <Text style={{ fontSize: getFontDp(30) }}>资产IP</Text>
         </View>
+        <TextInput
+          style={styles.inputBorder}
 
-        <View style={styles.selectSty}>
-          <View style={{ flexDirection: 'row' }}>
-            <Text style={{ color: 'red' }}>*</Text>
-            <Text>资产类型</Text>
-            <TouchableOpacity onPress={() => onselect(1)}>
-              <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
+          placeholder='请输入资产IP'
+          onChangeText={text => setip(text)}
+          value={ip}
+        />
+      </View>
+
+      <View style={styles.selectSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={{ fontSize: getFontDp(30) }}>资产类型</Text>
+          <TouchableOpacity onPressIn={() => onselect(1)}>
+            <View style={{ height: getHeightDp(30), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: getWidthDp(450), marginLeft: getWidthDp(50) }}>
+              <Text style={{ color: '#888888', fontSize: getFontDp(30) }}>
                 {(zclx || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
-            </TouchableOpacity>
-          </View>
-          <Icon
-            name="chevron-forward-outline"
-            size={24}
-            color={colors.grey4}
-            style={{ alignSelf: 'flex-end' }}
-          />
+              <Icon
+                name="chevron-forward-outline"
+                size={getFontDp(40)}
+                color={colors.grey4}
+                style={{ alignSelf: 'flex-end' }}
+              />
+
+            </View>
+          </TouchableOpacity>
         </View>
+      </View>
 
-        <Text style={styles.errFontSize}>{err2}</Text>
+      <Text style={styles.errFontSize}>{err2}</Text>
 
 
-        <View style={styles.selectSty}>
-          <View style={{ flexDirection: 'row' }}>
-            <Text style={{ color: 'red' }}>*</Text>
-            <Text>资产厂商</Text>
-            <TouchableOpacity onPress={() => onselect(2)}>
-              <Text style={{ color: '#888888', marginLeft: getWidthDp(5) }}>
+      <View style={styles.selectSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={{ fontSize: getFontDp(30) }}>资产厂商</Text>
+          <TouchableOpacity onPressIn={() => onselect(2)}>
+            <View style={{ height: getHeightDp(30), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: getWidthDp(450), marginLeft: getWidthDp(50) }}>
+
+              <Text style={{ color: '#888888', fontSize: getFontDp(30) }}>
                 {(zccs || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
-            </TouchableOpacity>
-          </View>
-
-          <Icon
-            name="chevron-forward-outline"
-            size={24}
-            color={colors.grey4}
-            style={{ alignSelf: 'flex-end' }}
-          />
-        </View>
-
-        <Text style={styles.errFontSize}>{err3}</Text>
-
-
-        <View style={{ marginTop: getHeightDp(50) }}>
-          <Text style={styles.fontSty}>说明:</Text>
-          <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-          <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
+              <Icon
+                name="chevron-forward-outline"
+                size={getFontDp(40)}
+                color={colors.grey4}
+                style={{ alignSelf: 'flex-end' }}
+              />
+            </View>
+          </TouchableOpacity>
         </View>
 
 
       </View>
+
+      <Text style={styles.errFontSize}>{err3}</Text>
+
+
+      <View style={{ marginTop: getHeightDp(50) }}>
+        <Text style={styles.fontSty}>说明:</Text>
+        <Text style={styles.fontSty}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
+        <Text style={styles.fontSty}>2.此处添加的资产默认状态为已接收</Text>
+      </View>
+
+
     </View>
     <CascadePickerCom
       modalVisible={isVisible}
@@ -271,18 +280,19 @@ const styles = StyleSheet.create({
     marginVertical: getHeightDp(20)
   },
   inputBorder: {
-    height: getHeightDp(60),
-    borderBottomColor: colors.grey4,
+    height: getHeightDp(80),
+    borderBottomColor: colors.greyOutline,
     borderBottomWidth: 1,
   },
   selectSty: {
     marginVertical: getHeightDp(20),
+    marginTop: getHeightDp(30),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
   },
   fontSty: {
-    fontSize: 10,
-    color: '#888888'
+    fontSize: getFontDp(24),
+    color: colors.grey100
   }
 })

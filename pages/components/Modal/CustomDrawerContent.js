@@ -4,38 +4,36 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text, Button } from 'react-native-elements';
+import { Avatar, Text, Button } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import { colors } from '@config'
 import { getFontDp, getHeightDp, getWidthDp } from '@size'
 import {
   DrawerContentScrollView,
-  //   DrawerItem,
+  DrawerItem,
   useDrawerStatus
 } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import WaterMarkViewCom from '../WaterMarkViewCom'
-console.log('WaterMarkViewCom===========================', WaterMarkViewCom)
+import { userInfohooks } from '@usehooks';
+
 
 export default (props) => {
   const navigation = useNavigation();
-  const [userInfo, setUserInfo] = useState('')
-  const [useColor, setUseColor] = useState('#fff')
-  const isDrawerOpen = useDrawerStatus() === 'open';
-  const { userName = '', roleName = '' } = userInfo
+  const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
+  const isDrawerOpen = useDrawerStatus()
   useEffect(() => {
     const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo');
-      const jres = JSON.parse(res);
-      res && setUserInfo(jres);
-      setUseColor(colors[jres.color]);
-
+      const res = await AsyncStorage.getItem('userInfo')
+      res && setUserInfo(JSON.parse(res))
+      console.log(isDrawerOpen)
     }
-    if (isDrawerOpen) {
-      getUserInfo()
-    }
+    !roleName && getUserInfo();
   }, [isDrawerOpen])
+
+  const { userName = '', roleName = '', color = 'white' } = userInfo
+
 
   return (
     <WaterMarkViewCom>
@@ -48,21 +46,74 @@ export default (props) => {
         <View style={styles.drawBody}>
 
           <Avatar
-            title={userName.slice(0,1)}
-            titleStyle={{ fontSize: getFontDp(100),marginTop:-getHeightDp(20) }}
+            title={userName.slice(0, 1)}
+            titleStyle={{ fontSize: getFontDp(100), marginTop: -getHeightDp(20) }}
             size={64}
             containerStyle={
               [styles.itemLeft,
               {
-                backgroundColor: useColor,
+                backgroundColor: colors[color],
               }]
             }
             rounded
           />
-           
+
           <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
           <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
-          <Button
+          <View style={{ borderTopColor: colors.grey50, borderTopWidth: 1, marginTop: getHeightDp(40), paddingTop: getHeightDp(40), paddingLeft: getWidthDp(40) }}>
+            <Text style={{ fontSize: getFontDp(30), color: colors.grey100, marginBottom: getHeightDp(40), }}>
+              系统设置
+            </Text>
+          </View>
+          <DrawerItem
+            label="修改密码"
+            icon={() => {
+              return (<Icon
+                name="comment-edit-outline"
+                size={30}
+                color={colors.grey300}
+                style={{ marginRight: getWidthDp(20) }}
+              />)
+            }}
+            onPress={() => {
+              navigation.navigate('EditPwd')
+            }}
+          >
+          </DrawerItem>
+          <DrawerItem
+            label="关于程序"
+            icon={() => {
+              return (<Icon
+                name="cellphone-information"
+                size={30}
+                color={colors.feishu1}
+                style={{ marginRight: getWidthDp(20) }}
+              />)
+            }}
+            onPress={() => {
+              navigation.navigate('aboutApp')
+            }}
+          >
+          </DrawerItem>
+          <DrawerItem
+            label="退出账号"
+            icon={() => {
+              return (<Icon
+                name="exit-run"
+                size={30}
+                color={colors.critical}
+                style={{ marginRight: getWidthDp(20) }}
+              />)
+            }}
+            onPress={() => {
+              AsyncStorage.removeItem('token', (e) => {
+                AsyncStorage.removeItem('userInfo');
+                navigation.navigate('Login')
+              })
+            }}
+          >
+          </DrawerItem>
+          {/* <Button
             onPress={() => {
               AsyncStorage.removeItem('token', (e) => {
                 navigation.navigate('Login')
@@ -78,35 +129,9 @@ export default (props) => {
             buttonStyle={styles.logoutButton1}
             containerStyle={styles.logoutButton}
             activeOpacity={0.8}
-          // titleStyle={styles.loginTextButton}
-          />
+          /> */}
 
         </View>
-
-        {/* <TouchableHighlight
-          activeOpacity={0.6}
-          underlayColor="white"
-          onPress={() => {
-            AsyncStorage.clear(() => {
-              navigation.navigate('Login')
-            })
-          }}
-        >
-          <View style={[styles.itemLeft, {
-            marginTop: getHeightDp(950),
-            marginBottom: 10,
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center'
-          }]}>
-            <Icon
-              name="sign-out"
-              size={20}
-              color={colors.feishu10}
-            />
-            <Text style={[{ fontSize: 16, color: colors.grey1, marginLeft: getWidthDp(5) }]}>退出</Text>
-          </View>
-        </TouchableHighlight> */}
 
       </DrawerContentScrollView>
     </WaterMarkViewCom>
@@ -123,7 +148,7 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     position: 'absolute',
-   bottom:0,
+    bottom: 0,
     left: 0,
     width: '100%',
   },

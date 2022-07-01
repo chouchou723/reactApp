@@ -7,11 +7,11 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
-import { getWidthDp, getHeightDp,getFontDp } from '@size'
+import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 
@@ -20,13 +20,13 @@ export default forwardRef(({
   setIsOpen,
   fadeAnim,
   handleSubmitSearch,
-  handleSubmitReset,
-  cascade1, // 厂商型号
-  cascade3 // 上架位置
+  manufacturerCascade, // 厂商型号
+  dataCenterTreeCascade, // 上架位置
+  conditions
 }, ref) => {
-  const baseRef1 = useRef();
-  const baseRef2 = useRef();
-  const conditions = useRef({})
+
+  const manufacturerRef = useRef();
+  const locationRef = useRef();
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -43,65 +43,59 @@ export default forwardRef(({
       fade(-height, 0)
       //  handleReset()
     }
+    if (!isOpen) {
+      // 还原值
+      manufacturerRef.current.handelSetState(conditions.manufacturer || {})
+      locationRef.current.handelSetState(conditions.location || {})
+    }
   }, [isOpen])
 
-  const handleClickBySelectSubmit1 = (selects) => {
-    const [{ id: id1 }, { name: name2 }] = selects
-    conditions.current.manufacturerId = id1
-    conditions.current.productName = name2
-  }
-
-  const handleClickBySelectSubmit3 = (selects) => {
-    const [{ id: gid }, { id: fid }, { id: pid }] = selects
-    conditions.current.gid = gid
-    conditions.current.fid = fid
-    conditions.current.pid = pid
-  }
-
   const handleSubmit = () => {
-    handleSubmitSearch(conditions.current)
+    conditions.manufacturer = manufacturerRef.current.handleGetState()
+    conditions.location = locationRef.current.handleGetState()
+    handleSubmitSearch()
   }
 
   const handleReset = () => {
-    baseRef1.current.handleClear()
-    baseRef2.current.handleClear()
-    conditions.current.gid = undefined
-    conditions.current.fid = undefined
-    conditions.current.pid = undefined
-    conditions.current.manufacturerId = undefined
-    conditions.current.productName = undefined
-    // handleSubmitReset()
+    manufacturerRef.current.handleClearState()
+    locationRef.current.handleClearState()
   }
+
   useImperativeHandle(ref, () => ({
     handleReset,
   }));
+
   return (
     <>
       <Animated.View
         style={[
           styles.selectView,
-          { height: isOpen ? height * 0.68 : 0 },
+          { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
-        <View style={{ height: height * 0.68, width: '100%' }}>
-          <View style={{ marginHorizontal: getWidthDp(16), marginTop: getHeightDp(15), flex: 10 }}>
+        <View>
+          <View style={{
+            marginHorizontal: getWidthDp(16),
+            flex: 10,
+            paddingLeft: getWidthDp(20),
+            paddingRight: getWidthDp(20),
+          }}>
 
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(20),
+              paddingRight: getWidthDp(10),
             }}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
-                  baseRef1.current.handleClear()
-                  conditions.current.manufacturerId = undefined
-                  conditions.current.productName = undefined
+                  manufacturerRef.current.handleClearState()
                 }}
-                  size={getFontDp(30)}
+                size={getFontDp(35)}
                 name="trash-outline"
               />
             </View>
@@ -113,20 +107,16 @@ export default forwardRef(({
               borderWidth: 1,
             }}>
               <AnimatedBaseView
-                //  labelWidth1={getWidthDp(150)}
                 screenStyle={true}
-                ref={baseRef1}
-                height={getHeightDp(180)}
+                ref={manufacturerRef}
                 isOpen={isOpen}
                 selectColor={''}
-                options={cascade1}
-                handleClickBySelectSubmit={handleClickBySelectSubmit1}
+                options={manufacturerCascade}
                 labelWidth1='33%'
                 labelWidth2='67%'
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: getWidthDp(60),
-                  // backgroundColor: 'red'
                 }}
               />
             </View>
@@ -136,17 +126,15 @@ export default forwardRef(({
               justifyContent: 'space-between',
               alignItems: 'center',
               marginTop: getHeightDp(30),
+              paddingRight: getWidthDp(10),
             }}>
               <Text style={[styles.title]}>上架位置</Text>
               <Icon
                 style={{ color: 'black' }}
                 onPress={() => {
-                  baseRef2.current.handleClear()
-                  conditions.current.gid = undefined
-                  conditions.current.fid = undefined
-                  conditions.current.fid = undefined
+                  locationRef.current.handleClearState()
                 }}
-                  size={getFontDp(30)}
+                size={getFontDp(35)}
                 name="trash-outline"
               />
             </View>
@@ -159,15 +147,13 @@ export default forwardRef(({
             }}>
               <AnimatedBaseView
                 screenStyle={true}
-                ref={baseRef2}
-                height={getHeightDp(180)}
+                ref={locationRef}
                 isOpen={isOpen}
                 selectColor={''}
-                options={cascade3}
-                handleClickBySelectSubmit={handleClickBySelectSubmit3}
+                options={dataCenterTreeCascade}
                 labelWidth1='33%'
                 labelWidth2='33%'
-                labelWidth3='33%'
+                labelWidth3='34%'
                 labelSty={{
                   alignItems: 'flex-start',
                   paddingLeft: getWidthDp(60),
@@ -178,7 +164,9 @@ export default forwardRef(({
           <View style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            flex: 1
+            flex: 1,
+            marginTop: getHeightDp(80),
+            height: getHeightDp(90)
           }}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={{
@@ -228,8 +216,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-    paddingLeft:getWidthDp(20),
-    paddingRight:getWidthDp(20),
   },
   selectItem: {
     padding: getHeightDp(5)

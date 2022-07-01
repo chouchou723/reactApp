@@ -6,15 +6,23 @@ import {
   Animated,
   Easing
 } from 'react-native';
-
+import Lottie from 'lottie-react-native';
 import Home from '@/home/components/home'
 import Devices from '@/home/components/devices'
 import Zichan from '@/home/components/zichan'
 import Warnnings from '@/home/components/warnnings'
+import HomeIcon from '@/home/components/lottieHomeIcon/homeIcon'
+import MonitorIcon from '@/home/components/lottieHomeIcon/monitorIcon'
+import AlarmIcon from '@/home/components/lottieHomeIcon/alarmIcon'
+import AssetIcon from '@/home/components/lottieHomeIcon/assetIcon'
+import { getFontDp, getHeightDp } from '@size';
+import { colors } from '@/config';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
+  const { top,bottom } = useSafeAreaInsets();
 
   let compositeAnim = new Animated.Value(0);
 
@@ -36,27 +44,46 @@ function MyTabs({ navigation }) {
 
 
   const animatedStyles = [{ translateY: compositeAnim }]
+//   const animationRef = React.useRef(null)
+//   const animationProgress =React.useRef(new Animated.Value(1))
+//   const testAni = () => {
+//     Animated.timing(animationProgress.current, {
+//       toValue: 100,
+//       duration: 1000,
+//       easing: Easing.linear,
+//       useNativeDriver: false
+//     }).start();
+//   }
 
 
   return (
     <Tab.Navigator
+    screenOptions={{
+        tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
+        tabBarActiveTintColor:colors.feishu1
+      }}
       initialRouteName="home"
     >
       <Tab.Screen
         name="home"
         options={{
           tabBarLabel: '首页',
-          title: '',
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+          },
+        //   headerShown: true,
+
+          title: '首页',
           tabBarIcon: ({ color, size, focused }) => {
 
             //   focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="home-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="home-sharp" size={size} color={color} />
-            }</>
+            return focused?<HomeIcon focused={focused} />    : <Lottie 
+            source={require('./components/lottieHomeIcon/icon/home.json')}
+            progress={1}
+          />
           },
 
         }}
@@ -68,17 +95,25 @@ function MyTabs({ navigation }) {
         name="zichan"
         options={{
           tabBarLabel: '资产',
-          headerShown: true,
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+
+          },
+        //   headerShown: true,
           title: '资产',
+          
           tabBarIcon: ({ color, size, focused }) => {
+            // focused?testAni():'';
             //   focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="layers-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="layers-sharp" size={size} color={color} />
-            }</>
+            return  focused?<AssetIcon focused={focused} />    : <Lottie 
+          source={require('./components/lottieHomeIcon/icon/asset.json')}
+          progress={1}
+        />
+               
+               
           },
         }}
         component={Zichan}
@@ -88,17 +123,25 @@ function MyTabs({ navigation }) {
         name="devices"
         options={{
           tabBarLabel: '监测',
-          headerShown: true,
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+
+          },
+        //   headerShown: true,
           title: '监测',
+          tabBarIconStyle:{
+            height:200
+          },
           tabBarIcon: ({ color, size, focused }) => {
-            //  focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="help-buoy-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="help-buoy-sharp" size={size} color={color} />
-            }</>
+
+            //   focused && runDong()
+            return focused?<MonitorIcon focused={focused}  />    : <Lottie 
+            source={require('./components/lottieHomeIcon/icon/monitor.json')}
+            progress={1}
+          />
           },
         }}
         component={Devices}
@@ -108,17 +151,22 @@ function MyTabs({ navigation }) {
         name="warnnings"
         options={{
           tabBarLabel: '告警',
+          tabBarLabelStyle:{
+            fontSize:getFontDp(26),
+            marginBottom:getHeightDp(10),
+            marginTop:-getHeightDp(5)
+
+
+          },
           title: '告警',
-          headerShown: true,
+        //   headerShown: true,
           tabBarIcon: ({ color, size, focused }) => {
-            // focused && runDong()
-            return <>{
-              focused ?
-                <Animated.View style={animatedStyles} >
-                  <Icon name="notifications-sharp" size={size} color={color} />
-                </Animated.View> :
-                <Icon name="notifications-sharp" size={size} color={color} />
-            }</>
+
+            //   focused && runDong()
+            return focused?<AlarmIcon focused={focused}  />    : <Lottie 
+            source={require('./components/lottieHomeIcon/icon/alarm.json')}
+            progress={1}
+          />
           },
         }}
         component={Warnnings}

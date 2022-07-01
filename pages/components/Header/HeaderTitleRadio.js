@@ -3,7 +3,7 @@ import {
   View,
   TouchableOpacity
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import { commonSty } from '@config';
 import RNCascader from '@components/Select/RNCascader';
 

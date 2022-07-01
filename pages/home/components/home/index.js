@@ -11,11 +11,12 @@ import {
   RefreshControl,
   NativeModules
 } from 'react-native';
-// import { Image, } from 'react-native-elements';
+// import { Image, } from '@rneui/themed';
 // import { useHeaderHeight } from '@react-navigation/elements';
 // import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import LinearGradient from 'react-native-linear-gradient';
-import { Image, Text, Badge, Avatar } from 'react-native-elements'
+import { Image, Badge, Avatar } from '@rneui/themed'
+import { Text } from '@rneui/themed';
 import Necharts from './components/necharts'
 import { fetchApi, LoadingUtil, ConfirmUtil } from '@utils'
 import img1 from './imgs/top1.png'
@@ -38,8 +39,8 @@ import { useFocusEffect } from '@react-navigation/native';
 import { commonSty, colors } from '@config'
 // import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS, request } from 'react-native-permissions';
-import { useBottomAnimatedHooks } from '@usehooks';
-
+import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
+import { DynamicStyleSheet, DynamicValue, useDynamicValue } from 'react-native-dynamic'
 const RenderItem = ({ index, item, total, colorList }) => {
 
   const leftSty = {
@@ -102,7 +103,6 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
-
   // const headerHeight = useHeaderHeight();
   // const tabBarHeight = useBottomTabBarHeight();
   const scrollViewRef = useRef(null);
@@ -115,7 +115,6 @@ export default ({ navigation }) => {
     { name: '未知', value: 0 },]
   });
   const [dClist, setDClist] = useState([]);
-  const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
   const [total, setTotal] = useState(0);
   const [healthCnt, setHealthCnt] = useState(0);
   const [arrPre, setArrPre] = useState('');
@@ -128,6 +127,9 @@ export default ({ navigation }) => {
     { title: '机房数量', source: img5, total: 0 },
     { title: '机柜数量', source: img2, total: 0 },
   ]);
+
+  const userInfo = userInfohooks()
+
   const colorList = [
     ["transparent", "transparent"],
     ['#60d6b7', '#1fd0a2'],
@@ -167,9 +169,10 @@ export default ({ navigation }) => {
       console.log('call back data', data);
     });
   }
-  // const { userName = '' } = userInfo;
+
 
   const getApi = async () => {//手动获取数据
+
     LoadingUtil.showLoading('数据加载中...');
 
     const res1 = await fetchApi({ url: '/statisticalReport/statisticalHeader' })
@@ -202,11 +205,6 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {//初次获取数据
-    const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('userInfo');
-      console.log(res, 'user')
-      res && setUserInfo(JSON.parse(res))
-    }
     const getHomeInfo = async () => {
       LoadingUtil.showLoading('数据加载中...');
 
@@ -221,7 +219,6 @@ export default ({ navigation }) => {
       LoadingUtil.dismissLoading();
       setIsrefresh(false);
     }
-    getUserInfo()
 
     getHomeInfo()
     //   console.log(BlurView,'BlurView')
@@ -230,7 +227,7 @@ export default ({ navigation }) => {
   React.useLayoutEffect(() => {
 
     navigation.setOptions({
-      tabBarIcon: props => <TabBarIcon {...props} />,
+      //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyleDashBoard,
       headerTitle: () => (
         <View style={{
@@ -292,7 +289,7 @@ export default ({ navigation }) => {
       return () => backHandler.remove();
     }, [])
   );
-
+  const styles = useDynamicValue(dynamicStyles)
   return (
     <ScrollView
       ref={scrollViewRef}
@@ -315,7 +312,6 @@ export default ({ navigation }) => {
     >
 
       <View style={[styles.container]}>
-
         {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
@@ -345,7 +341,7 @@ export default ({ navigation }) => {
         }]}>
 
 
-          {naguantotal.data.map((item, index) => {
+          {naguantotal?.data?.map((item, index) => {
             return <RenderItem key={index + 'nt'} index={index} item={item} total={total} colorList={colorList} />
           }
 
@@ -451,7 +447,7 @@ export default ({ navigation }) => {
   );
 }
 
-const styles = StyleSheet.create({
+const dynamicStyles = new DynamicStyleSheet({
   container: {
     backgroundColor: colors.bg1,
   },
@@ -526,4 +522,9 @@ const styles = StyleSheet.create({
     elevation: 15,
   }
 });
-
+// const dynamicStyles = new DynamicStyleSheet({
+// 	text: {
+// 		color:colors.white,
+// 		textAlign: 'center',
+// 	},
+// })

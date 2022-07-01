@@ -1,11 +1,11 @@
 import * as React from 'react';
-import { StatusBar, View } from 'react-native';
-// import { Text } from 'react-native-elements'
+import { StatusBar, View, useColorScheme } from 'react-native';
 import {
   NavigationContainer,
-  //   DefaultTheme,
-  //   DarkTheme,
+  DefaultTheme,
+  DarkTheme,
 } from '@react-navigation/native';
+
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import SplashScreen from 'react-native-splash-screen'
@@ -14,17 +14,22 @@ import Login from '@/views/login'
 import Home from '@/home'
 import deviceDetails from '@/home/components/devices/deviceDetails'
 import warnDetails from '@/home/components/warnnings/detail'
+import aboutApp from '@/home/components/aboutApp'
 import { ScanQRCode } from '@components'
-import Settings from '@/home/components/settings'
+// import Settings from '@/home/components/settings'
 import Search from '@/home/components/search';
 import zichanDetails from '@/home/components/zichan/deviceDetails'
 import ZhiChanAdd from '@/home/components/zichan/add'
+import EditPwd from '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
 import { GlobalProvider } from './globalContext'
 import { colors } from '@config';
 import { setCustomText } from '@utils'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
-
+import { ThemeProvider, createTheme } from '@rneui/themed';
+import AsyncStorage from '@react-native-community/async-storage';
+import { ColorSchemeProvider,DynamicValue ,useDynamicValue} from 'react-native-dynamic'
+// import { defaultTheme } from '@rneui/base';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -32,9 +37,15 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
-// console.log( global.token'roooooooooooooooot')
+    const [token, setToken] = React.useState('')
+  // console.log( global.token'roooooooooooooooot')
   React.useEffect(() => {
-    SplashScreen.hide()
+    const getUserInfo = async () => {
+        const res = await AsyncStorage.getItem('token')
+        res && setToken(res)
+      }
+      getUserInfo();
+      SplashScreen.hide()
   }, [])
 
   return (
@@ -49,7 +60,7 @@ const RootRouteScreen = () => {
       </StatusBar>
 
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName={token?'Home':"Login"}
       // screenOptions={{
       //   headerStyle: {
       //     backgroundColor: colors.headerBg,
@@ -64,13 +75,13 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
-          component={React.useMemo(()=>Login)}
+          component={React.useMemo(() => Login)}
         />
 
         <Stack.Screen
           name="Home"
-        //   component={Home}
-          component={React.useMemo(()=>Home)}
+          //   component={Home}
+          component={React.useMemo(() => Home)}
 
           options={{ headerShown: false }}
         />
@@ -78,15 +89,15 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="ScanQRCode"
           options={{ headerShown: false }}
-        //   component={ScanQRCode}
-          component={React.useMemo(()=>ScanQRCode)}
+          //   component={ScanQRCode}
+          component={React.useMemo(() => ScanQRCode)}
 
         />
 
         <Stack.Screen
           name="deviceDetails"
-        //   component={deviceDetails}
-          component={React.useMemo(()=>deviceDetails)}
+          //   component={deviceDetails}
+          component={React.useMemo(() => deviceDetails)}
 
           options={{
             title: '监控详情'
@@ -95,8 +106,8 @@ const RootRouteScreen = () => {
 
         <Stack.Screen
           name="warnDetails"
-        //   component={warnDetails}
-          component={React.useMemo(()=>warnDetails)}
+          //   component={warnDetails}
+          component={React.useMemo(() => warnDetails)}
 
           options={{
             title: '告警详情',
@@ -106,8 +117,8 @@ const RootRouteScreen = () => {
         />
         <Stack.Screen
           name="search"
-        //   component={Search}
-          component={React.useMemo(()=>Search)}
+          //   component={Search}
+          component={React.useMemo(() => Search)}
 
           options={{
             title: '搜索',
@@ -117,8 +128,8 @@ const RootRouteScreen = () => {
 
         <Stack.Screen
           name="zichan_details"
-        //   component={zichanDetails}
-          component={React.useMemo(()=>zichanDetails)}
+          //   component={zichanDetails}
+          component={React.useMemo(() => zichanDetails)}
 
           options={{
             title: '资产详情',
@@ -128,12 +139,25 @@ const RootRouteScreen = () => {
 
         <Stack.Screen
           name="zichan_add"
-        //   component={ZhiChanAdd}
-          component={React.useMemo(()=>ZhiChanAdd)}
+          //   component={ZhiChanAdd}
+          component={React.useMemo(() => ZhiChanAdd)}
 
           options={{ headerShown: true, title: '资产新增' }}
         />
+        <Stack.Screen
+          name="EditPwd"
+          //   component={ZhiChanAdd}
+          component={React.useMemo(() => EditPwd)}
 
+          options={{ headerShown: true, title: '修改密码' }}
+        />
+        <Stack.Screen
+          name="aboutApp"
+          //   component={ZhiChanAdd}
+          component={React.useMemo(() => aboutApp)}
+
+          options={{ headerShown: true, title: '关于程序' }}
+        />
 
         {/* <Stack.Screen
           name="settings"
@@ -150,47 +174,82 @@ const RootRouteScreen = () => {
     </SafeAreaProvider>
   );
 }
+
+
+
+
 const App = () => {
+//   const colorScheme = useColorScheme();
+
+//   const darkTheme = createTheme({
+//     Text: {
+//       style: {
+//         color: colors.white,
+//       }
+//     },
+//   })
+
+//   const lightTheme = createTheme({
+//     Text: {
+//       style: {
+//         color: colors.black,
+//       }
+//     },
+//   })
+
+//   const theme = colorScheme === 'light' ? lightTheme : darkTheme
+
+//   const MyTheme = {
+//     ...DefaultTheme,
+//     colors: {
+//       ...DefaultTheme.colors,
+//       //  primary: 'rgb(255, 45, 85)',
+//     },
+//   };
+const logoUri = new DynamicValue(DarkTheme, DarkTheme)
   return (
     <GlobalProvider>
-      <View
-        style={{
-          flex: 1,
-        }}
-      >
-        <NavigationContainer ref={navigationRef} >
-          <Drawer.Navigator
-          screenOptions={{swipeEnabled:false}}
-            drawerType='slide'
-            drawerContent={
-              (props) =>
-                <CustomDrawerContent {...props} />
-            }
-          >
-            <Drawer.Screen name='root'
-              options={{ headerShown: false }}
-              component={RootRouteScreen} />
-            {/* <Drawer.Screen name='Setting' component={<></>} /> */}
-          </Drawer.Navigator>
-        </NavigationContainer>
-        {<MyLoading
-          ref={(ref) => {
-            global.mLoadingComponentRef = ref;
+      {/* <ThemeProvider theme={theme}> */}
+        <View
+          style={{
+            flex: 1,
           }}
-        />}
+        >
+          <NavigationContainer ref={navigationRef}  >
+            <Drawer.Navigator
+              screenOptions={{ swipeEnabled: false }}
+              drawerType='slide'
+              drawerContent={
+                (props) =>
+                  <CustomDrawerContent {...props} />
+              }
+            >
+              <Drawer.Screen name='root'
+                options={{ headerShown: false }}
+                component={RootRouteScreen} />
+              {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+            </Drawer.Navigator>
+          </NavigationContainer>
+          {<MyLoading
+            ref={(ref) => {
+              global.mLoadingComponentRef = ref;
+            }}
+          />}
           {<AlertModal
-          ref={(ref) => {
-            global.mAlertModalComponentRef = ref;
-          }}
-        />}
-        {
-        <ConfirmModal
-        ref={(ref) => {
-            global.confirmModalComponentRef = ref;
-          }}>
-          </ConfirmModal>
-        }
-      </View>
+            ref={(ref) => {
+              global.mAlertModalComponentRef = ref;
+            }}
+          />}
+          {
+            <ConfirmModal
+              ref={(ref) => {
+                global.confirmModalComponentRef = ref;
+              }}>
+            </ConfirmModal>
+          }
+
+        </View>
+      {/* </ThemeProvider> */}
     </GlobalProvider>
   );
 }

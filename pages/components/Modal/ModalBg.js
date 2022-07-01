@@ -2,7 +2,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
-  TouchableOpacity,
+//   TouchableOpacity,
+  TouchableWithoutFeedback,
   Dimensions,
 } from 'react-native';
 
@@ -10,21 +11,20 @@ import { colors } from '@config'
 
 const ModalBg = ({ setIsOpen }) => {
   return (
-    <TouchableOpacity
+    <TouchableWithoutFeedback
       onPress={() => setIsOpen(false)}
-      style={{
+    >
+      <View   style={{
         width: Dimensions.get('screen').width,
         height: Dimensions.get('screen').height,
         position: 'absolute',
-        backgroundColor: colors.grey4,
-        opacity: 0.8,
+        backgroundColor: colors.black,
+        opacity: 0.6,
         zIndex: 2,
         flex: 1
-      }}
-    >
-      <View>
+      }}>
       </View>
-    </TouchableOpacity>
+    </TouchableWithoutFeedback>
   )
 }
 

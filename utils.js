@@ -61,7 +61,7 @@ export const ConfirmUtil = {//确认框使用
 
 export const TopMessageUtil = {
   showLoading({ type, message, time }) {
-    console.log(message, '1231132message')
+    // console.log(message, '1231132message')
     global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type, message, time);
     //   this.timerLoading1 = setTimeout(() => {
     //     this.dismissLoading();
@@ -107,21 +107,25 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
       }
     }
   )
-    .then((response) => response?.text())
+    .then((response) => {
+        return response?.text()
+    })
     .then((responseJson) => {
       let res = {}
       if (responseJson) {
         res = JSON.parse(responseJson)
       }
       if (res?.resultCode === 401) {
-        isAlert && alertInfo(res?.resultDesc)
+        isAlert && TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
+        // isAlert && alertInfo(res?.resultDesc)
         goLogin()
       }
       return res;
     })
     .catch((error) => {
-      alertInfo(error)
-      goLogin()
+      //   alertInfo(error)
+      TopMessageUtil.showLoading({ type: 'error', message: error + '', time: 3000 })
+      //   goLogin()
     }).finally(() => {
       // LoadingUtil.dismissLoading();
     })
@@ -183,42 +187,49 @@ export const isType = (obj) => {
   return type
 };
 
-export const WarnningsColors = {
-  Critical: "#f10000",
-  Warning: "#ff5f00",
-  Minor: "#fcd818",
-  OK:'#1fd0a2'
-}
+
 export const WarnningsKeyToValue = {
   Critical: "严重",
   Warning: "警告",
   Minor: "轻微",
 }
 
+export const nameByServer = {
+  cpu: '处理器',
+  memory: '内存',
+  storages: '存储',
+  networkadapters: '网络',
+  power: '电源',
+  fans: '风扇',
+  PCIeDevices: 'PCIe',
+}
+export const nameByStorages = {
+  enclosure_info: '机框',
+  controller: '控制器',
+  storages: '存储',
+  power: '电源',
+  backup_power: 'BBU',
+  fans: '风扇',
+  intf_module: '接口模块',
+  // port: '接口',
+  // eth_port: 'eth端口',
+  // fc_port: 'fc端口',
+  // fcoe_port: 'fcoe端口',
+  // ib_port: 'ib端端口',
+  filesystem: '文件系统',
+}
 export const deviceNameZh = {
+  cpu: '处理器',
+  memory: '内存',
+  storages: '存储',
+  networkadapters: '网络',
   PCIeDevices: 'PCIe',
   boards: '主板',
   chassis: '机箱风扇',
-  cpu: '处理器',
   drive: '驱动',
-  fans: '风扇',
   manager: '管理器',
-  memory: '内存',
-  networkadapters: '网络',
-  power: '电源',
-  storages: '存储',
   system: '系统',
   volumes: '容量',
-
-  backup_power: 'BBU',
-  controller: '控制器',
   disk: '硬盘',
-  enclosure_info: '附件信息',
-  eth_port: 'eth端口',
-  fc_port: 'fc端口',
-  fcoe_port: 'fcoe端口',
-  filesystem: '文件系统',
-  ib_port: 'ib端端口',
-  intf_module: '',
   lun: 'LUN'
 }

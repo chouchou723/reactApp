@@ -1,28 +1,32 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   ScrollView,
 } from 'react-native';
-import { colors, Text } from 'react-native-elements'
+import { Text } from '@rneui/themed'
+import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
-import { isType, WarnningsColors } from '@utils'
+import { isType, nameByServer, nameByStorages } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
+import LockTableView from 'react-native-locktable';
 import Card from './Card'
 import { Empty } from '@/components';
+import SwipeListViewCom from '@/pages/components/SwipeListView';
 
 export default (props) => {
   const { route } = props
-  const id = route.params.id
+  const { id, deviceType } = route.params
 
   const index = useCapsuleButton([
     '基础信息',
     '监控信息',
+    '告警信息'
   ])
 
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
-  const info = Array.isArray(info_res?.data) ? info_res.data[0] : {}
+  const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }
 
   const warningInfo = { critical: 1, warning: 2, minor: 3 }// useFetchHooks(`/warning/countWarningBySerialNum?guid=${id}`)
 
@@ -42,15 +46,15 @@ export default (props) => {
     { name: '所在数据中心', value: loaction1 },
     { name: '所在机房', value: loaction2 },
     { name: '所在机柜', value: loaction3 },
-    { name: '所在U位', value: `${info?.startU}~${info?.endU}` },
+    { name: '所在U位', value: info.startU ? info.startU + '~' + info?.endU : '' },
   ]
 
   const data3 = [
-      { name: '网络状态', value: info?.monitState==='0'?'离线':'在线', color:info.monitState==='0'? WarnningsColors['Critical']: WarnningsColors['OK'] },
-      { name: '电源状态', value: info.powerState==='On'?'已上电':'已下电', color: info.powerState!=='On'? WarnningsColors['Critical']: WarnningsColors['OK'] },
-    { name: '严重告警', value: warningInfo.critical, titleColor: WarnningsColors['Critical'], color: WarnningsColors['Critical'] },
-    { name: '警告告警', value: warningInfo.warning, titleColor: WarnningsColors['Warning'], color: WarnningsColors['Warning'] },
-    { name: '轻微告警', value: warningInfo.minor, titleColor: WarnningsColors['Minor'] ,color: WarnningsColors['Minor'] },
+    { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['Critical'] : colors['OK'] },
+    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['Critical'] : colors['OK'] },
+    { name: '严重告警', value: warningInfo.critical, color: colors['Critical'] },
+    { name: '警告告警', value: warningInfo.warning, color: colors['Warning'] },
+    { name: '轻微告警', value: warningInfo.minor, color: colors['Minor'] },
   ]
 
   if (index === 0) {
@@ -62,125 +66,115 @@ export default (props) => {
       ]}
       renderItem={data => <DetailRenderItem data={data} />}
     />
+  } else if (index === 2) {
+    return <SwipeListViewCom guid={id} />
   }
 
-  const show = (index, it) => {
-    if (index === 2) {
-      return Math.ceil(it / 1000 / 1000) + 'M'
-    }
-    if (index === 3) {
-      const names = {
-        down: "caret-down",
-        up: "caret-up"
-      }
-      const colors_up_down = {
-        down: "green",
-        up: "red"
-      }
-      return <Icon name={names[it]} size={15} color={colors_up_down[it]} />
-    }
-    return it
+  if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
+    return <Empty isBottom={false} />
   }
 
-  const items_list = () => {
+  if (index === 1 && Object.keys(partsObj).length > 1) {
 
-    if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {
-      return <Empty isBottom={false} />
-    }
-    if (Object.keys(partsObj).length > 1) {
-      return <>
-        {Object.entries(partsObj)
-          .filter(item => Array.isArray(item[1]))
-          .map((item, index) =>
-            <Card key={index+'lcard'} item={item}  rowIndex={index} length={Object.entries(partsObj)
-                .filter(item => Array.isArray(item[1])).length}/>
-          )
-        }
-        {/* {
-          Object.entries(partsObj)
-            .filter(item => Array.isArray(item[1])).length % 2 !== 0 ?
-            <View style={{
-              marginBottom: '4%',
-              width: "45%",
-              height: getHeightDp(150),
-            }}>
-            </View>
-            : null
-        } */}
-      </>
-    }
-    if (isType(partsObj?.inventory) === 'array') {// 网络
-      const w = ['35%', '30%', '15%', '10%']
-      const sty = {
+    const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
+
+    return <ScrollView
+      showsVerticalScrollIndicator={false}
+      style={{ flex: 1, backgroundColor: '#fff' }
+      }
+    >
+
+      <View style={{
         flexDirection: 'row',
-        width: '100%',
-        marginBottom: getHeightDp(20),
-        justifyContent: 'space-between',
-        paddingLeft:getWidthDp(20),
-        paddingRight:getWidthDp(20),
-      }
-      return <>
-        <View style={{ width: '100%',backgroundColor:'white',alignItems:'center',justifyContent:'center',paddingBottom: getHeightDp(15),
-   marginBottom: getHeightDp(15),borderBottomColor: colors.grey5,
-    borderBottomWidth: 1, }}>
-          <Text style={{fontSize:getFontDp(32),fontWeight:'bold'}}>
-            网络端口({partsObj?.inventory.length})
-          </Text>
-        </View>
+        flexWrap: 'wrap',
+        padding: getWidthDp(25),
+        paddingTop: getHeightDp(40),
+        justifyContent: 'flex-start'
+      }}>
+        {Object.entries(obj).map(([en, zh]) => {
+          const item = Object.entries(partsObj)
+            .filter(item => Array.isArray(item[1]))
+            .find(item => item[0] === en)
 
-        <View style={[sty,
-          {
-            borderBottomColor: colors.grey5,
-            borderBottomWidth: 1,
-            paddingBottom: getHeightDp(15)
-          }]} >
-          {['名称', 'MAC地址', '速率', '状态'].map((it, index) =>
-            <Text key={index+'fgh'} style={{ width: w[index] }}>{it}</Text>)}
-        </View>
-        {
-          partsObj.inventory
-            .map(({ name, mac, speed, status }, index) =>
-              <View key={index+'abc'} style={sty}>
-                {[name, mac, speed, status].map((it, index) =>
-                  <Text
-                    key={index+'def'}
-                    // numberOfLines={1}
-                    style={{
-                      width: w[index],
-                      // backgroundColor: colors.grey5
-                    }}
-                  >
-                    {show(index, it)}
-                  </Text>
-                )}
-              </View>)}
-      </>
-    }
-  }
+          if (!item) {
+            return
+          }
 
-  return (
-    <>
-
-      {partsObj ?
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={{ flex: 1, backgroundColor: '#fff' }}
-        >
-
-          <View style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            margin: getWidthDp(25),
-            justifyContent: 'space-around'
-          }}>
-            {items_list()}
+          return <View style={{ flexBasis: '50%' }} key={en + 'aalcard'}>
+            <Card
+              key={en + 'lcard'}
+              item={{ ...item, zname: zh }}
+            />
 
           </View>
-        </ScrollView> :
-        <Empty isBottom={false} />
-      }
 
-    </>
-  )
+        })}
+      </View>
+    </ScrollView>
+  }
+
+  if (index === 1 && isType(partsObj?.inventory) === 'array') { // 网络
+
+    const titleData = [
+      '名称',
+      'MAC地址',
+      '速率',
+      '状态',
+      '类型',
+      // '流量监控'
+    ]
+
+    const data = partsObj.inventory
+      .map(({ name, mac, speed, status, typeDesc, monitState }, index) => {
+        return [
+          name,
+          mac,
+          Math.ceil(speed / 1000 / 1000) + 'M',
+          <Icon
+            key={index}
+            name={'caret-' + status}
+            size={15}
+            color={status === 'down' ? colors.ok : colors.critical}
+          />,
+          typeDesc,
+          //monitState === 0 ? '未启用' : '已启用'
+        ]
+      })
+
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.white,
+          paddingLeft: getWidthDp(40),
+          paddingRight: getWidthDp(40),
+        }}>
+
+        <Text
+          style={{
+            fontSize: getFontDp(32),
+            fontWeight: 'bold',
+            alignSelf: 'center',
+            marginTop: getHeightDp(20),
+            marginBottom: getHeightDp(20),
+          }}>
+          网络端口({partsObj?.inventory.length})
+        </Text>
+
+
+        <LockTableView
+          isLockTable={true}
+          firstRowBackGroundColor={colors.grey50}
+          firstColumnBackGroundColor={colors.blue100}
+          tableData={data}
+          textSize={getFontDp(26)}
+          //   cellHeight={getHeightDp(80)}
+          titleData={titleData}
+        // cellMaxWidth={200}
+        />
+
+      </View>
+    )
+  }
 }
 

@@ -1,6 +1,6 @@
 
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   StyleSheet,
@@ -49,7 +49,7 @@ export default ({
         ]}
       >
         <AnimatedBaseView
-          height={height / 2}
+          // height={height / 2}
           isOpen={isOpen}
           label={label}
           value={value}

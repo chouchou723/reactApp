@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import {
   View,
   StyleSheet,
@@ -24,7 +24,7 @@ export default ({ data = [] }) => {
     <View style={styles.container}>
       {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
-          key={'zzdl'+index}
+          key={'zzdl' + index}
           style={{
             marginHorizontal: getHeightDp(30),
             marginTop: getHeightDp(20),
@@ -39,7 +39,7 @@ export default ({ data = [] }) => {
             {name}
           </Text>
           <Text style={{
-            color: color ? color :  colors.grey3, marginTop: getHeightDp(5),
+            color: color ? color : colors.grey3, marginTop: getHeightDp(5),
           }}>{showString(value)}</Text>
         </View>
       )}

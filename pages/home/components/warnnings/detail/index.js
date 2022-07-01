@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, Button, Header } from 'react-native-elements';
+import { Text, Button, Header } from '@rneui/themed';
 import {
   TextInput,
   View,
@@ -7,7 +7,7 @@ import {
   Modal,
   ScrollView, StyleSheet
 } from 'react-native';
-import { ConfirmUtil, fetchApi, TopMessageUtil, WarnningsColors, WarnningsKeyToValue } from '@utils'
+import { ConfirmUtil, fetchApi, TopMessageUtil, WarnningsKeyToValue } from '@utils'
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { colors } from '@config'
 import { DetailRenderItem } from '@components/RenderItems';
@@ -40,7 +40,7 @@ export default (props) => {
     { name: '流水号', value: id },
     { name: '告警信息', value: message },
     { name: '告警处理建议', value: handlingSuggestion },
-    { name: '告警等级', value: WarnningsKeyToValue[severity], color: WarnningsColors[severity] },
+    { name: '告警等级', value: WarnningsKeyToValue[severity], color: colors[severity] },
     { name: '告警分类', value: warningType },
     { name: '告警设备IP', value: ip },
     { name: '告警设备名称', value: productNames },
@@ -196,7 +196,7 @@ export default (props) => {
             <Header
               backgroundColor='#fff'
               placement="center"
-              leftComponent={
+              rightComponent={
                 <Button
                   type="clear"
                   onPress={() => submitProcess()}
@@ -213,7 +213,7 @@ export default (props) => {
                 />
 
               }
-              rightComponent={
+              leftComponent={
                 <Button
                   type="clear"
                   onPress={() => {

@@ -10,8 +10,9 @@ import {
   TouchableOpacity,
   ScrollView
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import { commonSty } from '@config';
+import { getHeightDp } from '@size';
 
 const RenderItem = ({
   data,
@@ -32,16 +33,17 @@ const RenderItem = ({
   }
 
   return (
-    <ScrollView style={[{
-      height: height,
-      //   borderRadius: 10,
-    }]}
+    <ScrollView
+      snapToInterval={getHeightDp(60)}
+      style={[{
+        height: height,
+      }]}
       showsVerticalScrollIndicator={false}
     >
       {data?.map((it, index) => {
 
         return <TouchableOpacity
-          key={index+'aane'}
+          key={index + 'aane'}
           onPress={() => {
             handleClick(it)
           }}
@@ -50,7 +52,7 @@ const RenderItem = ({
             style={[
               handleSelectBgColor(selectItem, it),
               {
-                ...labelSty
+                ...labelSty,
               },
             ]}
           >
@@ -69,18 +71,15 @@ const RenderItem = ({
       }
     </ScrollView >
   )
-
-
 }
 
 export default forwardRef(({
-  height,
+  height = getHeightDp(180),
   isOpen,
   label = 'name',
   value = 'id',
   children = 'list',
   options,
-  handleClickBySelectSubmit,
   labelWidth1 = '25%',
   labelWidth2 = '25%',
   labelWidth3 = '25%',
@@ -97,16 +96,23 @@ export default forwardRef(({
   const [list2, setList2] = useState([])
   const [list3, setList3] = useState([])
 
-  useEffect(() => {
-    // new
-    if (selectItem[label] || selectItem1[label] || selectItem2[label] || selectItem3[label]) {
-      handleClickBySelectSubmit && handleClickBySelectSubmit([selectItem, selectItem1, selectItem2, selectItem3])
+  const handelSetState = (item) => {
+    if (!item) {
+      return
     }
+    setSelectItem(item[0] || {})
 
-  }, [selectItem[label], selectItem1[label], selectItem2[label], selectItem3[label]])
+    setList1(item[0]?.list || [])
+    setList2(item[1]?.list || [])
+    setList3(item[2]?.list || [])
 
+    setSelectItem1(item[1] || {})
+    setSelectItem2(item[2] || {})
+    setSelectItem3(item[3] || {})
 
-  const handleClear = () => {
+  }
+
+  const handleClearState = () => {
     setSelectItem && setSelectItem({})
     setSelectItem1 && setSelectItem1({})
     setSelectItem2 && setSelectItem2({})
@@ -116,8 +122,14 @@ export default forwardRef(({
     setList3 && setList3([])
   }
 
+  const handleGetState = () => {
+    return [selectItem, selectItem1, selectItem2, selectItem3]
+  }
+
   useImperativeHandle(ref, () => ({
-    handleClear,
+    handleClearState,
+    handelSetState,
+    handleGetState
   }));
 
   const handleClick = (item) => {
@@ -128,25 +140,29 @@ export default forwardRef(({
 
     setList1(list[children])
 
-    if (item[value] !== selectItem[value]) {
-      setSelectItem1({})
-      setSelectItem2({})
-      setSelectItem3({})
-      // setList1([])
-      setList2([])
-      setList3([])
+    if (item[value] === selectItem[value]) {
+      setSelectItem({})
+      setList1([])
     }
+    setSelectItem1({})
+    setSelectItem2({})
+    setSelectItem3({})
+    setList2([])
+    setList3([])
   }
+
   const handleClick1 = (item) => {
     setSelectItem1(item)
     const list = list1.find(obj => obj[value] === item[value])
     setList2(list[children])
 
-    if (item[value] !== selectItem1[value]) {
-      setSelectItem2({})
-      setSelectItem3({})
-      setList3([])
+    if (item[value] === selectItem1[value]) {
+      setSelectItem1({})
+      setList2([])
     }
+    setSelectItem2({})
+    setSelectItem3({})
+    setList3([])
   }
 
   const handleClick2 = (item) => {
@@ -154,12 +170,19 @@ export default forwardRef(({
     const list = list2.find(obj => obj[value] === item[value])
     setList3(list[children])
 
-    if (item[value] !== selectItem2[value]) {
-      setSelectItem3({})
+    if (item[value] === selectItem2[value]) {
+      setSelectItem2({})
+      setList3([])
     }
+    setSelectItem3({})
   }
+
   const handleClick3 = (item) => {
-    setSelectItem3(item)
+    if (item[value] === selectItem3[value]) {
+      setSelectItem3({})
+    } else {
+      setSelectItem3(item)
+    }
   }
 
   const labelWidth = {
