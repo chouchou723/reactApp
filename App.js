@@ -28,7 +28,8 @@ import { setCustomText } from '@utils'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
 import { ThemeProvider, createTheme } from '@rneui/themed';
 import AsyncStorage from '@react-native-community/async-storage';
-
+import { ColorSchemeProvider,DynamicValue ,useDynamicValue} from 'react-native-dynamic'
+// import { defaultTheme } from '@rneui/base';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -178,43 +179,43 @@ const RootRouteScreen = () => {
 
 
 const App = () => {
-  const colorScheme = useColorScheme();
+//   const colorScheme = useColorScheme();
 
-  const darkTheme = createTheme({
-    Text: {
-      style: {
-        color: colors.white,
-      }
-    },
-  })
+//   const darkTheme = createTheme({
+//     Text: {
+//       style: {
+//         color: colors.white,
+//       }
+//     },
+//   })
 
-  const lightTheme = createTheme({
-    Text: {
-      style: {
-        color: colors.black,
-      }
-    },
-  })
+//   const lightTheme = createTheme({
+//     Text: {
+//       style: {
+//         color: colors.black,
+//       }
+//     },
+//   })
 
-  const theme = colorScheme === 'light' ? lightTheme : darkTheme
+//   const theme = colorScheme === 'light' ? lightTheme : darkTheme
 
-  const MyTheme = {
-    ...DefaultTheme,
-    colors: {
-      ...DefaultTheme.colors,
-      //  primary: 'rgb(255, 45, 85)',
-    },
-  };
-
+//   const MyTheme = {
+//     ...DefaultTheme,
+//     colors: {
+//       ...DefaultTheme.colors,
+//       //  primary: 'rgb(255, 45, 85)',
+//     },
+//   };
+const logoUri = new DynamicValue(DarkTheme, DarkTheme)
   return (
     <GlobalProvider>
-      <ThemeProvider theme={theme}>
+      {/* <ThemeProvider theme={theme}> */}
         <View
           style={{
             flex: 1,
           }}
         >
-          <NavigationContainer ref={navigationRef} theme={MyTheme}>
+          <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
             <Drawer.Navigator
               screenOptions={{ swipeEnabled: false }}
               drawerType='slide'
@@ -248,7 +249,7 @@ const App = () => {
           }
 
         </View>
-      </ThemeProvider>
+      {/* </ThemeProvider> */}
     </GlobalProvider>
   );
 }

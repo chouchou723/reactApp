@@ -1,3 +1,6 @@
+import { DynamicValue } from 'react-native-dynamic'
+
+// const backgroundColor = new DynamicValue('white', 'black')
 export default {
   primary: '#397af8',
   primary1: '#4d86f7',
@@ -13,7 +16,7 @@ export default {
   dkGreyBg: '#232323',
   greyOutline: '#cbd2d9',
   black: '#000',
-  white: '#ffffff',
+  white:  new DynamicValue('white', 'black'),
   blue: '#3370FF',
   blue100: '#f1f8ff',
   blue200: '#66b1ff',

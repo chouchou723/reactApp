@@ -39,6 +39,7 @@
     "react-native-date-picker": "^4.2.2",
     "react-native-datepicker": "^1.7.2",
     "react-native-device-info": "^9.0.2",
+    "react-native-dynamic": "^1.0.0",
     "react-native-echarts": "^0.0.1",
     "react-native-element-dropdown": "^1.8.10",
     "react-native-elements": "^3.4.2",

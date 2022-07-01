@@ -40,7 +40,7 @@ import { commonSty, colors } from '@config'
 // import { ConfirmModal } from '@components/Modal'
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
-
+import { DynamicStyleSheet, DynamicValue, useDynamicValue } from 'react-native-dynamic'
 const RenderItem = ({ index, item, total, colorList }) => {
 
   const leftSty = {
@@ -103,7 +103,6 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
-
   // const headerHeight = useHeaderHeight();
   // const tabBarHeight = useBottomTabBarHeight();
   const scrollViewRef = useRef(null);
@@ -290,7 +289,7 @@ export default ({ navigation }) => {
       return () => backHandler.remove();
     }, [])
   );
-
+  const styles = useDynamicValue(dynamicStyles)
   return (
     <ScrollView
       ref={scrollViewRef}
@@ -313,7 +312,6 @@ export default ({ navigation }) => {
     >
 
       <View style={[styles.container]}>
-
         {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
@@ -449,7 +447,7 @@ export default ({ navigation }) => {
   );
 }
 
-const styles = StyleSheet.create({
+const dynamicStyles = new DynamicStyleSheet({
   container: {
     backgroundColor: colors.bg1,
   },
@@ -524,4 +522,9 @@ const styles = StyleSheet.create({
     elevation: 15,
   }
 });
-
+// const dynamicStyles = new DynamicStyleSheet({
+// 	text: {
+// 		color:colors.white,
+// 		textAlign: 'center',
+// 	},
+// })
