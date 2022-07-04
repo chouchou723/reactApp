@@ -2,8 +2,9 @@ import React, { useMemo } from 'react';
 import {
   View,
   ScrollView,
+  StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed'
+import { Text } from 'react-native-elements'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages } from '@utils'
@@ -84,13 +85,7 @@ export default (props) => {
       }
     >
 
-      <View style={{
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        padding: getWidthDp(25),
-        paddingTop: getHeightDp(40),
-        justifyContent: 'flex-start'
-      }}>
+      <View style={styles.container}>
         {Object.entries(obj).map(([en, zh]) => {
           const item = Object.entries(partsObj)
             .filter(item => Array.isArray(item[1]))
@@ -143,25 +138,11 @@ export default (props) => {
 
     return (
       <View
-        style={{
-          flex: 1,
-          backgroundColor: colors.white,
-          paddingLeft: getWidthDp(40),
-          paddingRight: getWidthDp(40),
-        }}>
-
+        style={styles.view}>
         <Text
-          style={{
-            fontSize: getFontDp(32),
-            fontWeight: 'bold',
-            alignSelf: 'center',
-            marginTop: getHeightDp(20),
-            marginBottom: getHeightDp(20),
-          }}>
+          style={styles.text}>
           网络端口({partsObj?.inventory.length})
         </Text>
-
-
         <LockTableView
           isLockTable={true}
           firstRowBackGroundColor={colors.grey50}
@@ -172,9 +153,30 @@ export default (props) => {
           titleData={titleData}
         // cellMaxWidth={200}
         />
-
       </View>
     )
   }
 }
 
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    padding: getWidthDp(25),
+    paddingTop: getHeightDp(40),
+    justifyContent: 'flex-start'
+  },
+  view: {
+    flex: 1,
+    backgroundColor: colors.white,
+    paddingLeft: getWidthDp(40),
+    paddingRight: getWidthDp(40),
+  },
+  text: {
+    fontSize: getFontDp(32),
+    fontWeight: 'bold',
+    alignSelf: 'center',
+    marginTop: getHeightDp(20),
+    marginBottom: getHeightDp(20),
+  }
+})

@@ -6,14 +6,11 @@ import {
 import {
   Button,
   Text
-} from '@rneui/themed';
+} from 'react-native-elements';
 import Modal from "react-native-modal";
 import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-//   import { StatusBar } from 'react-native';
-// import { color } from 'react-native-reanimated';
 
-// const statusBarHeight = StatusBar.currentHeight;
 export default class ConfirmModal extends React.Component {
   constructor(props) {
     super(props);
@@ -47,7 +44,6 @@ export default class ConfirmModal extends React.Component {
       <Modal
         testID={'modal'}
         isVisible={this.state.isVisible}
-        // backdropOpacity={0.8}
         animationIn="zoomInDown"
         animationOut="zoomOutUp"
         animationInTiming={1000}
@@ -63,56 +59,29 @@ export default class ConfirmModal extends React.Component {
             <Text style={{ fontSize: getFontDp(35) }}>{this.state.title}</Text>
           </View>
 
-          <View style={{
-            //   width: '100%',
-            height: getHeightDp(80),
-            flexDirection: 'row',
-            justifyContent: 'space-around',
-            marginTop: getHeightDp(10),
-            //    alignItems: 'center',
-
-          }}>
+          <View style={styles.messageView}>
             <View style={styles.proxyTitle}>
-              <Text style={{ color: colors.grey2, fontSize: getFontDp(32) }}>{this.state.message}</Text>
+              <Text style={styles.messageText}>{this.state.message}</Text>
             </View>
-
-
-
-
           </View>
           <View
-            style={{
-              height: getHeightDp(80),
-              flexDirection: 'row',
-              justifyContent: 'space-around',
-              backgroundColor: colors.white,
-              borderRadius: 5
-            }}>
+            style={styles.buttonView}>
             <Button
               type="clear"
               title="取消"
-              titleStyle={{
-                color: colors.grey2,
-              }}
-              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              titleStyle={styles.clearTitleStyle}
+              containerStyle={styles.clearContainerStyle}
               onPress={() => this.closeModal()}
             />
 
             <Button
               title={this.state.confirmBtnName}
               type="clear"
-              titleStyle={{
-                color: colors.blue,
-                fontWeight: 'bold',
-
-              }}
-              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              titleStyle={styles.confirmBtnTitleStyle}
+              containerStyle={styles.confirmBtnContainerStyle}
               onPress={this.state.fnConfirm}
             />
           </View>
-          {/* </View> */}
-
-
         </View>
       </Modal >
     )
@@ -139,5 +108,35 @@ const styles = StyleSheet.create({
     marginLeft: getWidthDp(20),
     marginRight: getWidthDp(20)
   },
+  messageView: {
+    height: getHeightDp(80),
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: getHeightDp(10),
+  },
+  messageText: {
+    color: colors.grey2, fontSize: getFontDp(32)
+  },
+  buttonView: {
+    height: getHeightDp(80),
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: colors.white,
+    borderRadius: 5
+  },
+  clearTitleStyle: {
+    color: colors.grey2,
+  },
+  clearContainerStyle: {
+    flex: 1,
+    justifyContent: 'center'
+  },
+  confirmBtnTitleStyle: {
+    color: colors.blue,
+    fontWeight: 'bold',
+  },
+  confirmBtnContainerStyle: {
+    flex: 1, justifyContent: 'center'
+  }
 
 })

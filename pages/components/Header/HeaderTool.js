@@ -13,15 +13,7 @@ export default ({
 }) => {
 
   return (
-    <View style={{
-      // flexDirection: 'column',
-      // height: '100%',
-    }}>
-      {/* <View
-        style={{
-          width: '100%',
-          marginTop: getHeightDp(10),
-        }}> */}
+    <>
       <View
         style={{
           flexDirection: 'row',
@@ -31,15 +23,12 @@ export default ({
         <HeaderLeft title={title} />
         <HeaderRight pathName={pathName} from={from} />
       </View>
-
-      {/* </View> */}
       <View
         style={styles.tabFilter}
       >
         {HeaderTitleProps}
-
       </View>
-    </View >
+    </>
   )
 }
 const styles = StyleSheet.create({
@@ -51,7 +40,5 @@ const styles = StyleSheet.create({
     marginTop: getHeightDp(21),
     paddingLeft: getWidthDp(30),
     paddingRight: getWidthDp(30),
-    //   marginBottom: getHeightDp(10),
-    // alignSelf: 'center',
   }
 })

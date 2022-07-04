@@ -4,6 +4,7 @@ import {
   FlatList,
   Animated,
   RefreshControl,
+  StyleSheet
 } from 'react-native';
 import moment from 'moment'
 import { fetchApi, LoadingUtil } from '@utils'
@@ -127,8 +128,7 @@ export default (props) => {
     if (Array.isArray(deviceType) && deviceType[deviceType.length - 1].id) {
       url += `&deviceType=${deviceType[deviceType.length - 1].id}`
     }
-    console.log('conditionsRef.current', conditionsRef.current)
-    console.log('url', url)
+
     LoadingUtil.showLoading('告警获取中...')
     const res = await fetchApi({ url })
     LoadingUtil.dismissLoading();
@@ -139,8 +139,8 @@ export default (props) => {
     setPage(init ? 1 : page)
     setIsrefresh(false);
     if (scrollRef?.current?.scrollToOffset) {
-        scrollRef.current.scrollToOffset({ offset: 0 })
-      }
+      scrollRef.current.scrollToOffset({ offset: 0 })
+    }
   }
 
   useEffect(() => {
@@ -173,7 +173,7 @@ export default (props) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-    //   tabBarIcon: props => <TabBarIcon {...props} />,
+      //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='告警'
@@ -208,12 +208,7 @@ export default (props) => {
 
   return (
     <WaterMarkViewCom>
-      <View
-        style={{
-          backgroundColor: colors.bg1,
-          flex: 1
-        }}
-      >
+      <View style={styles.container}>
         <View>
           <AnimatedViewFilter
             ref={baseRef}
@@ -254,3 +249,9 @@ export default (props) => {
   );
 }
 
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: colors.bg1,
+    flex: 1
+  }
+})

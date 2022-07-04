@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
   View,
+  StyleSheet
 } from 'react-native';
 import {
   Text,
   Avatar
-} from '@rneui/themed'
+} from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native';
 import { colors } from '@config';
 import { getWidthDp, getFontDp, getHeightDp } from '@size';
@@ -19,21 +20,30 @@ export default ({ title = '' }) => {
   const { userName = '' } = userInfo
 
   return (
-    <View style={{
-      flexDirection: 'row',
-      alignItems: "center",
-      justifyContent: 'space-around',
-      // width: '50%',
-      // marginLeft: 10
-    }}>
+    <View style={styles.container}>
       <Avatar
-        titleStyle={{ fontSize: getFontDp(50), marginTop: -getHeightDp(10) }}
+        titleStyle={styles.avatarTitleSty}
         onPress={() => navigation.openDrawer()}
         rounded
         title={userName.slice(0, 1)}
         containerStyle={{ backgroundColor: colors[userInfo.color] }}
       />
-      <Text h4 style={{ marginLeft: getWidthDp(20) }}>{title}</Text>
+      <Text h4 style={styles.textSty}>{title}</Text>
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: "center",
+    justifyContent: 'space-around',
+  },
+  avatarTitleSty: {
+    fontSize: getFontDp(50),
+    marginTop: -getHeightDp(10)
+  },
+  textSty: {
+    marginLeft: getWidthDp(20)
+  }
+});

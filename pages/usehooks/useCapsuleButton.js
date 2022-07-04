@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import {
   Text
-} from '@rneui/themed';
+} from 'react-native-elements';
 import { useNavigation } from '@react-navigation/native';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 

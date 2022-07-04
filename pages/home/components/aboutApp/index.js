@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, Button, Header } from '@rneui/themed';
+import { Text, Button, Header } from 'react-native-elements';
 import {
   TextInput,
   View,
@@ -16,7 +16,7 @@ import logo from '../../../images/logo.png'
 import DeviceInfo from 'react-native-device-info';
 const appVersion = DeviceInfo.getVersion();
 
-export default (props) => {
+export default () => {
   const data = [{ name: '程序版本', value: appVersion }, { name: '开发团队', value: '智安维(上海)数据系统有限公司' }]
 
   return (
@@ -31,14 +31,10 @@ export default (props) => {
           <View
             key={'zzdabl' + index}>
             <Text
-              style={{
-                color: colors.grey500, fontSize: getFontDp(30)
-              }}>
+              style={styles.leftText}>
               {name}
             </Text>
-            <Text style={{
-              color: colors.grey3, marginTop: getHeightDp(5),
-            }}>{value}</Text>
+            <Text style={styles.rightText}>{value}</Text>
           </View>
         )}
       </View>
@@ -55,7 +51,7 @@ const styles = StyleSheet.create({
     paddingRight: getWidthDp(40),
   },
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
     marginTop: getHeightDp(30),
     borderRadius: 10,
     paddingLeft: getWidthDp(40),
@@ -64,10 +60,19 @@ const styles = StyleSheet.create({
 
   },
   img: {
-    width: getWidthDp(200), height: getWidthDp(200), alignSelf: 'center',
+    width: getWidthDp(200),
+    height: getWidthDp(200),
+    alignSelf: 'center',
     marginTop: getWidthDp(50),
     marginBottom: getWidthDp(50),
   },
 
-
+  leftText: {
+    color: colors.grey500,
+    fontSize: getFontDp(30)
+  },
+  rightText: {
+    color: colors.grey3,
+    marginTop: getHeightDp(5),
+  }
 })

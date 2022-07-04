@@ -7,48 +7,13 @@ import {
 import {
   Text,
   Card,
-} from '@rneui/themed';
+} from 'react-native-elements';
 import { colors } from '@config';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 export default (renderProps) => {
   const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps.item;
-  //   {
-  //     c1: '#229efd',
-  //     c2: '#5badff'
-  //   },
-  //   {
-  //     c1: '#6863fb',
-  //     c2: '#918ee8'
-  //   },
-  //   {
-  //     c1: '#1fd0a2',
-  //     c2: '#60d6b7'
-  //   },
-  //   {
-  //     c1: '#ffc801',
-  //     c2: '#e6cc6c'
-  //   },
-  //   {
-  //     c1: '#e80000',
-  //     c2: '#e43f3f'
-  //   },
-  //   {
-  //     c1: '#ff6106',
-  //     c2: '#ff955e'
-  //   },
-  //   {
-  //     c1: '#d65683',
-  //     c2: '#e494b0'
-  //   },
-  //   {
-  //       c1: '#aeb4b9',
-  //     c2: '#cccccc'
-  //   },
-  //   {
-  //     c1: '#a6e582',
-  //     c2: '#bcdea8'
-  //   },
+
   const colorList = {
     1: '#229efd',
     2: '#6863fb',

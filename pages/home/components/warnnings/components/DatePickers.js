@@ -5,9 +5,9 @@ import {
   TouchableHighlight,
   StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '@config/colors'
+import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import DatePicker from 'react-native-date-picker'
 import moment from 'moment'
@@ -17,25 +17,15 @@ const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect }) => {
     <TouchableHighlight
       style={{ width: '45%', zIndex: 99 }}
       activeOpacity={0.6}
-      underlayColor="#DDDDDD"
+      underlayColor={colors.underlayColor}
       onPress={() => {
-        console.log('curDate', curDate)
         setDate(curDate)
       }}
     >
       <View
-        style={{
-          width: '100%',
-          height: getHeightDp(60),
-          borderBottomColor: isShowDateSelect ? colors.primary : colors.grey5,
-          borderBottomWidth: 1,
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}>
-        <Text style={{
-          fontSize: getFontDp(34),
-          color: colors.primary
-        }}>
+        style={[styles.datePickerInputView,
+        isShowDateSelect ? styles.borderBottomPrimary : styles.borderBottomGrey5]}>
+        <Text style={styles.datePickerInputText}>
           {date ? moment(date).format('YYYY-MM-DD') : ''}
         </Text>
       </View>
@@ -49,18 +39,15 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
       style={{
         transform: [{ scale: 0.65 }],
         alignSelf: 'center',
-
       }}>
       <DatePicker
         date={date}
         onDateChange={setDate}
         mode='date'
         locale='zh-Hans'
-
-        // textColor={colors.grey500}
         maximumDate={maximumDate}
         minimumDate={minimumDate}
-        style={{ height: getHeightDp(300), width: getWidthDp(500), marginTop: getHeightDp(120) }}
+        style={styles.DatePickerSty}
       />
     </View>
   )
@@ -143,17 +130,12 @@ export default forwardRef(({
   }))
 
   return (
-    <View style={{ marginTop: getHeightDp(30), height: getHeightDp(360) }}>
+    <View style={styles.container}>
 
-      <View style={{
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingRight: getWidthDp(10),
-      }}>
-        <Text style={[styles.title]}>发生时间</Text>
+      <View style={styles.timeView}>
+        <Text style={styles.title}>发生时间</Text>
         <Icon
-          style={{ color: 'black' }}
+          style={styles.timeIconColor}
           onPress={() => {
             setIsShowDateSelect(false)
             setStartDate(undefined)
@@ -165,13 +147,7 @@ export default forwardRef(({
       </View>
 
       <View
-        style={{
-          marginTop: getHeightDp(30),
-          height: getHeightDp(30),
-          flexDirection: 'row',
-          justifyContent: 'space-around',
-          alignItems: 'center'
-        }}>
+        style={styles.pickerView}>
 
         <DatePickerInput
           curDate={date1}
@@ -193,12 +169,7 @@ export default forwardRef(({
       </View>
 
       {isShowDateSelect ?
-        <View style={{
-          marginTop: getHeightDp(10),
-          flexDirection: 'row',
-          justifyContent: 'space-evenly',
-          height: getHeightDp(150)
-        }}>
+        <View style={styles.showDateSelectView}>
 
           <DatePickerSelect
             date={date1}
@@ -208,15 +179,9 @@ export default forwardRef(({
 
 
           <View
-            style={{
-              height: getHeightDp(200),
-              width: getWidthDp(20),
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}
-          >
+            style={styles.pickerRightView}>
             <Icon
-              style={{ color: 'black' }}
+              style={styles.pickerRightIconColor}
               size={15}
               name="chevron-forward-outline"
             />
@@ -227,7 +192,6 @@ export default forwardRef(({
             setDate={setDate2}
             minimumDate={new Date(moment(date1).format('YYYY-MM-DD'))}
           />
-
 
         </View> : null
       }
@@ -244,7 +208,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-
   },
   selectItem: {
     padding: getHeightDp(5)
@@ -258,7 +221,7 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   selectedbg: {
-    backgroundColor: '#e0ffff',
+    backgroundColor: colors.selectedbg,
   },
   noselectbg: {
     backgroundColor: colors.grey5,
@@ -275,6 +238,64 @@ const styles = StyleSheet.create({
     height: getHeightDp(110),
     flex: 5,
     justifyContent: 'space-between'
+  },
+  datePickerInputView: {
+    width: '100%',
+    height: getHeightDp(60),
+    borderBottomWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  borderBottomPrimary: {
+    borderBottomColor: colors.primary
+  },
+  borderBottomGrey5: {
+    borderBottomColor: colors.grey5
+  },
+  datePickerInputText: {
+    fontSize: getFontDp(34),
+    color: colors.primary
+  },
+  DatePickerSty: {
+    height: getHeightDp(300),
+    width: getWidthDp(500),
+    marginTop: getHeightDp(120)
+  },
+  container: {
+    marginTop: getHeightDp(30),
+    height: getHeightDp(360)
+  },
+  timeView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingRight: getWidthDp(10),
+  },
+  timeIconColor: {
+    color: colors.black
+  },
+  pickerView: {
+    marginTop: getHeightDp(30),
+    height: getHeightDp(30),
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center'
+  },
+  showDateSelectView: {
+    marginTop: getHeightDp(10),
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    height: getHeightDp(150)
+  },
+  pickerRightView: {
+    height: getHeightDp(200),
+    width: getWidthDp(20),
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  pickerRightIconColor: {
+    color: colors.black
   }
 
 })

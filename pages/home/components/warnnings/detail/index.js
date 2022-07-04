@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, Button, Header } from '@rneui/themed';
+import { Text, Button, Header } from 'react-native-elements';
 import {
   TextInput,
   View,
@@ -12,6 +12,7 @@ import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { colors } from '@config'
 import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { ColorSchemeProvider } from 'react-native-dynamic';
 
 
 
@@ -167,16 +168,10 @@ export default (props) => {
 
   return (
     <View
-      style={{
-        flex: 1,
-        backgroundColor: colors.bg1
-      }}>
+      style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{
-          flex: 1,
-          backgroundColor: colors.bg1
-        }}>
+        style={styles.scrollViewSty}>
 
         <DetailRenderItem
           data={state === 'processed' ? data_list : data_list.filter(item => item.name !== '处理方案')}
@@ -191,10 +186,8 @@ export default (props) => {
           }}
         >
           <View style={{ flex: 1 }}>
-
-
             <Header
-              backgroundColor='#fff'
+              backgroundColor={colors.white}
               placement="center"
               rightComponent={
                 <Button
@@ -207,9 +200,7 @@ export default (props) => {
                 <Button
                   type="clear"
                   title='处理建议'
-                  titleStyle={{
-                    color: 'black'
-                  }}
+                  titleStyle={styles.handlingSuggestionsTitleStyle}
                 />
 
               }
@@ -219,7 +210,7 @@ export default (props) => {
                   onPress={() => {
                     setModalVisible(false);
                   }}
-                  titleStyle={{ color: colors.grey100 }}
+                  titleStyle={styles.leftComponentTitleStyle}
                   title="取消"
                 />
               }
@@ -257,7 +248,7 @@ export default (props) => {
             <Button
               onPress={() => setModalVisible(true)}
               containerStyle={styles.containerStyle1}
-              buttonStyle={{ backgroundColor: colors.blue }}
+              buttonStyle={styles.untreatedBgColor}
               titleStyle={styles.titleStyle}
               iconContainerStyle={styles.iconContainerStyle}
               icon={
@@ -265,7 +256,7 @@ export default (props) => {
                   style={{ marginRight: getWidthDp(10) }}
                   name='create-outline'
                   size={15}
-                  color="#fff"
+                  color={colors.white}
                 />
               }
               title="处理"
@@ -273,7 +264,7 @@ export default (props) => {
             <Button
               onPress={() => onPressLearnMore()}
               iconContainerStyle={styles.iconContainerStyle}
-              buttonStyle={{ backgroundColor: colors.critical }}
+              buttonStyle={styles.untreatedRightBgColor}
               containerStyle={styles.containerStyle}
               titleStyle={styles.titleStyle}
               icon={
@@ -281,7 +272,7 @@ export default (props) => {
                   style={{ marginRight: getWidthDp(10) }}
                   name='eye-off-outline'
                   size={15}
-                  color="#fff"
+                  color={colors.white}
                 />
               }
               title="屏蔽"
@@ -292,7 +283,7 @@ export default (props) => {
           <Button
             onPress={() => setModalVisible(true)}
             containerStyle={styles.containerStyle}
-            buttonStyle={{ backgroundColor: colors.blue }}
+            buttonStyle={styles.processedColor}
             titleStyle={styles.titleStyle}
             iconContainerStyle={styles.iconContainerStyle}
             icon={
@@ -300,7 +291,7 @@ export default (props) => {
                 style={{ marginRight: getWidthDp(10) }}
                 name='create-outline'
                 size={15}
-                color="#fff"
+                color={colors.white}
               />
             }
             title="更新处理方案"
@@ -311,14 +302,14 @@ export default (props) => {
             onPress={() => jiepingbi()}
             containerStyle={styles.containerStyle}
             titleStyle={styles.titleStyle}
-            buttonStyle={{ backgroundColor: colors.ok }}
+            buttonStyle={styles.maskedColor}
 
             icon={
               <Icon
                 style={{ marginRight: getWidthDp(10) }}
                 name='eye-outline'
                 size={15}
-                color="#fff"
+                color={colors.white}
               />
             }
             title="取消屏蔽"
@@ -331,7 +322,6 @@ export default (props) => {
 }
 const styles = StyleSheet.create({
   containerStyle: {
-    //   width: getWidthDp(280),
     flex: 1,
     height: getHeightDp(60),
 
@@ -344,14 +334,15 @@ const styles = StyleSheet.create({
   titleStyle: {
     fontSize: getFontDp(25)
   },
-
   iconContainerStyle: {
     alignItems: 'center',
     marginRight: 10,
-    backgroundColor: 'red'
+    backgroundColor: colors.red
   },
   processInput: {
-    flex: 5, backgroundColor: 'white', paddingLeft: getWidthDp(30),
+    flex: 5,
+    backgroundColor: colors.white,
+    paddingLeft: getWidthDp(30),
     paddingRight: getWidthDp(30),
   },
   adviceInput: {
@@ -367,9 +358,35 @@ const styles = StyleSheet.create({
     paddingLeft: getWidthDp(40),
     paddingRight: getWidthDp(40),
     height: getHeightDp(100),
-    backgroundColor: '#fff',
+    backgroundColor: colors.white,
     justifyContent: 'space-around',
     flexDirection: 'row',
     alignItems: 'center'
   },
+  container: {
+    flex: 1,
+    backgroundColor: colors.bg1
+  },
+  scrollViewSty: {
+    flex: 1,
+    backgroundColor: colors.bg1
+  },
+  leftComponentTitleStyle: {
+    color: colors.grey100
+  },
+  untreatedBgColor: {
+    backgroundColor: colors.blue200
+  },
+  untreatedRightBgColor: {
+    backgroundColor: colors.critical
+  },
+  processedColor: {
+    backgroundColor: colors.blue200
+  },
+  maskedColor: {
+    backgroundColor: colors.ok
+  },
+  handlingSuggestionsTitleStyle: {
+    colors: colors.black
+  }
 })

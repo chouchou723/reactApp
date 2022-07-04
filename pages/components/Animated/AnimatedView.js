@@ -61,14 +61,7 @@ export default ({
 
       {isOpen ?
         <View
-          style={{
-            width: width,
-            height: height,
-            position: 'absolute',
-            backgroundColor: colors.grey4,
-            opacity: 0.2,
-            zIndex: 2
-          }}>
+          style={styles.bgView}>
         </View> : null}
     </>
   )
@@ -87,5 +80,13 @@ const styles = StyleSheet.create({
   },
   selected: {
     backgroundColor: colors.grey5,
+  },
+  bgView: {
+    width: width,
+    height: height,
+    position: 'absolute',
+    backgroundColor: colors.grey4,
+    opacity: 0.2,
+    zIndex: 2
   }
 })

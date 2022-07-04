@@ -7,7 +7,7 @@ import {
   TextInput
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Overlay, Button } from '@rneui/themed';
+import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
@@ -141,13 +141,13 @@ export default function SwipeListViewCom({ guid }) {
     if (showFoot === 1) {
       return (
         <View style={styles.footer}>
-          <Text style={{ color: colors.grey100 }}>没有更多数据了</Text>
+          <Text style={styles.footerColor}>没有更多数据了</Text>
         </View>
       );
     } else if (showFoot === 2) {
       return (
         <View style={styles.footer}>
-          <Text style={{ color: colors.grey100 }}>正在加载更多数据...</Text>
+          <Text style={styles.footerColor}>正在加载更多数据...</Text>
         </View>
       );
     } else if (showFoot === 0) {
@@ -252,12 +252,7 @@ export default function SwipeListViewCom({ guid }) {
   return (
     <View style={styles.container}>
       <Overlay isVisible={visible} onBackdropPress={toggleOverlay}>
-        <View style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          width: 250
-        }}>
+        <View style={styles.operationView}>
           <Button
             title="取消"
             type="clear"
@@ -272,11 +267,7 @@ export default function SwipeListViewCom({ guid }) {
           />
         </View>
         <View
-          style={{
-            // backgroundColor: value,
-            borderColor: '#000000',
-            borderWidth: 1,
-          }}>
+          style={styles.textInputView}>
 
           <TextInput
             multiline
@@ -311,16 +302,16 @@ export default function SwipeListViewCom({ guid }) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: 'white',
+    backgroundColor: colors.white,
     flex: 1,
   },
   backTextWhite: {
-    color: '#FFF',
+    color: colors.white,
   },
   rowFront: {
     // alignItems: 'center',
-    backgroundColor: 'white',
-    borderBottomColor: '#DDDDDD',
+    backgroundColor: colors.white,
+    borderBottomColor: colors.underlayColor,
     borderBottomWidth: 1,
     justifyContent: 'center',
     // height:getHeightDp(150),
@@ -332,7 +323,7 @@ const styles = StyleSheet.create({
   rowBack: {
     height: 60,
     alignItems: 'center',
-    backgroundColor: '#DDD',
+    backgroundColor: colors.underlayColor,
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -347,17 +338,20 @@ const styles = StyleSheet.create({
     width: 75,
   },
   backRightBtnLeft: {
-    backgroundColor: 'blue',
+    backgroundColor: colors.blue,
     right: 75,
   },
   backRightBtnRight: {
-    backgroundColor: 'red',
+    backgroundColor: colors.red,
     right: 0,
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: getHeightDp(20),
+  },
+  footerColor: {
+    color: colors.grey100
   },
   timeView: {
     flexDirection: 'row',
@@ -369,7 +363,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingRight: getWidthDp(30),
     marginBottom: getHeightDp(10)
-    // paddingLeft:getWidthDp(10),
   },
   textColor: {
     color: colors.grey500,
@@ -389,5 +382,16 @@ const styles = StyleSheet.create({
   idLabel: {
     marginLeft: getWidthDp(20),
     fontSize: getFontDp(30),
+  },
+  operationView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: 250
+  },
+  textInputView: {
+    // backgroundColor: value,
+    borderColor: colors.black,
+    borderWidth: 1,
   }
 });

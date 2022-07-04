@@ -7,7 +7,7 @@ import {
 import {
   Text,
   Card,
-} from '@rneui/themed';
+} from 'react-native-elements';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialIcons';
 import { colors } from '@config';
 import { getHeightDp, getFontDp, getWidthDp } from '@size';

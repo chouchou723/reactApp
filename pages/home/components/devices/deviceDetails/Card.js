@@ -4,7 +4,7 @@ import {
   StyleSheet
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Text, Badge } from '@rneui/themed';
+import { Text, Badge } from 'react-native-elements';
 import { getFontDp, getWidthDp, getHeightDp } from '@size';
 import { colors } from '@config';
 
@@ -26,40 +26,12 @@ export default ({ item }) => {
       key={1}
       colors={['#ffffff', '#ffffff']}
       locations={[0.95, 1]}
-      style={[styles.yy, {
-        marginBottom: getHeightDp(30),
-        width: "90%",
-        paddingTop: getHeightDp(30),
-        paddingBottom: getHeightDp(30),
-        paddingLeft: getWidthDp(30),
-        paddingRight: getWidthDp(30),
-        // height: getHeightDp(150),
-        // flexDirection: 'column',
-        // justifyContent: 'space-evenly',
-        borderRadius: 5,
-        alignSelf: 'center'
-        // justi:rowIndex===(length-1)?'red':'blue'
-      }]}>
-      <View style={{
-        flexDirection: 'column',
-
-        backgroundColor: 'rgba(255,255,255,0.1)',
-        alignItems: 'center',
-      }}>
-        <Text style={{
-          //  width: '100%',
-          fontSize: getFontDp(30),
-          // backgroundColor: 'green',
-          fontWeight: '500'
-        }}>
+      style={[styles.yy, styles.LinearGradientSty]}>
+      <View style={styles.LinearGradientView}>
+        <Text style={styles.LinearGradientText}>
           {`${item.zname}(${item[1].length})`}
         </Text>
-        <View style={{
-          marginTop: getHeightDp(20),
-          width: '100%',
-          flexDirection: 'row',
-          justifyContent: 'space-around'
-        }}>
+        <View style={styles.BadgeView}>
           {[
             { name: '正常', value: total(item[1]), state: 'success', color: colors.ok },
             { name: '异常', value: item[1].length - total(item[1]), state: 'error', color: 'red' },
@@ -90,5 +62,32 @@ const styles = StyleSheet.create({
   },
   item: {
     // fontSize: getFontDp(20)
+  },
+  LinearGradientSty: {
+    marginBottom: getHeightDp(30),
+    width: "90%",
+    paddingTop: getHeightDp(30),
+    paddingBottom: getHeightDp(30),
+    paddingLeft: getWidthDp(30),
+    paddingRight: getWidthDp(30),
+    borderRadius: 5,
+    alignSelf: 'center'
+  },
+  LinearGradientView: {
+    flexDirection: 'column',
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    alignItems: 'center',
+  },
+  LinearGradientText: {
+    //  width: '100%',
+    fontSize: getFontDp(30),
+    // backgroundColor: 'green',
+    fontWeight: '500'
+  },
+  BadgeView: {
+    marginTop: getHeightDp(20),
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-around'
   }
 });

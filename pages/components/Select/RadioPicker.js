@@ -10,7 +10,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors, commonSty } from '@config'
 import { getHeightDp, getWidthDp, getFontDp } from '@size'
@@ -44,10 +44,7 @@ export default forwardRef(({
     <>
       <Text style={[styles.title]}>{title}</Text>
       <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-        }}>
+        style={styles.container}>
         {data.map(({ name, id }) =>
           <TouchableOpacity
             key={id}
@@ -61,14 +58,8 @@ export default forwardRef(({
             <View style={[
               state === id ?
                 commonSty.gjcascadeselectbydiv : commonSty.gjcascadenoselectbydiv,
-              {
-                width: getWidthDp(200),
-                height: getHeightDp(60),
-                justifyContent: 'center',
-                alignItems: 'center',
-                marginTop: getHeightDp(30),
-                marginHorizontal: getWidthDp(13)
-              }]}>
+              styles.selectView
+            ]}>
               <Text
                 style={state === id ?
                   commonSty.cascadeselectbyText : commonSty.cascadenoselectbyText}
@@ -78,12 +69,7 @@ export default forwardRef(({
                 (<Icon
                   name="ios-checkmark-circle"
                   size={getFontDp(30)}
-                  style={{
-                    color: colors.feishu7,
-                    position: 'absolute',
-                    bottom: 0,
-                    right: 0
-                  }}></Icon>) :
+                  style={styles.iconSty}></Icon>) :
                 (null)}
 
             </View>
@@ -99,4 +85,22 @@ const styles = StyleSheet.create({
     fontSize: getFontDp(32),
     marginTop: getHeightDp(30)
   },
+  container: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  selectView: {
+    width: getWidthDp(200),
+    height: getHeightDp(60),
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: getHeightDp(30),
+    marginHorizontal: getWidthDp(13)
+  },
+  iconSty: {
+    color: colors.feishu7,
+    position: 'absolute',
+    bottom: 0,
+    right: 0
+  }
 })

@@ -5,7 +5,7 @@ import {
   TouchableOpacity, StyleSheet,
   Dimensions
 } from 'react-native';
-import { Text, Header } from '@rneui/themed';
+import { Text, Header } from 'react-native-elements';
 import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'
@@ -135,13 +135,10 @@ export default (props) => {
 
   return (
     <>
-      <View style={{
-        backgroundColor: colors.bg1,
-        flex: 1
-      }}>
+      <View style={styles.container}>
         <Header
-          statusBarProps={{ backgroundColor: '#fff' }}
-          containerStyle={{ backgroundColor: '#fff' }}
+          statusBarProps={styles.statusBarProps}
+          containerStyle={styles.containerStyle}
           centerComponent={
             <SearchBar
               value={inputv}
@@ -228,9 +225,19 @@ export default (props) => {
   );
 }
 const styles = StyleSheet.create({
+  container: {
+    backgroundColor: colors.bg1,
+    flex: 1
+  },
   textHis: {
     fontSize: getFontDp(24),
     fontWeight: 'bold'
+  },
+  statusBarProps: {
+    backgroundColor: colors.white
+  },
+  containerStyle: {
+    backgroundColor: colors.white
   }
 
 })

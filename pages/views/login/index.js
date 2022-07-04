@@ -18,7 +18,7 @@ import {
   CheckBox,
   //   Overlay,
   Text
-} from '@rneui/themed';
+} from 'react-native-elements';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -30,7 +30,7 @@ import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 // import { AlertModal } from '@components/Modal'
 import {
-  useSafeAreaInsets,useSafeAreaFrame
+  useSafeAreaInsets, useSafeAreaFrame
   // useSafeAreaFrame,
   // SafeAreaInsetsContext,SafeAreaView
 } from 'react-native-safe-area-context';
@@ -104,9 +104,9 @@ function Login(props) {
   const { top,bottom } = useSafeAreaInsets();
   const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+1.5*bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
-//   const {x, y, width, height,} = useSafeAreaFrame();
-//   console.log( x,y,width,height,useSafeAreaInsets(),'top')
-const platform = Platform.OS;
+  //   const {x, y, width, height,} = useSafeAreaFrame();
+  console.log(useSafeAreaInsets(), 'top')
+  const platform = Platform.OS;
   useEffect(() => {
     const getTokenFun = async () => {
       try {
@@ -300,7 +300,7 @@ const platform = Platform.OS;
       backgroundColor: colors.feishu3,
       alignItems: 'center',
       justifyContent: 'flex-start',
-      paddingTop: mtpx-(bottom*1.5)
+      paddingTop: mtpx - (bottom * 1.5)
     }}>
       <StatusBar
         barStyle='dark-content'
@@ -308,7 +308,7 @@ const platform = Platform.OS;
       >
       </StatusBar>
       {/* <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} /> */}
-     
+
       <View style={styles.containerBody}>
         <Image source={require('./images/bg.png')} style={styles.style_image} />
         <Text style={styles.title}>HALO</Text>
@@ -486,10 +486,10 @@ const platform = Platform.OS;
                 ref={ipInput}
               />
             </View>
-          <View style={platform==='ios'?{height:getHeightDp(40),width:getWidthDp(40),justifyContent:'center'}:{width:getWidthDp(40),height:getHeightDp(40),}}>
-            <Text>:</Text>
+            <View style={platform === 'ios' ? { height: getHeightDp(40), width: getWidthDp(40), justifyContent: 'center' } : { width: getWidthDp(40), height: getHeightDp(40), }}>
+              <Text>:</Text>
 
-              </View>
+            </View>
             <View >
               <Input
                 //   containerStyle={{
@@ -561,7 +561,7 @@ const platform = Platform.OS;
       <Modal
         key="modalhint"
         isVisible={modalvisible}
-        onModalHide={()=>{setIsVisible(true)}}
+        onModalHide={() => { setIsVisible(true) }}
         backdropOpacity={0.8}
         animationIn="fadeIn"
         animationOut="fadeOut"
@@ -600,7 +600,7 @@ const platform = Platform.OS;
           </View >
         </View >
       </Modal >
-    
+
 
     </View >
   );

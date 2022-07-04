@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import {
   View,
   StyleSheet,

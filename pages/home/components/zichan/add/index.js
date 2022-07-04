@@ -7,7 +7,7 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Button } from '@rneui/themed'
+import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
@@ -144,11 +144,11 @@ const ZhiChanAdd = (props) => {
 
 
   return <>
-    <View style={{ backgroundColor: colors.white, flex: 1, paddingLeft: getWidthDp(50), paddingRight: getWidthDp(50), paddingTop: getHeightDp(10) }} >
+    <View style={styles.container} >
 
       <View style={styles.inputSty}>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30) }}>资产名称</Text>
         </View>
         <TextInput
@@ -199,11 +199,11 @@ const ZhiChanAdd = (props) => {
 
       <View style={styles.selectSty}>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30) }}>资产类型</Text>
           <TouchableOpacity onPressIn={() => onselect(1)}>
-            <View style={{ height: getHeightDp(30), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: getWidthDp(450), marginLeft: getWidthDp(50) }}>
-              <Text style={{ color: '#888888', fontSize: getFontDp(30) }}>
+            <View style={styles.zclxView}>
+              <Text style={styles.zclxText}>
                 {(zclx || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
               <Icon
@@ -223,12 +223,12 @@ const ZhiChanAdd = (props) => {
 
       <View style={styles.selectSty}>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30) }}>资产厂商</Text>
           <TouchableOpacity onPressIn={() => onselect(2)}>
-            <View style={{ height: getHeightDp(30), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: getWidthDp(450), marginLeft: getWidthDp(50) }}>
+            <View style={styles.zccsView}>
 
-              <Text style={{ color: '#888888', fontSize: getFontDp(30) }}>
+              <Text style={styles.zccsText}>
                 {(zccs || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
               <Icon
@@ -272,7 +272,7 @@ export default ZhiChanAdd
 const styles = StyleSheet.create({
 
   errFontSize: {
-    color: 'red',
+    color: colors.red,
     fontSize: getFontDp(20),
     marginTop: -getHeightDp(20)
   },
@@ -294,5 +294,39 @@ const styles = StyleSheet.create({
   fontSty: {
     fontSize: getFontDp(24),
     color: colors.grey100
+  },
+  container: {
+    backgroundColor: colors.white,
+    flex: 1,
+    paddingLeft: getWidthDp(50),
+    paddingRight: getWidthDp(50),
+    paddingTop: getHeightDp(10)
+  },
+  requiredColor: {
+    color: colors.red
+  },
+  zclxView: {
+    height: getHeightDp(30),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: getWidthDp(450),
+    marginLeft: getWidthDp(50)
+  },
+  zclxText: {
+    color: colors.textColor,
+    fontSize: getFontDp(30)
+  },
+  zccsView: {
+    height: getHeightDp(30),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: getWidthDp(450),
+    marginLeft: getWidthDp(50)
+  },
+  zccsText: {
+    color: colors.textColor,
+    fontSize: getFontDp(30)
   }
 })

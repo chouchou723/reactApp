@@ -3,8 +3,9 @@ import {
   View,
   TextInput,
   TouchableOpacity,
+  StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getHeightDp, getWidthDp } from '@size'
 import { colors } from '@config'
@@ -32,26 +33,9 @@ export default ({
   }, [])
 
   return (
-    <View style={{
-      width: getWidthDp(680),
-      height: getHeightDp(60),
-      alignSelf: 'center',
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between'
-    }}>
+    <View style={styles.container}>
       <View
-        style={{
-          width: getWidthDp(600),
-          height: getHeightDp(60),
-          backgroundColor: colors.grey50,
-          borderRadius: 10,
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-around',
-          paddingLeft: getWidthDp(10),
-          paddingRight: getWidthDp(10)
-        }} >
+        style={styles.main} >
         <Icon
           name="ios-search"
           size={20}
@@ -66,7 +50,7 @@ export default ({
           underlineColorAndroid="transparent"
           placeholder={placeholder}
           placeholderTextColor={colors.grey4}
-          style={{ width: getWidthDp(450), height: getHeightDp(80), color: 'black' }}
+          style={styles.TextInputSty}
           onSubmitEditing={onSubmitEditing}
         >
         </TextInput>
@@ -87,7 +71,7 @@ export default ({
           navigation.goBack()
         }}>
         <View>
-          <Text style={{ color: colors.feishu1 }}>取消</Text>
+          <Text style={styles.textColor}>取消</Text>
         </View>
       </TouchableOpacity>
 
@@ -95,3 +79,33 @@ export default ({
 
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    width: getWidthDp(680),
+    height: getHeightDp(60),
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+  main: {
+    width: getWidthDp(600),
+    height: getHeightDp(60),
+    backgroundColor: colors.grey50,
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingLeft: getWidthDp(10),
+    paddingRight: getWidthDp(10)
+  },
+  TextInputSty: {
+    width: getWidthDp(450),
+    height: getHeightDp(80),
+    color: colors.black
+  },
+  textColor: {
+    color: colors.feishu1
+  }
+})

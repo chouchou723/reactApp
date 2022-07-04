@@ -4,9 +4,9 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { commonSty } from '@config';
+import { colors, commonSty } from '@config';
 
 export default ({
   name,
@@ -35,7 +35,7 @@ export default ({
             <Icon
               name={isOpen ? 'caret-down' : 'caret-up'}
               size={12}
-              color='#696969'
+              color={colors.grey500}
             />
           }
         </View>

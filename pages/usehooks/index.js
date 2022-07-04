@@ -11,5 +11,5 @@ export {
   useCapsuleButton,
   userInfohooks,
   useFetchHooks,
-  useBottomAnimatedHooks
+  useBottomAnimatedHooks,
 }

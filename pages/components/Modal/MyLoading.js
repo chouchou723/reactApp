@@ -13,7 +13,7 @@ export default class MyLoading extends React.Component {
     this.minShowingTime = 200;
     this.state = {
       isLoading: false,
-      loadingText:'请稍后...',
+      loadingText: '请稍后...',
       setIsLoading: (isLoading) => {
         if (isLoading != this.state.isLoading) {
           let curTimeLong = new Date().getTime();
@@ -23,7 +23,7 @@ export default class MyLoading extends React.Component {
               isLoading
             });
           } else {
-            let hasShowingTimeLong = curTimeLong - this.startTime;
+            // let hasShowingTimeLong = curTimeLong - this.startTime;
             // if (hasShowingTimeLong < this.minShowingTime) {
             //   setTimeout(() => {
             //     this.setState({
@@ -43,10 +43,10 @@ export default class MyLoading extends React.Component {
     };
   }
 
-  showLoading = (loadingText='请稍后...') => {
-      this.setState({
-        loadingText:loadingText
-      })
+  showLoading = (loadingText = '请稍后...') => {
+    this.setState({
+      loadingText: loadingText
+    })
     this.state.setIsLoading(true);
   };
   dismissLoading = () => {
@@ -59,14 +59,7 @@ export default class MyLoading extends React.Component {
       return null;
     }
     return (
-      <View style={{
-        flex: 1,
-        width: width,
-        height: height,
-        position: 'absolute',
-        // backgroundColor:'red',
-        backgroundColor: '#10101099',
-      }}>
+      <View style={styles.container}>
         <View style={styles.loading}>
           <ActivityIndicator color="white" />
           <Text style={styles.loadingTitle}>{this.state.loadingText}</Text>
@@ -77,6 +70,14 @@ export default class MyLoading extends React.Component {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    width: width,
+    height: height,
+    position: 'absolute',
+    // backgroundColor:'red',
+    backgroundColor: '#10101099',
+  },
   loading: {
     backgroundColor: '#10101099',
     height: 80,

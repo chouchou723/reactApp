@@ -16,7 +16,7 @@ export default {
   dkGreyBg: '#232323',
   greyOutline: '#cbd2d9',
   black: '#000',
-  white:  new DynamicValue('white', 'black'),
+  white: new DynamicValue('white', 'black'),
   blue: '#3370FF',
   blue100: '#f1f8ff',
   blue200: '#66b1ff',
@@ -51,12 +51,9 @@ export default {
   unknow: '#cccccc',
   green100: '#d1f7d5',
 
-
-  Critical: "#f10000",
-  Warning: "#ff5f00",
-  Minor: "#fcd818",
-  OK: '#1fd0a2',
-  unknow: '#cccccc'
-
-
+  selectedbg: '#e0ffff',
+  underlayColor: "#DDDDDD",
+  borderBottomColor: '#F5F5F5',
+  oldlace: 'oldlace',
+  textColor: '#888888'
 };
