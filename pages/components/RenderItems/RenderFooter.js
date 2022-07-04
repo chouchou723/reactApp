@@ -12,13 +12,13 @@ const RenderFooter = ({ showFoot }) => {
   if (showFoot === 1) {
     return (
       <View style={styles.footer}>
-        <Text style={{ color: colors.grey100 }}>没有更多数据了</Text>
+        <Text style={styles.textColor}>没有更多数据了</Text>
       </View>
     );
   } else if (showFoot === 2) {
     return (
       <View style={styles.footer}>
-        <Text style={{ color: colors.grey100 }}>正在加载更多数据...</Text>
+        <Text style={styles.textColor}>正在加载更多数据...</Text>
       </View>
     );
   } else if (showFoot === 0) {
@@ -39,6 +39,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     color: colors.grey100
-
+  },
+  textColor: {
+    color: colors.grey100
   }
 });

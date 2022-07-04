@@ -80,28 +80,13 @@ const ScanQRCode = (props) => {
         type={RNCamera.Constants.Type.back} /*切换前后摄像头 front前back后*/
         flashMode={RNCamera.Constants.FlashMode.off} /*相机闪光模式*/
         onBarCodeRead={onBarCodeRead}>
-        <View
-          style={{
-            width: Dimensions.get('screen').width,
-            height: Dimensions.get('screen').height,
-            top: 0,
-            left: 0,
-            position: 'absolute',
-            backgroundColor: 'rgba(0,0,0,0.5)',
-          }}
-        />
+        <View style={styles.RNCameraView} />
 
-        <View style={[{ flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }]}>
-          {/* <View
-            style={{
-              backgroundColor: 'rgba(0,0,0,0.5)',
-              height: 200,
-              width: 200,
-            }}
-          /> */}
+        <View style={styles.qrcodeView}>
+
           <ImageBackground
             source={require('./qrcode_bg1.png')}
-            style={{ width: getWidthDp(600), height: getWidthDp(600), backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 10 }}>
+            style={styles.qrcodeImg}>
             <Animated.View
               style={[styles.border, { transform: [{ translateY: moveAnim }] }]}
             />
@@ -130,7 +115,7 @@ const ScanQRCode = (props) => {
           </Text>
         </View> */}
       </RNCamera>
-      <View style={{ zIndex: 1000, position: 'absolute', bottom: 25, width: '100%', justifyContent: 'center', alignItems: 'center' }}>
+      <View style={styles.iconView}>
         <Icon
           name="close-circle-sharp"
           size={80}
@@ -177,6 +162,33 @@ const styles = StyleSheet.create({
     backgroundColor: '#4ad991',
     // borderRadius: 50,
   },
+  RNCameraView: {
+    width: Dimensions.get('screen').width,
+    height: Dimensions.get('screen').height,
+    top: 0,
+    left: 0,
+    position: 'absolute',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
+  qrcodeView: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  qrcodeImg: {
+    width: getWidthDp(600),
+    height: getWidthDp(600),
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 10
+  },
+  iconView: {
+    zIndex: 1000,
+    position: 'absolute',
+    bottom: 25,
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center'
+  }
 });
 
 export default ScanQRCode;

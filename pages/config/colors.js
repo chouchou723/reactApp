@@ -50,4 +50,10 @@ export default {
   ok: '#1fd0a2',
   unknow: '#cccccc',
   green100: '#d1f7d5',
+
+  selectedbg: '#e0ffff',
+  underlayColor: "#DDDDDD",
+  borderBottomColor: '#F5F5F5',
+  oldlace: 'oldlace',
+  textColor: '#888888'
 };

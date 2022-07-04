@@ -38,7 +38,7 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <DrawerContentScrollView {...props}
-        style={{ backgroundColor: colors.bg1 }}
+        style={styles.drawerContentScrollViewBgColor}
         scrollEnabled={false}
 
       >
@@ -58,10 +58,10 @@ export default (props) => {
             rounded
           />
 
-          <Text h4 style={[styles.itemLeft, { marginTop: getHeightDp(25), color: colors.grey1 }]}>{userName}</Text>
-          <Text h5 style={[styles.itemLeft, { color: colors.grey3 }]}>{roleName}</Text>
-          <View style={{ borderTopColor: colors.grey50, borderTopWidth: 1, marginTop: getHeightDp(40), paddingTop: getHeightDp(40), paddingLeft: getWidthDp(40) }}>
-            <Text style={{ fontSize: getFontDp(30), color: colors.grey100, marginBottom: getHeightDp(40), }}>
+          <Text h4 style={[styles.itemLeft, styles.userNameText]}>{userName}</Text>
+          <Text h5 style={[styles.itemLeft, styles.roleNameColor]}>{roleName}</Text>
+          <View style={styles.settingView}>
+            <Text style={styles.settingText}>
               系统设置
             </Text>
           </View>
@@ -156,4 +156,26 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     height: getHeightDp(120),
   },
+  drawerContentScrollViewBgColor: {
+    backgroundColor: colors.bg1
+  },
+  userNameText: {
+    marginTop: getHeightDp(25),
+    color: colors.grey1
+  },
+  roleNameColor: {
+    color: colors.grey3
+  },
+  settingView: {
+    borderTopColor: colors.grey50,
+    borderTopWidth: 1,
+    marginTop: getHeightDp(40),
+    paddingTop: getHeightDp(40),
+    paddingLeft: getWidthDp(40)
+  },
+  settingText: {
+    fontSize: getFontDp(30),
+    color: colors.grey100,
+    marginBottom: getHeightDp(40)
+  }
 })

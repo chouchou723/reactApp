@@ -1,6 +1,6 @@
 import React from "react"
-import { View, Dimensions } from "react-native"
-import {  Text } from "@rneui/themed"
+import { View, Dimensions, StyleSheet } from "react-native"
+import { Text } from "@rneui/themed"
 import { colors } from "@config"
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -19,26 +19,38 @@ export default ({ otherHeight = 0, isBottom = true }) => {
   const tabBarHeight = isBottom ? useBottomTabBarHeight() : 0;
   const h = windowHeight - headerHeight - tabBarHeight - otherHeight
   return (
-    <View style={{
+    <View style={[{
       height: h,
-      flexDirection: 'column',
-      backgroundColor: colors.bg1,
-      justifyContent: 'center',
-      alignItems: 'center'
-    }}>
+    }, styles.container]}>
       {/* <Image
         source={empty}
         style={{ width: getWidthDp(200), height: getWidthDp(200) }}
       /> */}
-        <Lottie 
-     key="testlottie"
-      source={require('../home/components/lottieHomeIcon/icon/empyt.json')}
-      loop={false}
-      autoPlay
-      style={{height:getHeightDp(300),backgroundColor:'transparent'}}
+      <Lottie
+        key="testlottie"
+        source={require('../home/components/lottieHomeIcon/icon/empyt.json')}
+        loop={false}
+        autoPlay
+        style={styles.LottieSty}
 
-    />
-      <Text style={{ color: colors.grey2 }}>空空如也</Text>
+      />
+      <Text style={styles.textSty}>空空如也</Text>
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'column',
+    backgroundColor: colors.bg1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  LottieSty: {
+    height: getHeightDp(300),
+    backgroundColor: 'transparent'
+  },
+  textSty: {
+    color: colors.grey2
+  }
+})

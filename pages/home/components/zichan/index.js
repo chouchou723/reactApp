@@ -4,7 +4,8 @@ import {
   FlatList,
   TouchableHighlight,
   Animated,
-  RefreshControl
+  RefreshControl,
+  StyleSheet
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import { fetchApi, LoadingUtil } from '@utils'
@@ -220,10 +221,7 @@ export default (props) => {
 
   return (
     <WaterMarkViewCom>
-      <View style={{
-        backgroundColor: colors.bg1,
-        flex: 1
-      }}>
+      <View style={styles.container}>
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}
@@ -265,21 +263,35 @@ export default (props) => {
         onPressIn={() => navigation.navigate('zichan_add')}
       >
         <View
-          style={{
-            position: 'absolute',
-            bottom: getWidthDp(30),
-            right: getWidthDp(30),
-            width: getWidthDp(100),
-            height: getWidthDp(100),
-
-            backgroundColor: colors.blue,
-            justifyContent: 'center',
-            alignItems: 'center',
-            borderRadius: 25,
-          }}>
-          <Text style={{ color: 'white', fontSize: getFontDp(60), marginTop: -getHeightDp(5) }}>+</Text>
+          style={styles.view}>
+          <Text style={styles.text}>+</Text>
         </View>
       </TouchableHighlight>
     </WaterMarkViewCom>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: colors.bg1,
+    flex: 1
+  },
+  view: {
+    position: 'absolute',
+    bottom: getWidthDp(30),
+    right: getWidthDp(30),
+    width: getWidthDp(100),
+    height: getWidthDp(100),
+
+    backgroundColor: colors.blue,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 25,
+  },
+  text: {
+    color: colors.white,
+    fontSize: getFontDp(60),
+    marginTop: -getHeightDp(5)
+  }
+
+})

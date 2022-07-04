@@ -6,6 +6,7 @@ import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
 import { getHeightDp, getWidthDp } from '@size';
 import { userInfohooks } from '@usehooks';
+import { colors } from '@/config';
 
 export default () => {
 
@@ -20,13 +21,9 @@ export default () => {
   }
 
   return (
-    <View style={[styles.container, {
-      // Try setting `flexDirection` to `"row"`.
-      flexDirection: "column",
-      color: 'black'
-    }]}>
-      <View style={{ flex: 2, backgroundColor: "#E0FFFF", justifyContent: 'center', alignItems: 'center' }} >
-        <View style={{ backgroundColor: "green", width: getWidthDp(100), height: getWidthDp(100), borderRadius: 50 }} >
+    <View style={styles.container}>
+      <View style={styles.topView} >
+        <View style={styles.imageView} >
           <Image
             style={styles.tinyLogo}
             source={pimg}
@@ -34,7 +31,7 @@ export default () => {
         </View>
         <View style={styles.textview}><Text style={styles.textfont}>{userInfo.userName}</Text></View>
       </View>
-      <View style={{ flex: 3, backgroundColor: "white" }} >
+      <View style={styles.view} >
         <View style={styles.row}>
           <View><Text>角色</Text></View>
           <View><Text>{userInfo.roleName}</Text></View>
@@ -50,7 +47,7 @@ export default () => {
       </View>
       <View style={{ marginBottom: 0 }}>
         <Button
-          color='#DCDCDC'
+          color={colors.underlayColor}
           onPress={loginOut}
           title="退出1"
         />
@@ -65,10 +62,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     margin: getHeightDp(10),
     borderBottomWidth: 1,
-    borderBottomColor: '#F5F5F5'
+    borderBottomColor: colors.borderBottomColor
   },
   container: {
     flex: 1,
+    flexDirection: "column",
+    color: colors.black
   },
   tinyLogo: {
     width: getWidthDp(100),
@@ -83,7 +82,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: getHeightDp(8),
     paddingVertical: getHeightDp(6),
     borderRadius: 4,
-    backgroundColor: "oldlace",
+    backgroundColor: colors.oldlace,
     marginHorizontal: "1%",
     marginBottom: getHeightDp(6),
     textAlign: "center",
@@ -91,6 +90,22 @@ const styles = StyleSheet.create({
   textfont: {
     fontSize: 12,
     fontWeight: "500",
-    color: "green",
+    color: colors.green200,
+  },
+  topView: {
+    flex: 2,
+    backgroundColor: colors.selectedbg,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  imageView: {
+    backgroundColor: colors.green200,
+    width: getWidthDp(100),
+    height: getWidthDp(100),
+    borderRadius: 50
+  },
+  view: {
+    flex: 3,
+    backgroundColor: colors.white
   }
 });

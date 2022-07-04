@@ -191,12 +191,7 @@ export default forwardRef(({
     2: labelWidth3,
     3: labelWidth4
   }
-  const c = {
-    0: 'red',
-    1: 'green',
-    2: 'blue',
-    3: 'black'
-  }
+
   return (
     <View style={{
       width: '100%',

@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
-import colors from '@config/colors'
+import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
 import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
@@ -38,7 +38,6 @@ export default forwardRef(({
 
 
   useEffect(() => {
-    console.log(isOpen, 'fefefeopen')
     const fade = (v, t) => {
       Animated.timing(fadeAnim, {
         toValue: v,
@@ -90,14 +89,7 @@ export default forwardRef(({
         ]}
       >
         <View>
-          <View style={{
-            marginHorizontal: getWidthDp(16),
-            flex: 10,
-            paddingLeft: getWidthDp(20),
-            paddingRight: getWidthDp(20),
-          }}>
-
-
+          <View style={styles.container}>
             <RadioPicker
               ref={warnLevelRef}
               title='告警级别'
@@ -106,16 +98,10 @@ export default forwardRef(({
               { name: "轻微", id: 'Minor' }]}
             />
 
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginTop: getHeightDp(30),
-              paddingRight: getWidthDp(10),
-            }}>
+            <View style={styles.deviceTypeView}>
               <Text style={[styles.title]}>设备类型</Text>
               <Icon
-                style={{ color: 'black', }}
+                style={styles.deviceTypeIconColor}
                 onPress={() => {
                   deviceTypeRef.current.handleClearState()
                 }}
@@ -124,12 +110,7 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={{
-              flexDirection: 'row',
-              marginTop: getHeightDp(30),
-              borderColor: colors.blue100,
-              borderWidth: 1,
-            }}>
+            <View style={styles.deviceTypeSelectView}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={deviceTypeRef}
@@ -143,35 +124,20 @@ export default forwardRef(({
 
           </View>
 
-          <View style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            flex: 1,
-            height: getHeightDp(90)
-          }}>
+          <View style={styles.operationView}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
-              <View style={{
-                flex: 1,
-                backgroundColor: colors.blue100,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-                <Text style={{ color: colors.primary }}>重置</Text>
+              <View style={styles.resetView}>
+                <Text style={styles.resetTextColor}>重置</Text>
               </View>
             </TouchableOpacity>
             <TouchableHighlight
               activeOpacity={0.6}
-              underlayColor="#DDDDDD"
+              underlayColor={colors.underlayColor}
               onPress={handleSubmit}
               style={{ flex: 1 }}
             >
-              <View style={{
-                flex: 1,
-                backgroundColor: colors.primary,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-                <Text style={{ color: '#fff' }}>确定</Text>
+              <View style={styles.submitView}>
+                <Text style={styles.submitTextColor}>确定</Text>
               </View>
             </TouchableHighlight>
           </View>
@@ -208,11 +174,11 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   noselectText: {
-    color: 'black',
+    color: colors.black,
     fontSize: 12
   },
   selectedbg: {
-    backgroundColor: '#e0ffff',
+    backgroundColor: colors.selectedbg,
   },
   noselectbg: {
     backgroundColor: colors.grey5,
@@ -229,6 +195,52 @@ const styles = StyleSheet.create({
     height: getHeightDp(110),
     flex: 5,
     justifyContent: 'space-between'
+  },
+  container: {
+    marginHorizontal: getWidthDp(16),
+    flex: 10,
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
+  },
+  deviceTypeView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: getHeightDp(30),
+    paddingRight: getWidthDp(10),
+  },
+  deviceTypeIconColor: {
+    color: colors.black
+  },
+  deviceTypeSelectView: {
+    flexDirection: 'row',
+    marginTop: getHeightDp(30),
+    borderColor: colors.blue100,
+    borderWidth: 1,
+  },
+  operationView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    flex: 1,
+    height: getHeightDp(90)
+  },
+  resetView: {
+    flex: 1,
+    backgroundColor: colors.blue100,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  resetTextColor: {
+    color: colors.primary
+  },
+  submitView: {
+    flex: 1,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  submitTextColor: {
+    color: colors.white
   }
 
 })

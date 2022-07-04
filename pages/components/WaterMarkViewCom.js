@@ -2,7 +2,9 @@ import React from 'react';
 import { WatermarkView } from 'react-native-watermark-component';
 import { colors } from '@config';
 import { userInfohooks } from '@usehooks';
-
+import {
+  StyleSheet
+} from 'react-native';
 
 const WaterMarkViewCom = ({ children }) => {
 
@@ -10,16 +12,13 @@ const WaterMarkViewCom = ({ children }) => {
 
   return (
     <WatermarkView
-    foreground={false}
+      foreground={false}
       watermark={userName}
       itemWidth={160}
       itemHeight={100}
       rotateZ={-30}
-      
-      watermarkTextStyle={{
-        fontSize: 16,
-        color: colors.grey5,
-      }}
+
+      watermarkTextStyle={styles.watermarkTextStyle}
     >
       {children}
     </WatermarkView>
@@ -27,3 +26,10 @@ const WaterMarkViewCom = ({ children }) => {
 }
 
 export default WaterMarkViewCom
+
+const styles = StyleSheet.create({
+  watermarkTextStyle: {
+    fontSize: 16,
+    color: colors.grey5,
+  }
+})

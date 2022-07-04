@@ -113,13 +113,7 @@ export default forwardRef(({
         ]}
       >
         <View>
-          <View style={{
-            marginHorizontal: getWidthDp(16),
-            flex: 10,
-            paddingLeft: getWidthDp(20),
-            paddingRight: getWidthDp(20),
-          }}>
-
+          <View style={styles.container}>
 
             <RadioPicker
               ref={assetStatusRef}
@@ -127,16 +121,10 @@ export default forwardRef(({
               data={assetStatusData}
             />
 
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginTop: getHeightDp(30),
-              paddingRight: getWidthDp(10),
-            }}>
+            <View style={styles.manufacturerView}>
               <Text style={[styles.title]}>厂商型号</Text>
               <Icon
-                style={{ color: 'black' }}
+                style={styles.iconColor}
                 onPress={() => {
                   manufacturerRef.current.handleClearState()
                 }}
@@ -145,12 +133,7 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={{
-              flexDirection: 'row',
-              marginTop: getHeightDp(30),
-              borderColor: colors.blue100,
-              borderWidth: 1,
-            }}>
+            <View style={styles.manufacturerSelectView}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={manufacturerRef}
@@ -166,16 +149,10 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginTop: getHeightDp(30),
-              paddingRight: getWidthDp(10),
-            }}>
+            <View style={styles.deviceTypeView}>
               <Text style={[styles.title]}>资产类型</Text>
               <Icon
-                style={{ color: 'black' }}
+                style={styles.iconColor}
                 onPress={() => {
                   deviceTypeRef.current.handleClearState()
                 }}
@@ -184,12 +161,7 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={{
-              flexDirection: 'row',
-              marginTop: getHeightDp(15),
-              borderColor: colors.blue100,
-              borderWidth: 1,
-            }}>
+            <View style={styles.deviceTypeSelectView}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={deviceTypeRef}
@@ -206,36 +178,20 @@ export default forwardRef(({
               />
             </View>
           </View>
-          <View style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            flex: 1,
-            marginTop: getHeightDp(80),
-            height: getHeightDp(90)
-          }}>
+          <View style={styles.operationView}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
-              <View style={{
-                flex: 1,
-                backgroundColor: colors.blue100,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-                <Text style={{ color: colors.primary }}>重置</Text>
+              <View style={styles.resetView}>
+                <Text style={styles.resetText}>重置</Text>
               </View>
             </TouchableOpacity>
             <TouchableHighlight
               activeOpacity={0.6}
-              underlayColor="#DDDDDD"
+              underlayColor={colors.underlayColor}
               onPress={handleSubmit}
               style={{ flex: 1 }}
             >
-              <View style={{
-                flex: 1,
-                backgroundColor: colors.primary,
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-                <Text style={{ color: '#fff' }}>确定</Text>
+              <View style={styles.submitView}>
+                <Text style={styles.submitText}>确定</Text>
               </View>
             </TouchableHighlight>
           </View>
@@ -269,11 +225,11 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   noselectText: {
-    color: 'black',
+    color: colors.black,
     fontSize: 12
   },
   selectedbg: {
-    backgroundColor: '#e0ffff',
+    backgroundColor: colors.selectedbg
     // borderColor: colors.feishu9,
     // borderWidth: 1
   },
@@ -295,6 +251,66 @@ const styles = StyleSheet.create({
     height: getHeightDp(110),
     flex: 5,
     justifyContent: 'space-between'
+  },
+  container: {
+    marginHorizontal: getWidthDp(16),
+    flex: 10,
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
+  },
+  manufacturerView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: getHeightDp(30),
+    paddingRight: getWidthDp(10),
+  },
+  iconColor: {
+    color: colors.black
+  },
+  manufacturerSelectView: {
+    flexDirection: 'row',
+    marginTop: getHeightDp(30),
+    borderColor: colors.blue100,
+    borderWidth: 1,
+  },
+  deviceTypeView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: getHeightDp(30),
+    paddingRight: getWidthDp(10),
+  },
+  deviceTypeSelectView: {
+    flexDirection: 'row',
+    marginTop: getHeightDp(15),
+    borderColor: colors.blue100,
+    borderWidth: 1,
+  },
+  operationView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    flex: 1,
+    marginTop: getHeightDp(80),
+    height: getHeightDp(90)
+  },
+  resetView: {
+    flex: 1,
+    backgroundColor: colors.blue100,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  resetText: {
+    color: colors.primary
+  },
+  submitView: {
+    flex: 1,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  submitText: {
+    color: colors.white
   }
 
 })

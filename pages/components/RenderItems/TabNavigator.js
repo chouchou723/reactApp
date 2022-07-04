@@ -2,8 +2,8 @@ import React from 'react';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { ScrollView } from 'react-native-gesture-handler';
 import {
-    View,StyleSheet
-  } from 'react-native';
+  View, StyleSheet
+} from 'react-native';
 import { useCallback } from 'react';
 import { getHeightDp, getWidthDp } from '@size';
 
@@ -17,26 +17,26 @@ const TabNavigator = ({ titleItem, renderItem }) => {
           borderBottomWidth: 0,
           elevation: 0,
         },
-        tabBarItemStyle:{
-            width:getWidthDp(220),
+        tabBarItemStyle: {
+          width: getWidthDp(220),
         },
-        tabBarScrollEnabled:true
+        tabBarScrollEnabled: true
       }}
     >
-      {titleItem.map(({ name, data,key,type='' }, index) =>
+      {titleItem.map(({ name, data, key, type = '' }, index) =>
         <Tab.Screen
-          key={index+type+'tavig'}
+          key={index + type + 'tavig'}
           name={name}
           component={useCallback(
-            () => type?
-            <View style={styles.container}>
-                {renderItem(data,key)}
-                </View>:<ScrollView
+            () => type ?
+              <View style={styles.container}>
+                {renderItem(data, key)}
+              </View> : <ScrollView
                 showsVerticalScrollIndicator={false}
                 style={{ flex: 1 }}>
                 {renderItem(data)}
               </ScrollView>
-            , [data,type])
+            , [data, type])
           } />
       )}
     </Tab.Navigator>
@@ -45,6 +45,8 @@ const TabNavigator = ({ titleItem, renderItem }) => {
 
 export default TabNavigator
 const styles = StyleSheet.create({
-    container:{paddingLeft:getWidthDp(40),paddingRight:getWidthDp(40),
-    paddingTop:getHeightDp(40),height:'98%'}
-  })
+  container: {
+    paddingLeft: getWidthDp(40), paddingRight: getWidthDp(40),
+    paddingTop: getHeightDp(40), height: '98%'
+  }
+})

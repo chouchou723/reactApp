@@ -10,7 +10,7 @@ const DividerCom = ({ title, ps }) => {
       width={getWidthDp(5)}
       orientation="horizontal"
       subHeader={title}
-      subHeaderStyle={{ color: colors.grey1, fontSize: getFontDp(40), fontWeight: 'bold', }}
+      subHeaderStyle={styles.subHeaderStyle}
     />
     {
       ps ? (<Text style={styles.ps}>
@@ -21,21 +21,24 @@ const DividerCom = ({ title, ps }) => {
   </View>
 }
 
+export default DividerCom;
+
 const styles = StyleSheet.create({
   title: {
     flexDirection: "row",
     marginTop: getHeightDp(40),
     marginBottom: getHeightDp(30),
     paddingLeft: getWidthDp(40),
-    // fontWeight: 'bold',
-    // margin: '5%'
   },
   ps: {
     color: colors.grey300,
     fontSize: getFontDp(24),
     alignSelf: 'center',
     marginLeft: getWidthDp(10)
+  },
+  subHeaderStyle: {
+    color: colors.grey1,
+    fontSize: getFontDp(40),
+    fontWeight: 'bold',
   }
 });
-
-export default DividerCom; 

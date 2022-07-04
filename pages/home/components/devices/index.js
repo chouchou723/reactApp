@@ -4,6 +4,7 @@ import {
   FlatList,
   Animated,
   RefreshControl,
+  StyleSheet
 } from 'react-native';
 import { fetchApi, LoadingUtil } from '@utils'
 import { colors, commonSty } from '@config'
@@ -123,12 +124,12 @@ export default ({ navigation }) => {
         page: init ? 1 : searchResult.page
       })
     }
-    
+
     setIsrefresh(false)
     getData();
     if (scrollRef?.current?.scrollToOffset) {
-        scrollRef.current.scrollToOffset({ offset: 0 })
-      }
+      scrollRef.current.scrollToOffset({ offset: 0 })
+    }
   }
 
   useEffect(() => {
@@ -163,7 +164,7 @@ export default ({ navigation }) => {
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
-    //   tabBarIcon: props => <TabBarIcon {...props} />,
+      //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: commonSty.headerStyle,
       headerTitle: () => <HeaderTool
         title='监测'
@@ -206,10 +207,7 @@ export default ({ navigation }) => {
 
   return (
     <WaterMarkViewCom>
-      <View style={{
-        backgroundColor: colors.bg1,
-        flex: 1
-      }}>
+      <View style={styles.container}>
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}
@@ -222,7 +220,7 @@ export default ({ navigation }) => {
         />
 
         <View style={[
-          { width: '100%', }
+          { width: '100%' }
         ]}>
 
           <FlatList
@@ -249,6 +247,13 @@ export default ({ navigation }) => {
 
         </View>
       </View>
-    </WaterMarkViewCom>
+    </WaterMarkViewCom >
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: colors.bg1,
+    flex: 1
+  }
+})

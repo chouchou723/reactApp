@@ -3,14 +3,11 @@ import { useState, useEffect } from 'react';
 import {
   View,
   StyleSheet,
-  TextInput,
-  TouchableOpacity
 } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 
 import { fetchApi, TopMessageUtil } from '@utils'
-import { Text, Button, Input } from '@rneui/themed'
-import Icon from 'react-native-vector-icons/Ionicons';
+import { Text, Button, Input } from 'react-native-elements'
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 
@@ -111,7 +108,7 @@ const EditPwd = (props) => {
 
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
-          <Text style={{ color: colors.Critical }}>*</Text>
+          <Text style={styles.textColor}>*</Text>
           <Text style={styles.inputStyle}>原密码</Text>
         </View>
         <Input
@@ -122,7 +119,6 @@ const EditPwd = (props) => {
           placeholder={'请输入原密码'}
           placeholderTextColor={colors.grey100}
           onBlur={() => {
-            console.log(oriPwd, oldpwd, 1212)
             if (oriPwd !== oldpwd) {
               seterr1('原密码错误')
             } else {
@@ -141,7 +137,7 @@ const EditPwd = (props) => {
 
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
-          <Text style={{ color: colors.Critical }}>*</Text>
+          <Text style={styles.textColor}>*</Text>
           <Text style={styles.inputStyle}>新密码</Text>
         </View>
         <Input
@@ -162,7 +158,7 @@ const EditPwd = (props) => {
 
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
-          <Text style={{ color: colors.Critical }}>*</Text>
+          <Text style={styles.textColor}>*</Text>
           <Text style={styles.inputStyle}>确认新密码</Text>
         </View>
         <Input
@@ -194,8 +190,10 @@ export default EditPwd
 
 const styles = StyleSheet.create({
   outContent: {
-    backgroundColor: colors.white, flex: 1,
-    paddingLeft: getWidthDp(50), paddingRight: getWidthDp(50),
+    backgroundColor: colors.white,
+    flex: 1,
+    paddingLeft: getWidthDp(50),
+    paddingRight: getWidthDp(50),
     paddingTop: getHeightDp(40)
   },
   errFontSize: {
@@ -207,7 +205,11 @@ const styles = StyleSheet.create({
   inputSty: {
     marginVertical: getHeightDp(20)
   },
-  inputUserPwd: { borderBottomColor: colors.greyOutline, height: getHeightDp(60), borderBottomWidth: 0.5 },
+  inputUserPwd: {
+    borderBottomColor: colors.greyOutline,
+    height: getHeightDp(60),
+    borderBottomWidth: 0.5
+  },
   text_input2: {
     height: getHeightDp(70),
     marginTop: getHeightDp(10),
@@ -218,5 +220,11 @@ const styles = StyleSheet.create({
     padding: 0,
     // paddingLeft: getWidthDp(5)
   },
-  titleView: { flexDirection: 'row', marginLeft: getWidthDp(15) }
+  titleView: {
+    flexDirection: 'row',
+    marginLeft: getWidthDp(15)
+  },
+  textColor: {
+    color: colors.critical
+  }
 })

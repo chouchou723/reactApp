@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo, useContext } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 
 import {
   View,
@@ -13,8 +13,7 @@ import {
 } from 'react-native';
 
 import LinearGradient from 'react-native-linear-gradient';
-import { Image, Badge, Avatar } from '@rneui/themed'
-import { Text } from '@rneui/themed';
+import { Image, Badge, Avatar, Text } from 'react-native-elements'
 import Necharts from './components/necharts'
 import { fetchApi, LoadingUtil, ConfirmUtil } from '@utils'
 import img1 from './imgs/top1.png'
@@ -31,7 +30,7 @@ import { WaterMarkViewCom, DividerCom } from '@components'
 const windowWidth = Dimensions.get('window').width;
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useFocusEffect } from '@react-navigation/native';
-import { commonSty } from '@config'
+import { colors, commonSty } from '@config'
 import { PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks, useThemeColorsHooks } from '@usehooks';
 
@@ -84,7 +83,6 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
-  const colors = useThemeColorsHooks()
 
   const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
@@ -212,7 +210,7 @@ export default ({ navigation }) => {
             <MaterialIcons
               name="qr-code-scanner"
               size={25}
-              color='black'
+              color={colors.black}
               onPress={checkScan}
             />
           </View>
@@ -263,7 +261,7 @@ export default ({ navigation }) => {
         />
       }
     >
-      <View style={{ backgroundColor: colors.bg1 }}>
+      <View style={styles.echartView}>
         {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
@@ -308,7 +306,7 @@ export default ({ navigation }) => {
               <View style={styles.realTimeStatusView}>
                 <View>
                   <Text style={{ color: statusColorFontList[index], fontSize: getFontDp(60), fontWeight: '500' }}>{total > 99999 ? '99999+' : total}</Text>
-                  <Text style={[styles.realTimeStatusTitle, { color: colors.grey2 }]}>{title}</Text>
+                  <Text style={styles.realTimeStatusTitle}>{title}</Text>
                 </View>
                 <Image
                   style={index === 1 ? styles.imgSpc : styles.imgSty}
@@ -347,11 +345,11 @@ export default ({ navigation }) => {
 
                   <Text style={{ marginTop: getHeightDp(10) }}>
                     <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
-                      badgeStyle={{ width: getWidthDp(150), backgroundColor: colors.ok }} />
+                      badgeStyle={styles.badgeStyleOk} />
                   </Text>
                   <Text style={{ marginTop: getHeightDp(10) }}>
                     <Badge value={`异常:${warning > 99999 ? '99999+' : warning}`}
-                      badgeStyle={{ width: getWidthDp(150), backgroundColor: colors.critical }} />
+                      badgeStyle={styles.badgeStyleCritical} />
                   </Text>
                 </View>
 
@@ -425,7 +423,7 @@ const styles = StyleSheet.create({
     height: getWidthDp(80),
   },
   yy: {
-    shadowColor: "#000",
+    shadowColor: colors.white,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -489,17 +487,28 @@ const styles = StyleSheet.create({
   },
   realTimeStatusTitle: {
     paddingLeft: getWidthDp(10),
+    color: colors.grey2
   },
   dataCenterView: {
     elevation: 10,
     width: getWidthDp(80),
     height: getWidthDp(80),
-    backgroundColor: 'white',
+    backgroundColor: colors.white,
     borderRadius: getWidthDp(40),
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
     top: -getHeightDp(40),
+  },
+  echartView: {
+    backgroundColor: colors.bg1
+  },
+  badgeStyleOk: {
+    width: getWidthDp(150), backgroundColor: colors.ok
+  },
+  badgeStyleCritical: {
+    width: getWidthDp(150), backgroundColor: colors.critical
   }
+
 });
 
