@@ -22,19 +22,12 @@ import zichanDetails from '@/home/components/zichan/deviceDetails'
 import ZhiChanAdd from '@/home/components/zichan/add'
 import EditPwd from '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
-import { GlobalContext, GlobalProvider } from './globalContext'
-import { colors } from '@config';
-import { setCustomText } from '@utils'
+// import { GlobalContext, GlobalProvider } from './globalContext'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
-import { ThemeProvider, createTheme } from '@rneui/themed';
 import AsyncStorage from '@react-native-community/async-storage';
 import { ColorSchemeProvider, DynamicValue, useDynamicValue } from 'react-native-dynamic'
-import { globalThemes } from '@/config/theme';
-
 
 // import { defaultTheme } from '@rneui/base';
-
-
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -181,75 +174,52 @@ const RootRouteScreen = () => {
 }
 
 
-const ColorsView = (props) => {
 
-  const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
 
-  useEffect(() => {
-    const handleSetColor = ({ colorScheme }) => {
-      setGlobalInfo({ ...globalInfo, colors: globalThemes[colorScheme || 'light'] })
-    }
-    const appe = Appearance.addChangeListener(
-      handleSetColor
-    );
-    return () => {
-      appe.remove();
-    };
-  }, []);
+const App = () => {
 
   return (
+    // <GlobalProvider>
     <View
       style={{
         flex: 1,
       }}
     >
-      {props.children}
+      <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
+        <Drawer.Navigator
+          screenOptions={{ swipeEnabled: false }}
+          drawerType='slide'
+          drawerContent={
+            (props) =>
+              <CustomDrawerContent {...props} />
+          }
+        >
+          <Drawer.Screen name='root'
+            options={{ headerShown: false }}
+            component={RootRouteScreen} />
+          {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+        </Drawer.Navigator>
+      </NavigationContainer>
+      {<MyLoading
+        ref={(ref) => {
+          global.mLoadingComponentRef = ref;
+        }}
+      />}
+      {<AlertModal
+        ref={(ref) => {
+          global.mAlertModalComponentRef = ref;
+        }}
+      />}
+      {
+        <ConfirmModal
+          ref={(ref) => {
+            global.confirmModalComponentRef = ref;
+          }}>
+        </ConfirmModal>
+      }
+
     </View>
-  );
-}
-
-const App = () => {
-
-  return (
-    <GlobalProvider>
-      {/* <ThemeProvider theme={theme}> */}
-      <ColorsView>
-        <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
-          <Drawer.Navigator
-            screenOptions={{ swipeEnabled: false }}
-            drawerType='slide'
-            drawerContent={
-              (props) =>
-                <CustomDrawerContent {...props} />
-            }
-          >
-            <Drawer.Screen name='root'
-              options={{ headerShown: false }}
-              component={RootRouteScreen} />
-            {/* <Drawer.Screen name='Setting' component={<></>} /> */}
-          </Drawer.Navigator>
-        </NavigationContainer>
-        {<MyLoading
-          ref={(ref) => {
-            global.mLoadingComponentRef = ref;
-          }}
-        />}
-        {<AlertModal
-          ref={(ref) => {
-            global.mAlertModalComponentRef = ref;
-          }}
-        />}
-        {
-          <ConfirmModal
-            ref={(ref) => {
-              global.confirmModalComponentRef = ref;
-            }}>
-          </ConfirmModal>
-        }
-
-      </ColorsView>
-      {/* </ThemeProvider> */}
-    </GlobalProvider>
+    // </GlobalProvider> 
   );
 }
 export default App;
