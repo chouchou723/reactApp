@@ -7,7 +7,7 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Button } from '@rneui/themed'
+import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';

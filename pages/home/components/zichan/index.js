@@ -7,7 +7,7 @@ import {
   RefreshControl,
   StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import { colors, commonSty } from '@config'

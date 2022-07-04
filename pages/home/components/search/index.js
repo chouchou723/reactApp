@@ -5,7 +5,7 @@ import {
   TouchableOpacity, StyleSheet,
   Dimensions
 } from 'react-native';
-import { Text, Header } from '@rneui/themed';
+import { Text, Header } from 'react-native-elements';
 import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'

@@ -4,7 +4,7 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text, Button } from '@rneui/themed';
+import { Avatar, Text, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import { colors } from '@config'

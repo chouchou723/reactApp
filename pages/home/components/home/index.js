@@ -32,7 +32,7 @@ import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useFocusEffect } from '@react-navigation/native';
 import { colors, commonSty } from '@config'
 import { PERMISSIONS, request } from 'react-native-permissions';
-import { useBottomAnimatedHooks, userInfohooks, useThemeColorsHooks } from '@usehooks';
+import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
 
 const RenderItem = ({ index, item, total, colorList }) => {
   const leftSty = {
