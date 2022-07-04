@@ -17,9 +17,12 @@ import AlarmIcon from '@/home/components/lottieHomeIcon/alarmIcon'
 import AssetIcon from '@/home/components/lottieHomeIcon/assetIcon'
 import { getFontDp, getHeightDp } from '@size';
 import { colors } from '@/config';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
+  const { top,bottom } = useSafeAreaInsets();
 
   let compositeAnim = new Animated.Value(0);
 
@@ -56,7 +59,7 @@ function MyTabs({ navigation }) {
   return (
     <Tab.Navigator
     screenOptions={{
-        tabBarStyle: {height: getHeightDp(100),paddingTop:getHeightDp(10)},
+        tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
         tabBarActiveTintColor:colors.feishu1
       }}
       initialRouteName="home"

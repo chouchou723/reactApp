@@ -9,7 +9,8 @@ import {
   //   BackHandler,
   //   TouchableHighlight,
   Dimensions,
-  Keyboard
+  Keyboard,
+  Platform
 } from 'react-native';
 import {
   Input,
@@ -29,7 +30,7 @@ import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 // import { AlertModal } from '@components/Modal'
 import {
-  useSafeAreaInsets,
+  useSafeAreaInsets,useSafeAreaFrame
   // useSafeAreaFrame,
   // SafeAreaInsetsContext,SafeAreaView
 } from 'react-native-safe-area-context';
@@ -100,12 +101,13 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
   //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-  const { top } = useSafeAreaInsets();
-  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2;
+  const { top,bottom } = useSafeAreaInsets();
+  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
-  // console.log( useSafeAreaInsets(),statusBarHeight,'top')
+//   const {x, y, width, height,} = useSafeAreaFrame();
+  console.log( useSafeAreaInsets(),'top')
+const platform = Platform.OS;
   useEffect(() => {
-    // AsyncStorage.removeItem('userInfo');
     const getTokenFun = async () => {
       try {
         const token = await AsyncStorage.getItem('token')
@@ -167,8 +169,7 @@ function Login(props) {
 
     AsyncStorage.setItem('ipValue', ipValue)
     AsyncStorage.setItem('portValue', portValue)
-    AsyncStorage.setItem('selectedHttp', selectedHttp);
-    Keyboard.dismiss();
+    AsyncStorage.setItem('selectedHttp', selectedHttp)
     setIsVisible(false)
   }
 
@@ -282,6 +283,11 @@ function Login(props) {
     initIpPort();
     setIsIpValid(true);
     setIsPortValid(true);
+  }
+  const openIpModal = () => {
+    initIpPort();
+    setIsIpValid(true);
+    setIsPortValid(true);
     setIsVisible(true);
   }
   if (!isinit) {
@@ -294,7 +300,7 @@ function Login(props) {
       backgroundColor: colors.feishu3,
       alignItems: 'center',
       justifyContent: 'flex-start',
-      paddingTop: mtpx
+      paddingTop: mtpx-(bottom*1.5)
     }}>
       <StatusBar
         barStyle='dark-content'
@@ -302,47 +308,7 @@ function Login(props) {
       >
       </StatusBar>
       {/* <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} /> */}
-      <Modal
-        testID={'modal1'}
-        isVisible={modalvisible}
-        backdropOpacity={0.8}
-        animationIn="fadeIn"
-        animationOut="fadeOut"
-        animationInTiming={500}
-        animationOutTiming={500}
-        backdropTransitionInTiming={500}
-        backdropTransitionOutTiming={500}
-        style={{
-          alignItems: 'center',
-          margin: 0, padding: 0,
-          justifyContent: 'flex-start'
-        }}
-      >
-        <View style={{
-          width: getWidthDp(650), marginTop: mtpx - top,
-          height: getHeightDp(1000),
-        }}>
-          <Icon
-            style={{
-              color: colors.white,
-              position: 'absolute',
-              bottom: getHeightDp(20),
-              right: getWidthDp(50),
-            }}
-            name="gear"
-            size={28}
-            color={colors.grey500}
-            onPress={switchModal}
-          />
-          <View style={styles.guideTEXT}>
-            <Text >请先设置代理地址!</Text>
-            <Icon
-              name="hand-o-right"
-              size={28}
-              color={colors.grey500} />
-          </View >
-        </View >
-      </Modal >
+     
       <View style={styles.containerBody}>
         <Image source={require('./images/bg.png')} style={styles.style_image} />
         <Text style={styles.title}>HALO</Text>
@@ -421,15 +387,14 @@ function Login(props) {
               right: 0,
             }}
             name="gear"
-            size={getFontDp(50)}
+            size={28}
             color={colors.grey500}
-            onPress={switchModal}
+            onPress={openIpModal}
           />
         </View>
       </View>
-
       <Modal
-        testID={'modal'}
+        key='modalIp'
         isVisible={isVisible}
         backdropOpacity={0.8}
         animationIn="zoomInDown"
@@ -521,11 +486,10 @@ function Login(props) {
                 ref={ipInput}
               />
             </View>
-            <View style={{
-              width: getWidthDp(50), height: getHeightDp(40),
-            }}>
-              <Text>:</Text>
-            </View>
+          <View style={platform==='ios'?{height:getHeightDp(40),width:getWidthDp(40),justifyContent:'center'}:{width:getWidthDp(40),height:getHeightDp(40),}}>
+            <Text>:</Text>
+
+              </View>
             <View >
               <Input
                 //   containerStyle={{
@@ -561,7 +525,7 @@ function Login(props) {
               height: getHeightDp(80),
               flexDirection: 'row',
               justifyContent: 'space-around',
-              backgroundColor: colors.white,
+              backgroundColor: 'white',
               borderRadius: 5
             }}>
             <Button
@@ -594,6 +558,49 @@ function Login(props) {
 
         </View >
       </Modal >
+      <Modal
+        key="modalhint"
+        isVisible={modalvisible}
+        onModalHide={()=>{setIsVisible(true)}}
+        backdropOpacity={0.8}
+        animationIn="fadeIn"
+        animationOut="fadeOut"
+        animationInTiming={500}
+        animationOutTiming={500}
+        backdropTransitionInTiming={500}
+        backdropTransitionOutTiming={500}
+        style={{
+          alignItems: 'center',
+          margin: 0, padding: 0,
+          justifyContent: 'flex-start'
+        }}
+      >
+        <View style={{
+          width: getWidthDp(650), marginTop: mtpx - top,
+          height: getHeightDp(1000),
+        }}>
+          <Icon
+            style={{
+              color: 'white',
+              position: 'absolute',
+              bottom: getHeightDp(20),
+              right: getWidthDp(50),
+            }}
+            name="gear"
+            size={28}
+            color={colors.grey500}
+            onPress={switchModal}
+          />
+          <View style={styles.guideTEXT}>
+            <Text >请先设置代理地址!</Text>
+            <Icon
+              name="hand-o-right"
+              size={28}
+              color={colors.grey500} />
+          </View >
+        </View >
+      </Modal >
+    
 
     </View >
   );
@@ -617,6 +624,13 @@ const styles = StyleSheet.create({
     // marginTop:getHeightDp(150),
     backgroundColor: 'white',
     elevation: 15,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 2,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
     alignItems: 'center',
   },
   guideView: {
@@ -631,7 +645,7 @@ const styles = StyleSheet.create({
     height: getHeightDp(100),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.white,
+    backgroundColor: 'white',
     position: 'absolute',
     bottom: 0,
     alignSelf: 'center'
@@ -650,7 +664,15 @@ const styles = StyleSheet.create({
     padding: getWidthDp(20),
     // justifyContent: 'space-around',
     elevation: 10,
-    alignItems: 'center'
+    alignItems: 'center',
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 2,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
   inputUserPwd: { borderBottomColor: colors.greyOutline, height: getHeightDp(60), borderBottomWidth: 0.5 },
   loginButton: {
@@ -735,7 +757,7 @@ const styles = StyleSheet.create({
   //   },
   dropdown: {
     // height: getHeightDp(30),
-    height: getHeightDp(32),
+    height: getHeightDp(40),
 
     width: getWidthDp(180),
     marginLeft: getWidthDp(20),
