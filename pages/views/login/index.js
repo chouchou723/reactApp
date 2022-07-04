@@ -102,7 +102,7 @@ function Login(props) {
   const [isinit, setIsInit] = useState(false)
   //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
   const { top,bottom } = useSafeAreaInsets();
-  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+bottom;
+  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+1.5*bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
 //   const {x, y, width, height,} = useSafeAreaFrame();
 //   console.log( x,y,width,height,useSafeAreaInsets(),'top')
@@ -293,7 +293,7 @@ const platform = Platform.OS;
   if (!isinit) {
     return null
   }
-  console.log('loggggggggggggg')
+  console.log('loggggggggggggg',global.color )
   return (
     <View style={{
       height: Dimensions.get('screen').height,
