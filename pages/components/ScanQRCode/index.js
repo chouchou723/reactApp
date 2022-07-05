@@ -119,7 +119,7 @@ const ScanQRCode = (props) => {
         <Icon
           name="close-circle-sharp"
           size={80}
-          color={colors.white}
+          color={colors.pwhite}
           onPress={() => navigation.goBack()}
         />
       </View>

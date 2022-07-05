@@ -72,7 +72,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,},
+          { backgroundColor: isDarkMode?colors.dkGreyBgno:colors.pwhite,},
           { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
@@ -83,7 +83,7 @@ export default forwardRef(({
             <View style={styles.manufacturerView}>
               <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>厂商型号</Text>
               <Icon
-                style={styles.iconColor}
+                style={{color:isDarkMode?colors.pwhite:colors.pblack}}
                 onPress={() => {
                   manufacturerRef.current.handleClearState()
                 }}
@@ -111,7 +111,7 @@ export default forwardRef(({
             <View style={styles.dcView}>
               <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>上架位置</Text>
               <Icon
-                style={styles.iconColor}
+                style={{color:isDarkMode?colors.pwhite:colors.pblack}}
                 onPress={() => {
                   locationRef.current.handleClearState()
                 }}
@@ -216,9 +216,6 @@ const styles = StyleSheet.create({
     marginTop: getHeightDp(20),
     paddingRight: getWidthDp(10),
   },
-  iconColor: {
-    color: colors.black
-  },
   manufacturerSelectView: {
     flexDirection: 'row',
     marginTop: getHeightDp(30),
@@ -261,7 +258,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   submitText: {
-    color: colors.white
+    color: colors.pwhite
   }
 
 })

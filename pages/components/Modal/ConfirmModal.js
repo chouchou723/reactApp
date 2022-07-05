@@ -50,8 +50,7 @@ export default class ConfirmModal extends React.Component {
         backdropTransitionInTiming={1000}
         backdropTransitionOutTiming={10}
       >
-
-        <View style={[styles.modalSty,{ backgroundColor:this.state.theme?colors.dkGreyBg:colors.pwhite}]}>
+        <View style={[styles.modalSty,{ backgroundColor:this.state.theme?colors.dkGreyBgno:colors.pwhite}]}>
           <View
             style={[styles.boxTitle]}
           >
@@ -64,7 +63,7 @@ export default class ConfirmModal extends React.Component {
             </View>
           </View>
           <View
-            style={[styles.buttonView,{ backgroundColor: colors.white,}]}>
+            style={[styles.buttonView,{ backgroundColor: this.state.theme?colors.dkGreyBgno:colors.pwhite,}]}>
             <Button
               type="clear"
               title="取消"

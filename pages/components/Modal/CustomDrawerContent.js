@@ -116,23 +116,6 @@ export default (props) => {
             }}
           >
           </DrawerItem>
-          {/* <Button
-            onPress={() => {
-              AsyncStorage.removeItem('token', (e) => {
-                navigation.navigate('Login')
-              })
-            }}
-            title='退出'
-            icon={<Icon
-              name="exit-run"
-              size={30}
-              color={colors.white}
-              style={{ marginRight: getWidthDp(20) }}
-            />}
-            buttonStyle={styles.logoutButton1}
-            containerStyle={styles.logoutButton}
-            activeOpacity={0.8}
-          /> */}
 
         </View>
 

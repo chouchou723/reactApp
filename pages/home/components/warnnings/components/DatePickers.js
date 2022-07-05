@@ -279,9 +279,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingRight: getWidthDp(10),
   },
-  timeIconColor: {
-    color: colors.black
-  },
   pickerView: {
     marginTop: getHeightDp(30),
     height: getHeightDp(30),
@@ -301,8 +298,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  pickerRightIconColor: {
-    color: colors.black
-  }
 
 })

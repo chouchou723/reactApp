@@ -107,7 +107,7 @@ const EditPwd = (props) => {
 
 
   return <WaterMarkViewCom>
-    <View style={styles.outContent} >
+    <View style={[styles.outContent,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]} >
 
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
@@ -193,7 +193,6 @@ export default EditPwd
 
 const styles = StyleSheet.create({
   outContent: {
-    backgroundColor: colors.white,
     flex: 1,
     paddingLeft: getWidthDp(50),
     paddingRight: getWidthDp(50),

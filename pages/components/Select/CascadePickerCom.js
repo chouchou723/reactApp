@@ -58,7 +58,7 @@ const CascadePickerCom = ({
               confirmText: '确认',
               backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
               confirmStyle: styles.confirmStyle,
-              cancelStyle: styles.cancelStyle,
+              cancelStyle: {color: colors.grey2}
             }}
           /> : null}
       </View>
@@ -87,13 +87,7 @@ const styles = StyleSheet.create({
     paddingLeft: getWidthDp(20),
     paddingRight: getWidthDp(20)
   },
-  pickerStyle: {
-  
-  },
   confirmStyle: {
     color: colors.primary
   },
-  cancelStyle: {
-    color: colors.grey2
-  }
 })
