@@ -85,6 +85,8 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
 export default ({ navigation }) => {
     const isDarkMode = useDarkMode();
+  const placeholderColor =useDynamicValue(colors.pwhite,colors.grey500)
+
   const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
   const [naguantotal, setnaguantotal] = useState({
@@ -211,7 +213,7 @@ export default ({ navigation }) => {
             <MaterialIcons
               name="qr-code-scanner"
               size={25}
-              color={useDynamicValue(colors.pblack,colors.pwhite)}
+              color={isDarkMode?colors.pwhite:colors.pblack}
               onPress={checkScan}
             />
           </View>
@@ -219,8 +221,7 @@ export default ({ navigation }) => {
       )
     });
   }, [
-    userInfo,
-    compositeAnim
+    userInfo,isDarkMode
   ]);
 
   useFocusEffect(
@@ -242,7 +243,6 @@ export default ({ navigation }) => {
       return () => backHandler.remove();
     }, [])
   );
-  const placeholderColor =useDynamicValue(colors.pwhite,colors.grey500)
   return (
     <ScrollView
       ref={scrollViewRef}

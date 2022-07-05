@@ -24,24 +24,25 @@ const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
   const { top,bottom } = useSafeAreaInsets();
+  const tit = useDynamicValue(colors.grey3,colors.greyOutline)
 
   let compositeAnim = new Animated.Value(0);
 
-  const runDong = () => {
-    Animated.sequence([
-      Animated.timing(compositeAnim, {
-        toValue: -10,
-        easing: Easing.linear,
-        useNativeDriver: true
-      }),
+//   const runDong = () => {
+//     Animated.sequence([
+//       Animated.timing(compositeAnim, {
+//         toValue: -10,
+//         easing: Easing.linear,
+//         useNativeDriver: true
+//       }),
 
-      Animated.timing(compositeAnim, {
-        toValue: 0,
-        easing: Easing.elastic(2),
-        useNativeDriver: true
-      }),
-    ]).start();
-  }
+//       Animated.timing(compositeAnim, {
+//         toValue: 0,
+//         easing: Easing.elastic(2),
+//         useNativeDriver: true
+//       }),
+//     ]).start();
+//   }
 
 //   const animatedStyles = [{ translateY: compositeAnim }]
 //   const animationRef = React.useRef(null)
@@ -54,7 +55,6 @@ function MyTabs({ navigation }) {
 //       useNativeDriver: false
 //     }).start();
 //   }
-const tit = useDynamicValue(colors.grey3,colors.greyOutline)
 
   return (
     <Tab.Navigator
