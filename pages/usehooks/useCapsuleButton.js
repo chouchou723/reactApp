@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   View,
-  TouchableOpacity,
+  TouchableHighlight,
 } from 'react-native';
 import {
   Text
@@ -22,17 +22,14 @@ const useCapsuleButton = (data = []) => {
   const left = {
     borderTopLeftRadius: borderRadiusValue,
     borderBottomLeftRadius: borderRadiusValue,
-    backgroundColor: sindex === 0 ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite
   }
   const middle = {
     // borderTopLeftRadius: borderRadiusValue,
     // borderBottomLeftRadius: borderRadiusValue,
-    backgroundColor: sindex === 1 ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite
   }
   const right = {
     borderTopRightRadius: borderRadiusValue,
     borderBottomRightRadius: borderRadiusValue,
-    backgroundColor: sindex === 2 ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite
   }
   React.useLayoutEffect(() => {
     navigation.setOptions({
@@ -40,7 +37,7 @@ const useCapsuleButton = (data = []) => {
         <View
           style={{
             width: '80%',
-            backgroundColor: isDarkMode?colors.black:colors.pwhite,
+           
           }}>
           <View style={{
             flexDirection: 'row',
@@ -51,24 +48,28 @@ const useCapsuleButton = (data = []) => {
           }}>
             {
               data.map((name, index) =>
-                <TouchableOpacity onPress={() => setSindex(index)} key={'assetDetail' + index}>
+                <TouchableHighlight onPress={() => setSindex(index)} key={'assetDetail' + index}
+               style={{borderTopLeftRadius:index===0?20:0,borderBottomLeftRadius:index===0?20:0,
+                borderTopRightRadius:index===2?20:0,borderBottomRightRadius:index===2?20:0}}
+                >
                   <View style={[{
                     width: getWidthDp(160),
                     height: getHeightDp(60),
                     justifyContent: 'center',
-                    alignItems: 'center'
-                  }, index === 0 ? left : index === 1 ? middle : right,
+                    alignItems: 'center',
+                    backgroundColor: sindex === index ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite,
+                  }, index === 0 ? left : index ===2 ? right : '',
                   ]}>
                     <Text style={[{ color: sindex === index ? colors.pwhite : colors.primary2 },
                     { fontSize: getFontDp(25) }]}>{name}</Text>
                   </View>
-                </TouchableOpacity>
+                </TouchableHighlight>
               )
             }
           </View >
         </View>
     });
-  }, [navigation, sindex]);
+  }, [ sindex,isDarkMode]);
 
   return sindex
 }

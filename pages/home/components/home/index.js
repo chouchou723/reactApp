@@ -55,7 +55,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
   return (
     <LinearGradient
-      colors={[useDynamicValue(colors.pwhite,colors.grey3),colors.unknow,]}
+      colors={[useDynamicValue(colors.pwhite,colors.grey500),colors.unknow,]}
       locations={[0.95, 1]}
       style={[
         styles.linearGradientContainer,
@@ -243,7 +243,7 @@ const styles =useDynamicValue(dyst);
       return () => backHandler.remove();
     }, [])
   );
-  const placeholderColor =useDynamicValue(colors.pwhite,colors.grey3)
+  const placeholderColor =useDynamicValue(colors.pwhite,colors.grey500)
   return (
     <ScrollView
       ref={scrollViewRef}
@@ -437,8 +437,8 @@ const dyst =new DynamicStyleSheet({
     elevation: 15,
   },
   linearGradientContainer: {
-    flex: 1,
-    backgroundColor: 'white',
+    flexBasis:'20.1%',
+    // backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
     height: getHeightDp(100),

@@ -20,9 +20,9 @@ import { WaterMarkViewCom } from '@components'
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
   const isDarkMode = useDarkMode()
-
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
+  console.log(route.params.item,'route.params.item')
   const  item  = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
   const {

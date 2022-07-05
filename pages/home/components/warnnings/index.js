@@ -140,7 +140,7 @@ export default (props) => {
     setShowFoot(0)
     setPage(init ? 1 : page)
     setIsrefresh(false);
-    if (scrollRef?.current?.scrollToOffset) {
+    if (init&&scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }

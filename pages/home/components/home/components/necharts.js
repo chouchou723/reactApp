@@ -19,7 +19,7 @@ export default ({ arrPre='', colorList, total,healthCnt }) => {
             // setArrpercent(arr);
             handleCanvas(arr)
         }
-    },[arrPre])
+    },[arrPre,isDarkMode])
   // api 之后 true
   // 0: {name: '健康', value: 1}
   // 1: {name: '轻微', value: 0}

@@ -61,20 +61,21 @@ export default (props) => {
             rounded
           />
 
-          <Text h4 style={[ styles.userNameText,{color:isDarkMode?colors.pwhite:colors.grey1}]}>{userInfo.userName}</Text>
+          <Text style={[ styles.userNameText,{color:isDarkMode?colors.pwhite:colors.pblack}]}>{userInfo.userName}</Text>
           <Text h5 style={[styles.roleNameColor]}>{userInfo.roleName}</Text>
-          <View style={styles.settingView}>
+          <View style={[styles.settingView,{ borderTopColor:isDarkMode?colors.greyOutline: colors.grey50,}]}>
             <Text style={styles.settingText}>
               系统设置
             </Text>
           </View>
           <DrawerItem
             label="修改密码"
+            labelStyle={{color:isDarkMode?colors.pwhite:colors.grey500}}
             icon={() => {
               return (<Icon
                 name="comment-edit-outline"
                 size={30}
-                color={colors.grey300}
+                color={colors.ok}
               />)
             }}
             onPress={() => {
@@ -84,6 +85,7 @@ export default (props) => {
           </DrawerItem>
           <DrawerItem
             label="关于程序"
+             labelStyle={{color:isDarkMode?colors.pwhite:colors.grey500}}
             icon={() => {
               return (<Icon
                 name="cellphone-information"
@@ -98,6 +100,7 @@ export default (props) => {
           </DrawerItem>
           <DrawerItem
             label="退出账号"
+             labelStyle={{color:isDarkMode?colors.pwhite:colors.grey500}}
             icon={() => {
               return (<Icon
                 name="exit-run"
@@ -162,13 +165,16 @@ const styles = StyleSheet.create({
   },
   userNameText: {
     marginTop: getHeightDp(25),
+    fontSize:getFontDp(50),
+    marginBottom:getHeightDp(10),
+    fontWeight:'bold'
    
   },
   roleNameColor: {
     color: colors.grey3
   },
   settingView: {
-    borderTopColor: colors.grey50,
+   
     borderTopWidth: 1,
     marginTop: getHeightDp(40),
     paddingTop: getHeightDp(40),

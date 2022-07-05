@@ -10,9 +10,11 @@ import { fetchApi, TopMessageUtil } from '@utils'
 import { Text, Button, Input } from '@rneui/themed'
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
+import { useDarkMode, useDynamicValue } from 'react-native-dynamic';
 
 
 const EditPwd = (props) => {
+    const isDarkMode = useDarkMode()
 
   const { navigation } = props
   const [oldpwd, setOldpwd] = useState('');
@@ -99,7 +101,7 @@ const EditPwd = (props) => {
         onPress={onPress}
       />
     });
-  }, [oriPwd, newPwd, confirmPwd]);
+  }, []);
 
 
 
@@ -109,15 +111,15 @@ const EditPwd = (props) => {
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
           <Text style={styles.textColor}>*</Text>
-          <Text style={styles.inputStyle}>原密码</Text>
+          <Text style={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}>原密码</Text>
         </View>
         <Input
           secureTextEntry={true}
           inputContainerStyle={styles.inputUserPwd}
           containerStyle={styles.text_input2}
-          inputStyle={styles.inputStyle}
+          inputStyle={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           placeholder={'请输入原密码'}
-          placeholderTextColor={colors.grey100}
+          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
           onBlur={() => {
             if (oriPwd !== oldpwd) {
               seterr1('原密码错误')
@@ -138,15 +140,15 @@ const EditPwd = (props) => {
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
           <Text style={styles.textColor}>*</Text>
-          <Text style={styles.inputStyle}>新密码</Text>
+          <Text style={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}>新密码</Text>
         </View>
         <Input
           secureTextEntry={true}
           inputContainerStyle={styles.inputUserPwd}
           containerStyle={styles.text_input2}
-          inputStyle={styles.inputStyle}
+          inputStyle={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           placeholder={'请输入原密码'}
-          placeholderTextColor={colors.grey100}
+          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
           onBlur={isValidNewPwd}
           onChangeText={password => setNewPwd(password)}
           value={newPwd}
@@ -159,15 +161,15 @@ const EditPwd = (props) => {
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
           <Text style={styles.textColor}>*</Text>
-          <Text style={styles.inputStyle}>确认新密码</Text>
+          <Text style={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}>确认新密码</Text>
         </View>
         <Input
           secureTextEntry={true}
           inputContainerStyle={styles.inputUserPwd}
           containerStyle={styles.text_input2}
-          inputStyle={styles.inputStyle}
+          inputStyle={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           placeholder={'请确认新密码'}
-          placeholderTextColor={colors.grey100}
+          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
           onBlur={() => {
             if (confirmPwd !== newPwd) {
               seterr3('两次密码不一致!')
@@ -225,6 +227,7 @@ const styles = StyleSheet.create({
     marginLeft: getWidthDp(15)
   },
   textColor: {
-    color: colors.critical
+    color: colors.critical,
+    marginRight:getWidthDp(10)
   }
 })

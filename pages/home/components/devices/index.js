@@ -129,7 +129,7 @@ export default ({ navigation }) => {
 
     setIsrefresh(false)
     getData();
-    if (scrollRef?.current?.scrollToOffset) {
+    if (init&&scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }

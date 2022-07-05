@@ -47,7 +47,6 @@ export default (props) => {
   const [createType, setCreateType] = useState(undefined)
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const isDarkMode = useDarkMode()
-console.log(isDarkMode,888)
 
   const conditionRef = useRef({
     manufacturer: undefined,
@@ -126,7 +125,7 @@ console.log(isDarkMode,888)
       setIsrefresh(false)
     }
     getData()
-    if (scrollRef?.current?.scrollToOffset) {
+    if (init&&scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -295,7 +294,7 @@ const styles = StyleSheet.create({
     borderRadius: 25,
   },
   text: {
-    color: colors.white,
+    color: colors.pwhite,
     fontSize: getFontDp(60),
     marginTop: -getHeightDp(5)
   }

@@ -1,6 +1,5 @@
 import React from 'react';
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
-import moment from 'moment';
 import { useFetchHooks } from '@usehooks';
 import { Empty } from '@/components';
 import ConfigRenderItem from '@/components/RenderItems/ConfigRenderItem'

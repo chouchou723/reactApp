@@ -16,6 +16,7 @@ export default {
   grey5: '#e1e8ee',
   dkGreyBg: '#232323',
   greyOutline: '#cbd2d9',
+  defaultGrey:'#f2f2f2',
   pblack:'black',
   pmodalBlack:'#000000d1',
   pwhite:'white',
