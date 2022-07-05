@@ -56,7 +56,7 @@ export default function SwipeListViewCom({ guid }) {
   const renderItem = data => (
     <TouchableHighlight
       activeOpacity={0.6}
-      underlayColor={colors.bg1}
+      underlayColor={colors.pwhite}
       onPress={() => navigate('warnDetails', { item: JSON.stringify(data.item) })}
       style={[styles.rowFront, {
         backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,

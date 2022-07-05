@@ -41,7 +41,7 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <DrawerContentScrollView {...props}
-        style={styles.drawerContentScrollViewBgColor}
+       
         scrollEnabled={false}
 
       >
@@ -116,23 +116,6 @@ export default (props) => {
             }}
           >
           </DrawerItem>
-          {/* <Button
-            onPress={() => {
-              AsyncStorage.removeItem('token', (e) => {
-                navigation.navigate('Login')
-              })
-            }}
-            title='退出'
-            icon={<Icon
-              name="exit-run"
-              size={30}
-              color={colors.white}
-              style={{ marginRight: getWidthDp(20) }}
-            />}
-            buttonStyle={styles.logoutButton1}
-            containerStyle={styles.logoutButton}
-            activeOpacity={0.8}
-          /> */}
 
         </View>
 
@@ -160,9 +143,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     height: getHeightDp(120),
   },
-  drawerContentScrollViewBgColor: {
-    backgroundColor: colors.bg1
-  },
+//   drawerContentScrollViewBgColor: {
+//   },
   userNameText: {
     marginTop: getHeightDp(25),
     fontSize: getFontDp(50),

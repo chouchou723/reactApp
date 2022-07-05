@@ -9,7 +9,7 @@ export default function AlarmIcon(focused) {
     // animationProgress.current = dd;
    Animated.timing(animationProgress.current, {
       toValue: 1,
-      duration: 1000,
+      duration: 2000,
       easing: Easing.bounce,
       useNativeDriver: false,
     }).start();

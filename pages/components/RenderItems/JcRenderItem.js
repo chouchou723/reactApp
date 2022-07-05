@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   View,
-  TouchableHighlight,
+  TouchableOpacity,
   StyleSheet
 } from 'react-native';
 import {
@@ -16,14 +16,14 @@ import { navigate } from '../../../RootNavigation';
 export default (renderProps, isDarkMode) => {
   const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType } = renderProps
   return (
-    <TouchableHighlight
-      activeOpacity={0.6}
-      underlayColor={colors.bg1}
-      onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
-      <Card containerStyle={{
+    <Card
+      containerStyle={{
         borderRadius: 10, elevation: 5, borderWidth: 0,
         backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite
       }}>
+      <TouchableOpacity
+        activeOpacity={0.6}
+        onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
         <View
           style={{
             marginBottom: getHeightDp(10),
@@ -54,8 +54,8 @@ export default (renderProps, isDarkMode) => {
             </View>
           )}
         </View>
-      </Card>
-    </TouchableHighlight>
+      </TouchableOpacity>
+    </Card>
 
   );
 }

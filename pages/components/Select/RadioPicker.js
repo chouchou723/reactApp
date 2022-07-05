@@ -60,7 +60,7 @@ export default forwardRef(({
             <View style={[
               state === id ? {
                 backgroundColor: colors.blue100,
-              } : { backgroundColor: isDarkMode ? colors.pblack : colors.grey50, },
+              } : { backgroundColor: isDarkMode ? colors.greyBlack : colors.grey50, },
               styles.selectView
             ]}>
               <Text

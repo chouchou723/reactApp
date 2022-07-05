@@ -86,7 +86,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, },
+          { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, },
           { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
@@ -169,17 +169,6 @@ const styles = StyleSheet.create({
     // paddingLeft: getWidthDp(20),
     // paddingRight: getWidthDp(20),
   },
-  selectItem: {
-    padding: getHeightDp(5)
-  },
-  selectText: {
-    color: colors.feishu7,
-    fontSize: 12
-  },
-  noselectText: {
-    color: colors.black,
-    fontSize: 12
-  },
   selectedbg: {
     backgroundColor: colors.selectedbg,
   },
@@ -212,9 +201,6 @@ const styles = StyleSheet.create({
     marginTop: getHeightDp(30),
     paddingRight: getWidthDp(10),
   },
-  deviceTypeIconColor: {
-    color: colors.black
-  },
   deviceTypeSelectView: {
     flexDirection: 'row',
     marginTop: getHeightDp(30),
@@ -243,7 +229,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   submitTextColor: {
-    color: colors.white
+    color: colors.pwhite
   }
 
 })

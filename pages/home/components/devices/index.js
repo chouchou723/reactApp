@@ -258,7 +258,6 @@ export default ({ navigation }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1,
     flex: 1
   }
 })

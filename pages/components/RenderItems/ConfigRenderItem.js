@@ -1,12 +1,8 @@
 import React from 'react';
-import {
-    View,
-    StyleSheet,
-} from 'react-native';
 import { colors } from '@config';
 import { getHeightDp, getFontDp, getWidthDp } from '@size';
 import LockTableView from './LockRenderTable';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import {useDarkMode } from 'react-native-dynamic';
 
 import { Empty } from '@/components';
 const titles = {
@@ -224,11 +220,3 @@ export default ({ data = [], tabtype = '' }) => {
     }
     return <Empty isBottom={false} />
 }
-
-const styles = StyleSheet.create({
-    container: {
-        backgroundColor: colors.white,
-        margin: getHeightDp(30),
-        borderRadius: 10
-    }
-})

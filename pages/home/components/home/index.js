@@ -33,10 +33,9 @@ import { useFocusEffect } from '@react-navigation/native';
 import { colors, commonSty } from '@config'
 import { PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
-import { DynamicStyleSheet, useDynamicValue } from 'react-native-dynamic';
+import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 
 const RenderItem = ({ index, item, total, colorList }) => {
-  const styles = useDynamicValue(dyst);
   const leftSty = {
     borderTopLeftRadius: 5,
     borderBottomLeftRadius: 5,
@@ -85,7 +84,9 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
-  const styles = useDynamicValue(dyst);
+  const isDarkMode = useDarkMode();
+  const placeholderColor = useDynamicValue(colors.pwhite, colors.grey500)
+
   const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
   const [naguantotal, setnaguantotal] = useState({
@@ -203,7 +204,7 @@ export default ({ navigation }) => {
               title={userInfo.userName.slice(0, 1)}
               containerStyle={{ backgroundColor: colors[userInfo.color] }}
             />
-            <Text h4 style={styles.headerTitle}>首页</Text>
+            <Text h4 style={[styles.headerTitle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>首页</Text>
           </View>
           <View style={{
             flexDirection: 'row',
@@ -212,7 +213,7 @@ export default ({ navigation }) => {
             <MaterialIcons
               name="qr-code-scanner"
               size={25}
-              color={useDynamicValue(colors.pblack, colors.pwhite)}
+              color={isDarkMode ? colors.pwhite : colors.pblack}
               onPress={checkScan}
             />
           </View>
@@ -220,8 +221,7 @@ export default ({ navigation }) => {
       )
     });
   }, [
-    userInfo,
-    compositeAnim
+    userInfo, isDarkMode
   ]);
 
   useFocusEffect(
@@ -243,7 +243,6 @@ export default ({ navigation }) => {
       return () => backHandler.remove();
     }, [])
   );
-  const placeholderColor = useDynamicValue(colors.pwhite, colors.grey500)
   return (
     <ScrollView
       ref={scrollViewRef}
@@ -263,13 +262,13 @@ export default ({ navigation }) => {
         />
       }
     >
-      <View style={styles.echartView}>
+      <View >
         {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
           useMemo(() => {
             return (
-              <>
+              <WaterMarkViewCom>
 
                 <Necharts
                   arrPre={arrPre}
@@ -277,7 +276,7 @@ export default ({ navigation }) => {
                   total={total}
                   healthCnt={healthCnt}
                 />
-              </>
+              </WaterMarkViewCom>
             )
           }, [arrPre])
         }
@@ -308,7 +307,7 @@ export default ({ navigation }) => {
               <View style={styles.realTimeStatusView}>
                 <View>
                   <Text style={{ color: statusColorFontList[index], fontSize: getFontDp(60), fontWeight: '500' }}>{total > 99999 ? '99999+' : total}</Text>
-                  <Text style={styles.realTimeStatusTitle}>{title}</Text>
+                  <Text style={{ color: isDarkMode ? colors.pwhite : colors.grey2 }}>{title}</Text>
                 </View>
                 <Image
                   style={index === 1 ? styles.imgSpc : styles.imgSty}
@@ -321,7 +320,7 @@ export default ({ navigation }) => {
         {dClist.length > 0 ? (
           <WaterMarkViewCom>
 
-            <DividerCom title="数据中心" ps="(仅统计设备数)" />
+            <DividerCom title="数据中心" ps="(仅统计设备数)" isDark={isDarkMode} />
 
             <View style={[styles.row3]}>
               {dClist.map(({ health, warning, name }, index) =>
@@ -333,7 +332,7 @@ export default ({ navigation }) => {
                   key={name + 'dc'}
                 >
 
-                  <View style={styles.dataCenterView}>
+                  <View style={[styles.dataCenterView, { backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }]}>
                     <Image
                       style={styles.imgSty1}
                       source={sjzx}
@@ -341,7 +340,7 @@ export default ({ navigation }) => {
                   </View>
 
                   <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
-                    <Text style={styles.dcText}>
+                    <Text style={[styles.dcText, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>
                       {name}
                     </Text>
 
@@ -362,13 +361,13 @@ export default ({ navigation }) => {
           </WaterMarkViewCom>
         ) : (null)}
 
-      </View>
+      </View >
 
     </ScrollView >
   );
 }
 
-const dyst = new DynamicStyleSheet({
+const styles = StyleSheet.create({
   absolute: {
     position: "absolute",
     top: 0,
@@ -455,7 +454,7 @@ const dyst = new DynamicStyleSheet({
     alignItems: 'center',
     marginTop: getHeightDp(1),
   },
-  headerTitle: { marginLeft: getWidthDp(20), color: colors.headerTitle },
+  headerTitle: { marginLeft: getWidthDp(20), },
   AvatarView: {
     flexDirection: 'row',
     alignItems: "center",
@@ -490,30 +489,22 @@ const dyst = new DynamicStyleSheet({
     backgroundColor: 'rgba(255,255,255,0.1)',
     alignItems: 'center',
   },
-  realTimeStatusTitle: {
-    // paddingLeft: getWidthDp(10),
-    color: colors.grey2
-  },
   dataCenterView: {
     elevation: 10,
     width: getWidthDp(80),
     height: getWidthDp(80),
-    backgroundColor: colors.white,
     borderRadius: getWidthDp(40),
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
     top: -getHeightDp(40),
   },
-  echartView: {
-    backgroundColor: colors.bg1
-  },
   badgeStyleOk: {
-    width: getWidthDp(150), backgroundColor: colors.ok
+    width: getWidthDp(150), backgroundColor: colors.ok, borderColor: colors.ok
   },
-  dcText: { marginTop: getHeightDp(10), color: colors.black },
+  dcText: { marginTop: getHeightDp(10), },
   badgeStyleCritical: {
-    width: getWidthDp(150), backgroundColor: colors.critical
+    width: getWidthDp(150), backgroundColor: colors.critical, borderColor: colors.critical
   }
 
 });

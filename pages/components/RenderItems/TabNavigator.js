@@ -24,6 +24,7 @@ const TabNavigator = ({ titleItem, renderItem }) => {
         tabBarScrollEnabled: true
       }}
     >
+
       {titleItem.map(({ name, data, key, type = '' }, index) =>
         <Tab.Screen
           key={index + type + 'tavig'}
