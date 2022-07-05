@@ -1,6 +1,7 @@
 import React from 'react';
-import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
-import moment from 'moment';
+import { DetailRenderItem } from '@components/RenderItems';
+import { WaterMarkViewCom } from '@components'
+
 const ManageDetails = ({ info = {} }) => {
 
   const {
@@ -19,7 +20,8 @@ const ManageDetails = ({ info = {} }) => {
   ]
 
   return (
-    <DetailRenderItem data={data1} />
+    <WaterMarkViewCom>
+    <DetailRenderItem data={data1} /></WaterMarkViewCom>
   )
 }
 

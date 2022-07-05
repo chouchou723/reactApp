@@ -3,6 +3,7 @@ import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks } from '@usehooks';
 import { Empty } from '@/components';
 import ConfigRenderItem from '@/components/RenderItems/ConfigRenderItem'
+import { WaterMarkViewCom } from '@components'
 
 const ConfigDetails = ({ info = {} }) => {
   const info_res = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${info.guid}`)
@@ -44,7 +45,7 @@ const ConfigDetails = ({ info = {} }) => {
       titleItem={tabItem}
       renderItem={
         (data, key) => {
-          return <ConfigRenderItem key={key} data={data} tabtype={key} />
+          return<WaterMarkViewCom><ConfigRenderItem key={key} data={data} tabtype={key} /></WaterMarkViewCom> 
         }}
     />)
     :

@@ -1,6 +1,6 @@
 import { FlatList, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import React, { useRef } from 'react';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { useDarkMode } from 'react-native-dynamic';
 import { colors } from '@/config';
 
 export default function LockTableView(props) {
@@ -132,7 +132,7 @@ export default function LockTableView(props) {
  
     function renderLockTable() {
         const isDarkMode = useDarkMode()
-        return (<View style={{ flex: 1, backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite }}>
+        return (<View style={{ flex: 1, backgroundColor: isDarkMode?colors.dkGreyBg:colors.bgtest }}>
         {renderHeaderView()}
         <View style={{ flex: 1, flexDirection: 'row' }}>
           

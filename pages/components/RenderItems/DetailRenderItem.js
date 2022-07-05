@@ -23,7 +23,7 @@ export default ({ data = [] }) => {
     const isDarkMode = useDarkMode()
 
   return (
-    <View style={[styles.container,{ backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite,}]}>
+    <View style={[styles.container,{ backgroundColor:isDarkMode?colors.dkGreyBg:colors.bgwhitep9,}]}>
       {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
           key={'zzdl' + index}

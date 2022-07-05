@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { useCallback } from 'react';
 import { getHeightDp, getWidthDp } from '@size';
+import { WaterMarkViewCom } from '@components'
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -31,11 +32,11 @@ const TabNavigator = ({ titleItem, renderItem }) => {
             () => type ?
               <View style={styles.container}>
                 {renderItem(data, key)}
-              </View> : <ScrollView
+              </View> : <WaterMarkViewCom><ScrollView
                 showsVerticalScrollIndicator={false}
                 style={{ flex: 1 }}>
                 {renderItem(data)}
-              </ScrollView>
+              </ScrollView></WaterMarkViewCom>
             , [data, type])
           } />
       )}

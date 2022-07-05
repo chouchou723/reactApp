@@ -11,6 +11,7 @@ import { Text, Button, Input } from '@rneui/themed'
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useDarkMode, useDynamicValue } from 'react-native-dynamic';
+import { WaterMarkViewCom } from '@components'
 
 
 const EditPwd = (props) => {
@@ -105,7 +106,7 @@ const EditPwd = (props) => {
 
 
 
-  return <>
+  return <WaterMarkViewCom>
     <View style={styles.outContent} >
 
       <View style={styles.inputSty}>
@@ -184,7 +185,7 @@ const EditPwd = (props) => {
       </View>
       <Text style={styles.errFontSize}>{err3}</Text>
     </View>
-  </>
+  </WaterMarkViewCom>
 
 }
 

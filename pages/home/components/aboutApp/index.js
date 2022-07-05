@@ -14,12 +14,15 @@ import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
 import logo from '../../../images/logo.png'
 import DeviceInfo from 'react-native-device-info';
+import { WaterMarkViewCom } from '@components'
+
 const appVersion = DeviceInfo.getVersion();
 
 export default () => {
   const data = [{ name: '程序版本', value: appVersion }, { name: '开发团队', value: '智安维(上海)数据系统有限公司' }]
 
   return (
+    <WaterMarkViewCom>
     <View
       style={styles.outContainer}>
       <View style={styles.container}>
@@ -40,7 +43,7 @@ export default () => {
       </View>
 
     </View>
-
+    </WaterMarkViewCom>
   )
 }
 const styles = StyleSheet.create({
