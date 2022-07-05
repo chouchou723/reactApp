@@ -5,7 +5,7 @@ import {
   TouchableOpacity, StyleSheet,
   Dimensions
 } from 'react-native';
-import { Text, Header } from '@rneui/themed';
+import { Text, Header } from 'react-native-elements';
 import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'
@@ -81,7 +81,7 @@ export default (props) => {
       LoadingUtil.showLoading()
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
-console.log(res,'res===================')
+      console.log(res, 'res===================')
       setCount(res.count)
       setData([...data, ...res.data])
       setShowFoot(0)
@@ -139,8 +139,8 @@ console.log(res,'res===================')
     <>
       <View style={styles.container}>
         <Header
-          statusBarProps={{ backgroundColor:isDarkMode?colors.pblack: colors.pwhite}}
-          containerStyle={{ backgroundColor:isDarkMode?colors.pblack: colors.pwhite}}
+          statusBarProps={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
+          containerStyle={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
           centerComponent={
             <SearchBar
               value={inputv}
@@ -218,7 +218,7 @@ console.log(res,'res===================')
           ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
           onEndReachedThreshold={0.08}
           data={data}
-          renderItem={({item},isDark=isDarkMode)=>renderItem(item,isDark)}
+          renderItem={({ item }, isDark = isDarkMode) => renderItem(item, isDark)}
           keyExtractor={item => item.id}
           ListFooterComponent={<RenderFooter showFoot={showFoot} />}
         />

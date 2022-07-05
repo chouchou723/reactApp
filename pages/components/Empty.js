@@ -1,6 +1,6 @@
 import React from "react"
 import { View, Dimensions, StyleSheet } from "react-native"
-import { Text } from "@rneui/themed"
+import { Text } from "react-native-elements"
 import { colors } from "@config"
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';

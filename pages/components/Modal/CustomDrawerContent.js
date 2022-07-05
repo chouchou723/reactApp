@@ -4,7 +4,7 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text, Button } from '@rneui/themed';
+import { Avatar, Text, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import { colors } from '@config'
@@ -22,7 +22,7 @@ import { useDarkMode } from 'react-native-dynamic';
 
 export default (props) => {
   const navigation = useNavigation();
-  const [userInfo, setUserInfo] = useState({ userName: 'N/A',roleName:'',color:'feishu1' })
+  const [userInfo, setUserInfo] = useState({ userName: 'N/A', roleName: '', color: 'feishu1' })
   const isDrawerOpen = useDrawerStatus()
   const isDarkMode = useDarkMode()
 
@@ -35,7 +35,7 @@ export default (props) => {
     !userInfo.roleName && getUserInfo();
   }, [isDrawerOpen])
 
-//   const { userName = '', roleName = '', color = 'white' } = userInfo
+  //   const { userName = '', roleName = '', color = 'white' } = userInfo
 
 
   return (
@@ -54,23 +54,23 @@ export default (props) => {
             size={64}
             containerStyle={
               [
-              {
-                backgroundColor: colors[userInfo.color],
-              }]
+                {
+                  backgroundColor: colors[userInfo.color],
+                }]
             }
             rounded
           />
 
-          <Text style={[ styles.userNameText,{color:isDarkMode?colors.pwhite:colors.pblack}]}>{userInfo.userName}</Text>
+          <Text style={[styles.userNameText, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>{userInfo.userName}</Text>
           <Text h5 style={[styles.roleNameColor]}>{userInfo.roleName}</Text>
-          <View style={[styles.settingView,{ borderTopColor:isDarkMode?colors.greyOutline: colors.grey50,}]}>
+          <View style={[styles.settingView, { borderTopColor: isDarkMode ? colors.greyOutline : colors.grey50, }]}>
             <Text style={styles.settingText}>
               系统设置
             </Text>
           </View>
           <DrawerItem
             label="修改密码"
-            labelStyle={{color:isDarkMode?colors.pwhite:colors.grey500}}
+            labelStyle={{ color: isDarkMode ? colors.pwhite : colors.grey500 }}
             icon={() => {
               return (<Icon
                 name="comment-edit-outline"
@@ -85,7 +85,7 @@ export default (props) => {
           </DrawerItem>
           <DrawerItem
             label="关于程序"
-             labelStyle={{color:isDarkMode?colors.pwhite:colors.grey500}}
+            labelStyle={{ color: isDarkMode ? colors.pwhite : colors.grey500 }}
             icon={() => {
               return (<Icon
                 name="cellphone-information"
@@ -100,7 +100,7 @@ export default (props) => {
           </DrawerItem>
           <DrawerItem
             label="退出账号"
-             labelStyle={{color:isDarkMode?colors.pwhite:colors.grey500}}
+            labelStyle={{ color: isDarkMode ? colors.pwhite : colors.grey500 }}
             icon={() => {
               return (<Icon
                 name="exit-run"
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   drawBody: {
     height: getHeightDp(1334),
     paddingTop: getHeightDp(40),
-   paddingLeft: getWidthDp(40)
+    paddingLeft: getWidthDp(40)
 
   },
   logoutButton: {
@@ -165,16 +165,16 @@ const styles = StyleSheet.create({
   },
   userNameText: {
     marginTop: getHeightDp(25),
-    fontSize:getFontDp(50),
-    marginBottom:getHeightDp(10),
-    fontWeight:'bold'
-   
+    fontSize: getFontDp(50),
+    marginBottom: getHeightDp(10),
+    fontWeight: 'bold'
+
   },
   roleNameColor: {
     color: colors.grey3
   },
   settingView: {
-   
+
     borderTopWidth: 1,
     marginTop: getHeightDp(40),
     paddingTop: getHeightDp(40),

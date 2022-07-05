@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import {
   Text
-} from '@rneui/themed';
+} from 'react-native-elements';
 import { useNavigation } from '@react-navigation/native';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import { useDarkMode } from 'react-native-dynamic';
@@ -37,7 +37,7 @@ const useCapsuleButton = (data = []) => {
         <View
           style={{
             width: '80%',
-           
+
           }}>
           <View style={{
             flexDirection: 'row',
@@ -49,16 +49,18 @@ const useCapsuleButton = (data = []) => {
             {
               data.map((name, index) =>
                 <TouchableHighlight onPress={() => setSindex(index)} key={'assetDetail' + index}
-               style={{borderTopLeftRadius:index===0?20:0,borderBottomLeftRadius:index===0?20:0,
-                borderTopRightRadius:index===2?20:0,borderBottomRightRadius:index===2?20:0}}
+                  style={{
+                    borderTopLeftRadius: index === 0 ? 20 : 0, borderBottomLeftRadius: index === 0 ? 20 : 0,
+                    borderTopRightRadius: index === 2 ? 20 : 0, borderBottomRightRadius: index === 2 ? 20 : 0
+                  }}
                 >
                   <View style={[{
                     width: getWidthDp(160),
                     height: getHeightDp(60),
                     justifyContent: 'center',
                     alignItems: 'center',
-                    backgroundColor: sindex === index ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite,
-                  }, index === 0 ? left : index ===2 ? right : '',
+                    backgroundColor: sindex === index ? colors.primary2 : isDarkMode ? colors.dkGreyBg : colors.pwhite,
+                  }, index === 0 ? left : index === 2 ? right : '',
                   ]}>
                     <Text style={[{ color: sindex === index ? colors.pwhite : colors.primary2 },
                     { fontSize: getFontDp(25) }]}>{name}</Text>
@@ -69,7 +71,7 @@ const useCapsuleButton = (data = []) => {
           </View >
         </View>
     });
-  }, [ sindex,isDarkMode]);
+  }, [sindex, isDarkMode]);
 
   return sindex
 }

@@ -18,7 +18,7 @@ import {
   CheckBox,
   //   Overlay,
   Text
-} from '@rneui/themed';
+} from 'react-native-elements';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -34,7 +34,7 @@ import {
   // useSafeAreaFrame,
   // SafeAreaInsetsContext,SafeAreaView
 } from 'react-native-safe-area-context';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 //   import { StatusBar } from 'react-native';
 // import { color } from 'react-native-reanimated';
 
@@ -306,7 +306,7 @@ function Login(props) {
       paddingTop: mtpx - (bottom * 1.5)
     }}>
       <StatusBar
-        barStyle={isDarkMode?'light-content':'dark-content'}
+        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={(modalvisible || isVisible) ? "rgba(0, 0, 0, 0.8)" : "rgba(0, 0, 0, 0)"}
       >
       </StatusBar>
@@ -408,11 +408,11 @@ function Login(props) {
         backdropTransitionOutTiming={1000}
       >
 
-        <View style={[styles.modalSty,{ backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}>
+        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite }]}>
           <View
             style={[styles.boxTitle]}
           >
-            <Text style={{ fontSize: getFontDp(35), color:isDarkMode?colors.pwhite:colors.pblack }}>代理地址</Text>
+            <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>代理地址</Text>
           </View >
           {/* <View
             style={[styles.box]}
@@ -440,7 +440,7 @@ function Login(props) {
               // }}
               selectedTextStyle={{
                 fontSize: getFontDp(30),
-                color:isDarkMode?colors.pwhite:colors.pgrey2
+                color: isDarkMode ? colors.pwhite : colors.pgrey2
                 //   width:100
               }}
               containerStyle={{
@@ -474,7 +474,7 @@ function Login(props) {
                 inputContainerStyle={styles.ipView}
                 inputStyle={{
                   fontSize: getFontDp(30),
-                  color:isDarkMode?colors.pwhite:colors.pgrey2
+                  color: isDarkMode ? colors.pwhite : colors.pgrey2
                 }}
                 maxLength={15}
                 returnKeyType={"next"}
@@ -501,7 +501,7 @@ function Login(props) {
                 inputContainerStyle={styles.portView}
                 inputStyle={{
                   fontSize: getFontDp(30),
-                  color:isDarkMode?colors.pwhite:colors.pgrey2,
+                  color: isDarkMode ? colors.pwhite : colors.pgrey2,
                   borderBottomWidth: 0
                 }}
                 keyboardType="numeric"
@@ -528,7 +528,7 @@ function Login(props) {
               height: getHeightDp(80),
               flexDirection: 'row',
               justifyContent: 'space-around',
-              backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite,
+              backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
               borderRadius: 5
             }}>
             <Button
@@ -709,7 +709,7 @@ const styles = StyleSheet.create({
   },
   modalSty: {
     // margin: 5,
-   
+
     justifyContent: 'center',
     alignContent: 'center',
     borderRadius: 5

@@ -10,10 +10,10 @@ import {
   TouchableOpacity,
   ScrollView
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import { colors, commonSty } from '@config';
 import { getHeightDp } from '@size';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 import { getFontDp } from '@size';
 const RenderItem = ({
   data,
@@ -24,14 +24,14 @@ const RenderItem = ({
   height,
   labelSty
 }) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const handleSelectBgColor = (sk, v) => {
     return sk[value] === v[value] ? commonSty.cascadeselectbydiv : commonSty.cascadenoselectbydiv
   }
 
   const handleSelectTextColor = (sk, v) => {
-    return sk[value] === v[value] ? commonSty.cascadeselectbyText :{  fontSize: getFontDp(28),color:isDarkMode?colors.pwhite:colors.pblack}
+    return sk[value] === v[value] ? commonSty.cascadeselectbyText : { fontSize: getFontDp(28), color: isDarkMode ? colors.pwhite : colors.pblack }
   }
 
   return (
@@ -88,7 +88,7 @@ export default forwardRef(({
   labelWidth4 = '25%',
   labelSty = {}
 }, ref) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const [selectItem, setSelectItem] = useState({})
   const [selectItem1, setSelectItem1] = useState({})

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Image, Button } from "react-native";
 import AsyncStorage from '@react-native-community/async-storage';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import { navigate } from '../../../../RootNavigation';
 import pimg from './p.png'
 import { getHeightDp, getWidthDp } from '@size';

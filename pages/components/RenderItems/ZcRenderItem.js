@@ -7,19 +7,19 @@ import {
 import {
   Text,
   Card,
-} from '@rneui/themed';
+} from 'react-native-elements';
 import { colors } from '@config';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
-export default (renderProps,isDarkMode) => {
-    console.log(isDarkMode,999)
-    // const isDarkMode = useDarkMode()
+export default (renderProps, isDarkMode) => {
+  console.log(isDarkMode, 999)
+  // const isDarkMode = useDarkMode()
   const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
 
   const colorList = {
-      1: '#229efd',
-      2: '#6863fb',
+    1: '#229efd',
+    2: '#6863fb',
     3: '#1fd0a2',
     4: '#ffc801',
     5: '#e80000',
@@ -34,10 +34,10 @@ export default (renderProps,isDarkMode) => {
       activeOpacity={0.6}
       underlayColor={colors.bg1}
       onPress={() => navigate('zichan_details', { guid: guid })}>
-      <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}>
+      <Card containerStyle={[styles.cardTitle, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite }]}>
         <View
           style={styles.title}>
-          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
+          <Text numberOfLines={1} style={[styles.deviceNameText, { color: isDarkMode ? colors.pwhite : colors.grey200, }]}>
             {deviceName}
           </Text>
           <Text style={[styles.deviceTypeTitle, { color: color, borderColor: color }]}>{joinDeviceType?.split('-')[0]}</Text>
@@ -51,8 +51,8 @@ export default (renderProps,isDarkMode) => {
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) => <View style={styles.itemView} key={index + 'zcrit'}>
 
-            <Text style={[styles.textColor,{ color:isDarkMode?colors.pwhite: colors.grey500,}]}>{name}:</Text>
-            <Text style={[styles.labelColor,{  color:isDarkMode?colors.greyOutline: colors.grey3,}]}>{value}</Text>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>{name}:</Text>
+            <Text style={[styles.labelColor, { color: isDarkMode ? colors.greyOutline : colors.grey3, }]}>{value}</Text>
           </View>
           )}
         </View>
@@ -63,8 +63,9 @@ export default (renderProps,isDarkMode) => {
 }
 
 const styles = StyleSheet.create({
-  cardTitle: { borderRadius: 10, elevation: 5, borderWidth: 0,
- },
+  cardTitle: {
+    borderRadius: 10, elevation: 5, borderWidth: 0,
+  },
   deviceTypeTitle: {
     fontSize: getFontDp(24),
     borderWidth: 1,
@@ -89,19 +90,19 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(10)
   },
   textColor: {
-   
+
     // fontWeight:'bold',
     fontSize: getFontDp(30),
   },
   labelColor: {
-  
+
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(10),
   },
   deviceNameText: {
     fontSize: getFontDp(36),
     fontWeight: 'bold',
-   
+
     width: '75%'
   }
 })

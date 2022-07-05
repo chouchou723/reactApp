@@ -4,7 +4,7 @@ import {
   ScrollView,
   StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed'
+import { Text } from 'react-native-elements'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages } from '@utils'
@@ -84,7 +84,7 @@ export default (props) => {
 
     return <ScrollView
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, backgroundColor:colors.bg1 }
+      style={{ flex: 1, backgroundColor: colors.bg1 }
       }
     >
 
@@ -143,15 +143,15 @@ export default (props) => {
       <View
         style={styles.view}>
         <Text
-          style={[styles.text,{color:isDarkMode?colors.pwhite:colors.pblack}]}>
+          style={[styles.text, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>
           网络端口({partsObj?.inventory.length})
         </Text>
         <LockTableView
           isLockTable={true}
-          textColor={isDarkMode?colors.grey3:colors.grey200}
-          firstRowBackGroundColor={isDarkMode?colors.dkGreyBg:colors.grey50}
-          firstColumnBackGroundColor={isDarkMode?colors.dkGreyBg:colors.blue100}
-          tableHeadTextColor={isDarkMode?colors.pwhite:colors.grey500}
+          textColor={isDarkMode ? colors.grey3 : colors.grey200}
+          firstRowBackGroundColor={isDarkMode ? colors.dkGreyBg : colors.grey50}
+          firstColumnBackGroundColor={isDarkMode ? colors.dkGreyBg : colors.blue100}
+          tableHeadTextColor={isDarkMode ? colors.pwhite : colors.grey500}
           tableData={data}
           textSize={getFontDp(26)}
           //   cellHeight={getHeightDp(80)}

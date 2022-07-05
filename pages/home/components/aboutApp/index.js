@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, Button, Header } from '@rneui/themed';
+import { Text, Button, Header } from 'react-native-elements';
 import {
   TextInput,
   View,
@@ -23,26 +23,26 @@ export default () => {
 
   return (
     <WaterMarkViewCom>
-    <View
-      style={styles.outContainer}>
-      <View style={styles.container}>
-        <Image
-          source={logo}
-          style={styles.img}
-        />
-        {data.map(({ name, value }, index) =>
-          <View
-            key={'zzdabl' + index}>
-            <Text
-              style={styles.leftText}>
-              {name}
-            </Text>
-            <Text style={styles.rightText}>{value}</Text>
-          </View>
-        )}
-      </View>
+      <View
+        style={styles.outContainer}>
+        <View style={styles.container}>
+          <Image
+            source={logo}
+            style={styles.img}
+          />
+          {data.map(({ name, value }, index) =>
+            <View
+              key={'zzdabl' + index}>
+              <Text
+                style={styles.leftText}>
+                {name}
+              </Text>
+              <Text style={styles.rightText}>{value}</Text>
+            </View>
+          )}
+        </View>
 
-    </View>
+      </View>
     </WaterMarkViewCom>
   )
 }

@@ -5,7 +5,7 @@ import {
   TouchableHighlight,
   StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size'
@@ -36,9 +36,9 @@ const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect }) => {
 }
 
 const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate = new Date("1900-01-01") }) => {
-    const isDarkMode = useDarkMode()
- 
-    return (
+  const isDarkMode = useDarkMode()
+
+  return (
     <View
       style={{
         transform: [{ scale: 0.65 }],
@@ -49,8 +49,8 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
         onDateChange={setDate}
         mode='date'
         locale='zh-Hans'
-        fadeToColor={isDarkMode?colors.grey500:colors.pwhite}
-        textColor={isDarkMode?colors.pwhite:colors.pblack}
+        fadeToColor={isDarkMode ? colors.grey500 : colors.pwhite}
+        textColor={isDarkMode ? colors.pwhite : colors.pblack}
         maximumDate={maximumDate}
         minimumDate={minimumDate}
         style={styles.DatePickerSty}
@@ -63,7 +63,7 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
 export default forwardRef(({
 
 }, ref) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const [date1, setDate1] = useState(new Date())
   const [date2, setDate2] = useState(new Date())
@@ -140,9 +140,9 @@ export default forwardRef(({
     <View style={styles.container}>
 
       <View style={styles.timeView}>
-        <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>发生时间</Text>
+        <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>发生时间</Text>
         <Icon
-          style={{color:isDarkMode?colors.pwhite:colors.pblack}}
+          style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
           onPress={() => {
             setIsShowDateSelect(false)
             setStartDate(undefined)
@@ -164,7 +164,7 @@ export default forwardRef(({
         />
 
 
-        <Text style={{ fontSize: getFontDp(30),color:isDarkMode?colors.pwhite:colors.pblack }}>到</Text>
+        <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>到</Text>
 
         <DatePickerInput
           curDate={date2}
@@ -188,7 +188,7 @@ export default forwardRef(({
           <View
             style={styles.pickerRightView}>
             <Icon
-              style={{ color:isDarkMode? colors.pwhite:  colors.pblack}}
+              style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
               size={15}
               name="chevron-forward-outline"
             />

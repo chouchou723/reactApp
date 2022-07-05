@@ -7,12 +7,12 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Button } from '@rneui/themed'
+import { Text, Button } from 'react-native-elements'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
-import { useDarkMode,useDynamicValue } from 'react-native-dynamic';
+import { useDarkMode, useDynamicValue } from 'react-native-dynamic';
 
 const getList = (arr, arrList = []) => {
   arr.map(item => {
@@ -29,7 +29,7 @@ const getList = (arr, arrList = []) => {
 }
 
 const ZhiChanAdd = (props) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const { navigation } = props
   const [zcmc, setzcmc] = useState('')
@@ -146,17 +146,17 @@ const ZhiChanAdd = (props) => {
 
 
   return <>
-    <View style={[styles.container,{ backgroundColor:isDarkMode?colors.dkGreyBg: colors.defaultGrey,}]} >
+    <View style={[styles.container, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.defaultGrey, }]} >
 
       <View style={styles.inputSty}>
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
-          <Text style={{ fontSize: getFontDp(30),color:isDarkMode?colors.pwhite:colors.pblack }}>资产名称</Text>
+          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产名称</Text>
         </View>
         <TextInput
-          style={[styles.inputBorder,{color:isDarkMode?colors.pwhite:colors.pblack}]}
+          style={[styles.inputBorder, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
           placeholder='请输入资产名称'
-          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
+          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
           onChangeText={text => {
             if (text) {
               seterr1('')
@@ -176,12 +176,12 @@ const ZhiChanAdd = (props) => {
       <View style={styles.inputSty}>
         <View style={{ flexDirection: 'row' }}>
           <Text> </Text>
-          <Text style={{ fontSize: getFontDp(30),color:isDarkMode?colors.pwhite:colors.pblack  }}>序列号</Text>
+          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>序列号</Text>
         </View>
         <TextInput
-          style={[styles.inputBorder,{color:isDarkMode?colors.pwhite:colors.pblack}]}
+          style={[styles.inputBorder, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
           placeholder='请输入资产序列号'
-          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
+          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
           onChangeText={text => setxlh(text)}
           value={xlh}
         />
@@ -190,13 +190,13 @@ const ZhiChanAdd = (props) => {
       <View style={styles.inputSty}>
         <View style={{ flexDirection: 'row' }}>
           <Text> </Text>
-          <Text style={{ fontSize: getFontDp(30),color:isDarkMode?colors.pwhite:colors.pblack  }}>资产IP</Text>
+          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产IP</Text>
         </View>
         <TextInput
-          style={[styles.inputBorder,{color:isDarkMode?colors.pwhite:colors.pblack}]}
+          style={[styles.inputBorder, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
 
           placeholder='请输入资产IP'
-          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
+          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
           onChangeText={text => setip(text)}
           value={ip}
         />
@@ -205,10 +205,10 @@ const ZhiChanAdd = (props) => {
       <View style={styles.selectSty}>
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
-          <Text style={{ fontSize: getFontDp(30),color:isDarkMode?colors.pwhite:colors.pblack  }}>资产类型</Text>
+          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
           <TouchableOpacity onPressIn={() => onselect(1)}>
             <View style={styles.zclxView}>
-              <Text style={[styles.zclxText,{  color: isDarkMode?colors.grey200:colors.grey100}]}>
+              <Text style={[styles.zclxText, { color: isDarkMode ? colors.grey200 : colors.grey100 }]}>
                 {(zclx || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
               <Icon
@@ -229,11 +229,11 @@ const ZhiChanAdd = (props) => {
       <View style={styles.selectSty}>
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
-          <Text style={{ fontSize: getFontDp(30),color:isDarkMode?colors.pwhite:colors.pblack  }}>资产厂商</Text>
+          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产厂商</Text>
           <TouchableOpacity onPressIn={() => onselect(2)}>
             <View style={styles.zccsView}>
 
-              <Text style={[styles.zccsText,{  color: isDarkMode?colors.grey200:colors.grey100}]}>
+              <Text style={[styles.zccsText, { color: isDarkMode ? colors.grey200 : colors.grey100 }]}>
                 {(zccs || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
               <Icon
@@ -253,15 +253,15 @@ const ZhiChanAdd = (props) => {
 
 
       <View style={{ marginTop: getHeightDp(50) }}>
-        <Text style={[styles.fontSty,{  color:  isDarkMode?colors.grey100:colors.grey200}]}>说明:</Text>
-        <Text style={[styles.fontSty,{  color:  isDarkMode?colors.grey100:colors.grey200}]}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-        <Text style={[styles.fontSty,{  color:  isDarkMode?colors.grey100:colors.grey200}]}>2.此处添加的资产默认状态为已接收</Text>
+        <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>
+        <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
+        <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>2.此处添加的资产默认状态为已接收</Text>
       </View>
 
 
     </View>
     <CascadePickerCom
-    key={isDarkMode+'fwf'}
+      key={isDarkMode + 'fwf'}
       modalVisible={isVisible}
       cascadesData={cascadesData}
       handleCancel={handleCancel}
@@ -299,10 +299,10 @@ const styles = StyleSheet.create({
   },
   fontSty: {
     fontSize: getFontDp(24),
-  
+
   },
   container: {
-   
+
     flex: 1,
     paddingLeft: getWidthDp(50),
     paddingRight: getWidthDp(50),
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   },
   requiredColor: {
     color: colors.red,
-    marginRight:getWidthDp(10)
+    marginRight: getWidthDp(10)
   },
   zclxView: {
     height: getHeightDp(30),
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     marginLeft: getWidthDp(50)
   },
   zclxText: {
-  
+
     fontSize: getFontDp(30)
   },
   zccsView: {

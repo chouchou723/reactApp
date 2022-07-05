@@ -13,7 +13,7 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
@@ -55,7 +55,7 @@ export default forwardRef(({
   deviceClassCascade,// 上架位置
   conditions
 }, ref) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const assetStatusRef = useRef();
   const manufacturerRef = useRef();
@@ -110,7 +110,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,},
+          { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, },
           { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
@@ -125,7 +125,7 @@ export default forwardRef(({
             />
 
             <View style={styles.manufacturerView}>
-              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>厂商型号</Text>
+              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>厂商型号</Text>
               <Icon
                 style={styles.iconColor}
                 onPress={() => {
@@ -153,7 +153,7 @@ export default forwardRef(({
             </View>
 
             <View style={styles.deviceTypeView}>
-              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>资产类型</Text>
+              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>资产类型</Text>
               <Icon
                 style={styles.iconColor}
                 onPress={() => {
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   selectView: {
     position: "absolute",
     width: '100%',
-  
+
     zIndex: 9,
     flexDirection: 'row',
     borderTopColor: colors.grey5,
