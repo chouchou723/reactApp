@@ -84,7 +84,7 @@ export default (props) => {
 
     return <ScrollView
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, backgroundColor:colors.bg1 }
+      style={{ flex: 1 }
       }
     >
 

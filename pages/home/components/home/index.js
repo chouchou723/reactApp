@@ -263,13 +263,13 @@ const styles =useDynamicValue(dyst);
         />
       }
     >
-      <View style={styles.echartView}>
+      <View >
         {/* <ConfirmModal isVisible={modalVisable}  title='需要获得相机权限'
        message='请在设置中开启相机权限,以便扫描二维码' confirmBtnName="设置" fnConfirm={jumpSystem} fnCancel={setModalVisable} /> */}
         {
           useMemo(() => {
             return (
-              <>
+              <WaterMarkViewCom>
 
                 <Necharts
                   arrPre={arrPre}
@@ -277,7 +277,7 @@ const styles =useDynamicValue(dyst);
                   total={total}
                   healthCnt={healthCnt}
                 />
-              </>
+              </WaterMarkViewCom>
             )
           }, [arrPre])
         }
@@ -504,9 +504,6 @@ const dyst =new DynamicStyleSheet({
     alignItems: 'center',
     position: 'absolute',
     top: -getHeightDp(40),
-  },
-  echartView: {
-    backgroundColor: colors.bg1
   },
   badgeStyleOk: {
     width: getWidthDp(150), backgroundColor: colors.ok

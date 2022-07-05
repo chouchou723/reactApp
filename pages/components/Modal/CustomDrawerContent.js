@@ -41,7 +41,7 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <DrawerContentScrollView {...props}
-        style={styles.drawerContentScrollViewBgColor}
+       
         scrollEnabled={false}
 
       >
@@ -160,9 +160,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     height: getHeightDp(120),
   },
-  drawerContentScrollViewBgColor: {
-    backgroundColor: colors.bg1
-  },
+//   drawerContentScrollViewBgColor: {
+//   },
   userNameText: {
     marginTop: getHeightDp(25),
     fontSize:getFontDp(50),

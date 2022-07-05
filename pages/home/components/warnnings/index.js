@@ -256,7 +256,6 @@ export default (props) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1,
     flex: 1
   }
 })

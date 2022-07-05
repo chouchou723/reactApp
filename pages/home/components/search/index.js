@@ -228,7 +228,6 @@ console.log(res,'res===================')
 }
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1,
     flex: 1
   },
   textHis: {

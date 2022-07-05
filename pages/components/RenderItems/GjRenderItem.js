@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   View,
-  TouchableHighlight, StyleSheet,
+  TouchableOpacity, StyleSheet,
 } from 'react-native';
 import {
   Text,
@@ -29,13 +29,12 @@ const warnTypeObj = {
 export default (renderProps,isDarkMode) => {
   const { deviceName, ip, message, createTime, severity, objectName } = renderProps
   return (
-    <TouchableHighlight
-      activeOpacity={0.6}
-      underlayColor={colors.bg1}
-      onPress={() => navigate('warnDetails', { item: JSON.stringify(renderProps) })}>
       <Card
         containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}
       >
+    <TouchableOpacity
+      activeOpacity={0.6}
+      onPress={() => navigate('warnDetails', { item: JSON.stringify(renderProps) })}>
         <View
           style={styles.contentView}>
           <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}> {`${deviceName || objectName}`}</Text>
@@ -69,8 +68,8 @@ export default (renderProps,isDarkMode) => {
 
           </View>
         </View>
+    </TouchableOpacity>
       </Card>
-    </TouchableHighlight>
 
   );
 }

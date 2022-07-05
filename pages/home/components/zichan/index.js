@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   FlatList,
-  TouchableHighlight,
+  TouchableOpacity,
   Animated,
   RefreshControl,
   StyleSheet
@@ -261,16 +261,15 @@ export default (props) => {
           />
         </View>
       </View>
-      {isOpen?(null):(  <TouchableHighlight
+      {isOpen?(null):(  <TouchableOpacity
         activeOpacity={0.6}
-        underlayColor={colors.bg1}
         onPressIn={() => navigation.navigate('zichan_add')}
       >
         <View
           style={styles.view}>
           <Text style={styles.text}>+</Text>
         </View>
-      </TouchableHighlight>)}
+      </TouchableOpacity>)}
     
     </WaterMarkViewCom>
   );
@@ -278,7 +277,6 @@ export default (props) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1,
     flex: 1
   },
   view: {

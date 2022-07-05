@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   View,
-  TouchableHighlight,
+  TouchableOpacity,
   StyleSheet
 } from 'react-native';
 import {
@@ -30,11 +30,10 @@ export default (renderProps,isDarkMode) => {
   const dt = deviceType.split('-')[0];
   const color = colorList[dt]
   return (
-    <TouchableHighlight
-      activeOpacity={0.6}
-      underlayColor={colors.bg1}
-      onPress={() => navigate('zichan_details', { guid: guid })}>
       <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}>
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => navigate('zichan_details', { guid: guid })}>
         <View
           style={styles.title}>
           <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
@@ -56,8 +55,8 @@ export default (renderProps,isDarkMode) => {
           </View>
           )}
         </View>
+    </TouchableOpacity>
       </Card>
-    </TouchableHighlight>
 
   );
 }

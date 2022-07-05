@@ -42,7 +42,6 @@ export default ({ otherHeight = 0, isBottom = true }) => {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
-    backgroundColor: colors.bg1,
     justifyContent: 'center',
     alignItems: 'center'
   },
