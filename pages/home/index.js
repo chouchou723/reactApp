@@ -18,6 +18,7 @@ import AssetIcon from '@/home/components/lottieHomeIcon/assetIcon'
 import { getFontDp, getHeightDp } from '@size';
 import { colors } from '@/config';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDynamicValue } from 'react-native-dynamic';
 
 const Tab = createBottomTabNavigator();
 
@@ -53,14 +54,14 @@ function MyTabs({ navigation }) {
 //       useNativeDriver: false
 //     }).start();
 //   }
-
+const tit = useDynamicValue(colors.grey3,colors.greyOutline)
 
   return (
     <Tab.Navigator
     screenOptions={{
         tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
-   
         tabBarActiveTintColor:colors.feishu1,
+        tabBarInactiveTintColor:tit
       }}
       initialRouteName="home"
     >
