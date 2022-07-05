@@ -7,7 +7,7 @@ import {
   TextInput
 } from 'react-native';
 import { fetchApi } from '@utils'
-import { Text, Overlay, Button } from 'react-native-elements';
+import { Text, Overlay, Button } from '@rneui/themed';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';

@@ -7,27 +7,28 @@ import {
 import {
   Text,
   Card,
-} from 'react-native-elements';
+} from '@rneui/themed';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialIcons';
 import { colors } from '@config';
 import { getHeightDp, getFontDp, getWidthDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
-export default (renderProps) => {
-  const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType } = renderProps.item
+export default (renderProps,isDarkMode) => {
+  const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType } = renderProps
   return (
     <TouchableHighlight
       activeOpacity={0.6}
       underlayColor={colors.bg1}
       onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
-      <Card containerStyle={{ borderRadius: 10, elevation: 5, borderWidth: 0 }}>
+      <Card containerStyle={{ borderRadius: 10, elevation: 5, borderWidth: 0,
+    backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite }}>
         <View
           style={{
             marginBottom: getHeightDp(10),
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
-          <Text numberOfLines={1} style={styles.deviceNameText}>
+          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
             {deviceName}
           </Text>
           <MaterialCommunityIcons
@@ -46,8 +47,8 @@ export default (renderProps) => {
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) =>
             <View key={index + 'jcrab'} style={styles.itemView}>
-              <Text style={styles.textColor}>{name}:</Text>
-              <Text style={styles.labelColor}>{value}</Text>
+              <Text style={[styles.textColor,{color:isDarkMode?colors.pwhite: colors.grey500,}]}>{name}:</Text>
+              <Text style={[styles.labelColor,{  color:isDarkMode?colors.greyOutline: colors.grey3,}]}>{value}</Text>
             </View>
           )}
         </View>
@@ -83,19 +84,19 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(10)
   },
   textColor: {
-    color: colors.grey500,
+    // color: colors.grey500,
     // fontWeight:'bold',
     fontSize: getFontDp(30),
   },
   labelColor: {
-    color: colors.grey3,
+    // color: colors.grey3,
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(10),
   },
   deviceNameText: {
     fontSize: getFontDp(36),
     fontWeight: 'bold',
-    color: colors.grey200,
+    // color: colors.grey200,
     width: '75%'
   }
 })

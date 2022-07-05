@@ -4,7 +4,7 @@ import {
   ScrollView,
   StyleSheet
 } from 'react-native';
-import { Text } from 'react-native-elements'
+import { Text } from '@rneui/themed'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages } from '@utils'
@@ -51,8 +51,8 @@ export default (props) => {
   ]
 
   const data3 = [
-    { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['Critical'] : colors['OK'] },
-    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['Critical'] : colors['OK'] },
+    { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['critical'] : colors['ok'] },
+    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['critical'] : colors['ok'] },
     { name: '严重告警', value: warningInfo.critical, color: colors['Critical'] },
     { name: '警告告警', value: warningInfo.warning, color: colors['Warning'] },
     { name: '轻微告警', value: warningInfo.minor, color: colors['Minor'] },

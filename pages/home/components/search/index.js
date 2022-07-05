@@ -5,13 +5,14 @@ import {
   TouchableOpacity, StyleSheet,
   Dimensions
 } from 'react-native';
-import { Text, Header } from 'react-native-elements';
+import { Text, Header } from '@rneui/themed';
 import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'
 import { Empty, SearchBar } from '@components';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem } from '@components/RenderItems'
+import { useDarkMode } from 'react-native-dynamic';
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -30,6 +31,7 @@ export default (props) => {
   const [showFoot, setShowFoot] = useState(0)
   const [historyContent, setHistoryContent] = useState([])
   const [isOpen, setIsOpen] = useState(false)
+  const isDarkMode = useDarkMode()
 
 
   const renderItem = {
@@ -69,7 +71,7 @@ export default (props) => {
         }
       } else if (from === FROM.GAOJING) {
 
-        url = `/warning/queryAllWarning?page=${page}`
+        url = `/warning/queryAllWarning?page=${page}&state=untreated`
         if (searchv || inputv) {
           url += `&warnContent=${searchv || inputv}`
         }
@@ -79,7 +81,7 @@ export default (props) => {
       LoadingUtil.showLoading()
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
-
+console.log(res,'res===================')
       setCount(res.count)
       setData([...data, ...res.data])
       setShowFoot(0)
@@ -137,8 +139,8 @@ export default (props) => {
     <>
       <View style={styles.container}>
         <Header
-          statusBarProps={styles.statusBarProps}
-          containerStyle={styles.containerStyle}
+          statusBarProps={{ backgroundColor:isDarkMode?colors.pblack: colors.pwhite}}
+          containerStyle={{ backgroundColor:isDarkMode?colors.pblack: colors.pwhite}}
           centerComponent={
             <SearchBar
               value={inputv}
@@ -216,7 +218,7 @@ export default (props) => {
           ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
           onEndReachedThreshold={0.08}
           data={data}
-          renderItem={renderItem}
+          renderItem={({item},isDark=isDarkMode)=>renderItem(item,isDark)}
           keyExtractor={item => item.id}
           ListFooterComponent={<RenderFooter showFoot={showFoot} />}
         />
@@ -234,10 +236,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold'
   },
   statusBarProps: {
-    backgroundColor: colors.white
+    backgroundColor: colors.pwhite
   },
   containerStyle: {
-    backgroundColor: colors.white
+    backgroundColor: colors.pwhite
   }
 
 })

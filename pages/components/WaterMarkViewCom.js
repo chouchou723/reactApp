@@ -5,8 +5,11 @@ import { userInfohooks } from '@usehooks';
 import {
   StyleSheet
 } from 'react-native';
+import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { getFontDp } from '@size';
 
 const WaterMarkViewCom = ({ children }) => {
+    const isDarkMode = useDarkMode()
 
   const { userName = '' } = userInfohooks()
 
@@ -17,8 +20,10 @@ const WaterMarkViewCom = ({ children }) => {
       itemWidth={160}
       itemHeight={100}
       rotateZ={-30}
-
-      watermarkTextStyle={styles.watermarkTextStyle}
+      watermarkTextStyle={{
+        fontSize: getFontDp(30),
+        color: isDarkMode?colors.waterText:colors.grey5,
+      }}
     >
       {children}
     </WatermarkView>
@@ -26,10 +31,3 @@ const WaterMarkViewCom = ({ children }) => {
 }
 
 export default WaterMarkViewCom
-
-const styles = StyleSheet.create({
-  watermarkTextStyle: {
-    fontSize: 16,
-    color: colors.grey5,
-  }
-})

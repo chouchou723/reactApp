@@ -5,9 +5,10 @@ import {
 } from 'react-native';
 import {
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import { useNavigation } from '@react-navigation/native';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
+import { useDarkMode } from 'react-native-dynamic';
 
 import colors from '../config/colors';
 
@@ -16,21 +17,22 @@ const borderRadiusValue = 20
 const useCapsuleButton = (data = []) => {
   const navigation = useNavigation();
   const [sindex, setSindex] = useState(0)
+  const isDarkMode = useDarkMode()
 
   const left = {
     borderTopLeftRadius: borderRadiusValue,
     borderBottomLeftRadius: borderRadiusValue,
-    backgroundColor: sindex === 0 ? colors.primary2 : colors.white
+    backgroundColor: sindex === 0 ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite
   }
   const middle = {
     // borderTopLeftRadius: borderRadiusValue,
     // borderBottomLeftRadius: borderRadiusValue,
-    backgroundColor: sindex === 1 ? colors.primary2 : colors.white
+    backgroundColor: sindex === 1 ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite
   }
   const right = {
     borderTopRightRadius: borderRadiusValue,
     borderBottomRightRadius: borderRadiusValue,
-    backgroundColor: sindex === 2 ? colors.primary2 : colors.white
+    backgroundColor: sindex === 2 ? colors.primary2 : isDarkMode?colors.dkGreyBg:colors.pwhite
   }
   React.useLayoutEffect(() => {
     navigation.setOptions({
@@ -38,7 +40,7 @@ const useCapsuleButton = (data = []) => {
         <View
           style={{
             width: '80%',
-            backgroundColor: 'white',
+            backgroundColor: isDarkMode?colors.black:colors.pwhite,
           }}>
           <View style={{
             flexDirection: 'row',
@@ -57,7 +59,7 @@ const useCapsuleButton = (data = []) => {
                     alignItems: 'center'
                   }, index === 0 ? left : index === 1 ? middle : right,
                   ]}>
-                    <Text style={[{ color: sindex === index ? colors.white : colors.primary2 },
+                    <Text style={[{ color: sindex === index ? colors.pwhite : colors.primary2 },
                     { fontSize: getFontDp(25) }]}>{name}</Text>
                   </View>
                 </TouchableOpacity>

@@ -15,11 +15,7 @@ export default ({
   return (
     <>
       <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}>
+        style={styles.tabTitle}>
         <HeaderLeft title={title} />
         <HeaderRight pathName={pathName} from={from} />
       </View>
@@ -32,6 +28,11 @@ export default ({
   )
 }
 const styles = StyleSheet.create({
+    tabTitle:{
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+      },
   tabFilter: {
     width: '100%',
     flexDirection: 'row',

@@ -42,8 +42,7 @@ function MyTabs({ navigation }) {
     ]).start();
   }
 
-
-  const animatedStyles = [{ translateY: compositeAnim }]
+//   const animatedStyles = [{ translateY: compositeAnim }]
 //   const animationRef = React.useRef(null)
 //   const animationProgress =React.useRef(new Animated.Value(1))
 //   const testAni = () => {
@@ -60,7 +59,8 @@ function MyTabs({ navigation }) {
     <Tab.Navigator
     screenOptions={{
         tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
-        tabBarActiveTintColor:colors.feishu1
+   
+        tabBarActiveTintColor:colors.feishu1,
       }}
       initialRouteName="home"
     >
@@ -71,8 +71,7 @@ function MyTabs({ navigation }) {
           tabBarLabelStyle:{
             fontSize:getFontDp(26),
             marginBottom:getHeightDp(10),
-            marginTop:-getHeightDp(5)
-
+            marginTop:-getHeightDp(5),
           },
         //   headerShown: true,
 

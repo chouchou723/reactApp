@@ -7,13 +7,14 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
 import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
+import { useDarkMode } from 'react-native-dynamic';
 
 export default forwardRef(({
   isOpen,
@@ -24,6 +25,7 @@ export default forwardRef(({
   dataCenterTreeCascade, // 上架位置
   conditions
 }, ref) => {
+    const isDarkMode = useDarkMode()
 
   const manufacturerRef = useRef();
   const locationRef = useRef();
@@ -70,6 +72,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
+          { backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,},
           { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
@@ -78,7 +81,7 @@ export default forwardRef(({
           <View style={styles.container}>
 
             <View style={styles.manufacturerView}>
-              <Text style={[styles.title]}>厂商型号</Text>
+              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>厂商型号</Text>
               <Icon
                 style={styles.iconColor}
                 onPress={() => {
@@ -106,7 +109,7 @@ export default forwardRef(({
             </View>
 
             <View style={styles.dcView}>
-              <Text style={[styles.title]}>上架位置</Text>
+              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>上架位置</Text>
               <Icon
                 style={styles.iconColor}
                 onPress={() => {

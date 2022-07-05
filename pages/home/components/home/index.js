@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 
 import LinearGradient from 'react-native-linear-gradient';
-import { Image, Badge, Avatar, Text } from 'react-native-elements'
+import { Image, Badge, Avatar, Text } from '@rneui/themed'
 import Necharts from './components/necharts'
 import { fetchApi, LoadingUtil, ConfirmUtil } from '@utils'
 import img1 from './imgs/top1.png'
@@ -33,8 +33,10 @@ import { useFocusEffect } from '@react-navigation/native';
 import { colors, commonSty } from '@config'
 import { PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
+import { DynamicStyleSheet,useDynamicValue } from 'react-native-dynamic';
 
 const RenderItem = ({ index, item, total, colorList }) => {
+    const styles =useDynamicValue(dyst);
   const leftSty = {
     borderTopLeftRadius: 5,
     borderBottomLeftRadius: 5,
@@ -53,7 +55,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
 
   return (
     <LinearGradient
-      colors={['#fff', '#cccccc']}
+      colors={[useDynamicValue(colors.pwhite,colors.grey3),colors.unknow,]}
       locations={[0.95, 1]}
       style={[
         styles.linearGradientContainer,
@@ -83,7 +85,7 @@ const RenderItem = ({ index, item, total, colorList }) => {
 }
 
 export default ({ navigation }) => {
-
+const styles =useDynamicValue(dyst);
   const scrollViewRef = useRef(null);
   const [isrefresh, setIsrefresh] = useState(false)
   const [naguantotal, setnaguantotal] = useState({
@@ -132,7 +134,7 @@ export default ({ navigation }) => {
         console.log(ConfirmUtil.showModal)
         ConfirmUtil.showModal({
           title: '需要获得相机权限'
-          , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem
+          , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem,theme:true
         })
       } else if (result === 'granted') {
         navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
@@ -201,7 +203,7 @@ export default ({ navigation }) => {
               title={userInfo.userName.slice(0, 1)}
               containerStyle={{ backgroundColor: colors[userInfo.color] }}
             />
-            <Text h4 style={{ marginLeft: getWidthDp(20) }}>首页</Text>
+            <Text h4 style={styles.headerTitle}>首页</Text>
           </View>
           <View style={{
             flexDirection: 'row',
@@ -210,7 +212,7 @@ export default ({ navigation }) => {
             <MaterialIcons
               name="qr-code-scanner"
               size={25}
-              color={colors.black}
+              color={useDynamicValue(colors.pblack,colors.pwhite)}
               onPress={checkScan}
             />
           </View>
@@ -241,7 +243,7 @@ export default ({ navigation }) => {
       return () => backHandler.remove();
     }, [])
   );
-
+  const placeholderColor =useDynamicValue(colors.pwhite,colors.grey3)
   return (
     <ScrollView
       ref={scrollViewRef}
@@ -300,8 +302,8 @@ export default ({ navigation }) => {
 
             <LinearGradient
               key={index + 'ss'}
-              colors={['#ffffff', '#ffffff', statusColorList[index]]}
-              locations={[0.1, 0.95, 1]}
+              colors={[placeholderColor,statusColorList[index]]}
+              locations={[ 0.95, 1]}
               style={[styles.yy, styles.realTimeStatus]}>
               <View style={styles.realTimeStatusView}>
                 <View>
@@ -316,55 +318,57 @@ export default ({ navigation }) => {
             </LinearGradient>
           )}
         </View>
+{dClist.length>0?(
+       <WaterMarkViewCom>
 
-        <WaterMarkViewCom>
+       <DividerCom title="数据中心" ps="(仅统计设备数)" />
 
-          <DividerCom title="数据中心" ps="(仅统计设备数)" />
+       <View style={[styles.row3]}>
+         {dClist.map(({ health, warning, name }, index) =>
 
-          <View style={[styles.row3]}>
-            {dClist.map(({ health, warning, name }, index) =>
+           <LinearGradient
+             colors={[placeholderColor, '#00e9e370']}
+             locations={[ 0.95, 1]}
+             style={[styles.yy,styles.item3, { marginLeft: (index % 3) === 1 ? getWidthDp(20) : 0, marginRight: (index % 3) === 1 ? getWidthDp(20) : 0 }]}
+             key={name + 'dc'}
+           >
 
-              <LinearGradient
-                colors={['#fff', '#fff', '#00e9e370']}
-                locations={[0.1, 0.95, 1]}
-                style={[styles.item3, styles.yy, { marginLeft: (index % 3) === 1 ? getWidthDp(20) : 0, marginRight: (index % 3) === 1 ? getWidthDp(20) : 0 }]}
-                key={name + 'dc'}
-              >
+             <View style={styles.dataCenterView}>
+               <Image
+                 style={styles.imgSty1}
+                 source={sjzx}
+               />
+             </View>
 
-                <View style={styles.dataCenterView}>
-                  <Image
-                    style={styles.imgSty1}
-                    source={sjzx}
-                  />
-                </View>
+             <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
+               <Text style={styles.dcText}>
+                 {name}
+               </Text>
 
-                <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
-                  <Text style={{ marginTop: getHeightDp(10) }}>
-                    {name}
-                  </Text>
+               <Text style={{ marginTop: getHeightDp(10) }}>
+                 <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
+                   badgeStyle={styles.badgeStyleOk} />
+               </Text>
+               <Text style={{ marginTop: getHeightDp(10) }}>
+                 <Badge value={`异常:${warning > 99999 ? '99999+' : warning}`}
+                   badgeStyle={styles.badgeStyleCritical} />
+               </Text>
+             </View>
 
-                  <Text style={{ marginTop: getHeightDp(10) }}>
-                    <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
-                      badgeStyle={styles.badgeStyleOk} />
-                  </Text>
-                  <Text style={{ marginTop: getHeightDp(10) }}>
-                    <Badge value={`异常:${warning > 99999 ? '99999+' : warning}`}
-                      badgeStyle={styles.badgeStyleCritical} />
-                  </Text>
-                </View>
+           </LinearGradient>
 
-              </LinearGradient>
-
-            )}
-          </View>
-        </WaterMarkViewCom>
+         )}
+       </View>
+     </WaterMarkViewCom>
+):(null)}
+     
       </View>
 
     </ScrollView >
   );
 }
 
-const styles = StyleSheet.create({
+const dyst =new DynamicStyleSheet({
   absolute: {
     position: "absolute",
     top: 0,
@@ -423,14 +427,13 @@ const styles = StyleSheet.create({
     height: getWidthDp(80),
   },
   yy: {
-    shadowColor: colors.white,
+    shadowColor: colors.grey500,
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-
     elevation: 15,
   },
   linearGradientContainer: {
@@ -452,6 +455,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: getHeightDp(1),
   },
+  headerTitle:{ marginLeft: getWidthDp(20),color:colors.headerTitle },
   AvatarView: {
     flexDirection: 'row',
     alignItems: "center",
@@ -469,7 +473,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   realTimeStatus: {
-    paddingLeft: getWidthDp(30),
+    // paddingLeft: getWidthDp(30),
     marginBottom: '4%',
     width: "48%",
     height: getHeightDp(150),
@@ -478,6 +482,7 @@ const styles = StyleSheet.create({
     borderRadius: 5
   },
   realTimeStatusView: {
+    paddingLeft: getWidthDp(30),
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingRight: getWidthDp(40),
@@ -486,7 +491,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   realTimeStatusTitle: {
-    paddingLeft: getWidthDp(10),
+    // paddingLeft: getWidthDp(10),
     color: colors.grey2
   },
   dataCenterView: {
@@ -506,6 +511,7 @@ const styles = StyleSheet.create({
   badgeStyleOk: {
     width: getWidthDp(150), backgroundColor: colors.ok
   },
+  dcText:{ marginTop: getHeightDp(10),color:colors.black },
   badgeStyleCritical: {
     width: getWidthDp(150), backgroundColor: colors.critical
   }

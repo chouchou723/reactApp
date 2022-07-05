@@ -3,9 +3,11 @@ import {
   View,
   TouchableOpacity
 } from 'react-native';
-import { Text } from 'react-native-elements';
-import { commonSty } from '@config';
+import { Text } from '@rneui/themed';
+import { colors, commonSty } from '@config';
 import RNCascader from '@components/Select/RNCascader';
+import { useDarkMode } from 'react-native-dynamic';
+import { getFontDp } from "@size"
 
 const HeaderTitleRadio = ({
   data = [],
@@ -16,6 +18,7 @@ const HeaderTitleRadio = ({
   isOpen,
   handleClickMenu
 }) => {
+    const isDarkMode = useDarkMode()
 
   return (
     <>
@@ -27,7 +30,10 @@ const HeaderTitleRadio = ({
           <View>
             <Text
               style={[
-                state === id ? commonSty.selectFilterText : commonSty.noselectFilterText,
+                state === id ?{   color: colors.feishu7,
+                    fontWeight: 'bold',
+                    fontSize: getFontDp(32)} : { color: isDarkMode?colors.pwhite:colors.pblack,
+                fontSize: getFontDp(32)}
               ]}>
               {name}
             </Text>

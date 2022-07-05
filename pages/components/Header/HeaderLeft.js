@@ -6,13 +6,16 @@ import {
 import {
   Text,
   Avatar
-} from 'react-native-elements'
+} from '@rneui/themed'
 import { useNavigation } from '@react-navigation/native';
 import { colors } from '@config';
 import { getWidthDp, getFontDp, getHeightDp } from '@size';
 import { userInfohooks } from '@usehooks';
+import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { color } from 'react-native-reanimated';
 
 export default ({ title = '' }) => {
+    const isDarkMode = useDarkMode()
 
   const navigation = useNavigation();
 
@@ -28,7 +31,7 @@ export default ({ title = '' }) => {
         title={userName.slice(0, 1)}
         containerStyle={{ backgroundColor: colors[userInfo.color] }}
       />
-      <Text h4 style={styles.textSty}>{title}</Text>
+      <Text h4 style={[styles.textSty,{color:isDarkMode?colors.pwhite:colors.pblack}]}>{title}</Text>
     </View>
   )
 }

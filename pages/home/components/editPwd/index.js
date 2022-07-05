@@ -7,7 +7,7 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 
 import { fetchApi, TopMessageUtil } from '@utils'
-import { Text, Button, Input } from 'react-native-elements'
+import { Text, Button, Input } from '@rneui/themed'
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 

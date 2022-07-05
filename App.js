@@ -25,7 +25,7 @@ import { navigationRef } from './RootNavigation';
 // import { GlobalContext, GlobalProvider } from './globalContext'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
 import AsyncStorage from '@react-native-community/async-storage';
-import { ColorSchemeProvider, DynamicValue, useDynamicValue } from 'react-native-dynamic'
+import { ColorSchemeProvider, DynamicValue, useDynamicValue,useDarkMode } from 'react-native-dynamic'
 
 // import { defaultTheme } from '@rneui/base';
 
@@ -35,7 +35,9 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
-  const [token, setToken] = React.useState('')
+  const [token, setToken] = React.useState('');
+  const isDarkMode = useDarkMode()
+
   // console.log( global.token'roooooooooooooooot')
   React.useEffect(() => {
     const getUserInfo = async () => {
@@ -51,8 +53,8 @@ const RootRouteScreen = () => {
 
       {/* 沉浸式 */}
       <StatusBar
-        barStyle='dark-content'
-        backgroundColor="rgba(0, 0, 0, 0)"
+        barStyle={isDarkMode?'light-content':'dark-content'}
+        backgroundColor={isDarkMode?'rgba(255,255,255,0)':'rgba(0, 0, 0, 0)'}
         translucent={true}
       >
       </StatusBar>

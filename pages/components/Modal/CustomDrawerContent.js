@@ -4,7 +4,7 @@ import {
   View,
   TouchableHighlight
 } from 'react-native'
-import { Avatar, Text, Button } from 'react-native-elements';
+import { Avatar, Text, Button } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import AsyncStorage from '@react-native-community/async-storage';
 import { colors } from '@config'
@@ -17,22 +17,25 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import WaterMarkViewCom from '../WaterMarkViewCom'
 import { userInfohooks } from '@usehooks';
+import { useDarkMode } from 'react-native-dynamic';
 
 
 export default (props) => {
   const navigation = useNavigation();
-  const [userInfo, setUserInfo] = useState({ userName: 'N/A' })
+  const [userInfo, setUserInfo] = useState({ userName: 'N/A',roleName:'',color:'feishu1' })
   const isDrawerOpen = useDrawerStatus()
+  const isDarkMode = useDarkMode()
+
   useEffect(() => {
     const getUserInfo = async () => {
       const res = await AsyncStorage.getItem('userInfo')
       res && setUserInfo(JSON.parse(res))
       console.log(isDrawerOpen)
     }
-    !roleName && getUserInfo();
+    !userInfo.roleName && getUserInfo();
   }, [isDrawerOpen])
 
-  const { userName = '', roleName = '', color = 'white' } = userInfo
+//   const { userName = '', roleName = '', color = 'white' } = userInfo
 
 
   return (
@@ -46,20 +49,20 @@ export default (props) => {
         <View style={styles.drawBody}>
 
           <Avatar
-            title={userName.slice(0, 1)}
+            title={userInfo.userName.slice(0, 1)}
             titleStyle={{ fontSize: getFontDp(100), marginTop: -getHeightDp(20) }}
             size={64}
             containerStyle={
-              [styles.itemLeft,
+              [
               {
-                backgroundColor: colors[color],
+                backgroundColor: colors[userInfo.color],
               }]
             }
             rounded
           />
 
-          <Text h4 style={[styles.itemLeft, styles.userNameText]}>{userName}</Text>
-          <Text h5 style={[styles.itemLeft, styles.roleNameColor]}>{roleName}</Text>
+          <Text h4 style={[ styles.userNameText,{color:isDarkMode?colors.pwhite:colors.grey1}]}>{userInfo.userName}</Text>
+          <Text h5 style={[styles.roleNameColor]}>{userInfo.roleName}</Text>
           <View style={styles.settingView}>
             <Text style={styles.settingText}>
               系统设置
@@ -72,7 +75,6 @@ export default (props) => {
                 name="comment-edit-outline"
                 size={30}
                 color={colors.grey300}
-                style={{ marginRight: getWidthDp(20) }}
               />)
             }}
             onPress={() => {
@@ -87,7 +89,6 @@ export default (props) => {
                 name="cellphone-information"
                 size={30}
                 color={colors.feishu1}
-                style={{ marginRight: getWidthDp(20) }}
               />)
             }}
             onPress={() => {
@@ -102,7 +103,6 @@ export default (props) => {
                 name="exit-run"
                 size={30}
                 color={colors.critical}
-                style={{ marginRight: getWidthDp(20) }}
               />)
             }}
             onPress={() => {
@@ -140,11 +140,12 @@ export default (props) => {
 
 const styles = StyleSheet.create({
   itemLeft: {
-    marginLeft: getWidthDp(40)
   },
   drawBody: {
     height: getHeightDp(1334),
     paddingTop: getHeightDp(40),
+   paddingLeft: getWidthDp(40)
+
   },
   logoutButton: {
     position: 'absolute',
@@ -161,7 +162,7 @@ const styles = StyleSheet.create({
   },
   userNameText: {
     marginTop: getHeightDp(25),
-    color: colors.grey1
+   
   },
   roleNameColor: {
     color: colors.grey3
@@ -171,7 +172,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     marginTop: getHeightDp(40),
     paddingTop: getHeightDp(40),
-    paddingLeft: getWidthDp(40)
   },
   settingText: {
     fontSize: getFontDp(30),

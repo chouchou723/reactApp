@@ -51,8 +51,8 @@ export const LoadingUtil = {
 };
 
 export const ConfirmUtil = {//确认框使用
-  showModal({ title, message, confirmBtnName, fnConfirm }) {
-    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm);
+  showModal({ title, message, confirmBtnName, fnConfirm,theme }) {
+    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm,theme);
   },
   closeModal() {
     global.confirmModalComponentRef && global.confirmModalComponentRef.closeModal();
@@ -116,7 +116,8 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
         res = JSON.parse(responseJson)
       }
       if (res?.resultCode === 401) {
-        isAlert && TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
+        isAlert && TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 });
+        LoadingUtil.dismissLoading();
         // isAlert && alertInfo(res?.resultDesc)
         goLogin()
       }
@@ -125,6 +126,7 @@ export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = tru
     .catch((error) => {
       //   alertInfo(error)
       TopMessageUtil.showLoading({ type: 'error', message: error + '', time: 3000 })
+      LoadingUtil.dismissLoading();
       //   goLogin()
     }).finally(() => {
       // LoadingUtil.dismissLoading();

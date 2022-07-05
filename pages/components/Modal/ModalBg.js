@@ -18,7 +18,7 @@ const ModalBg = ({ setIsOpen }) => {
         width: Dimensions.get('screen').width,
         height: Dimensions.get('screen').height,
         position: 'absolute',
-        backgroundColor: colors.black,
+        backgroundColor: colors.pblack,
         opacity: 0.6,
         zIndex: 2,
         flex: 1
