@@ -115,7 +115,7 @@ function Login(props) {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
-          navigation.navigate('Home');
+          // navigation.navigate('Home');
         }
       } finally {
         setTimeout(() => {

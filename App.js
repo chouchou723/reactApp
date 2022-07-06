@@ -33,7 +33,51 @@ const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
 
 // setCustomText();
+const RootRouteScreenLogin = () => {
+  const [token, setToken] = React.useState('');
+  const isDarkMode = useDarkMode()
+  const {bottom} = useSafeAreaInsets();
+  global.deviceBottom = bottom;
+  // console.log( global.token'roooooooooooooooot')
+  React.useEffect(() => {
+    const getUserInfo = async () => {
+      const res = await AsyncStorage.getItem('token')
+      res && setToken(res)
+    }
+    getUserInfo();
+    SplashScreen.hide()
+  }, [])
 
+  return (
+    <SafeAreaProvider initialMetrics={null}>
+
+      {/* 沉浸式 */}
+      <StatusBar
+        barStyle={isDarkMode?'light-content':'dark-content'}
+        backgroundColor={isDarkMode?'rgba(255,255,255,0)':'rgba(0, 0, 0, 0)'}
+        translucent={true}
+      >
+      </StatusBar>
+
+      <Stack.Navigator>
+
+        <Stack.Screen
+          name="Login"
+          options={{ headerShown: false }}
+          component={Login}
+        />
+ <Stack.Screen
+          name="Home"
+          //   component={Home}
+          component={ Home}
+
+          options={{ headerShown: false }}
+        />
+      </Stack.Navigator>
+
+    </SafeAreaProvider>
+  );
+}
 const RootRouteScreen = () => {
   const [token, setToken] = React.useState('');
   const isDarkMode = useDarkMode()
@@ -61,7 +105,7 @@ const RootRouteScreen = () => {
       </StatusBar>
 
       <Stack.Navigator
-        initialRouteName={token ? 'Home' : "Login"}
+        initialRouteName={'Home'}
       // screenOptions={{
       //   headerStyle: {
       //     backgroundColor: colors.headerBg,
@@ -82,7 +126,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="Home"
           //   component={Home}
-          component={React.useMemo(() => Home)}
+          component={ Home}
 
           options={{ headerShown: false }}
         />
@@ -180,7 +224,15 @@ const RootRouteScreen = () => {
 
 
 const App = () => {
-   
+  const [token, setToken] = React.useState('');
+  // console.log( global.token'roooooooooooooooot')
+  React.useEffect(() => {
+    const getUserInfo = async () => {
+      const res = await AsyncStorage.getItem('token')
+      res && setToken(res)
+    }
+    getUserInfo();
+  }, [])
   return (
     // <GlobalProvider>
     <View
@@ -197,10 +249,13 @@ const App = () => {
               <CustomDrawerContent {...props} />
           }
         >
-          <Drawer.Screen name='root'
+          {token?(  <Drawer.Screen name='root'
             options={{ headerShown: false }}
-            component={RootRouteScreen} />
-          {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+            component={RootRouteScreen} />):(
+          <Drawer.Screen name='login'
+          options={{ headerShown: false }}
+          component={RootRouteScreenLogin} />
+        )}
         </Drawer.Navigator>
       </NavigationContainer>
       {<MyLoading
