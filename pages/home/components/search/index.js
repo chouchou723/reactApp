@@ -13,6 +13,7 @@ import { Empty, SearchBar } from '@components';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem } from '@components/RenderItems'
 import { useDarkMode } from 'react-native-dynamic';
+import { useNavigation } from '@react-navigation/native';
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -22,8 +23,8 @@ const FROM = {
 
 // const zichan jiance gaojing
 export default (props) => {
-  const { navigation, route: { params: { from } } } = props
-
+  const {  route: { params: { from } } } = props
+  const navigation = useNavigation()
   const [inputv, setInputv] = useState('')
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -81,7 +82,6 @@ export default (props) => {
       LoadingUtil.showLoading()
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
-      console.log(res, 'res===================')
       setCount(res.count)
       setData([...data, ...res.data])
       setShowFoot(0)
@@ -141,6 +141,22 @@ export default (props) => {
         <Header
           statusBarProps={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
           containerStyle={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
+          rightComponent={
+            <TouchableOpacity
+            onPress={() => {
+              handleClearInput()
+              navigation.goBack()
+            }}>
+            <View style={{
+              width:getWidthDp(60),
+              height:getHeightDp(60),
+              justifyContent:'center',
+              alignItems:'center'
+            }}>
+              <Text style={styles.textColor}>取消</Text>
+            </View>
+          </TouchableOpacity>
+          }
           centerComponent={
             <SearchBar
               value={inputv}
@@ -239,6 +255,8 @@ const styles = StyleSheet.create({
   },
   containerStyle: {
     backgroundColor: colors.pwhite
+  },
+  textColor: {
+    color: colors.feishu1
   }
-
 })

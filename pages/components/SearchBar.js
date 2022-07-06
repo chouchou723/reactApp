@@ -67,17 +67,6 @@ export default ({
           }}
         />
       </View>
-
-      <TouchableOpacity
-        onPress={() => {
-          handleClearInput()
-          navigation.goBack()
-        }}>
-        <View>
-          <Text style={styles.textColor}>取消</Text>
-        </View>
-      </TouchableOpacity>
-
     </View>
 
   )
