@@ -60,9 +60,9 @@ export const ConfirmUtil = {//确认框使用
 };
 
 export const TopMessageUtil = {
-  showLoading({ type, message, time,mt }) {
+  showLoading({ type, message, time }) {
     // console.log(message, '1231132message')
-    global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type, message, time,mt);
+    global.mAlertModalComponentRef && global.mAlertModalComponentRef.showLoading(type, message, time);
     //   this.timerLoading1 = setTimeout(() => {
     //     this.dismissLoading();
     //   }, time);

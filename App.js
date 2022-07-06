@@ -9,7 +9,7 @@ import {
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import SplashScreen from 'react-native-splash-screen'
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Login from '@/views/login'
 import Home from '@/home'
 import deviceDetails from '@/home/components/devices/deviceDetails'
@@ -37,7 +37,8 @@ const Drawer = createDrawerNavigator();
 const RootRouteScreen = () => {
   const [token, setToken] = React.useState('');
   const isDarkMode = useDarkMode()
-
+  const {bottom} = useSafeAreaInsets();
+  global.deviceBottom = bottom;
   // console.log( global.token'roooooooooooooooot')
   React.useEffect(() => {
     const getUserInfo = async () => {
@@ -179,7 +180,7 @@ const RootRouteScreen = () => {
 
 
 const App = () => {
-
+   
   return (
     // <GlobalProvider>
     <View
