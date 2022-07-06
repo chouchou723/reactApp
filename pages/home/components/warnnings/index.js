@@ -214,7 +214,6 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
-        <View>
           <AnimatedViewFilter
             ref={baseRef}
             isOpen={isOpen}
@@ -224,8 +223,6 @@ export default (props) => {
             handleSubmitSearch={handleSubmitSearch}
             conditions={conditionsRef.current}
           />
-        </View>
-        <View>
           <FlatList
             ref={scrollRef}
             showsVerticalScrollIndicator={false}
@@ -248,7 +245,6 @@ export default (props) => {
             }
           />
         </View>
-      </View >
     </WaterMarkViewCom>
 
   );

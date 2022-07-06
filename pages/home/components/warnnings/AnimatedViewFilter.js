@@ -88,7 +88,7 @@ export default forwardRef(({
           styles.selectView,
           { backgroundColor: isDarkMode?colors.dkGreyBgno:colors.pwhite,},
           { height: isOpen ? 'auto' : 0 },
-          { top: fadeAnim }
+          { top: fadeAnim },
         ]}
       >
         <View>

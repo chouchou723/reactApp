@@ -75,7 +75,7 @@ export default (renderProps,isDarkMode) => {
 }
 
 const styles = StyleSheet.create({
-  cardTitle: { borderRadius: 10, elevation: 5, borderWidth: 0, },
+  cardTitle: { borderRadius: 10, elevation: 5, borderWidth: 0,},
   contentView: {
     marginBottom: getHeightDp(10),
     flexDirection: 'row',
