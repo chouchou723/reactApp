@@ -75,7 +75,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
-          component={React.useMemo(() => Login)}
+          component={Login}
         />
 
         <Stack.Screen
@@ -90,14 +90,14 @@ const RootRouteScreen = () => {
           name="ScanQRCode"
           options={{ headerShown: false }}
           //   component={ScanQRCode}
-          component={React.useMemo(() => ScanQRCode)}
+          component={ ScanQRCode}
 
         />
 
         <Stack.Screen
           name="deviceDetails"
           //   component={deviceDetails}
-          component={React.useMemo(() => deviceDetails)}
+          component={deviceDetails}
 
           options={{
             title: '监控详情'
@@ -107,7 +107,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="warnDetails"
           //   component={warnDetails}
-          component={React.useMemo(() => warnDetails)}
+          component={ warnDetails}
 
           options={{
             title: '告警详情',
@@ -118,7 +118,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="search"
           //   component={Search}
-          component={React.useMemo(() => Search)}
+          component={ Search}
 
           options={{
             title: '搜索',
@@ -129,7 +129,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_details"
           //   component={zichanDetails}
-          component={React.useMemo(() => zichanDetails)}
+          component={ zichanDetails}
 
           options={{
             title: '资产详情',
@@ -140,21 +140,21 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_add"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => ZhiChanAdd)}
+          component={ ZhiChanAdd}
 
           options={{ headerShown: true, title: '资产新增' }}
         />
         <Stack.Screen
           name="EditPwd"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => EditPwd)}
+          component={EditPwd}
 
           options={{ headerShown: true, title: '修改密码' }}
         />
         <Stack.Screen
           name="aboutApp"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => aboutApp)}
+          component={ aboutApp}
 
           options={{ headerShown: true, title: '关于程序' }}
         />

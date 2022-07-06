@@ -13,7 +13,6 @@ import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
 export default (renderProps,isDarkMode) => {
-    console.log(isDarkMode,999)
     // const isDarkMode = useDarkMode()
   const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
 
