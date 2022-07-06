@@ -10,6 +10,8 @@ import { CascadePicker } from "react-native-slidepicker";
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 const { width, height } = Dimensions.get('window');
+import { useDarkMode } from 'react-native-dynamic';
+
 const CascadePickerCom = ({
   modalVisible,
   cascadesData,
@@ -17,6 +19,7 @@ const CascadePickerCom = ({
   handleConfirm,
   menuLevel
 }) => {
+  const isDarkMode = useDarkMode()
   return (
     <Modal
       style={styles.modalSty}
@@ -31,7 +34,7 @@ const CascadePickerCom = ({
         <View style={styles.touchableWithoutFeedbackView} />
       </TouchableWithoutFeedback>
 
-      <View style={styles.cascadePickerView}>
+      <View style={[styles.cascadePickerView,{ backgroundColor:isDarkMode?colors.dkGreyBg: colors.pwhite,}]}>
         {cascadesData && cascadesData.length > 0 ?
           <CascadePicker
             borderTopRadius={20}
@@ -39,12 +42,23 @@ const CascadePickerCom = ({
             cancel={handleCancel}
             confirm={handleConfirm}
             pickerDeep={menuLevel}
-            pickerStyle={pickerStyle}
+            pickerStyle={{
+                visibleNum: 5,
+                activeBgOpacity: 0.5,
+                activeFontSize: getFontDp(40),
+                normalBgOpacity: 1,
+                normalFontSize: getFontDp(24),
+                activeBgColor:isDarkMode?colors.dkGreyBg: colors.grey5,
+                activeFontColor:isDarkMode?colors.feishu1: colors.primary2,
+                normalBgColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
+                normalFontColor:isDarkMode?colors.pwhite: colors.grey2,
+            }}
             headOptions={{
               cancelText: '取消',
               confirmText: '确认',
+              backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
               confirmStyle: styles.confirmStyle,
-              cancelStyle: styles.cancelStyle,
+              cancelStyle: {color: colors.grey2}
             }}
           /> : null}
       </View>
@@ -68,26 +82,12 @@ const styles = StyleSheet.create({
     left: 0
   },
   cascadePickerView: {
-    backgroundColor: colors.white,
+   
     height: getHeightDp(500),
     paddingLeft: getWidthDp(20),
     paddingRight: getWidthDp(20)
   },
-  pickerStyle: {
-    visibleNum: 5,
-    activeBgColor: colors.grey5,
-    activeBgOpacity: 0.5,
-    activeFontSize: getFontDp(40),
-    activeFontColor: colors.primary2,
-    normalBgColor: 'white',
-    normalBgOpacity: 1,
-    normalFontSize: getFontDp(24),
-    normalFontColor: colors.grey2,
-  },
   confirmStyle: {
     color: colors.primary
   },
-  cancelStyle: {
-    color: colors.grey2
-  }
 })

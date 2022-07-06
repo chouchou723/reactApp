@@ -13,7 +13,7 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
@@ -21,6 +21,7 @@ import { getHeightDp, getWidthDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 import RadioPicker from '@/components/Select/RadioPicker';
+import { useDarkMode } from 'react-native-dynamic';
 
 const assetStatusData =
   [{
@@ -54,6 +55,7 @@ export default forwardRef(({
   deviceClassCascade,// 上架位置
   conditions
 }, ref) => {
+    const isDarkMode = useDarkMode()
 
   const assetStatusRef = useRef();
   const manufacturerRef = useRef();
@@ -108,6 +110,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
+          { backgroundColor: isDarkMode?colors.dkGreyBgno:colors.pwhite,},
           { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
@@ -122,9 +125,9 @@ export default forwardRef(({
             />
 
             <View style={styles.manufacturerView}>
-              <Text style={[styles.title]}>厂商型号</Text>
+              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>厂商型号</Text>
               <Icon
-                style={styles.iconColor}
+                style={{ color: isDarkMode?colors.pwhite:colors.pblack}}
                 onPress={() => {
                   manufacturerRef.current.handleClearState()
                 }}
@@ -150,9 +153,9 @@ export default forwardRef(({
             </View>
 
             <View style={styles.deviceTypeView}>
-              <Text style={[styles.title]}>资产类型</Text>
+              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>资产类型</Text>
               <Icon
-                style={styles.iconColor}
+                style={{ color: isDarkMode?colors.pwhite:colors.pblack}}
                 onPress={() => {
                   deviceTypeRef.current.handleClearState()
                 }}
@@ -211,22 +214,11 @@ const styles = StyleSheet.create({
   selectView: {
     position: "absolute",
     width: '100%',
-    backgroundColor: 'white',
+  
     zIndex: 9,
     flexDirection: 'row',
     borderTopColor: colors.grey5,
     borderTopWidth: 1,
-  },
-  selectItem: {
-    padding: getHeightDp(5)
-  },
-  selectText: {
-    color: colors.feishu7,
-    fontSize: 12
-  },
-  noselectText: {
-    color: colors.black,
-    fontSize: 12
   },
   selectedbg: {
     backgroundColor: colors.selectedbg
@@ -264,9 +256,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: getHeightDp(30),
     paddingRight: getWidthDp(10),
-  },
-  iconColor: {
-    color: colors.black
   },
   manufacturerSelectView: {
     flexDirection: 'row',
@@ -310,7 +299,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   submitText: {
-    color: colors.white
+    color: colors.pwhite
   }
 
 })

@@ -3,12 +3,14 @@ import Canvas from 'react-native-canvas';
 import Ring from './yuanhuan'
 import { Dimensions } from 'react-native';
 import { getHeightDp } from '../../../../../size';
+import { useDarkMode } from 'react-native-dynamic';
 
 const windowWidth = Dimensions.get('window').width;
 
 export default ({ arrPre='', colorList, total,healthCnt }) => {
     // const [arrpercent,setArrpercent] = useState([]);
   const canvasRef = useRef(null);
+  const isDarkMode = useDarkMode()
 
     useEffect(()=>{
 // console.log(canvasRef.current.getContext,'aaaachildeApp')
@@ -17,7 +19,7 @@ export default ({ arrPre='', colorList, total,healthCnt }) => {
             // setArrpercent(arr);
             handleCanvas(arr)
         }
-    },[arrPre])
+    },[arrPre,isDarkMode])
   // api 之后 true
   // 0: {name: '健康', value: 1}
   // 1: {name: '轻微', value: 0}
@@ -34,7 +36,7 @@ export default ({ arrPre='', colorList, total,healthCnt }) => {
         elem.height = getHeightDp(450);
         elem.width = windowWidth;
     //   const ctx = canvas.getContext('2d');
-      const ring = new Ring(getHeightDp(180), getHeightDp(60), "#ccc", colorList, "round", total,healthCnt);
+      const ring = new Ring(getHeightDp(180), getHeightDp(60), "#ccc", colorList, "round", total,healthCnt,isDarkMode);
       ring.drawRing(ctx, 2 * Math.PI / 3,arrpercent, windowWidth / 2, getHeightDp(220));//占据的百分比分别是20%，50%，30%
     // }
   }

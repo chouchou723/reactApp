@@ -18,32 +18,33 @@ import AssetIcon from '@/home/components/lottieHomeIcon/assetIcon'
 import { getFontDp, getHeightDp } from '@size';
 import { colors } from '@/config';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDynamicValue } from 'react-native-dynamic';
 
 const Tab = createBottomTabNavigator();
 
 function MyTabs({ navigation }) {
   const { top,bottom } = useSafeAreaInsets();
+  const tit = useDynamicValue(colors.grey3,colors.greyOutline)
 
   let compositeAnim = new Animated.Value(0);
 
-  const runDong = () => {
-    Animated.sequence([
-      Animated.timing(compositeAnim, {
-        toValue: -10,
-        easing: Easing.linear,
-        useNativeDriver: true
-      }),
+//   const runDong = () => {
+//     Animated.sequence([
+//       Animated.timing(compositeAnim, {
+//         toValue: -10,
+//         easing: Easing.linear,
+//         useNativeDriver: true
+//       }),
 
-      Animated.timing(compositeAnim, {
-        toValue: 0,
-        easing: Easing.elastic(2),
-        useNativeDriver: true
-      }),
-    ]).start();
-  }
+//       Animated.timing(compositeAnim, {
+//         toValue: 0,
+//         easing: Easing.elastic(2),
+//         useNativeDriver: true
+//       }),
+//     ]).start();
+//   }
 
-
-  const animatedStyles = [{ translateY: compositeAnim }]
+//   const animatedStyles = [{ translateY: compositeAnim }]
 //   const animationRef = React.useRef(null)
 //   const animationProgress =React.useRef(new Animated.Value(1))
 //   const testAni = () => {
@@ -55,12 +56,12 @@ function MyTabs({ navigation }) {
 //     }).start();
 //   }
 
-
   return (
     <Tab.Navigator
     screenOptions={{
         tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
-        tabBarActiveTintColor:colors.feishu1
+        tabBarActiveTintColor:colors.feishu1,
+        tabBarInactiveTintColor:tit
       }}
       initialRouteName="home"
     >
@@ -71,8 +72,7 @@ function MyTabs({ navigation }) {
           tabBarLabelStyle:{
             fontSize:getFontDp(26),
             marginBottom:getHeightDp(10),
-            marginTop:-getHeightDp(5)
-
+            marginTop:-getHeightDp(5),
           },
         //   headerShown: true,
 

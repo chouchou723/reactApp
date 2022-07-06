@@ -22,19 +22,12 @@ import zichanDetails from '@/home/components/zichan/deviceDetails'
 import ZhiChanAdd from '@/home/components/zichan/add'
 import EditPwd from '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
-import { GlobalContext, GlobalProvider } from './globalContext'
-import { colors } from '@config';
-import { setCustomText } from '@utils'
+// import { GlobalContext, GlobalProvider } from './globalContext'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
-import { ThemeProvider, createTheme } from '@rneui/themed';
 import AsyncStorage from '@react-native-community/async-storage';
-import { ColorSchemeProvider, DynamicValue, useDynamicValue } from 'react-native-dynamic'
-import { globalThemes } from '@/config/theme';
-
+import { ColorSchemeProvider, DynamicValue, useDynamicValue,useDarkMode } from 'react-native-dynamic'
 
 // import { defaultTheme } from '@rneui/base';
-
-
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -42,7 +35,9 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
-  const [token, setToken] = React.useState('')
+  const [token, setToken] = React.useState('');
+  const isDarkMode = useDarkMode()
+
   // console.log( global.token'roooooooooooooooot')
   React.useEffect(() => {
     const getUserInfo = async () => {
@@ -58,8 +53,8 @@ const RootRouteScreen = () => {
 
       {/* 沉浸式 */}
       <StatusBar
-        barStyle='dark-content'
-        backgroundColor="rgba(0, 0, 0, 0)"
+        barStyle={isDarkMode?'light-content':'dark-content'}
+        backgroundColor={isDarkMode?'rgba(255,255,255,0)':'rgba(0, 0, 0, 0)'}
         translucent={true}
       >
       </StatusBar>
@@ -80,7 +75,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
-          component={React.useMemo(() => Login)}
+          component={Login}
         />
 
         <Stack.Screen
@@ -95,14 +90,14 @@ const RootRouteScreen = () => {
           name="ScanQRCode"
           options={{ headerShown: false }}
           //   component={ScanQRCode}
-          component={React.useMemo(() => ScanQRCode)}
+          component={ ScanQRCode}
 
         />
 
         <Stack.Screen
           name="deviceDetails"
           //   component={deviceDetails}
-          component={React.useMemo(() => deviceDetails)}
+          component={deviceDetails}
 
           options={{
             title: '监控详情'
@@ -112,7 +107,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="warnDetails"
           //   component={warnDetails}
-          component={React.useMemo(() => warnDetails)}
+          component={ warnDetails}
 
           options={{
             title: '告警详情',
@@ -123,7 +118,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="search"
           //   component={Search}
-          component={React.useMemo(() => Search)}
+          component={ Search}
 
           options={{
             title: '搜索',
@@ -134,7 +129,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_details"
           //   component={zichanDetails}
-          component={React.useMemo(() => zichanDetails)}
+          component={ zichanDetails}
 
           options={{
             title: '资产详情',
@@ -145,21 +140,21 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_add"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => ZhiChanAdd)}
+          component={ ZhiChanAdd}
 
           options={{ headerShown: true, title: '资产新增' }}
         />
         <Stack.Screen
           name="EditPwd"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => EditPwd)}
+          component={EditPwd}
 
           options={{ headerShown: true, title: '修改密码' }}
         />
         <Stack.Screen
           name="aboutApp"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => aboutApp)}
+          component={ aboutApp}
 
           options={{ headerShown: true, title: '关于程序' }}
         />
@@ -181,100 +176,52 @@ const RootRouteScreen = () => {
 }
 
 
-const ColorsView = (props) => {
 
-  const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
 
-  useEffect(() => {
-    const handleSetColor = ({ colorScheme }) => {
-      setGlobalInfo({ ...globalInfo, colors: globalThemes[colorScheme || 'light'] })
-    }
-    const appe = Appearance.addChangeListener(
-      handleSetColor
-    );
-    return () => {
-      appe.remove();
-    };
-  }, []);
+const App = () => {
 
   return (
+    // <GlobalProvider>
     <View
       style={{
         flex: 1,
       }}
     >
-      {props.children}
-    </View>
-  );
-}
-
-const App = () => {
-
-  return (
-    <GlobalProvider>
-      {/* <ThemeProvider theme={theme}> */}
-      <ColorsView>
-        <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
-          <Drawer.Navigator
-            screenOptions={{ swipeEnabled: false }}
-            drawerType='slide'
-            drawerContent={
-              (props) =>
-                <CustomDrawerContent {...props} />
-            }
-          >
-            <Drawer.Screen name='root'
-              options={{ headerShown: false }}
-              component={RootRouteScreen} />
-            {/* <Drawer.Screen name='Setting' component={<></>} /> */}
-          </Drawer.Navigator>
-        </NavigationContainer>
-        {<MyLoading
+      <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
+        <Drawer.Navigator
+          screenOptions={{ swipeEnabled: false }}
+          drawerType='slide'
+          drawerContent={
+            (props) =>
+              <CustomDrawerContent {...props} />
+          }
+        >
+          <Drawer.Screen name='root'
+            options={{ headerShown: false }}
+            component={RootRouteScreen} />
+          {/* <Drawer.Screen name='Setting' component={<></>} /> */}
+        </Drawer.Navigator>
+      </NavigationContainer>
+      {<MyLoading
+        ref={(ref) => {
+          global.mLoadingComponentRef = ref;
+        }}
+      />}
+      {<AlertModal
+        ref={(ref) => {
+          global.mAlertModalComponentRef = ref;
+        }}
+      />}
+      {
+        <ConfirmModal
           ref={(ref) => {
             global.mLoadingComponentRef = ref;
-          }}
-<<<<<<< HEAD
-        >
-          <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
-            <Drawer.Navigator
-              screenOptions={{ swipeEnabled: false }}
-              drawerType='slide'
-              drawerContent={
-                (props) =>
-                  <CustomDrawerContent {...props} />
-              }
-            >
-              <Drawer.Screen name='root'
-                options={{ headerShown: false }}
-                component={RootRouteScreen} />
-              {/* <Drawer.Screen name='Setting' component={<></>} /> */}
-            </Drawer.Navigator>
-          </NavigationContainer>
-          {<MyLoading
-            ref={(ref) => {
-              global.mLoadingComponentRef = ref;
-            }}
-          />}
-          {<AlertModal
-=======
-        />}
-        {<AlertModal
-          ref={(ref) => {
-            global.mAlertModalComponentRef = ref;
-          }}
-        />}
-        {
-          <ConfirmModal
->>>>>>> 68db65a219229263b43ab2b62dd71814c06b1268
-            ref={(ref) => {
-              global.confirmModalComponentRef = ref;
-            }}>
+          }}>
           </ConfirmModal>
         }
 
-      </ColorsView>
-      {/* </ThemeProvider> */}
-    </GlobalProvider>
+    </View>
+    // </GlobalProvider> 
   );
 }
 export default App;

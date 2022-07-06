@@ -14,7 +14,8 @@ import { colors, commonSty } from '@config';
 import { Empty, WaterMarkViewCom } from '@components';
 import { GjRenderItem, RenderFooter } from '@components/RenderItems';
 import { useBackActionHooks, useBackCloseOpen, useBottomAnimatedHooks } from '@usehooks';
-
+import { useDarkMode } from 'react-native-dynamic';
+import { getHeightDp } from '@size';
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -54,6 +55,7 @@ export default (props) => {
   const [filterNum, setFilterNum] = useState(0)
   const scrollRef = useRef(null)
   const baseRef = useRef(null)
+  const isDarkMode = useDarkMode()
 
   const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(3)
 
@@ -138,7 +140,7 @@ export default (props) => {
     setShowFoot(0)
     setPage(init ? 1 : page)
     setIsrefresh(false);
-    if (scrollRef?.current?.scrollToOffset) {
+    if (init&&scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -174,7 +176,10 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle: commonSty.headerStyle,
+      headerStyle:{  height: getHeightDp(220),
+        backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
+        borderBottomWidth: 0,
+        elevation: 0},
       headerTitle: () => <HeaderTool
         title='告警'
         pathName='search'
@@ -228,7 +233,7 @@ export default (props) => {
             onEndReachedThreshold={0.08}
             data={data}
             ListEmptyComponent={<Empty otherHeight={45} />}
-            renderItem={GjRenderItem}
+            renderItem={({item},isDark=isDarkMode)=> GjRenderItem(item,isDark)}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={
@@ -251,7 +256,6 @@ export default (props) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1,
     flex: 1
   }
 })

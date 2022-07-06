@@ -1,6 +1,6 @@
 import React from "react"
 import { View, Dimensions, StyleSheet } from "react-native"
-import { Text } from "react-native-elements"
+import { Text } from "@rneui/themed"
 import { colors } from "@config"
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
@@ -42,7 +42,6 @@ export default ({ otherHeight = 0, isBottom = true }) => {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
-    backgroundColor: colors.bg1,
     justifyContent: 'center',
     alignItems: 'center'
   },

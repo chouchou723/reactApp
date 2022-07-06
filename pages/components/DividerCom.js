@@ -1,19 +1,21 @@
 import React from 'react';
-import { Divider, Text } from 'react-native-elements';
+import { Divider, Text } from '@rneui/themed';
 import { View, StyleSheet } from 'react-native';
 import { getWidthDp, getFontDp, getHeightDp } from '@size';
 import { colors } from '@config';
+import { useDarkMode } from 'react-native-dynamic';
 
 const DividerCom = ({ title, ps }) => {
-  return <View style={styles.title}>
+  const isDarkMode = useDarkMode()
+  return <View style={styles.title} key={isDarkMode+title}>
     <Divider
       width={getWidthDp(5)}
       orientation="horizontal"
       subHeader={title}
-      subHeaderStyle={styles.subHeaderStyle}
+      subHeaderStyle={[styles.subHeaderStyle,{ color:isDarkMode?colors.pwhite: colors.grey1,}]}
     />
     {
-      ps ? (<Text style={styles.ps}>
+      ps ? (<Text style={[styles.ps,{ color:isDarkMode?colors.pwhite: colors.grey1,}]}>
         {ps}
       </Text>) : null
     }
@@ -31,13 +33,13 @@ const styles = StyleSheet.create({
     paddingLeft: getWidthDp(40),
   },
   ps: {
-    color: colors.grey300,
+   
     fontSize: getFontDp(24),
     alignSelf: 'center',
     marginLeft: getWidthDp(10)
   },
   subHeaderStyle: {
-    color: colors.grey1,
+   
     fontSize: getFontDp(40),
     fontWeight: 'bold',
   }

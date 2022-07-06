@@ -1,22 +1,24 @@
 import React from 'react';
 import {
   View,
-  TouchableHighlight,
+  TouchableOpacity,
   StyleSheet
 } from 'react-native';
 import {
   Text,
   Card,
-} from 'react-native-elements';
+} from '@rneui/themed';
 import { colors } from '@config';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
-export default (renderProps) => {
-  const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps.item;
+
+export default (renderProps,isDarkMode) => {
+    // const isDarkMode = useDarkMode()
+  const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
 
   const colorList = {
-    1: '#229efd',
-    2: '#6863fb',
+      1: '#229efd',
+      2: '#6863fb',
     3: '#1fd0a2',
     4: '#ffc801',
     5: '#e80000',
@@ -27,14 +29,13 @@ export default (renderProps) => {
   const dt = deviceType.split('-')[0];
   const color = colorList[dt]
   return (
-    <TouchableHighlight
-      activeOpacity={0.6}
-      underlayColor={colors.bg1}
-      onPress={() => navigate('zichan_details', { guid: guid })}>
-      <Card containerStyle={styles.cardTitle}>
+      <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}>
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => navigate('zichan_details', { guid: guid })}>
         <View
           style={styles.title}>
-          <Text numberOfLines={1} style={styles.deviceNameText}>
+          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
             {deviceName}
           </Text>
           <Text style={[styles.deviceTypeTitle, { color: color, borderColor: color }]}>{joinDeviceType?.split('-')[0]}</Text>
@@ -48,19 +49,20 @@ export default (renderProps) => {
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) => <View style={styles.itemView} key={index + 'zcrit'}>
 
-            <Text style={styles.textColor}>{name}:</Text>
-            <Text style={styles.labelColor}>{value}</Text>
+            <Text style={[styles.textColor,{ color:isDarkMode?colors.pwhite: colors.grey500,}]}>{name}:</Text>
+            <Text style={[styles.labelColor,{  color:isDarkMode?colors.greyOutline: colors.grey3,}]}>{value}</Text>
           </View>
           )}
         </View>
+    </TouchableOpacity>
       </Card>
-    </TouchableHighlight>
 
   );
 }
 
 const styles = StyleSheet.create({
-  cardTitle: { borderRadius: 10, elevation: 5, borderWidth: 0, },
+  cardTitle: { borderRadius: 10, elevation: 5, borderWidth: 0,
+ },
   deviceTypeTitle: {
     fontSize: getFontDp(24),
     borderWidth: 1,
@@ -85,19 +87,19 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(10)
   },
   textColor: {
-    color: colors.grey500,
+   
     // fontWeight:'bold',
     fontSize: getFontDp(30),
   },
   labelColor: {
-    color: colors.grey3,
+  
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(10),
   },
   deviceNameText: {
     fontSize: getFontDp(36),
     fontWeight: 'bold',
-    color: colors.grey200,
+   
     width: '75%'
   }
 })

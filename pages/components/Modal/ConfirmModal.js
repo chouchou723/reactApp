@@ -6,7 +6,7 @@ import {
 import {
   Button,
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Modal from "react-native-modal";
 import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
@@ -21,15 +21,14 @@ export default class ConfirmModal extends React.Component {
       message: '系统提示',
       confirmBtnName: '确定',
       fnConfirm: null,
-      isLoading: false,
-      loadingText: '请稍后...',
+      theme:false
     };
   }
 
-  showModal = (title = '系统提示', message = '系统提示', confirmBtnName = '确定', fnConfirm) => {
+  showModal = (title = '系统提示', message = '系统提示', confirmBtnName = '确定', fnConfirm,theme=false) => {
     console.log(title, 'message')
     this.setState({
-      ...this.state, title, message, confirmBtnName, fnConfirm, isVisible: true
+      ...this.state, title, message, confirmBtnName, fnConfirm,theme, isVisible: true
     })
   };
   closeModal = () => {
@@ -51,25 +50,24 @@ export default class ConfirmModal extends React.Component {
         backdropTransitionInTiming={1000}
         backdropTransitionOutTiming={10}
       >
-
-        <View style={styles.modalSty}>
+        <View style={[styles.modalSty,{ backgroundColor:this.state.theme?colors.dkGreyBgno:colors.pwhite}]}>
           <View
             style={[styles.boxTitle]}
           >
-            <Text style={{ fontSize: getFontDp(35) }}>{this.state.title}</Text>
+            <Text style={{ fontSize: getFontDp(35), color:this.state.theme?colors.pwhite:colors.pblack }}>{this.state.title}</Text>
           </View>
 
           <View style={styles.messageView}>
             <View style={styles.proxyTitle}>
-              <Text style={styles.messageText}>{this.state.message}</Text>
+              <Text style={[styles.messageText,{ color:this.state.theme?colors.pwhite:colors.pgrey2}]}>{this.state.message}</Text>
             </View>
           </View>
           <View
-            style={styles.buttonView}>
+            style={[styles.buttonView,{ backgroundColor: this.state.theme?colors.dkGreyBgno:colors.pwhite,}]}>
             <Button
               type="clear"
               title="取消"
-              titleStyle={styles.clearTitleStyle}
+              titleStyle={{  color:this.state.theme?colors.pwhite:colors.pgrey2}}
               containerStyle={styles.clearContainerStyle}
               onPress={() => this.closeModal()}
             />
@@ -92,7 +90,7 @@ const styles = StyleSheet.create({
 
   modalSty: {
     // margin: 5,
-    backgroundColor: 'white',
+   
     justifyContent: 'center',
     alignContent: 'center',
     borderRadius: 5
@@ -115,17 +113,14 @@ const styles = StyleSheet.create({
     marginTop: getHeightDp(10),
   },
   messageText: {
-    color: colors.grey2, fontSize: getFontDp(32)
+     fontSize: getFontDp(32)
   },
   buttonView: {
     height: getHeightDp(80),
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: colors.white,
+   
     borderRadius: 5
-  },
-  clearTitleStyle: {
-    color: colors.grey2,
   },
   clearContainerStyle: {
     flex: 1,

@@ -1,11 +1,12 @@
 import React from 'react';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import {
   View,
   StyleSheet,
 } from 'react-native';
 import { colors } from '@config';
 import { getHeightDp } from '@size';
+import { useDarkMode } from 'react-native-dynamic';
 
 
 const showString = (value) => {
@@ -19,9 +20,10 @@ const showString = (value) => {
 }
 
 export default ({ data = [] }) => {
+    const isDarkMode = useDarkMode()
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container,{ backgroundColor:isDarkMode?colors.dkGreyBg:colors.bgwhitep9,}]}>
       {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
           key={'zzdl' + index}
@@ -34,7 +36,7 @@ export default ({ data = [] }) => {
           }}>
           <Text
             style={{
-              color: titleColor ? titleColor : colors.grey500
+              color: titleColor ? titleColor : isDarkMode?colors.pwhite:colors.grey500
             }}>
             {name}
           </Text>
@@ -49,7 +51,7 @@ export default ({ data = [] }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+   
     margin: getHeightDp(30),
     borderRadius: 10
   }

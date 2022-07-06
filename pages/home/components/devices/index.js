@@ -13,7 +13,8 @@ import AnimatedViewFilter from './AnimatedViewFilter'
 import { RenderFooter, JcRenderItem } from '@components/RenderItems'
 import { HeaderTitleRadio, HeaderTool } from '@components/Header'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks'
-
+import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { getHeightDp } from '@size';
 const getList = (arr = [], arrList = [], type = '') => {
 
   let curArr = arr
@@ -44,6 +45,7 @@ export default ({ navigation }) => {
   })
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const isDarkMode = useDarkMode()
 
   const conditionRef = useRef({
     manufacturer: undefined,
@@ -127,7 +129,7 @@ export default ({ navigation }) => {
 
     setIsrefresh(false)
     getData();
-    if (scrollRef?.current?.scrollToOffset) {
+    if (init&&scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -165,7 +167,10 @@ export default ({ navigation }) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle: commonSty.headerStyle,
+      headerStyle:{  height: getHeightDp(220),
+        backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
+        borderBottomWidth: 0,
+        elevation: 0},
       headerTitle: () => <HeaderTool
         title='监测'
         pathName='search'
@@ -230,7 +235,7 @@ export default ({ navigation }) => {
             onEndReachedThreshold={0.08}
             ListEmptyComponent={<Empty />}
             data={searchResult?.data}
-            renderItem={JcRenderItem}
+            renderItem={({item},isDark=isDarkMode)=> JcRenderItem(item,isDark)}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
             refreshControl={
@@ -253,7 +258,6 @@ export default ({ navigation }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.bg1,
     flex: 1
   }
 })

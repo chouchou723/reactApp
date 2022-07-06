@@ -7,12 +7,15 @@ import {
 import AsyncStorage from '@react-native-community/async-storage';
 
 import { fetchApi, TopMessageUtil } from '@utils'
-import { Text, Button, Input } from 'react-native-elements'
+import { Text, Button, Input } from '@rneui/themed'
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
+import { useDarkMode, useDynamicValue } from 'react-native-dynamic';
+import { WaterMarkViewCom } from '@components'
 
 
 const EditPwd = (props) => {
+    const isDarkMode = useDarkMode()
 
   const { navigation } = props
   const [oldpwd, setOldpwd] = useState('');
@@ -99,25 +102,25 @@ const EditPwd = (props) => {
         onPress={onPress}
       />
     });
-  }, [oriPwd, newPwd, confirmPwd]);
+  }, []);
 
 
 
-  return <>
-    <View style={styles.outContent} >
+  return <WaterMarkViewCom>
+    <View style={[styles.outContent,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]} >
 
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
           <Text style={styles.textColor}>*</Text>
-          <Text style={styles.inputStyle}>原密码</Text>
+          <Text style={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}>原密码</Text>
         </View>
         <Input
           secureTextEntry={true}
           inputContainerStyle={styles.inputUserPwd}
           containerStyle={styles.text_input2}
-          inputStyle={styles.inputStyle}
+          inputStyle={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           placeholder={'请输入原密码'}
-          placeholderTextColor={colors.grey100}
+          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
           onBlur={() => {
             if (oriPwd !== oldpwd) {
               seterr1('原密码错误')
@@ -138,15 +141,15 @@ const EditPwd = (props) => {
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
           <Text style={styles.textColor}>*</Text>
-          <Text style={styles.inputStyle}>新密码</Text>
+          <Text style={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}>新密码</Text>
         </View>
         <Input
           secureTextEntry={true}
           inputContainerStyle={styles.inputUserPwd}
           containerStyle={styles.text_input2}
-          inputStyle={styles.inputStyle}
+          inputStyle={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           placeholder={'请输入原密码'}
-          placeholderTextColor={colors.grey100}
+          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
           onBlur={isValidNewPwd}
           onChangeText={password => setNewPwd(password)}
           value={newPwd}
@@ -159,15 +162,15 @@ const EditPwd = (props) => {
       <View style={styles.inputSty}>
         <View style={styles.titleView}>
           <Text style={styles.textColor}>*</Text>
-          <Text style={styles.inputStyle}>确认新密码</Text>
+          <Text style={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}>确认新密码</Text>
         </View>
         <Input
           secureTextEntry={true}
           inputContainerStyle={styles.inputUserPwd}
           containerStyle={styles.text_input2}
-          inputStyle={styles.inputStyle}
+          inputStyle={[styles.inputStyle,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           placeholder={'请确认新密码'}
-          placeholderTextColor={colors.grey100}
+          placeholderTextColor={useDynamicValue(colors.grey100,colors.grey200)}
           onBlur={() => {
             if (confirmPwd !== newPwd) {
               seterr3('两次密码不一致!')
@@ -182,7 +185,7 @@ const EditPwd = (props) => {
       </View>
       <Text style={styles.errFontSize}>{err3}</Text>
     </View>
-  </>
+  </WaterMarkViewCom>
 
 }
 
@@ -190,7 +193,6 @@ export default EditPwd
 
 const styles = StyleSheet.create({
   outContent: {
-    backgroundColor: colors.white,
     flex: 1,
     paddingLeft: getWidthDp(50),
     paddingRight: getWidthDp(50),
@@ -225,6 +227,7 @@ const styles = StyleSheet.create({
     marginLeft: getWidthDp(15)
   },
   textColor: {
-    color: colors.critical
+    color: colors.critical,
+    marginRight:getWidthDp(10)
   }
 })

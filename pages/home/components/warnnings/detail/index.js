@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, Button, Header } from 'react-native-elements';
+import { Text, Button, Header } from '@rneui/themed';
 import {
   TextInput,
   View,
@@ -12,15 +12,18 @@ import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { colors } from '@config'
 import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { ColorSchemeProvider } from 'react-native-dynamic';
+import { ColorSchemeProvider,useDarkMode } from 'react-native-dynamic';
+import { WaterMarkViewCom } from '@components'
 
 
 
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
+  const isDarkMode = useDarkMode()
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
-  const { item } = JSON.parse(route.params.item)
+  console.log(route.params.item,'route.params.item')
+  const  item  = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
   const {
     severity,
@@ -78,7 +81,8 @@ export default (props) => {
       title: '屏蔽告警',
       message: '确定要屏蔽该告警吗?',
       confirmBtnName: '确定',
-      fnConfirm: blockAlarm
+      fnConfirm: blockAlarm,
+      theme:true
     })
     // Alert.alert(
     //   "提示",
@@ -128,7 +132,8 @@ export default (props) => {
       title: '取消屏蔽',
       message: '确定要取消屏蔽该告警吗?',
       confirmBtnName: '确定',
-      fnConfirm: cancelBlock
+      fnConfirm: cancelBlock,
+      theme:true
     })
     // Alert.alert(
     //   "提示",
@@ -167,15 +172,18 @@ export default (props) => {
   }
 
   return (
-    <View
-      style={styles.container}>
+    <WaterMarkViewCom>
+
+      <View
+      style={[styles.container]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={styles.scrollViewSty}>
+        style={[styles.scrollViewSty]}>
 
         <DetailRenderItem
           data={state === 'processed' ? data_list : data_list.filter(item => item.name !== '处理方案')}
         />
+    
 
         <Modal
           animationType="slide"
@@ -185,9 +193,9 @@ export default (props) => {
             setModalVisible(!modalVisible);
           }}
         >
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, }}>
             <Header
-              backgroundColor={colors.white}
+              backgroundColor={isDarkMode?colors.pblack:colors.pwhite}
               placement="center"
               rightComponent={
                 <Button
@@ -200,7 +208,7 @@ export default (props) => {
                 <Button
                   type="clear"
                   title='处理建议'
-                  titleStyle={styles.handlingSuggestionsTitleStyle}
+                  titleStyle={{ color: isDarkMode?colors.pwhite:colors.pblack}}
                 />
 
               }
@@ -222,7 +230,7 @@ export default (props) => {
               flex: 1
             }}> */}
 
-            <View style={styles.processInput}>
+            <View style={[styles.processInput,{  backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]}>
               <TextInput
                 // placeholderTextColor={colors.primary}
                 selectionColor={colors.primary}
@@ -242,7 +250,8 @@ export default (props) => {
           </View>
         </Modal>
       </ScrollView >
-      <View style={styles.scView}>
+
+      <View style={[styles.scView,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]}>
         {state === 'untreated' ?
           <>
             <Button
@@ -256,7 +265,7 @@ export default (props) => {
                   style={{ marginRight: getWidthDp(10) }}
                   name='create-outline'
                   size={15}
-                  color={colors.white}
+                  color={colors.pwhite}
                 />
               }
               title="处理"
@@ -272,7 +281,7 @@ export default (props) => {
                   style={{ marginRight: getWidthDp(10) }}
                   name='eye-off-outline'
                   size={15}
-                  color={colors.white}
+                  color={colors.pwhite}
                 />
               }
               title="屏蔽"
@@ -291,7 +300,7 @@ export default (props) => {
                 style={{ marginRight: getWidthDp(10) }}
                 name='create-outline'
                 size={15}
-                color={colors.white}
+                color={colors.pwhite}
               />
             }
             title="更新处理方案"
@@ -309,7 +318,7 @@ export default (props) => {
                 style={{ marginRight: getWidthDp(10) }}
                 name='eye-outline'
                 size={15}
-                color={colors.white}
+                color={colors.pwhite}
               />
             }
             title="取消屏蔽"
@@ -317,7 +326,7 @@ export default (props) => {
         }
       </View>
     </View>
-
+    </WaterMarkViewCom>
   )
 }
 const styles = StyleSheet.create({
@@ -341,7 +350,7 @@ const styles = StyleSheet.create({
   },
   processInput: {
     flex: 5,
-    backgroundColor: colors.white,
+  
     paddingLeft: getWidthDp(30),
     paddingRight: getWidthDp(30),
   },
@@ -358,35 +367,34 @@ const styles = StyleSheet.create({
     paddingLeft: getWidthDp(40),
     paddingRight: getWidthDp(40),
     height: getHeightDp(100),
-    backgroundColor: colors.white,
+   
     justifyContent: 'space-around',
     flexDirection: 'row',
     alignItems: 'center'
   },
   container: {
     flex: 1,
-    backgroundColor: colors.bg1
   },
   scrollViewSty: {
     flex: 1,
-    backgroundColor: colors.bg1
+  
   },
   leftComponentTitleStyle: {
     color: colors.grey100
   },
   untreatedBgColor: {
-    backgroundColor: colors.blue200
+    backgroundColor: colors.feishu1
   },
   untreatedRightBgColor: {
     backgroundColor: colors.critical
   },
   processedColor: {
-    backgroundColor: colors.blue200
+    backgroundColor: colors.feishu1
   },
   maskedColor: {
     backgroundColor: colors.ok
   },
   handlingSuggestionsTitleStyle: {
-    colors: colors.black
+   
   }
 })

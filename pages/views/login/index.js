@@ -18,7 +18,7 @@ import {
   CheckBox,
   //   Overlay,
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -34,6 +34,7 @@ import {
   // useSafeAreaFrame,
   // SafeAreaInsetsContext,SafeAreaView
 } from 'react-native-safe-area-context';
+import { DynamicValue,useDarkMode } from 'react-native-dynamic';
 //   import { StatusBar } from 'react-native';
 // import { color } from 'react-native-reanimated';
 
@@ -107,6 +108,8 @@ function Login(props) {
   //   const {x, y, width, height,} = useSafeAreaFrame();
   console.log(useSafeAreaInsets(), 'top')
   const platform = Platform.OS;
+  const isDarkMode = useDarkMode()
+
   useEffect(() => {
     const getTokenFun = async () => {
       try {
@@ -303,7 +306,7 @@ function Login(props) {
       paddingTop: mtpx - (bottom * 1.5)
     }}>
       <StatusBar
-        barStyle='dark-content'
+        barStyle={isDarkMode?'light-content':'dark-content'}
         backgroundColor={(modalvisible || isVisible) ? "rgba(0, 0, 0, 0.8)" : "rgba(0, 0, 0, 0)"}
       >
       </StatusBar>
@@ -405,11 +408,11 @@ function Login(props) {
         backdropTransitionOutTiming={1000}
       >
 
-        <View style={styles.modalSty}>
+        <View style={[styles.modalSty,{ backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}>
           <View
             style={[styles.boxTitle]}
           >
-            <Text style={{ fontSize: getFontDp(35) }}>代理地址</Text>
+            <Text style={{ fontSize: getFontDp(35), color:isDarkMode?colors.pwhite:colors.pblack }}>代理地址</Text>
           </View >
           {/* <View
             style={[styles.box]}
@@ -426,18 +429,18 @@ function Login(props) {
           }
           }>
             {/* <View style={styles.proxyTitle}>
-                <Text style={{ color: colors.grey2,fontSize:getFontDp(32) }}>代理地址</Text>
+                <Text style={{ color: colors.pgrey2,fontSize:getFontDp(32) }}>代理地址</Text>
               </View> */}
 
             <SelectCountry
               // placeholder='http'
               // placeholderStyle={{
               //   fontSize:  getFontDp(30),
-              //   color: colors.grey2
+              //   color: colors.pgrey2
               // }}
               selectedTextStyle={{
                 fontSize: getFontDp(30),
-                color: colors.grey2,
+                color:isDarkMode?colors.pwhite:colors.pgrey2
                 //   width:100
               }}
               containerStyle={{
@@ -446,7 +449,7 @@ function Login(props) {
               }}
               // inputSearchStyle={{
               //   fontSize: 15,
-              //   color: colors.grey2
+              //   color: colors.pgrey2
               // }}
               style={styles.dropdown}
 
@@ -471,7 +474,7 @@ function Login(props) {
                 inputContainerStyle={styles.ipView}
                 inputStyle={{
                   fontSize: getFontDp(30),
-                  color: colors.grey2,
+                  color:isDarkMode?colors.pwhite:colors.pgrey2
                 }}
                 maxLength={15}
                 returnKeyType={"next"}
@@ -498,7 +501,7 @@ function Login(props) {
                 inputContainerStyle={styles.portView}
                 inputStyle={{
                   fontSize: getFontDp(30),
-                  color: colors.grey2,
+                  color:isDarkMode?colors.pwhite:colors.pgrey2,
                   borderBottomWidth: 0
                 }}
                 keyboardType="numeric"
@@ -525,14 +528,14 @@ function Login(props) {
               height: getHeightDp(80),
               flexDirection: 'row',
               justifyContent: 'space-around',
-              backgroundColor: 'white',
+              backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite,
               borderRadius: 5
             }}>
             <Button
               type="clear"
               title="取消"
               titleStyle={{
-                color: colors.grey2,
+                color: colors.pgrey2,
               }}
               containerStyle={{ flex: 1, justifyContent: 'center' }}
               onPress={() => {
@@ -706,7 +709,7 @@ const styles = StyleSheet.create({
   },
   modalSty: {
     // margin: 5,
-    backgroundColor: 'white',
+   
     justifyContent: 'center',
     alignContent: 'center',
     borderRadius: 5
@@ -715,7 +718,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: getHeightDp(20),
-    marginBottom: getHeightDp(40)
+    marginBottom: getHeightDp(40),
   },
   //   box: {
   //     // width: '100%',

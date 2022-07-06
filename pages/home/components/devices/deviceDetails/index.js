@@ -4,21 +4,24 @@ import {
   ScrollView,
   StyleSheet
 } from 'react-native';
-import { Text } from 'react-native-elements'
+import { Text } from '@rneui/themed'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-import LockTableView from 'react-native-locktable';
+import LockTableView from '@components/RenderItems/LockRenderTable';
 import Card from './Card'
 import { Empty } from '@/components';
 import SwipeListViewCom from '@/pages/components/SwipeListView';
+import { useDarkMode } from 'react-native-dynamic';
+import { color } from 'react-native-reanimated';
 
 export default (props) => {
   const { route } = props
   const { id, deviceType } = route.params
+  const isDarkMode = useDarkMode()
 
   const index = useCapsuleButton([
     '基础信息',
@@ -51,8 +54,8 @@ export default (props) => {
   ]
 
   const data3 = [
-    { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['Critical'] : colors['OK'] },
-    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['Critical'] : colors['OK'] },
+    { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['critical'] : colors['ok'] },
+    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['critical'] : colors['ok'] },
     { name: '严重告警', value: warningInfo.critical, color: colors['Critical'] },
     { name: '警告告警', value: warningInfo.warning, color: colors['Warning'] },
     { name: '轻微告警', value: warningInfo.minor, color: colors['Minor'] },
@@ -81,7 +84,7 @@ export default (props) => {
 
     return <ScrollView
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, backgroundColor: '#fff' }
+      style={{ flex: 1 }
       }
     >
 
@@ -140,13 +143,15 @@ export default (props) => {
       <View
         style={styles.view}>
         <Text
-          style={styles.text}>
+          style={[styles.text,{color:isDarkMode?colors.pwhite:colors.pblack}]}>
           网络端口({partsObj?.inventory.length})
         </Text>
         <LockTableView
           isLockTable={true}
-          firstRowBackGroundColor={colors.grey50}
-          firstColumnBackGroundColor={colors.blue100}
+          textColor={isDarkMode?colors.grey3:colors.grey200}
+          firstRowBackGroundColor={isDarkMode?colors.dkGreyBg:colors.grey50}
+          firstColumnBackGroundColor={isDarkMode?colors.dkGreyBg:colors.blue100}
+          tableHeadTextColor={isDarkMode?colors.pwhite:colors.grey500}
           tableData={data}
           textSize={getFontDp(26)}
           //   cellHeight={getHeightDp(80)}
@@ -168,7 +173,6 @@ const styles = StyleSheet.create({
   },
   view: {
     flex: 1,
-    backgroundColor: colors.white,
     paddingLeft: getWidthDp(40),
     paddingRight: getWidthDp(40),
   },

@@ -9,7 +9,7 @@ import {
   Dimensions,
   View,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getWidthDp, getHeightDp } from '@size';
 import { color } from 'react-native-reanimated';
@@ -119,7 +119,7 @@ const ScanQRCode = (props) => {
         <Icon
           name="close-circle-sharp"
           size={80}
-          color={colors.white}
+          color={colors.pwhite}
           onPress={() => navigation.goBack()}
         />
       </View>

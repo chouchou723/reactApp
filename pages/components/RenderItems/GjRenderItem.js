@@ -1,13 +1,13 @@
 import React from 'react';
 import {
   View,
-  TouchableHighlight, StyleSheet,
+  TouchableOpacity, StyleSheet,
 } from 'react-native';
 import {
   Text,
   Badge,
   Card,
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -26,19 +26,18 @@ const warnTypeObj = {
   Minor: "轻微",
 }
 
-export default (renderProps) => {
-  const { deviceName, ip, message, createTime, severity, objectName } = renderProps.item
+export default (renderProps,isDarkMode) => {
+  const { deviceName, ip, message, createTime, severity, objectName } = renderProps
   return (
-    <TouchableHighlight
-      activeOpacity={0.6}
-      underlayColor={colors.bg1}
-      onPress={() => navigate('warnDetails', { item: JSON.stringify(renderProps) })}>
       <Card
-        containerStyle={styles.cardTitle}
+        containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}
       >
+    <TouchableOpacity
+      activeOpacity={0.6}
+      onPress={() => navigate('warnDetails', { item: JSON.stringify(renderProps) })}>
         <View
           style={styles.contentView}>
-          <Text numberOfLines={1} style={styles.deviceNameText}> {`${deviceName || objectName}`}</Text>
+          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}> {`${deviceName || objectName}`}</Text>
           <Text
             style={{
               // width: '20%',
@@ -46,7 +45,7 @@ export default (renderProps) => {
               color: wcolors[severity]
             }}
           ><Badge badgeStyle={{ backgroundColor: wcolors[severity] }}
-            textStyle={{ color: wcolors[severity] }} />{warnTypeObj[severity]}告警
+            textStyle={{ color: wcolors[severity] }} /> {warnTypeObj[severity]}告警
           </Text>
 
         </View>
@@ -54,23 +53,23 @@ export default (renderProps) => {
         <View>
           {ip ? (<View style={styles.ipView}>
             <MaterialCommunityIcons name="ip" size={20} color={colors.blue} />
-            <Text style={styles.ipText}>{ip}</Text>
+            <Text style={[styles.ipText,{ color:isDarkMode?colors.pwhite: colors.pblack,}]}>{ip}</Text>
 
           </View>) : (null)}
 
           <View style={styles.messageView}>
             <Icon name="alert-circle-outline" size={20} color={wcolors[severity]} />
             <Text numberOfLines={3}
-              style={styles.textColor}>{message}</Text>
+              style={[styles.textColor,{ color:isDarkMode?colors.pwhite: colors.grey500,}]}>{message}</Text>
           </View>
           <View style={styles.timeView}>
             <Icon name="time-outline" size={20} color={colors.grey3} />
-            <Text style={styles.labelColor}>{createTime}</Text>
+            <Text style={[styles.labelColor,{ color:isDarkMode?colors.pwhite: colors.grey3,}]}>{createTime}</Text>
 
           </View>
         </View>
+    </TouchableOpacity>
       </Card>
-    </TouchableHighlight>
 
   );
 }
@@ -112,13 +111,12 @@ const styles = StyleSheet.create({
   },
 
   textColor: {
-    color: colors.grey500,
     fontWeight: 'bold',
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(10)
   },
   labelColor: {
-    color: colors.grey3,
+    // color: colors.grey3,
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(10),
   },
