@@ -25,7 +25,7 @@ import { navigationRef } from './RootNavigation';
 // import { GlobalContext, GlobalProvider } from './globalContext'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
 import AsyncStorage from '@react-native-community/async-storage';
-import { ColorSchemeProvider, DynamicValue, useDynamicValue,useDarkMode } from 'react-native-dynamic'
+import { ColorSchemeProvider, DynamicValue, useDynamicValue, useDarkMode } from 'react-native-dynamic'
 
 // import { defaultTheme } from '@rneui/base';
 
@@ -36,18 +36,18 @@ const Drawer = createDrawerNavigator();
 
 const RootRouteScreen = () => {
   const isDarkMode = useDarkMode()
-  const {bottom} = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   global.deviceBottom = bottom;
   // console.log( global.token'roooooooooooooooot')
- 
+
 
   return (
     <SafeAreaProvider initialMetrics={null}>
 
       {/* 沉浸式 */}
       <StatusBar
-        barStyle={isDarkMode?'light-content':'dark-content'}
-        backgroundColor={isDarkMode?'rgba(255,255,255,0)':'rgba(0, 0, 0, 0)'}
+        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        backgroundColor={isDarkMode ? 'rgba(255,255,255,0)' : 'rgba(0, 0, 0, 0)'}
         translucent={true}
       >
       </StatusBar>
@@ -83,7 +83,7 @@ const RootRouteScreen = () => {
           name="ScanQRCode"
           options={{ headerShown: false }}
           //   component={ScanQRCode}
-          component={ ScanQRCode}
+          component={ScanQRCode}
 
         />
 
@@ -100,7 +100,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="warnDetails"
           //   component={warnDetails}
-          component={ warnDetails}
+          component={warnDetails}
 
           options={{
             title: '告警详情',
@@ -111,7 +111,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="search"
           //   component={Search}
-          component={ Search}
+          component={Search}
 
           options={{
             title: '搜索',
@@ -122,7 +122,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_details"
           //   component={zichanDetails}
-          component={ zichanDetails}
+          component={zichanDetails}
 
           options={{
             title: '资产详情',
@@ -133,7 +133,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_add"
           //   component={ZhiChanAdd}
-          component={ ZhiChanAdd}
+          component={ZhiChanAdd}
 
           options={{ headerShown: true, title: '资产新增' }}
         />
@@ -147,7 +147,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="aboutApp"
           //   component={ZhiChanAdd}
-          component={ aboutApp}
+          component={aboutApp}
 
           options={{ headerShown: true, title: '关于程序' }}
         />
@@ -172,10 +172,10 @@ const RootRouteScreen = () => {
 
 
 const App = () => {
-    React.useEffect(() => {
-  
-        SplashScreen.hide()
-      }, [])
+  React.useEffect(() => {
+
+    SplashScreen.hide()
+  }, [])
   return (
     // <GlobalProvider>
     <View

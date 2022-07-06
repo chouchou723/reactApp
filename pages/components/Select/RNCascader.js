@@ -4,10 +4,10 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors, commonSty } from '@config';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 import { getFontDp } from '@size';
 export default ({
   name,
@@ -15,26 +15,34 @@ export default ({
   handleClickMenu,
   filterNum
 }) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   return (
     <View>
       <TouchableOpacity onPress={handleClickMenu}>
         <View style={[styles.menuTitle, {}]} >
           <Text style={
-            filterNum ?{  color: colors.feishu7,
-                fontWeight: 'bold',
-                fontSize: getFontDp(32), marginRight: 2,} :{  color: isDarkMode?colors.pwhite:colors.pblack,
-                fontSize: getFontDp(32), marginRight: 2,}
-          
+            filterNum ? {
+              color: colors.feishu7,
+              fontWeight: 'bold',
+              fontSize: getFontDp(32), marginRight: 2,
+            } : {
+              color: isDarkMode ? colors.pwhite : colors.pblack,
+              fontSize: getFontDp(32), marginRight: 2,
+            }
+
           }>{name}</Text>
 
           {filterNum ?
             <Text style={[
-              filterNum ? {  color: colors.feishu7,
+              filterNum ? {
+                color: colors.feishu7,
                 fontWeight: 'bold',
-                fontSize: getFontDp(32)} :{ color: isDarkMode?colors.pwhite:colors.pblack,
-                fontSize: getFontDp(32)}
+                fontSize: getFontDp(32)
+              } : {
+                color: isDarkMode ? colors.pwhite : colors.pblack,
+                fontSize: getFontDp(32)
+              }
             ]
             }>{filterNum}</Text> :
             <Icon

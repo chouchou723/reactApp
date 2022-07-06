@@ -5,12 +5,12 @@ import {
   TouchableOpacity,
   StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { getHeightDp, getWidthDp } from '@size'
 import { colors } from '@config'
 import { useNavigation } from '@react-navigation/native';
-import { useDynamicValue,useDarkMode } from 'react-native-dynamic';
+import { useDynamicValue, useDarkMode } from 'react-native-dynamic';
 import { color } from 'react-native-reanimated';
 
 export default ({
@@ -38,7 +38,7 @@ export default ({
   return (
     <View style={styles.container}>
       <View
-        style={[styles.main,{ backgroundColor: isDarkMode?colors.greyOutline:colors.grey5,}]} >
+        style={[styles.main, { backgroundColor: isDarkMode ? colors.greyOutline : colors.grey5, }]} >
         <Icon
           name="ios-search"
           size={20}
@@ -52,7 +52,7 @@ export default ({
           blurOnSubmit={true}
           underlineColorAndroid="transparent"
           placeholder={placeholder}
-          placeholderTextColor={useDynamicValue(colors.grey4,colors.grey3)}
+          placeholderTextColor={useDynamicValue(colors.grey4, colors.grey3)}
           style={[styles.TextInputSty]}
           onSubmitEditing={onSubmitEditing}
         >
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   main: {
     width: getWidthDp(600),
     height: getHeightDp(60),
-   
+
     borderRadius: 10,
     flexDirection: 'row',
     alignItems: 'center',
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   TextInputSty: {
     width: getWidthDp(450),
     height: getHeightDp(80),
-    color:colors.pblack
+    color: colors.pblack
   },
   textColor: {
     color: colors.feishu1

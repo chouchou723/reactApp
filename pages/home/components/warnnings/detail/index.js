@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, Button, Header } from '@rneui/themed';
+import { Text, Button, Header } from 'react-native-elements';
 import {
   TextInput,
   View,
@@ -12,7 +12,7 @@ import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { colors } from '@config'
 import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { ColorSchemeProvider,useDarkMode } from 'react-native-dynamic';
+import { ColorSchemeProvider, useDarkMode } from 'react-native-dynamic';
 import { WaterMarkViewCom } from '@components'
 
 
@@ -22,8 +22,8 @@ export default (props) => {
   const isDarkMode = useDarkMode()
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
-  console.log(route.params.item,'route.params.item')
-  const  item  = JSON.parse(route.params.item)
+  console.log(route.params.item, 'route.params.item')
+  const item = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
   const {
     severity,
@@ -82,7 +82,7 @@ export default (props) => {
       message: '确定要屏蔽该告警吗?',
       confirmBtnName: '确定',
       fnConfirm: blockAlarm,
-      theme:true
+      theme: true
     })
     // Alert.alert(
     //   "提示",
@@ -133,7 +133,7 @@ export default (props) => {
       message: '确定要取消屏蔽该告警吗?',
       confirmBtnName: '确定',
       fnConfirm: cancelBlock,
-      theme:true
+      theme: true
     })
     // Alert.alert(
     //   "提示",
@@ -175,89 +175,124 @@ export default (props) => {
     <WaterMarkViewCom>
 
       <View
-      style={[styles.container]}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={[styles.scrollViewSty]}>
+        style={[styles.container]}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          style={[styles.scrollViewSty]}>
 
-        <DetailRenderItem
-          data={state === 'processed' ? data_list : data_list.filter(item => item.name !== '处理方案')}
-        />
-    
+          <DetailRenderItem
+            data={state === 'processed' ? data_list : data_list.filter(item => item.name !== '处理方案')}
+          />
 
-        <Modal
-          animationType="slide"
-          transparent={true}
-          visible={modalVisible}
-          onRequestClose={() => {
-            setModalVisible(!modalVisible);
-          }}
-        >
-          <View style={{ flex: 1, }}>
-            <Header
-              backgroundColor={isDarkMode?colors.pblack:colors.pwhite}
-              placement="center"
-              rightComponent={
-                <Button
-                  type="clear"
-                  onPress={() => submitProcess()}
-                  title="确定"
-                />
-              }
-              centerComponent={
-                <Button
-                  type="clear"
-                  title='处理建议'
-                  titleStyle={{ color: isDarkMode?colors.pwhite:colors.pblack}}
-                />
 
-              }
-              leftComponent={
-                <Button
-                  type="clear"
-                  onPress={() => {
-                    setModalVisible(false);
-                  }}
-                  titleStyle={styles.leftComponentTitleStyle}
-                  title="取消"
-                />
-              }
-            />
+          <Modal
+            animationType="slide"
+            transparent={true}
+            visible={modalVisible}
+            onRequestClose={() => {
+              setModalVisible(!modalVisible);
+            }}
+          >
+            <View style={{ flex: 1, }}>
+              <Header
+                backgroundColor={isDarkMode ? colors.pblack : colors.pwhite}
+                placement="center"
+                rightComponent={
+                  <Button
+                    type="clear"
+                    onPress={() => submitProcess()}
+                    title="确定"
+                  />
+                }
+                centerComponent={
+                  <Button
+                    type="clear"
+                    title='处理建议'
+                    titleStyle={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
+                  />
 
-            {/* <View style={{
+                }
+                leftComponent={
+                  <Button
+                    type="clear"
+                    onPress={() => {
+                      setModalVisible(false);
+                    }}
+                    titleStyle={styles.leftComponentTitleStyle}
+                    title="取消"
+                  />
+                }
+              />
+
+              {/* <View style={{
               backgroundColor: 'white',
 
               flex: 1
             }}> */}
 
-            <View style={[styles.processInput,{  backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]}>
-              <TextInput
-                // placeholderTextColor={colors.primary}
-                selectionColor={colors.primary}
-                numberOfLines={10}
-                maxLength={200}
-                autoFocus
-                multiline
-                style={styles.adviceInput}
-                onSubmitEditing={submitProcess}
-                onChangeText={text => onChangeText(text)}
-                value={value}
-              />
+              <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+                <TextInput
+                  // placeholderTextColor={colors.primary}
+                  selectionColor={colors.primary}
+                  numberOfLines={10}
+                  maxLength={200}
+                  autoFocus
+                  multiline
+                  style={styles.adviceInput}
+                  onSubmitEditing={submitProcess}
+                  onChangeText={text => onChangeText(text)}
+                  value={value}
+                />
+              </View>
+
+
+              {/* </View> */}
             </View>
+          </Modal>
+        </ScrollView >
 
-
-            {/* </View> */}
-          </View>
-        </Modal>
-      </ScrollView >
-
-      <View style={[styles.scView,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]}>
-        {state === 'untreated' ?
-          <>
+        <View style={[styles.scView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+          {state === 'untreated' ?
+            <>
+              <Button
+                onPress={() => setModalVisible(true)}
+                containerStyle={styles.containerStyle1}
+                buttonStyle={styles.untreatedBgColor}
+                titleStyle={styles.titleStyle}
+                iconContainerStyle={styles.iconContainerStyle}
+                icon={
+                  <Icon
+                    style={{ marginRight: getWidthDp(10) }}
+                    name='create-outline'
+                    size={15}
+                    color={colors.pwhite}
+                  />
+                }
+                title="处理"
+              />
+              <Button
+                onPress={() => onPressLearnMore()}
+                iconContainerStyle={styles.iconContainerStyle}
+                buttonStyle={styles.untreatedRightBgColor}
+                containerStyle={styles.containerStyle}
+                titleStyle={styles.titleStyle}
+                icon={
+                  <Icon
+                    style={{ marginRight: getWidthDp(10) }}
+                    name='eye-off-outline'
+                    size={15}
+                    color={colors.pwhite}
+                  />
+                }
+                title="屏蔽"
+              />
+            </> : null
+          }
+          {state === 'processed' ?
             <Button
               onPress={() => setModalVisible(true)}
-              containerStyle={styles.containerStyle1}
-              buttonStyle={styles.untreatedBgColor}
+              containerStyle={styles.containerStyle}
+              buttonStyle={styles.processedColor}
               titleStyle={styles.titleStyle}
               iconContainerStyle={styles.iconContainerStyle}
               icon={
@@ -268,64 +303,29 @@ export default (props) => {
                   color={colors.pwhite}
                 />
               }
-              title="处理"
-            />
+              title="更新处理方案"
+            /> : null
+          }
+          {state === 'masked' ?
             <Button
-              onPress={() => onPressLearnMore()}
-              iconContainerStyle={styles.iconContainerStyle}
-              buttonStyle={styles.untreatedRightBgColor}
+              onPress={() => jiepingbi()}
               containerStyle={styles.containerStyle}
               titleStyle={styles.titleStyle}
+              buttonStyle={styles.maskedColor}
+
               icon={
                 <Icon
                   style={{ marginRight: getWidthDp(10) }}
-                  name='eye-off-outline'
+                  name='eye-outline'
                   size={15}
                   color={colors.pwhite}
                 />
               }
-              title="屏蔽"
-            />
-          </> : null
-        }
-        {state === 'processed' ?
-          <Button
-            onPress={() => setModalVisible(true)}
-            containerStyle={styles.containerStyle}
-            buttonStyle={styles.processedColor}
-            titleStyle={styles.titleStyle}
-            iconContainerStyle={styles.iconContainerStyle}
-            icon={
-              <Icon
-                style={{ marginRight: getWidthDp(10) }}
-                name='create-outline'
-                size={15}
-                color={colors.pwhite}
-              />
-            }
-            title="更新处理方案"
-          /> : null
-        }
-        {state === 'masked' ?
-          <Button
-            onPress={() => jiepingbi()}
-            containerStyle={styles.containerStyle}
-            titleStyle={styles.titleStyle}
-            buttonStyle={styles.maskedColor}
-
-            icon={
-              <Icon
-                style={{ marginRight: getWidthDp(10) }}
-                name='eye-outline'
-                size={15}
-                color={colors.pwhite}
-              />
-            }
-            title="取消屏蔽"
-          /> : null
-        }
+              title="取消屏蔽"
+            /> : null
+          }
+        </View>
       </View>
-    </View>
     </WaterMarkViewCom>
   )
 }
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   },
   processInput: {
     flex: 5,
-  
+
     paddingLeft: getWidthDp(30),
     paddingRight: getWidthDp(30),
   },
@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
     paddingLeft: getWidthDp(40),
     paddingRight: getWidthDp(40),
     height: getHeightDp(100),
-   
+
     justifyContent: 'space-around',
     flexDirection: 'row',
     alignItems: 'center'
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
   },
   scrollViewSty: {
     flex: 1,
-  
+
   },
   leftComponentTitleStyle: {
     color: colors.grey100
@@ -395,6 +395,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ok
   },
   handlingSuggestionsTitleStyle: {
-   
+
   }
 })

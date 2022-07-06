@@ -7,28 +7,30 @@ import {
 import {
   Text,
   Card,
-} from '@rneui/themed';
+} from 'react-native-elements';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialIcons';
 import { colors } from '@config';
 import { getHeightDp, getFontDp, getWidthDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
-export default (renderProps,isDarkMode) => {
+export default (renderProps, isDarkMode) => {
   const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType } = renderProps
   return (
-      <Card 
-      containerStyle={{ borderRadius: 10, elevation: 5, borderWidth: 0,
-        backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite }}>
-        <TouchableOpacity
-          activeOpacity={0.6}
-          onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
+    <Card
+      containerStyle={{
+        borderRadius: 10, elevation: 5, borderWidth: 0,
+        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite
+      }}>
+      <TouchableOpacity
+        activeOpacity={0.6}
+        onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
         <View
           style={{
             marginBottom: getHeightDp(10),
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
-          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
+          <Text numberOfLines={1} style={[styles.deviceNameText, { color: isDarkMode ? colors.pwhite : colors.grey200, }]}>
             {deviceName}
           </Text>
           <MaterialCommunityIcons
@@ -47,13 +49,13 @@ export default (renderProps,isDarkMode) => {
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) =>
             <View key={index + 'jcrab'} style={styles.itemView}>
-              <Text style={[styles.textColor,{color:isDarkMode?colors.pwhite: colors.grey500,}]}>{name}:</Text>
-              <Text style={[styles.labelColor,{  color:isDarkMode?colors.greyOutline: colors.grey3,}]}>{value}</Text>
+              <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>{name}:</Text>
+              <Text style={[styles.labelColor, { color: isDarkMode ? colors.greyOutline : colors.grey3, }]}>{value}</Text>
             </View>
           )}
         </View>
-    </TouchableOpacity>
-      </Card>
+      </TouchableOpacity>
+    </Card>
 
   );
 }

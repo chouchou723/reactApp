@@ -13,7 +13,7 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')
@@ -32,7 +32,7 @@ export default forwardRef(({
   handleSubmitSearch,
   conditions
 }, ref) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const deviceTypeRef = useRef()
   const warnLevelRef = useRef()
@@ -86,7 +86,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { backgroundColor: isDarkMode?colors.dkGreyBgno:colors.pwhite,},
+          { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, },
           { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim },
         ]}
@@ -102,9 +102,9 @@ export default forwardRef(({
             />
 
             <View style={styles.deviceTypeView}>
-              <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>设备类型</Text>
+              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
               <Icon
-                style={{color:isDarkMode?colors.pwhite:colors.pblack}}
+                style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
                 onPress={() => {
                   deviceTypeRef.current.handleClearState()
                 }}

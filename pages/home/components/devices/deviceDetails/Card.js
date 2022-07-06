@@ -4,10 +4,10 @@ import {
   StyleSheet
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Text, Badge } from '@rneui/themed';
+import { Text, Badge } from 'react-native-elements';
 import { getFontDp, getWidthDp, getHeightDp } from '@size';
 import { colors } from '@config';
-import { DynamicStyleSheet,useDynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 
 const total = (list) => {
   if (Array.isArray(list)) {
@@ -22,26 +22,26 @@ const total = (list) => {
 }
 
 export default ({ item }) => {
-    const isdarkMode = useDarkMode();
+  const isdarkMode = useDarkMode();
   return (
     <LinearGradient
       key={1}
-      colors={[useDynamicValue(colors.pwhite,colors.dkGreyBg),colors.unknow]}
+      colors={[useDynamicValue(colors.pwhite, colors.dkGreyBg), colors.unknow]}
       locations={[0.95, 1]}
       style={[styles.yy, styles.LinearGradientSty]}>
       <View style={styles.LinearGradientView}>
-        <Text style={[styles.LinearGradientText,{color:isdarkMode?colors.pwhite:colors.pblack}]}>
+        <Text style={[styles.LinearGradientText, { color: isdarkMode ? colors.pwhite : colors.pblack }]}>
           {`${item.zname}(${item[1].length})`}
         </Text>
         <View style={styles.BadgeView}>
           {[
             { name: '正常', value: total(item[1]), state: 'success', color: colors.ok },
-            { name: '异常', value: item[1].length - total(item[1]), state: 'error', color:  colors.critical },
+            { name: '异常', value: item[1].length - total(item[1]), state: 'error', color: colors.critical },
           ].map((it, index) =>
             <View key={index + 'aaefje'} style={{ flexDirection: 'row' }}>
               <Text style={[styles.item, { color: it.color }]}>
-                <Badge status={it.state} badgeStyle={{borderColor:it.color}} />&nbsp;{it.name}: </Text>
-              <Text style={{color:isdarkMode?colors.pwhite:colors.pblack}}>{it.value}</Text>
+                <Badge status={it.state} badgeStyle={{ borderColor: it.color }} />&nbsp;{it.name}: </Text>
+              <Text style={{ color: isdarkMode ? colors.pwhite : colors.pblack }}>{it.value}</Text>
             </View>
           )}
         </View>

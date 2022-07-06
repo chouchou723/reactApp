@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import {
   View,
   StyleSheet,
@@ -20,10 +20,10 @@ const showString = (value) => {
 }
 
 export default ({ data = [] }) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   return (
-    <View style={[styles.container,{ backgroundColor:isDarkMode?colors.dkGreyBg:colors.bgwhitep9,}]}>
+    <View style={[styles.container, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9, }]}>
       {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
           key={'zzdl' + index}
@@ -36,7 +36,7 @@ export default ({ data = [] }) => {
           }}>
           <Text
             style={{
-              color: titleColor ? titleColor : isDarkMode?colors.pwhite:colors.grey500
+              color: titleColor ? titleColor : isDarkMode ? colors.pwhite : colors.grey500
             }}>
             {name}
           </Text>
@@ -51,7 +51,7 @@ export default ({ data = [] }) => {
 
 const styles = StyleSheet.create({
   container: {
-   
+
     margin: getHeightDp(30),
     borderRadius: 10
   }

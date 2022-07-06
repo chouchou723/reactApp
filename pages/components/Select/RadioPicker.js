@@ -10,7 +10,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors, commonSty } from '@config'
 import { getHeightDp, getWidthDp, getFontDp } from '@size'
@@ -20,7 +20,7 @@ export default forwardRef(({
   title,
   data
 }, ref) => {
-    const isDarkMode = useDarkMode()
+  const isDarkMode = useDarkMode()
 
   const [state, setState] = useState(undefined)
 
@@ -44,7 +44,7 @@ export default forwardRef(({
 
   return (
     <>
-      <Text style={[styles.title,{color:isDarkMode?colors.pwhite:colors.pblack}]}>{title}</Text>
+      <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>{title}</Text>
       <View
         style={styles.container}>
         {data.map(({ name, id }) =>
@@ -58,16 +58,21 @@ export default forwardRef(({
               }
             }}>
             <View style={[
-             state === id ? {  backgroundColor: colors.blue100,
-    }:{ backgroundColor: isDarkMode?colors.greyBlack:colors.grey50,} ,
+              state === id ? {
+                backgroundColor: colors.blue100,
+              } : { backgroundColor: isDarkMode ? colors.greyBlack : colors.grey50, },
               styles.selectView
             ]}>
               <Text
                 style={state === id ?
-               { color: colors.feishu7,
-                fontWeight:'bold',
-                fontSize: getFontDp(28)} :{ color:isDarkMode?colors.pwhite:colors.pblack,
-                    fontSize: getFontDp(28)}}
+                  {
+                    color: colors.feishu7,
+                    fontWeight: 'bold',
+                    fontSize: getFontDp(28)
+                  } : {
+                    color: isDarkMode ? colors.pwhite : colors.pblack,
+                    fontSize: getFontDp(28)
+                  }}
               >
                 {name}</Text>
               {state === id ?

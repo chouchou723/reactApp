@@ -7,7 +7,7 @@ import {
   Text,
   Badge,
   Card,
-} from '@rneui/themed';
+} from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -26,18 +26,18 @@ const warnTypeObj = {
   Minor: "轻微",
 }
 
-export default (renderProps,isDarkMode) => {
+export default (renderProps, isDarkMode) => {
   const { deviceName, ip, message, createTime, severity, objectName } = renderProps
   return (
       <Card
-        containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}
+        containerStyle={[styles.cardTitle, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite }]}
       >
     <TouchableOpacity
       activeOpacity={0.6}
       onPress={() => navigate('warnDetails', { item: JSON.stringify(renderProps) })}>
         <View
           style={styles.contentView}>
-          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}> {`${deviceName || objectName}`}</Text>
+          <Text numberOfLines={1} style={[styles.deviceNameText, { color: isDarkMode ? colors.pwhite : colors.grey200, }]}> {`${deviceName || objectName}`}</Text>
           <Text
             style={{
               // width: '20%',
@@ -53,18 +53,18 @@ export default (renderProps,isDarkMode) => {
         <View>
           {ip ? (<View style={styles.ipView}>
             <MaterialCommunityIcons name="ip" size={20} color={colors.blue} />
-            <Text style={[styles.ipText,{ color:isDarkMode?colors.pwhite: colors.pblack,}]}>{ip}</Text>
+            <Text style={[styles.ipText, { color: isDarkMode ? colors.pwhite : colors.pblack, }]}>{ip}</Text>
 
           </View>) : (null)}
 
           <View style={styles.messageView}>
             <Icon name="alert-circle-outline" size={20} color={wcolors[severity]} />
             <Text numberOfLines={3}
-              style={[styles.textColor,{ color:isDarkMode?colors.pwhite: colors.grey500,}]}>{message}</Text>
+              style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>{message}</Text>
           </View>
           <View style={styles.timeView}>
             <Icon name="time-outline" size={20} color={colors.grey3} />
-            <Text style={[styles.labelColor,{ color:isDarkMode?colors.pwhite: colors.grey3,}]}>{createTime}</Text>
+            <Text style={[styles.labelColor, { color: isDarkMode ? colors.pwhite : colors.grey3, }]}>{createTime}</Text>
 
           </View>
         </View>

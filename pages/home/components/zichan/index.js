@@ -7,7 +7,7 @@ import {
   RefreshControl,
   StyleSheet
 } from 'react-native';
-import { Text } from '@rneui/themed';
+import { Text } from 'react-native-elements';
 import { fetchApi, LoadingUtil } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import { colors, commonSty } from '@config'
@@ -16,7 +16,7 @@ import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
 import { WaterMarkViewCom, Empty } from '@components'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 
 const getList = (arr, arrList = []) => {
   if (Array.isArray(arr) && arr.length > 0) {
@@ -125,7 +125,7 @@ export default (props) => {
       setIsrefresh(false)
     }
     getData()
-    if (init&&scrollRef?.current?.scrollToOffset) {
+    if (init && scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -190,10 +190,12 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle:{  height: getHeightDp(220),
-        backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
+      headerStyle: {
+        height: getHeightDp(220),
+        backgroundColor: isDarkMode ? colors.pblack : colors.pwhite,
         borderBottomWidth: 0,
-        elevation: 0},
+        elevation: 0
+      },
       headerTitle: () => <HeaderTool
         title='资产'
         HeaderTitleProps={
@@ -245,7 +247,7 @@ export default (props) => {
             ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={({item},isDark=isDarkMode)=> ZcRenderItem(item,isDark)}
+            renderItem={({ item }, isDark = isDarkMode) => ZcRenderItem(item, isDark)}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={
@@ -261,7 +263,7 @@ export default (props) => {
           />
         </View>
       </View>
-      {isOpen?(null):(  <TouchableOpacity
+      {isOpen ? (null) : (<TouchableOpacity
         activeOpacity={0.6}
         onPressIn={() => navigation.navigate('zichan_add')}
       >
@@ -270,7 +272,7 @@ export default (props) => {
           <Text style={styles.text}>+</Text>
         </View>
       </TouchableOpacity>)}
-    
+
     </WaterMarkViewCom>
   );
 }

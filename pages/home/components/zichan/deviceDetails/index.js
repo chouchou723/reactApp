@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { fetchApi } from '@utils'
 import ZcGj from '@/pages/zcgj'
+import { View } from 'react-native';
 
 export default (props) => {
   const guid = props.route.params.guid

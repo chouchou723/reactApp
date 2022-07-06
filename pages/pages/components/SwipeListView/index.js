@@ -3,11 +3,11 @@ import {
   StyleSheet,
   TouchableOpacity,
   TouchableHighlight,
-  View,RefreshControl,
+  View, RefreshControl,
   TextInput
 } from 'react-native';
 import { fetchApi, TopMessageUtil } from '@utils'
-import { Text, Overlay, Button } from '@rneui/themed';
+import { Text, Overlay, Button } from 'react-native-elements';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
@@ -37,8 +37,8 @@ export default function SwipeListViewCom({ guid }) {
 
   const toggleOverlay = () => {
     if (curRowMap[curRowKey]) {
-        curRowMap[curRowKey].closeRow();
-      }
+      curRowMap[curRowKey].closeRow();
+    }
     onChangeText('');
     setVisible(!visible);
   };
@@ -58,10 +58,12 @@ export default function SwipeListViewCom({ guid }) {
       activeOpacity={0.6}
       underlayColor={colors.pwhite}
       onPress={() => navigate('warnDetails', { item: JSON.stringify(data.item) })}
-      style={[styles.rowFront,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
-        borderBottomColor:  isDarkMode?colors.grey500:colors.underlayColor,}]}
+      style={[styles.rowFront, {
+        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+        borderBottomColor: isDarkMode ? colors.grey500 : colors.underlayColor,
+      }]}
     >
-      <View style={{ alignItems: 'flex-start',backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite }}>
+      <View style={{ alignItems: 'flex-start', backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite }}>
         {/* <View style={{
             backgroundColor: wcolors[data?.item?.severity],
             paddingLeft:getWidthDp(15),
@@ -93,16 +95,16 @@ export default function SwipeListViewCom({ guid }) {
           <Icon style={{ marginLeft: -getWidthDp(2) }} name="information-circle-sharp" size={getFontDp(40)} color={colors.blue} />
 
 
-          <Text style={[styles.idLabel,{ color:isDarkMode?colors.pwhite:colors.pblack}]}>{data?.item?.id}</Text>
+          <Text style={[styles.idLabel, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>{data?.item?.id}</Text>
         </View>
         <View style={styles.messageView}>
           <Icon name="alert-circle-outline" size={getFontDp(36)} color={wcolors[data?.item?.severity]} />
           <Text numberOfLines={3}
-            style={[styles.textColor,{ color:isDarkMode?colors.grey5:colors.grey500}]}>{data?.item?.message}</Text>
-        </View> 
+            style={[styles.textColor, { color: isDarkMode ? colors.grey5 : colors.grey500 }]}>{data?.item?.message}</Text>
+        </View>
         <View style={styles.timeView}>
           <Icon name="time-outline" size={getFontDp(36)} color={colors.grey3} />
-          <Text style={[styles.labelColor,{ color:isDarkMode?colors.grey4:colors.grey3}]}>{data?.item?.createTime}</Text>
+          <Text style={[styles.labelColor, { color: isDarkMode ? colors.grey4 : colors.grey3 }]}>{data?.item?.createTime}</Text>
 
 
         </View>
@@ -115,7 +117,7 @@ export default function SwipeListViewCom({ guid }) {
   );
 
   const renderHiddenItem = (data, rowMap) => (
-    <View style={[styles.rowBack,{  backgroundColor: isDarkMode?colors.dkGreyBg:colors.underlayColor,}]}>
+    <View style={[styles.rowBack, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.underlayColor, }]}>
       {/* <Text>Left</Text> */}
       <TouchableOpacity
         style={[styles.backRightBtn, styles.backRightBtnLeft]}
@@ -246,7 +248,7 @@ export default function SwipeListViewCom({ guid }) {
   }
 
   const deleteRow = (rowMap, rowKey) => {
-   
+
     setVisible(true)
     setcurRowMap(rowMap)
     setcurRowKey(rowKey)
@@ -254,8 +256,8 @@ export default function SwipeListViewCom({ guid }) {
 
   const handleCancle = () => {
     if (curRowMap[curRowKey]) {
-        curRowMap[curRowKey].closeRow();
-      }
+      curRowMap[curRowKey].closeRow();
+    }
     onChangeText('')
     setVisible(false);
   }
@@ -267,10 +269,10 @@ export default function SwipeListViewCom({ guid }) {
 
   return (
     <View style={styles.container}>
-      <Overlay isVisible={visible} onBackdropPress={toggleOverlay} 
-      overlayStyle={{padding:0, backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,paddingBottom:getHeightDp(40)}}
+      <Overlay isVisible={visible} onBackdropPress={toggleOverlay}
+        overlayStyle={{ padding: 0, backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, paddingBottom: getHeightDp(40) }}
       >
-        <View style={[styles.operationView,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]}>
+        <View style={[styles.operationView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
           <Button
             title="取消"
             type="clear"
@@ -278,7 +280,7 @@ export default function SwipeListViewCom({ guid }) {
             onPress={handleCancle}
 
           />
-          <Text style={{ color: isDarkMode?colors.pwhite:colors.pblack,fontSize:getFontDp(30)}}>处理方案</Text>
+          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(30) }}>处理方案</Text>
           <Button
             title="确认"
             type="clear"
@@ -286,11 +288,13 @@ export default function SwipeListViewCom({ guid }) {
           />
         </View>
         <View
-          style={[styles.textInputView,{  backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
-            borderColor: isDarkMode? colors.greyOutline:colors.greyOutline,}]}>
+          style={[styles.textInputView, {
+            backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+            borderColor: isDarkMode ? colors.greyOutline : colors.greyOutline,
+          }]}>
           <TextInput
-        
-          style={{color: isDarkMode?colors.pwhite:colors.pblack,}}
+
+            style={{ color: isDarkMode ? colors.pwhite : colors.pblack, }}
             editable
             maxLength={100}
             onChangeText={onChangeText}
@@ -303,15 +307,15 @@ export default function SwipeListViewCom({ guid }) {
         data={data}
         renderItem={renderItem}
         refreshControl={
-            <RefreshControl
-              title="正在加载中……"
-              colors={[colors.blue200, colors.blue]}
-              refreshing={isrefresh}
-              onRefresh={() => {
-                handleSearch(true)
-              }}
-            />
-          }
+          <RefreshControl
+            title="正在加载中……"
+            colors={[colors.blue200, colors.blue]}
+            refreshing={isrefresh}
+            onRefresh={() => {
+              handleSearch(true)
+            }}
+          />
+        }
         renderHiddenItem={renderHiddenItem}
         leftOpenValue={75}
         rightOpenValue={-75}
@@ -331,7 +335,7 @@ export default function SwipeListViewCom({ guid }) {
 
 const styles = StyleSheet.create({
   container: {
-  
+
     flex: 1,
   },
   backTextWhite: {
@@ -339,8 +343,8 @@ const styles = StyleSheet.create({
   },
   rowFront: {
     // alignItems: 'center',
-   
-   
+
+
     borderBottomWidth: 1,
     justifyContent: 'center',
     // height:getHeightDp(150),
@@ -352,7 +356,7 @@ const styles = StyleSheet.create({
   rowBack: {
     height: 60,
     alignItems: 'center',
-  
+
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -394,7 +398,7 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(10)
   },
   textColor: {
-  
+
     fontWeight: 'bold',
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(20)
@@ -415,17 +419,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    width:getWidthDp(680),
-    height:getHeightDp(100),
-    paddingLeft:getWidthDp(20),
-    paddingRight:getWidthDp(20),
+    width: getWidthDp(680),
+    height: getHeightDp(100),
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
   },
   textInputView: {
     // backgroundColor: value,
-   marginLeft:getWidthDp(40),
-   marginRight:getWidthDp(40),
+    marginLeft: getWidthDp(40),
+    marginRight: getWidthDp(40),
     borderWidth: 1,
-    height:getHeightDp(300)
+    height: getHeightDp(300)
   },
   leftComponentTitleStyle: {
     color: colors.grey100
