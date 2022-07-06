@@ -10,7 +10,8 @@ import {
   Animated,
   RefreshControl,
   NativeModules,
-  Platform
+  Platform,
+  Linking
 } from 'react-native';
 
 import LinearGradient from 'react-native-linear-gradient';
@@ -32,7 +33,7 @@ const windowWidth = Dimensions.get('window').width;
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { useFocusEffect } from '@react-navigation/native';
 import { colors, commonSty } from '@config'
-import { PERMISSIONS, request } from 'react-native-permissions';
+import { openSettings, PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
 import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 
@@ -130,25 +131,25 @@ export default ({ navigation }) => {
   ];
 
   const checkScan = () => {//检查权限
-    request(PERMISSIONS.ANDROID.CAMERA).then((result) => {
-      console.log(result);
-      if (result !== 'granted') {
-        console.log(ConfirmUtil.showModal)
-        ConfirmUtil.showModal({
-          title: '需要获得相机权限'
-          , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem, theme: true
-        })
-      } else if (result === 'granted') {
-        navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
-      }
-    })
-
+      request(Platform.OS==='android' ?PERMISSIONS.ANDROID.CAMERA:PERMISSIONS.IOS.CAMERA).then((result) => {
+        console.log(result);
+        if (result !== 'granted') {
+          console.log(ConfirmUtil.showModal)
+          ConfirmUtil.showModal({
+            title: '需要获得相机权限'
+            , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem, theme: true
+          })
+        } else if (result === 'granted') {
+          navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
+        }
+      })
   }
   const jumpSystem = () => {//跳转到权限
-    NativeModules.OpenSettings.openNetworkSettings((data) => {
-      ConfirmUtil.closeModal();
-      console.log('call back data', data);
-    });
+    openSettings().catch(() => console.warn('cannot open settings'));
+    // NativeModules.OpenSettings.openNetworkSettings((data) => {
+    //   ConfirmUtil.closeModal();
+    //   console.log('call back data', data);
+    // });
   }
 
   const getApi = async () => {//手动获取数据
