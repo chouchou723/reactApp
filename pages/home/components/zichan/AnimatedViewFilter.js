@@ -13,7 +13,7 @@ import {
   Animated,
   TouchableHighlight,
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config'
 const { width, height } = Dimensions.get('window')

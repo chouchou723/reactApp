@@ -6,7 +6,7 @@ import {
 import {
   Button,
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Modal from "react-native-modal";
 import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';

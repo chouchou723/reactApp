@@ -7,7 +7,7 @@ import {
 import {
   Text,
   Card,
-} from 'react-native-elements';
+} from '@rneui/themed';
 import { colors } from '@config';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';

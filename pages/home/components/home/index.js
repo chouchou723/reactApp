@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 
 import LinearGradient from 'react-native-linear-gradient';
-import { Image, Badge, Avatar, Text } from 'react-native-elements'
+import { Image, Badge, Avatar, Text } from '@rneui/themed'
 import Necharts from './components/necharts'
 import { fetchApi, LoadingUtil, ConfirmUtil } from '@utils'
 import img1 from './imgs/top1.png'

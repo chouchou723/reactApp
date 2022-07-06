@@ -18,7 +18,7 @@ import {
   CheckBox,
   //   Overlay,
   Text
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Modal from "react-native-modal";
 import { SelectCountry } from 'react-native-element-dropdown';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -116,15 +116,15 @@ function Login(props) {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
+          navigation.navigate('Home');
             setTimeout(() => {
                 setIsInit(true)
-                navigation.navigate('Home');
         }, 500)
         }
       } finally {
-        setTimeout(() => {
-          setIsInit(true)
-  }, 100)
+  //       setTimeout(() => {
+  //         setIsInit(true)
+  // }, 500)
     }
 }
     getTokenFun()

@@ -4,7 +4,7 @@ import {
   ScrollView,
   StyleSheet
 } from 'react-native';
-import { Text } from 'react-native-elements'
+import { Text } from '@rneui/themed'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { isType, nameByServer, nameByStorages } from '@utils'

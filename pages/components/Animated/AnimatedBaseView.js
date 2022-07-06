@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   ScrollView
 } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Text } from '@rneui/themed';
 import { colors, commonSty } from '@config';
 import { getHeightDp } from '@size';
 import { DynamicValue, useDarkMode } from 'react-native-dynamic';

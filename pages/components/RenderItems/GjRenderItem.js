@@ -7,7 +7,7 @@ import {
   Text,
   Badge,
   Card,
-} from 'react-native-elements';
+} from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 

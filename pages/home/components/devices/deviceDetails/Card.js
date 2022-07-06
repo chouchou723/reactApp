@@ -4,7 +4,7 @@ import {
   StyleSheet
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Text, Badge } from 'react-native-elements';
+import { Text, Badge } from '@rneui/themed';
 import { getFontDp, getWidthDp, getHeightDp } from '@size';
 import { colors } from '@config';
 import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
