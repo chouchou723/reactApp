@@ -3,6 +3,7 @@ import Details from '../components/Details'
 import { useCapsuleButton } from '@usehooks';
 import ManageDetails from '../components/ManageDetails'
 import ConfigDetails from '../components/ConfigDetails'
+
 const ZcGj = ({ info }) => {
 
   const index = useCapsuleButton([

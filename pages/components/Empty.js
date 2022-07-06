@@ -18,9 +18,12 @@ export default ({ otherHeight = 0, isBottom = true }) => {
   const headerHeight = useHeaderHeight();
   const tabBarHeight = isBottom ? useBottomTabBarHeight() : 0;
   const h = windowHeight - headerHeight - tabBarHeight - otherHeight
-  const sty = isBottom ? { height: h } : { flex: 1 }
+  const sty = isBottom ? { height: h } : { height: windowHeight - tabBarHeight, marginTop: -getHeightDp(120) }
   return (
-    <View style={[sty, styles.container]}>
+    <View style={[
+      sty,
+      styles.container,
+    ]}>
       <Lottie
         key="testlottie"
         source={require('../home/components/lottieHomeIcon/icon/empyt.json')}
