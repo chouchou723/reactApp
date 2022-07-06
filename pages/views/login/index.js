@@ -37,6 +37,7 @@ import {
 import { DynamicValue,useDarkMode } from 'react-native-dynamic';
 //   import { StatusBar } from 'react-native';
 // import { color } from 'react-native-reanimated';
+import Lottie from 'lottie-react-native';
 
 // const statusBarHeight = StatusBar.currentHeight;
 
@@ -115,14 +116,15 @@ function Login(props) {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
-          navigation.navigate('Home');
+            setTimeout(() => {
+                setIsInit(true)
+                navigation.navigate('Home');
+        }, 500)
         }
       } finally {
-        setTimeout(() => {
-          setIsInit(true)
-        }, 2000)
-      }
+
     }
+}
     getTokenFun()
   }, [])
 
@@ -291,9 +293,8 @@ function Login(props) {
     setIsVisible(true);
   }
   if (!isinit) {
-    return null
+    return <Lottie autoPlay  source={require('../../home/components/lottieHomeIcon/icon/register.json')}></Lottie>
   }
-  console.log('loggggggggggggg',global.color )
   return (
     <View style={{
       height: Dimensions.get('screen').height,

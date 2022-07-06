@@ -39,10 +39,7 @@ const RootRouteScreen = () => {
   const {bottom} = useSafeAreaInsets();
   global.deviceBottom = bottom;
   // console.log( global.token'roooooooooooooooot')
-  React.useEffect(() => {
-  
-    SplashScreen.hide()
-  }, [])
+ 
 
   return (
     <SafeAreaProvider initialMetrics={null}>
@@ -175,7 +172,10 @@ const RootRouteScreen = () => {
 
 
 const App = () => {
-   
+    React.useEffect(() => {
+  
+        SplashScreen.hide()
+      }, [])
   return (
     // <GlobalProvider>
     <View
