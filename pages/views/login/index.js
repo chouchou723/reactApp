@@ -177,23 +177,17 @@ function Login(props) {
   }
 
   const login = async () => {
-    LoadingUtil.showLoading('账号登录中...');
+  
 
     setIsUserNameValidMsg(userName ? '' : '用户名不能为空')
     setIsPassWordValidMsg(password ? '' : '密码不能为空')
-    const isUseNameValidFlag =
-      userName || userNameInput.current.shake();
-    const isPasswordValidFlag =
-      password?.length || passwordInput.current.shake();
+    userName || userNameInput.current.shake();
+    password || passwordInput.current.shake();
 
 
     // setIsUserNameValid(isUseNameValidFlag)
     // setIsPassWordValid(isPasswordValidFlag)
 
-
-    if (!isUseNameValidFlag || !isPasswordValidFlag) {
-      return
-    }
 
     if (!ipValue || !portValue) {
       TopMessageUtil.showLoading({ type: 'error', message: '请先设置代理服务器!', time: 3000 })
@@ -202,11 +196,15 @@ function Login(props) {
       //   Toast("IP不能为空")
       return
     }
+    if (!userName || !password) {
+      return
+    }
+
     // if (!portValue) {
     //   Toast("端口不能为空")
     //   return
     // }
-
+    LoadingUtil.showLoading('账号登录中...');
     setLoading(true)
     const ip = selectedHttp + '://' + ipValue + ':' + portValue
 
