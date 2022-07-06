@@ -18,21 +18,15 @@ export default ({ otherHeight = 0, isBottom = true }) => {
   const headerHeight = useHeaderHeight();
   const tabBarHeight = isBottom ? useBottomTabBarHeight() : 0;
   const h = windowHeight - headerHeight - tabBarHeight - otherHeight
+  const sty = isBottom ? { height: h } : { flex: 1 }
   return (
-    <View style={[{
-      height: h,
-    }, styles.container]}>
-      {/* <Image
-        source={empty}
-        style={{ width: getWidthDp(200), height: getWidthDp(200) }}
-      /> */}
+    <View style={[sty, styles.container]}>
       <Lottie
         key="testlottie"
         source={require('../home/components/lottieHomeIcon/icon/empyt.json')}
         loop={false}
         autoPlay
         style={styles.LottieSty}
-
       />
       <Text style={styles.textSty}>空空如也</Text>
     </View>
@@ -43,11 +37,11 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   LottieSty: {
     height: getHeightDp(300),
-    backgroundColor: 'transparent'
+    backgroundColor: 'transparent',
   },
   textSty: {
     color: colors.grey2

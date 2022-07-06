@@ -37,7 +37,6 @@ const useCapsuleButton = (data = []) => {
         <View
           style={{
             width: '80%',
-
           }}>
           <View style={{
             flexDirection: 'row',

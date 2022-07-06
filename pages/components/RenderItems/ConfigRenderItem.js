@@ -2,7 +2,7 @@ import React from 'react';
 import { colors } from '@config';
 import { getHeightDp, getFontDp, getWidthDp } from '@size';
 import LockTableView from './LockRenderTable';
-import {useDarkMode } from 'react-native-dynamic';
+import { useDarkMode } from 'react-native-dynamic';
 
 import { Empty } from '@/components';
 const titles = {
@@ -207,10 +207,10 @@ export default ({ data = [], tabtype = '' }) => {
         return (
             <LockTableView
                 isLockTable={true}
-                textColor={isDarkMode?colors.grey3:colors.grey200}
-                firstRowBackGroundColor={isDarkMode?colors.dkGreyBg:colors.grey50}
-                firstColumnBackGroundColor={isDarkMode?colors.dkGreyBg:colors.blue100}
-                tableHeadTextColor={isDarkMode?colors.pwhite:colors.grey500}
+                textColor={isDarkMode ? colors.grey3 : colors.grey200}
+                firstRowBackGroundColor={isDarkMode ? colors.dkGreyBg : colors.grey50}
+                firstColumnBackGroundColor={isDarkMode ? colors.dkGreyBg : colors.blue100}
+                tableHeadTextColor={isDarkMode ? colors.pwhite : colors.grey500}
                 tableData={[...datac]}
                 textSize={getFontDp(26)}
                 titleData={[...title]}

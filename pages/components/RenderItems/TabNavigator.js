@@ -48,7 +48,9 @@ const TabNavigator = ({ titleItem, renderItem }) => {
 export default TabNavigator
 const styles = StyleSheet.create({
   container: {
-    paddingLeft: getWidthDp(40), paddingRight: getWidthDp(40),
-    paddingTop: getHeightDp(40), height: '98%'
+    paddingLeft: getWidthDp(40),
+    paddingRight: getWidthDp(40),
+    paddingTop: getHeightDp(40),
+    height: '98%'
   }
 })

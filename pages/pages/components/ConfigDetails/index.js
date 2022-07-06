@@ -8,7 +8,8 @@ import { WaterMarkViewCom } from '@components'
 const ConfigDetails = ({ info = {} }) => {
   const info_res = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${info.guid}`)
   const serverData = info_res.cpu ? info_res : {};
-  console.log('info_res', info_res)
+
+
   const server = [
     // { name: '基本信息',key:'server1', data: {manager:serverData?.manager,system:serverData?.system} },
     { name: `CPU (${serverData.cpu?.length || 0})`, type: 'config', key: 'server2', data: serverData?.cpu },
@@ -38,6 +39,11 @@ const ConfigDetails = ({ info = {} }) => {
 
   const tabItem = info.deviceType.indexOf('2') === 0 ? netDevice : (info.protocolType === 'ipmi' || info.redfishVersion || info.deviceType.indexOf('1') === 0) ? server :
     (info.deviceType.indexOf('3') === 0 && info.deviceType !== '3-14-16') ? storage : [];
+
+
+  if (Object.keys(serverData).length === 0) {
+    return null
+  }
 
   return (tabItem.length > 0 ?
 
