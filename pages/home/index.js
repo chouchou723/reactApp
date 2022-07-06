@@ -56,14 +56,17 @@ function MyTabs({ navigation }) {
 //     }).start();
 //   }
 
+
   return (
     <Tab.Navigator
     screenOptions={{
         tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
         tabBarActiveTintColor:colors.feishu1,
-        tabBarInactiveTintColor:tit
+        tabBarInactiveTintColor:tit,
+        gesturesEnabled: false
       }}
       initialRouteName="home"
+      
     >
       <Tab.Screen
         name="home"

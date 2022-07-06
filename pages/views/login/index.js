@@ -122,9 +122,9 @@ function Login(props) {
         }, 500)
         }
       } finally {
-  //       setTimeout(() => {
-  //         setIsInit(true)
-  // }, 500)
+        setTimeout(() => {
+          setIsInit(true)
+  }, 500)
     }
 }
     getTokenFun()

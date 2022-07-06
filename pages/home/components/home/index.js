@@ -9,7 +9,8 @@ import {
   Dimensions,
   Animated,
   RefreshControl,
-  NativeModules
+  NativeModules,
+  Platform
 } from 'react-native';
 
 import LinearGradient from 'react-native-linear-gradient';
@@ -233,7 +234,9 @@ export default ({ navigation }) => {
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
-        NativeModules.BackHome.go();
+        if(Platform.OS==='android'){
+          NativeModules.BackHome.go();
+        }
         return true;
       };
       const backHandler = BackHandler.addEventListener(
