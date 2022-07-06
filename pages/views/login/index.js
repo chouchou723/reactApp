@@ -37,6 +37,7 @@ import {
 import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 //   import { StatusBar } from 'react-native';
 // import { color } from 'react-native-reanimated';
+import Lottie from 'lottie-react-native';
 
 // const statusBarHeight = StatusBar.currentHeight;
 
@@ -102,8 +103,8 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
   //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-  const { top, bottom } = useSafeAreaInsets();
-  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2 + bottom;
+  const { top,bottom } = useSafeAreaInsets();
+  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+1.5*bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
   //   const {x, y, width, height,} = useSafeAreaFrame();
   console.log(useSafeAreaInsets(), 'top')
@@ -115,14 +116,15 @@ function Login(props) {
       try {
         const token = await AsyncStorage.getItem('token')
         if (token) {
-          navigation.navigate('Home');
+            setTimeout(() => {
+                setIsInit(true)
+                navigation.navigate('Home');
+        }, 500)
         }
       } finally {
-        setTimeout(() => {
-          setIsInit(true)
-        }, 100)
-      }
+
     }
+}
     getTokenFun()
   }, [])
 
@@ -177,23 +179,17 @@ function Login(props) {
   }
 
   const login = async () => {
-    LoadingUtil.showLoading('账号登录中...');
+  
 
     setIsUserNameValidMsg(userName ? '' : '用户名不能为空')
     setIsPassWordValidMsg(password ? '' : '密码不能为空')
-    const isUseNameValidFlag =
-      userName || userNameInput.current.shake();
-    const isPasswordValidFlag =
-      password?.length || passwordInput.current.shake();
+    userName || userNameInput.current.shake();
+    password || passwordInput.current.shake();
 
 
     // setIsUserNameValid(isUseNameValidFlag)
     // setIsPassWordValid(isPasswordValidFlag)
 
-
-    if (!isUseNameValidFlag || !isPasswordValidFlag) {
-      return
-    }
 
     if (!ipValue || !portValue) {
       TopMessageUtil.showLoading({ type: 'error', message: '请先设置代理服务器!', time: 3000 })
@@ -202,11 +198,15 @@ function Login(props) {
       //   Toast("IP不能为空")
       return
     }
+    if (!userName || !password) {
+      return
+    }
+
     // if (!portValue) {
     //   Toast("端口不能为空")
     //   return
     // }
-
+    LoadingUtil.showLoading('账号登录中...');
     setLoading(true)
     const ip = selectedHttp + '://' + ipValue + ':' + portValue
 
@@ -234,7 +234,6 @@ function Login(props) {
 
 
     if (res?.resultCode === 0) {
-
       AsyncStorage.setItem('userInfo', JSON.stringify(
         {
           userName: res?.data?.user?.userName,
@@ -258,7 +257,7 @@ function Login(props) {
       navigation.replace('Home')
 
     } else {
-      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
+      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000,mt:20+bottom })
 
       // console.log(res?.resultDesc)
       //   setAlertModalFlag(true);
@@ -294,9 +293,8 @@ function Login(props) {
     setIsVisible(true);
   }
   if (!isinit) {
-    return null
+    return <Lottie autoPlay  source={require('../../home/components/lottieHomeIcon/icon/register.json')}></Lottie>
   }
-  console.log('loggggggggggggg')
   return (
     <View style={{
       height: Dimensions.get('screen').height,

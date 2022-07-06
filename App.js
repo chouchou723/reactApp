@@ -9,7 +9,7 @@ import {
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import SplashScreen from 'react-native-splash-screen'
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Login from '@/views/login'
 import Home from '@/home'
 import deviceDetails from '@/home/components/devices/deviceDetails'
@@ -35,18 +35,11 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 
 const RootRouteScreen = () => {
-  const [token, setToken] = React.useState('');
   const isDarkMode = useDarkMode()
-
+  const {bottom} = useSafeAreaInsets();
+  global.deviceBottom = bottom;
   // console.log( global.token'roooooooooooooooot')
-  React.useEffect(() => {
-    const getUserInfo = async () => {
-      const res = await AsyncStorage.getItem('token')
-      res && setToken(res)
-    }
-    getUserInfo();
-    SplashScreen.hide()
-  }, [])
+ 
 
   return (
     <SafeAreaProvider initialMetrics={null}>
@@ -60,7 +53,7 @@ const RootRouteScreen = () => {
       </StatusBar>
 
       <Stack.Navigator
-        initialRouteName={token ? 'Home' : "Login"}
+
       // screenOptions={{
       //   headerStyle: {
       //     backgroundColor: colors.headerBg,
@@ -75,7 +68,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="Login"
           options={{ headerShown: false }}
-          component={React.useMemo(() => Login)}
+          component={Login}
         />
 
         <Stack.Screen
@@ -90,14 +83,14 @@ const RootRouteScreen = () => {
           name="ScanQRCode"
           options={{ headerShown: false }}
           //   component={ScanQRCode}
-          component={React.useMemo(() => ScanQRCode)}
+          component={ ScanQRCode}
 
         />
 
         <Stack.Screen
           name="deviceDetails"
           //   component={deviceDetails}
-          component={React.useMemo(() => deviceDetails)}
+          component={deviceDetails}
 
           options={{
             title: '监控详情'
@@ -107,7 +100,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="warnDetails"
           //   component={warnDetails}
-          component={React.useMemo(() => warnDetails)}
+          component={ warnDetails}
 
           options={{
             title: '告警详情',
@@ -118,7 +111,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="search"
           //   component={Search}
-          component={React.useMemo(() => Search)}
+          component={ Search}
 
           options={{
             title: '搜索',
@@ -129,7 +122,7 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_details"
           //   component={zichanDetails}
-          component={React.useMemo(() => zichanDetails)}
+          component={ zichanDetails}
 
           options={{
             title: '资产详情',
@@ -140,21 +133,21 @@ const RootRouteScreen = () => {
         <Stack.Screen
           name="zichan_add"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => ZhiChanAdd)}
+          component={ ZhiChanAdd}
 
           options={{ headerShown: true, title: '资产新增' }}
         />
         <Stack.Screen
           name="EditPwd"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => EditPwd)}
+          component={EditPwd}
 
           options={{ headerShown: true, title: '修改密码' }}
         />
         <Stack.Screen
           name="aboutApp"
           //   component={ZhiChanAdd}
-          component={React.useMemo(() => aboutApp)}
+          component={ aboutApp}
 
           options={{ headerShown: true, title: '关于程序' }}
         />
@@ -179,7 +172,10 @@ const RootRouteScreen = () => {
 
 
 const App = () => {
-
+    React.useEffect(() => {
+  
+        SplashScreen.hide()
+      }, [])
   return (
     // <GlobalProvider>
     <View
