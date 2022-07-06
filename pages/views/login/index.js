@@ -232,6 +232,7 @@ function Login(props) {
 
 
     if (res?.resultCode === 0) {
+      TopMessageUtil.showLoading({ type: 'error', message: 'aaaa', time: 3000,mt:bottom })
 
       AsyncStorage.setItem('userInfo', JSON.stringify(
         {
@@ -256,7 +257,7 @@ function Login(props) {
       navigation.replace('Home')
 
     } else {
-      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000 })
+      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000,mt:20+bottom })
 
       // console.log(res?.resultDesc)
       //   setAlertModalFlag(true);

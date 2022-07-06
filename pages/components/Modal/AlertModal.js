@@ -20,14 +20,15 @@ export default class AlertModal extends React.Component {
         colorsarr:{
             error:[colors.danger,colors.red],
             success:[colors.green100,colors.ok]
-        }
+        },
+        mt:0
       };
     }
   
-    showLoading = (type='error',message='网络错误',time=3000) => {
+    showLoading = (type='error',message='网络错误',time=3000,mt=0) => {
         console.log(message,'13123message')
         this.setState({
-            ...this.state,type,message,time,visable:true
+            ...this.state,type,message,time,mt,visable:true
         })
     };
     dismissLoading = () => {
@@ -53,7 +54,7 @@ export default class AlertModal extends React.Component {
       style={styles.modalView}
     >
       <View style={[styles.lineView,{
-          backgroundColor:this.state.colorsarr[this.state.type][0],
+          backgroundColor:this.state.colorsarr[this.state.type][0], marginTop: getHeightDp(20)+this.state.mt
       }]}>
         <Icon name={this.state.type==='error'?"remove":'check'}
           size={20}
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
     padding: 0, margin: 0, justifyContent: 'flex-start', alignItems: 'center'
   },
   lineView: {
-    marginTop: getHeightDp(20), borderRadius: getWidthDp(10),
+   borderRadius: getWidthDp(10),
      maxWidth: getWidthDp(700),
     height: getHeightDp(60), flexDirection: 'row',
     alignItems: 'center', justifyContent: 'center',
