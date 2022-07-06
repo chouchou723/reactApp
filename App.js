@@ -215,10 +215,10 @@ const App = () => {
       {
         <ConfirmModal
           ref={(ref) => {
-            global.mLoadingComponentRef = ref;
+            global.confirmModalComponentRef = ref;
           }}>
-          </ConfirmModal>
-        }
+        </ConfirmModal>
+      }
 
     </View>
     // </GlobalProvider> 
