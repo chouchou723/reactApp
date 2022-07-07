@@ -13,7 +13,7 @@ import AnimatedViewFilter from './AnimatedViewFilter'
 import { RenderFooter, JcRenderItem } from '@components/RenderItems'
 import { HeaderTitleRadio, HeaderTool } from '@components/Header'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks'
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 import { getHeightDp } from '@size';
 const getList = (arr = [], arrList = [], type = '') => {
 
@@ -129,7 +129,7 @@ export default ({ navigation }) => {
 
     setIsrefresh(false)
     getData();
-    if (init&&scrollRef?.current?.scrollToOffset) {
+    if (init && scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -167,10 +167,12 @@ export default ({ navigation }) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle:{  height: getHeightDp(220),
+      headerStyle: {
+        height: getHeightDp(180),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
-        elevation: 0},
+        elevation: 0
+      },
       headerTitle: () => <HeaderTool
         title='监测'
         pathName='search'
@@ -235,7 +237,7 @@ export default ({ navigation }) => {
             onEndReachedThreshold={0.08}
             ListEmptyComponent={<Empty />}
             data={searchResult?.data}
-            renderItem={({item},isDark=isDarkMode)=> JcRenderItem(item,isDark)}
+            renderItem={({ item }, isDark = isDarkMode) => JcRenderItem(item, isDark)}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
             refreshControl={

@@ -36,6 +36,8 @@ import { colors, commonSty } from '@config'
 import { openSettings, PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
 import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
+import { HeaderTool } from '@/components/Header';
+
 
 const RenderItem = ({ index, item, total, colorList }) => {
   const leftSty = {
@@ -192,39 +194,67 @@ export default ({ navigation }) => {
     getHomeInfo()
   }, [])
 
-  React.useLayoutEffect(() => {
 
+  React.useLayoutEffect(() => {
     navigation.setOptions({
-      headerStyle: commonSty.headerStyleDashBoard,
-      headerTitle: () => (
-        <View style={styles.headerTitleView}>
-          <View style={styles.AvatarView}>
-            <Avatar
-              titleStyle={styles.AvatarTitleStyle}
-              onPress={() => navigation.openDrawer()}
-              rounded
-              title={userInfo.userName.slice(0, 1)}
-              containerStyle={{ backgroundColor: colors[userInfo.color] }}
-            />
-            <Text h4 style={[styles.headerTitle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>首页</Text>
-          </View>
-          <View style={{
-            flexDirection: 'row',
-            justifyContent: 'space-around',
-          }}>
-            <MaterialIcons
-              name="qr-code-scanner"
-              size={25}
-              color={isDarkMode ? colors.pwhite : colors.pblack}
-              onPress={checkScan}
-            />
-          </View>
-        </View>
-      )
+      //   tabBarIcon: props => <TabBarIcon {...props} />,
+      headerStyle: {
+        height: getHeightDp(180),
+        // backgroundColor: isDarkMode ? colors.pblack : colors.pwhite,
+        borderBottomWidth: 0,
+        elevation: 0
+      },
+      headerTitle: () => <HeaderTool
+        title='首页'
+        rightComponent={
+          <MaterialIcons
+            name="qr-code-scanner"
+            size={25}
+            color={isDarkMode ? colors.pwhite : colors.pblack}
+            onPress={checkScan}
+          />
+        }
+      // pathName='home'
+      // from='zichan'
+      />
     });
   }, [
     userInfo, isDarkMode
   ]);
+
+  // React.useLayoutEffect(() => {
+
+  //   navigation.setOptions({
+  //     headerStyle: commonSty.headerStyleDashBoard,
+  //     headerTitle: () => (
+  //       <View style={styles.headerTitleView}>
+  //         <View style={styles.AvatarView}>
+  //           <Avatar
+  //             titleStyle={styles.AvatarTitleStyle}
+  //             onPress={() => navigation.openDrawer()}
+  //             rounded
+  //             title={userInfo.userName.slice(0, 1)}
+  //             containerStyle={{ backgroundColor: colors[userInfo.color] }}
+  //           />
+  //           <Text h4 style={[styles.headerTitle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>首页</Text>
+  //         </View>
+  //         <View style={{
+  //           flexDirection: 'row',
+  //           justifyContent: 'space-around',
+  //         }}>
+  //           <MaterialIcons
+  //             name="qr-code-scanner"
+  //             size={25}
+  //             color={isDarkMode ? colors.pwhite : colors.pblack}
+  //             onPress={checkScan}
+  //           />
+  //         </View>
+  //       </View>
+  //     )
+  //   });
+  // }, [
+  //   userInfo, isDarkMode
+  // ]);
 
   useFocusEffect(
     () => {
