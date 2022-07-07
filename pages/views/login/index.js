@@ -120,13 +120,16 @@ function Login(props) {
             setTimeout(() => {
           navigation.navigate('Home');
         }, 1000)
+        setTimeout(() => {
+                setIsInit(true)
+        }, 2000)
         }else{
           setIsInit(true)
         }
     
 }
     getTokenFun()
-  }, [navigation.getState().index])
+  }, [])
 
   useEffect(() => {
     const init = async () => {
