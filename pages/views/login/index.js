@@ -416,7 +416,7 @@ function Login(props) {
         backdropTransitionOutTiming={1000}
       >
 
-        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite }]}>
+        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
           <View
             style={[styles.boxTitle]}
           >

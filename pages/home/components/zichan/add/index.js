@@ -137,6 +137,7 @@ const ZhiChanAdd = (props) => {
     navigation.setOptions({
       headerRight: () => <Button
         title="保存"
+        titleStyle={{color:colors.feishu1,fontWeight:'bold'}}
         type="clear"
         onPress={onPress}
       />
