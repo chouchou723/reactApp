@@ -14,6 +14,8 @@ export default {
   grey3: '#86939e',
   grey4: '#bdc6cf',
   grey5: '#e1e8ee',
+  greysearch:'#383838',
+  greyheader:'#121212',
   dkGreyBg: '#232323d9',
   dkGreyBgno: '#232323',
   bgwhitep9: '#ffffff7a',

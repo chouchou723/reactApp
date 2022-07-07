@@ -14,6 +14,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem } from '@components/RenderItems'
 import { useDarkMode } from 'react-native-dynamic';
 import { useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -23,6 +24,7 @@ const FROM = {
 
 // const zichan jiance gaojing
 export default (props) => {
+  const {top,bottom} = useSafeAreaInsets();
   const {  route: { params: { from } } } = props
   const navigation = useNavigation()
   const [inputv, setInputv] = useState('')
@@ -141,14 +143,24 @@ export default (props) => {
         <Header
           statusBarProps={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
           containerStyle={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
-          rightComponent={
-            <TouchableOpacity
+         
+          ViewComponent={()=>{
+            return <View style={{paddingTop:top+getHeightDp(30),flexDirection:'row',paddingLeft:getWidthDp(40),paddingBottom:getHeightDp(20),
+            backgroundColor:isDarkMode ?colors.greyheader:colors.pwhite}}>
+                <SearchBar
+            value={inputv}
+            onChangeText={v => setInputv(v)}
+            placeholder={placeholder}
+            onSubmitEditing={onSubmitEditing}
+            handleClearInput={handleClearInput}
+          />
+           <TouchableOpacity
             onPress={() => {
               handleClearInput()
               navigation.goBack()
             }}>
             <View style={{
-              width:getWidthDp(60),
+              width:getWidthDp(80),
               height:getHeightDp(60),
               justifyContent:'center',
               alignItems:'center'
@@ -156,15 +168,10 @@ export default (props) => {
               <Text style={styles.textColor}>取消</Text>
             </View>
           </TouchableOpacity>
-          }
-          centerComponent={
-            <SearchBar
-              value={inputv}
-              onChangeText={v => setInputv(v)}
-              placeholder={placeholder}
-              onSubmitEditing={onSubmitEditing}
-              handleClearInput={handleClearInput}
-            />}
+              </View>
+            
+          }}
+           
         />
         {/* {count > 0 ?
           null :
@@ -257,6 +264,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pwhite
   },
   textColor: {
-    color: colors.feishu1
+    color: colors.feishu1,
+    fontSize:getFontDp(30)
   }
 })

@@ -168,7 +168,7 @@ export default ({ navigation }) => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle:{  height: getHeightDp(220),
-        backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
+        // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
         elevation: 0},
       headerTitle: () => <HeaderTool

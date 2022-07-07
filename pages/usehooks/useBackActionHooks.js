@@ -1,12 +1,14 @@
 import React from 'react';
 
 import { useFocusEffect, CommonActions } from '@react-navigation/native';
-import { NativeModules, BackHandler } from 'react-native'
+import { NativeModules, BackHandler, Alert, Platform } from 'react-native'
 const useBackActionHooks = (navigation, clearState) => {
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
+       if(Platform.OS==='android'){
         NativeModules.BackHome.go();
+       }
         // Alert.alert("提示", "确定要退出？", [
         //   {
         //     text: "取消",

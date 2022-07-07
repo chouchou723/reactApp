@@ -192,7 +192,7 @@ export default (props) => {
       //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: {
         height: getHeightDp(220),
-        backgroundColor: isDarkMode ? colors.pblack : colors.pwhite,
+        // backgroundColor: isDarkMode ? colors.pblack : colors.pwhite,
         borderBottomWidth: 0,
         elevation: 0
       },

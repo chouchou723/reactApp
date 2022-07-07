@@ -53,7 +53,6 @@ const RootRouteScreen = () => {
       </StatusBar>
 
       <Stack.Navigator
-
       // screenOptions={{
       //   headerStyle: {
       //     backgroundColor: colors.headerBg,
@@ -76,7 +75,7 @@ const RootRouteScreen = () => {
           //   component={Home}
           component={React.useMemo(() => Home)}
 
-          options={{ headerShown: false }}
+          options={{ headerShown: false ,gestureEnabled:false}}
         />
 
         <Stack.Screen
@@ -183,7 +182,8 @@ const App = () => {
         flex: 1,
       }}
     >
-      <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} >
+      <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} 
+      >
         <Drawer.Navigator
           screenOptions={{ swipeEnabled: false }}
           drawerType='slide'

@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { getHeightDp, getWidthDp } from '@size'
+import { getFontDp, getHeightDp, getWidthDp } from '@size'
 import { colors } from '@config'
 import { useNavigation } from '@react-navigation/native';
 import { useDynamicValue, useDarkMode } from 'react-native-dynamic';
@@ -38,10 +38,10 @@ export default ({
   return (
     <View style={styles.container}>
       <View
-        style={[styles.main, { backgroundColor: isDarkMode ? colors.greyOutline : colors.grey5, }]} >
+        style={[styles.main, { backgroundColor: isDarkMode ? colors.greysearch : colors.grey5, }]} >
         <Icon
           name="ios-search"
-          size={20}
+          size={getFontDp(40)}
           color={colors.grey3}
         />
         <TextInput
@@ -53,19 +53,25 @@ export default ({
           underlineColorAndroid="transparent"
           placeholder={placeholder}
           placeholderTextColor={useDynamicValue(colors.grey4, colors.grey3)}
-          style={[styles.TextInputSty]}
+          style={[styles.TextInputSty,{color:isDarkMode?colors.pwhite:colors.pblack}]}
           onSubmitEditing={onSubmitEditing}
         >
         </TextInput>
+        {value?(  <TouchableOpacity
+         onPress={() => {
+          handleClearInput()
+          getfocus()
+        }}
+        >
         <Icon
           name="ios-close"
-          size={20}
+          size={getFontDp(40)}
           color={colors.grey3}
-          onPress={() => {
-            handleClearInput()
-            getfocus()
-          }}
+         
         />
+        </TouchableOpacity>):(null)}
+      
+      
       </View>
     </View>
 
@@ -74,8 +80,9 @@ export default ({
 
 const styles = StyleSheet.create({
   container: {
-    width: getWidthDp(680),
+    width: getWidthDp(600),
     height: getHeightDp(60),
+    marginRight:getWidthDp(10),
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
@@ -84,17 +91,16 @@ const styles = StyleSheet.create({
   main: {
     width: getWidthDp(600),
     height: getHeightDp(60),
-
+paddingLeft:getWidthDp(20),
     borderRadius: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingLeft: getWidthDp(10),
-    paddingRight: getWidthDp(10)
+    justifyContent: 'flex-start'
   },
   TextInputSty: {
-    width: getWidthDp(450),
+    width: getWidthDp(460),
     height: getHeightDp(80),
+    marginLeft:getWidthDp(20),
     color: colors.pblack
   },
   textColor: {

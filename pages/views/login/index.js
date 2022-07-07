@@ -6,6 +6,7 @@ import {
   Image,
   //   ToastAndroid,
   StatusBar,
+  TouchableOpacity,
   //   BackHandler,
   //   TouchableHighlight,
   Dimensions,
@@ -113,22 +114,19 @@ function Login(props) {
 
   useEffect(() => {
     const getTokenFun = async () => {
-      try {
+     
         const token = await AsyncStorage.getItem('token')
         if (token) {
-          navigation.navigate('Home');
             setTimeout(() => {
-                setIsInit(true)
-        }, 500)
-        }
-      } finally {
-        setTimeout(() => {
+          navigation.navigate('Home');
+        }, 1000)
+        }else{
           setIsInit(true)
-  }, 500)
-    }
+        }
+    
 }
     getTokenFun()
-  }, [])
+  }, [navigation.getState().index])
 
   useEffect(() => {
     const init = async () => {
@@ -383,17 +381,24 @@ function Login(props) {
             loading={isLoading}
             disabled={isLoading}
           />
-          <Icon
+          <TouchableOpacity
+            onPress={openIpModal}
             style={{
               position: 'absolute',
               bottom: getHeightDp(20),
               right: 0,
             }}
+            activeOpacity={0.5}>
+          <Icon
+          
             name="gear"
             size={28}
             color={colors.grey500}
-            onPress={openIpModal}
+          
           />
+          </TouchableOpacity>
+
+       
         </View>
       </View>
       <Modal
