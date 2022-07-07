@@ -63,7 +63,6 @@ function MyTabs({ navigation }) {
         tabBarStyle: {height: getHeightDp(100)+bottom,paddingTop:getHeightDp(10)},
         tabBarActiveTintColor:colors.feishu1,
         tabBarInactiveTintColor:tit,
-        gesturesEnabled: false
       }}
       initialRouteName="home"
       
