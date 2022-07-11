@@ -23,12 +23,14 @@ export default forwardRef(({
   handleSubmitSearch,
   manufacturerCascade, // 厂商型号
   dataCenterTreeCascade, // 上架位置
+  deviceClassCascade,
   conditions
 }, ref) => {
   const isDarkMode = useDarkMode()
 
   const manufacturerRef = useRef();
   const locationRef = useRef();
+  const deviceTypeRef = useRef();
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -49,18 +51,21 @@ export default forwardRef(({
       // 还原值
       manufacturerRef.current.handelSetState(conditions.manufacturer || {})
       locationRef.current.handelSetState(conditions.location || {})
+      deviceTypeRef.current.handelSetState(conditions.deviceType || {})
     }
   }, [isOpen])
 
   const handleSubmit = () => {
     conditions.manufacturer = manufacturerRef.current.handleGetState()
     conditions.location = locationRef.current.handleGetState()
+    conditions.deviceType = deviceTypeRef.current.handleGetState()
     handleSubmitSearch()
   }
 
   const handleReset = () => {
     manufacturerRef.current.handleClearState()
     locationRef.current.handleClearState()
+    deviceTypeRef.current.handleClearState()
   }
 
   useImperativeHandle(ref, () => ({
@@ -79,6 +84,34 @@ export default forwardRef(({
       >
         <View>
           <View style={styles.container}>
+
+            <View style={styles.deviceTypeView}>
+              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
+              <Icon
+                style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
+                onPress={() => {
+                  deviceTypeRef.current.handleClearState()
+                }}
+                size={getFontDp(35)}
+                name="trash-outline"
+              />
+            </View>
+            <View style={styles.deviceTypeSelectView}>
+              <AnimatedBaseView
+                screenStyle={true}
+                ref={deviceTypeRef}
+                isOpen={isOpen}
+                selectColor={''}
+                options={deviceClassCascade}
+                labelWidth1='33%'
+                labelWidth2='33%'
+                labelWidth3='33%'
+                labelSty={{
+                  alignItems: 'flex-start',
+                  paddingLeft: getWidthDp(30),
+                }}
+              />
+            </View>
 
             <View style={styles.manufacturerView}>
               <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>厂商型号</Text>
@@ -259,6 +292,18 @@ const styles = StyleSheet.create({
   },
   submitText: {
     color: colors.pwhite
-  }
-
+  },
+  deviceTypeView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: getHeightDp(30),
+    paddingRight: getWidthDp(10),
+  },
+  deviceTypeSelectView: {
+    flexDirection: 'row',
+    marginTop: getHeightDp(15),
+    borderColor: colors.blue100,
+    borderWidth: 1,
+  },
 })

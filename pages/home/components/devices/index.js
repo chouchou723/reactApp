@@ -49,7 +49,8 @@ export default ({ navigation }) => {
 
   const conditionRef = useRef({
     manufacturer: undefined,
-    location: undefined
+    location: undefined,
+    deviceType: undefined,
   })
 
   const scrollRef = useRef(null)
@@ -65,7 +66,8 @@ export default ({ navigation }) => {
     setHealthStatus(undefined)
     conditionRef.current = {
       manufacturer: undefined,
-      location: undefined
+      location: undefined,
+      deviceType: undefined,
     }
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
@@ -86,12 +88,14 @@ export default ({ navigation }) => {
   const list2 = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
   const dataCenterTreeCascade = getList(list2, [], 'dc')
 
+  const list3 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
+  const deviceClassCascade = getList(list3?.data)
 
   const handleSearch = (init) => {
     const getData = async () => {
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
-      const { manufacturer, location } = conditionRef.current
+      const { manufacturer, location, deviceType } = conditionRef.current
       const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
       const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
 
@@ -113,6 +117,12 @@ export default ({ navigation }) => {
       }
       if (pid !== undefined) {
         url += `&pid=${pid}`
+      }
+      if (deviceType !== undefined) {
+        const deviceTypeList = deviceType.filter(item => item?.name)
+        if (deviceTypeList.length > 0) {
+          url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
+        }
       }
       console.log('url', url)
       LoadingUtil.showLoading('监测更新中...')
@@ -190,7 +200,7 @@ export default ({ navigation }) => {
 
     const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
     const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.current.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
-    const num = !!(id || name) + !!(gid || fid || pid)
+    const num = !!(id || name) + !!(gid || fid || pid) + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
 
     setIsOpen(false)
     handleSearch(true)
@@ -200,23 +210,24 @@ export default ({ navigation }) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
-      <HeaderTitleRadio
-            data={[
-              { name: '全部', id: undefined },
-              { name: '正常', id: 1 },
-              { name: '异常', id: 0 }
-            ]}
-            closeModal={() => setIsOpen(false)}
-            setState={setHealthStatus}
-            state={healthStatus}
-            filterNum={filterNum}
-            isOpen={isOpen}
-            handleClickMenu={handleClickMenu}
-          />
+        <HeaderTitleRadio
+          data={[
+            { name: '全部', id: undefined },
+            { name: '正常', id: 1 },
+            { name: '异常', id: 0 }
+          ]}
+          closeModal={() => setIsOpen(false)}
+          setState={setHealthStatus}
+          state={healthStatus}
+          filterNum={filterNum}
+          isOpen={isOpen}
+          handleClickMenu={handleClickMenu}
+        />
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
+          deviceClassCascade={deviceClassCascade}
           manufacturerCascade={manufacturerCascade}
           dataCenterTreeCascade={dataCenterTreeCascade}
           fadeAnim={fadeAnim}

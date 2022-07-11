@@ -16,7 +16,7 @@ import { RenderFooter, ZcRenderItem } from '@components/RenderItems'
 import { WaterMarkViewCom, Empty } from '@components'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
-import { DynamicValue,useDarkMode } from 'react-native-dynamic';
+import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 
 const getList = (arr, arrList = []) => {
   if (Array.isArray(arr) && arr.length > 0) {
@@ -125,7 +125,7 @@ export default (props) => {
       setIsrefresh(false)
     }
     getData()
-    if (init&&scrollRef?.current?.scrollToOffset) {
+    if (init && scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -190,13 +190,15 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle:{  height: getHeightDp(150),
+      headerStyle: {
+        height: getHeightDp(150),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
-        elevation: 0},
+        elevation: 0
+      },
       headerTitle: () => <HeaderTool
         title='资产'
-       
+
         pathName='search'
         from='zichan'
       />
@@ -212,19 +214,19 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
-      <HeaderTitleRadio
-            data={[
-              { name: '全部', id: undefined },
-              { name: '自动发现', id: 1 },
-              { name: '手动创建', id: 0 }
-            ]}
-            closeModal={() => setIsOpen(false)}
-            setState={setCreateType}
-            state={createType}
-            filterNum={filterNum}
-            isOpen={isOpen}
-            handleClickMenu={handleClickMenu}
-          />
+        <HeaderTitleRadio
+          data={[
+            { name: '全部', id: undefined },
+            { name: '自动发现', id: 1 },
+            { name: '手动创建', id: 0 }
+          ]}
+          closeModal={() => setIsOpen(false)}
+          setState={setCreateType}
+          state={createType}
+          filterNum={filterNum}
+          isOpen={isOpen}
+          handleClickMenu={handleClickMenu}
+        />
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}
@@ -244,7 +246,7 @@ export default (props) => {
             ListEmptyComponent={<Empty />}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={({item},isDark=isDarkMode)=> ZcRenderItem(item,isDark)}
+            renderItem={({ item }, isDark = isDarkMode) => ZcRenderItem(item, isDark)}
             keyExtractor={item => item.id}
             ListFooterComponent={<RenderFooter showFoot={showFoot} />}
             refreshControl={
@@ -260,7 +262,7 @@ export default (props) => {
           />
         </View>
       </View>
-      {isOpen?(null):(  <TouchableOpacity
+      {isOpen ? (null) : (<TouchableOpacity
         activeOpacity={0.6}
         onPressIn={() => navigation.navigate('zichan_add')}
       >
@@ -269,7 +271,7 @@ export default (props) => {
           <Text style={styles.text}>+</Text>
         </View>
       </TouchableOpacity>)}
-    
+
     </WaterMarkViewCom>
   );
 }

@@ -52,7 +52,7 @@ export default forwardRef(({
   fadeAnim,
   handleSubmitSearch,
   manufacturerCascade, // 厂商型号
-  deviceClassCascade,// 上架位置
+  deviceClassCascade,// 资产类型
   conditions
 }, ref) => {
   const isDarkMode = useDarkMode()
