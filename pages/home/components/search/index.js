@@ -141,8 +141,7 @@ export default (props) => {
     <>
       <View style={styles.container}>
         <Header
-          statusBarProps={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
-          containerStyle={{ backgroundColor: isDarkMode ? colors.pblack : colors.pwhite }}
+          statusBarProps={{ backgroundColor: isDarkMode ? colors.greyheader : colors.pwhite }}
          
           ViewComponent={()=>{
             return <View style={{paddingTop:top+getHeightDp(30),flexDirection:'row',paddingLeft:getWidthDp(40),paddingBottom:getHeightDp(20),

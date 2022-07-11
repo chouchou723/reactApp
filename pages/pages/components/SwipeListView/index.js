@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   TouchableOpacity,
-  TouchableHighlight,
+//   TouchableHighlight,
   View, RefreshControl,
   TextInput
 } from 'react-native';
@@ -54,7 +54,7 @@ export default function SwipeListViewCom({ guid }) {
   //     Minor: "#FFDAB9",
   //   }
   const renderItem = data => (
-    <TouchableHighlight
+    <View
       activeOpacity={0.6}
       underlayColor={colors.pwhite}
       onPress={() => navigate('warnDetails', { item: JSON.stringify(data.item) })}
@@ -113,7 +113,7 @@ export default function SwipeListViewCom({ guid }) {
           <Text style={{ fontSize: 12, color: '#888888' }}>{data?.item?.createTime}</Text>
         </View> */}
       </View>
-    </TouchableHighlight>
+    </View>
   );
 
   const renderHiddenItem = (data, rowMap) => (

@@ -214,7 +214,7 @@ export default ({ navigation }) => {
           }}>
             <MaterialIcons
               name="qr-code-scanner"
-              size={25}
+              size={getFontDp(50)}
               color={isDarkMode ? colors.pwhite : colors.pblack}
               onPress={checkScan}
             />
