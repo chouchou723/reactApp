@@ -399,7 +399,7 @@ export default ({ navigation }) => {
                         {name}
                       </Text>
 
-                      <Text style={{ marginTop: getHeightDp(10) }}>
+                      <Text style={{ marginTop: getHeightDp(20) }}>
                         <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
                           badgeStyle={styles.badgeStyleOk} />
                       </Text>
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(60),
     width: "31%",
     paddingBottom: getHeightDp(10),
-    height: getHeightDp(190),
+    height: getHeightDp(160),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
