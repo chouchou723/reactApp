@@ -264,7 +264,7 @@ export default (props) => {
                   <Icon
                     style={{ marginRight: getWidthDp(10) }}
                     name='create-outline'
-                    size={15}
+                    size={getFontDp(30)}
                     color={colors.pwhite}
                   />
                 }
@@ -280,7 +280,7 @@ export default (props) => {
                   <Icon
                     style={{ marginRight: getWidthDp(10) }}
                     name='eye-off-outline'
-                    size={15}
+                    size={getFontDp(30)}
                     color={colors.pwhite}
                   />
                 }
@@ -299,7 +299,7 @@ export default (props) => {
                 <Icon
                   style={{ marginRight: getWidthDp(10) }}
                   name='create-outline'
-                  size={15}
+                  size={getFontDp(30)}
                   color={colors.pwhite}
                 />
               }
@@ -317,7 +317,7 @@ export default (props) => {
                 <Icon
                   style={{ marginRight: getWidthDp(10) }}
                   name='eye-outline'
-                  size={15}
+                  size={getFontDp(30)}
                   color={colors.pwhite}
                 />
               }

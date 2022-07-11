@@ -56,7 +56,7 @@ export default class AlertModal extends React.Component {
           backgroundColor:this.state.colorsarr[this.state.type][0], marginTop: getHeightDp(20)+(global.deviceBottom||0)
       }]}>
         <Icon name={this.state.type==='error'?"remove":'check'}
-          size={20}
+          size={getFontDp(40)}
           color={this.state.colorsarr[this.state.type][1]} />
         <Text style={{ color: this.state.colorsarr[this.state.type][1] }} ellipsizeMode={'tail'} numberOfLines={1}>{this.state.message}</Text>
       </View>

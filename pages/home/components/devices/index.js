@@ -168,7 +168,7 @@ export default ({ navigation }) => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: {
-        height: getHeightDp(220),
+        height: getHeightDp(150),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
         elevation: 0
@@ -177,21 +177,6 @@ export default ({ navigation }) => {
         title='监测'
         pathName='search'
         from='jiance'
-        HeaderTitleProps={
-          <HeaderTitleRadio
-            data={[
-              { name: '全部', id: undefined },
-              { name: '正常', id: 1 },
-              { name: '异常', id: 0 }
-            ]}
-            closeModal={() => setIsOpen(false)}
-            setState={setHealthStatus}
-            state={healthStatus}
-            filterNum={filterNum}
-            isOpen={isOpen}
-            handleClickMenu={handleClickMenu}
-          />
-        }
       />
     });
   }, [
@@ -215,6 +200,19 @@ export default ({ navigation }) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
+      <HeaderTitleRadio
+            data={[
+              { name: '全部', id: undefined },
+              { name: '正常', id: 1 },
+              { name: '异常', id: 0 }
+            ]}
+            closeModal={() => setIsOpen(false)}
+            setState={setHealthStatus}
+            state={healthStatus}
+            filterNum={filterNum}
+            isOpen={isOpen}
+            handleClickMenu={handleClickMenu}
+          />
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}

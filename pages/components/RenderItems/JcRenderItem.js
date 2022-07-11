@@ -35,7 +35,7 @@ export default (renderProps, isDarkMode) => {
           </Text>
           <MaterialCommunityIcons
             name={healthStatus === 'OK' ? "mood" : 'mood-bad'}
-            size={20}
+            size={getFontDp(40)}
             color={healthStatus === 'OK' ? colors.ok : colors.critical}
           />
         </View>

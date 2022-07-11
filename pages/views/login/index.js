@@ -395,7 +395,7 @@ function Login(props) {
           <Icon
           
             name="gear"
-            size={28}
+            size={getFontDp(50)}
             color={colors.grey500}
           
           />
@@ -598,7 +598,7 @@ function Login(props) {
               right: getWidthDp(50),
             }}
             name="gear"
-            size={28}
+            size={getFontDp(50)}
             color={colors.grey500}
             onPress={switchModal}
           />
@@ -606,7 +606,7 @@ function Login(props) {
             <Text >请先设置代理地址!</Text>
             <Icon
               name="hand-o-right"
-              size={28}
+              size={getFontDp(50)}
               color={colors.grey500} />
           </View >
         </View >

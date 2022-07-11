@@ -177,7 +177,7 @@ export default (props) => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: {
-        height: getHeightDp(220),
+        height: getHeightDp(150),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
         elevation: 0
@@ -187,18 +187,6 @@ export default (props) => {
         pathName='search'
         from='gaojing'
         closeModal={() => setIsOpen(false)}
-        HeaderTitleProps={<HeaderTitleRadio
-          data={[
-            { name: '待处理', id: 'untreated' },
-            { name: '已处理', id: 'processed' },
-            { name: '已屏蔽', id: 'masked' }]}
-          closeModal={() => setIsOpen(false)}
-          state={state}
-          setState={setState}
-          filterNum={filterNum}
-          isOpen={isOpen}
-          handleClickMenu={handleClickMenu4}
-        />}
       />
     });
   }, [isOpen, state, filterNum, compositeAnim]);
@@ -216,6 +204,18 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
+      <HeaderTitleRadio
+          data={[
+            { name: '待处理', id: 'untreated' },
+            { name: '已处理', id: 'processed' },
+            { name: '已屏蔽', id: 'masked' }]}
+          closeModal={() => setIsOpen(false)}
+          state={state}
+          setState={setState}
+          filterNum={filterNum}
+          isOpen={isOpen}
+          handleClickMenu={handleClickMenu4}
+        />
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}

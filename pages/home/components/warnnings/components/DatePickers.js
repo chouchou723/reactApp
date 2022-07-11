@@ -189,7 +189,7 @@ export default forwardRef(({
             style={styles.pickerRightView}>
             <Icon
               style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
-              size={15}
+              size={getFontDp(30)}
               name="chevron-forward-outline"
             />
           </View>
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     height: getHeightDp(150)
   },
   pickerRightView: {
-    height: getHeightDp(200),
+    height: getHeightDp(230),
     width: getWidthDp(20),
     justifyContent: 'center',
     alignItems: 'center'

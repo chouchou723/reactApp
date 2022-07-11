@@ -190,27 +190,13 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle:{  height: getHeightDp(220),
-        backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
+      headerStyle:{  height: getHeightDp(150),
+        // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
         elevation: 0},
       headerTitle: () => <HeaderTool
         title='资产'
-        HeaderTitleProps={
-          <HeaderTitleRadio
-            data={[
-              { name: '全部', id: undefined },
-              { name: '自动发现', id: 1 },
-              { name: '手动创建', id: 0 }
-            ]}
-            closeModal={() => setIsOpen(false)}
-            setState={setCreateType}
-            state={createType}
-            filterNum={filterNum}
-            isOpen={isOpen}
-            handleClickMenu={handleClickMenu}
-          />
-        }
+       
         pathName='search'
         from='zichan'
       />
@@ -226,6 +212,19 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
+      <HeaderTitleRadio
+            data={[
+              { name: '全部', id: undefined },
+              { name: '自动发现', id: 1 },
+              { name: '手动创建', id: 0 }
+            ]}
+            closeModal={() => setIsOpen(false)}
+            setState={setCreateType}
+            state={createType}
+            filterNum={filterNum}
+            isOpen={isOpen}
+            handleClickMenu={handleClickMenu}
+          />
         <AnimatedViewFilter
           ref={baseRef}
           isOpen={isOpen}
