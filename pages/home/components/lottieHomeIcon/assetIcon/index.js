@@ -1,13 +1,13 @@
-import React, { useEffect,useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
 import Lottie from 'lottie-react-native';
 import { getHeightDp } from '@size';
 
 export default function AssetIcon(focused) {
-    const animationProgress = useRef(new Animated.Value(0))
+  const animationProgress = useRef(new Animated.Value(0))
   useEffect(() => {
     // animationProgress.current = dd;
-   Animated.timing(animationProgress.current, {
+    Animated.timing(animationProgress.current, {
       toValue: 1,
       duration: 2000,
       easing: Easing.bounce,
@@ -17,8 +17,8 @@ export default function AssetIcon(focused) {
   }, [focused])
 
   return (
-     <Lottie 
-     key="testlottie"
+    <Lottie
+      key="testlottie"
       source={require('../icon/asset.json')}
       progress={animationProgress.current}
     />

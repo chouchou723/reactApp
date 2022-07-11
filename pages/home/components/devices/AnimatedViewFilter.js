@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   },
   manufacturerSelectView: {
     flexDirection: 'row',
-    marginTop: getHeightDp(30),
+    marginTop: getHeightDp(15),
     borderColor: colors.blue100,
     borderWidth: 1,
   },
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   },
   dcSelectView: {
     flexDirection: 'row',
-    marginTop: getHeightDp(30),
+    marginTop: getHeightDp(15),
     borderColor: colors.blue100,
     borderWidth: 1,
   },

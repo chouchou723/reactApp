@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   },
   manufacturerSelectView: {
     flexDirection: 'row',
-    marginTop: getHeightDp(30),
+    marginTop: getHeightDp(15),
     borderColor: colors.blue100,
     borderWidth: 1,
   },
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     flex: 1,
-    marginTop: getHeightDp(80),
+    marginTop: getHeightDp(40),
     height: getHeightDp(90)
   },
   resetView: {

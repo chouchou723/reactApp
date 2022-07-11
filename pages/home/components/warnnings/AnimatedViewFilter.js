@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   deviceTypeSelectView: {
     flexDirection: 'row',
-    marginTop: getHeightDp(30),
+    marginTop: getHeightDp(15),
     borderColor: colors.blue100,
     borderWidth: 1,
   },

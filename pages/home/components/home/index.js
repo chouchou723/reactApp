@@ -199,7 +199,7 @@ export default ({ navigation }) => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: {
-        height: getHeightDp(180),
+        height: getHeightDp(150),
         // backgroundColor: isDarkMode ? colors.pblack : colors.pwhite,
         borderBottomWidth: 0,
         elevation: 0
@@ -358,58 +358,58 @@ export default ({ navigation }) => {
 
             <View style={[styles.row3]}>
               {dClist.map(({ health, warning, name }, index) =>
-                <>
+
+                <View
+                  key={'dchm' + index}
+                  style={[
+                    styles.yy,
+                    styles.item3,
+                    {
+                      backgroundColor: placeholderColor,
+                      marginLeft: (index % 3) === 1 ? getWidthDp(20) : 0, marginRight: (index % 3) === 1 ? getWidthDp(20) : 0
+                    }
+                  ]}
+                >
+
+                  <View style={[
+                    styles.dataCenterView,
+                    {
+                      backgroundColor: placeholderColor,
+                      shadowColor: colors.grey100,
+                      shadowOffset: { width: 1, height: 1 },
+                      shadowOpacity: 1,
+                      shadowRadius: 1.5,
+                      zIndex: 99
+                    }
+                  ]}>
+                    <Image
+                      style={styles.imgSty1}
+                      source={sjzx}
+                    />
+                  </View>
+
                   <View
                     style={[
                       styles.yy,
-                      styles.item3,
-                      {
-                        backgroundColor: placeholderColor,
-                        marginLeft: (index % 3) === 1 ? getWidthDp(20) : 0, marginRight: (index % 3) === 1 ? getWidthDp(20) : 0
-                      }
                     ]}
+                    key={name + 'dc'}
                   >
+                    <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
+                      <Text style={[styles.dcText, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>
+                        {name}
+                      </Text>
 
-                    <View style={[
-                      styles.dataCenterView,
-                      {
-                        backgroundColor: placeholderColor,
-                        shadowColor: colors.grey100,
-                        shadowOffset: { width: 1, height: 1 },
-                        shadowOpacity: 1,
-                        shadowRadius: 1.5,
-                        zIndex: 99
-                      }
-                    ]}>
-                      <Image
-                        style={styles.imgSty1}
-                        source={sjzx}
-                      />
-                    </View>
-
-                    <View
-                      style={[
-                        styles.yy,
-                      ]}
-                      key={name + 'dc'}
-                    >
-                      <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
-                        <Text style={[styles.dcText, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>
-                          {name}
-                        </Text>
-
-                        <Text style={{ marginTop: getHeightDp(10) }}>
-                          <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
-                            badgeStyle={styles.badgeStyleOk} />
-                        </Text>
-                        <Text style={{ marginTop: getHeightDp(10) }}>
-                          <Badge value={`异常:${warning > 99999 ? '99999+' : warning}`}
-                            badgeStyle={styles.badgeStyleCritical} />
-                        </Text>
-                      </View>
+                      <Text style={{ marginTop: getHeightDp(10) }}>
+                        <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
+                          badgeStyle={styles.badgeStyleOk} />
+                      </Text>
+                      <Text style={{ marginTop: getHeightDp(10) }}>
+                        <Badge value={`异常:${warning > 99999 ? '99999+' : warning}`}
+                          badgeStyle={styles.badgeStyleCritical} />
+                      </Text>
                     </View>
                   </View>
-                </>
+                </View>
               )}
             </View>
           </WaterMarkViewCom>
