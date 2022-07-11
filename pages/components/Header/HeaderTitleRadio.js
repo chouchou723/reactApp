@@ -7,7 +7,7 @@ import { Text } from '@rneui/themed';
 import { colors, commonSty } from '@config';
 import RNCascader from '@components/Select/RNCascader';
 import { useDarkMode } from 'react-native-dynamic';
-import { getFontDp } from "@size"
+import { getFontDp, getHeightDp, getWidthDp } from "@size"
 
 const HeaderTitleRadio = ({
   data = [],
@@ -21,7 +21,16 @@ const HeaderTitleRadio = ({
   const isDarkMode = useDarkMode()
 
   return (
-    <>
+    <View style={{
+      width: '100%',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginTop: getHeightDp(30),
+      marginBottom: getHeightDp(8),
+      paddingLeft: getWidthDp(30),
+      paddingRight: getWidthDp(30),
+    }}>
       {data.map(({ name, id }) =>
         <TouchableOpacity key={id + 'radio'} onPress={() => {
           closeModal()
@@ -52,7 +61,7 @@ const HeaderTitleRadio = ({
         handleClickMenu={handleClickMenu}
       />
 
-    </>
+    </View>
   )
 }
 

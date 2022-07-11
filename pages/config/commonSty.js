@@ -1,4 +1,4 @@
-import { getFontDp,getHeightDp, getWidthDp } from "@size"
+import { getFontDp, getHeightDp, getWidthDp } from "@size"
 import colors from "./colors"
 
 const selectBg = 'rgba(52,123,255,0.2)'
@@ -46,7 +46,7 @@ export default {
   },
   gjcascadeselectbydiv: {
     backgroundColor: colors.blue100,
-    
+
     width: getWidthDp(85),
     height: getHeightDp(60),
     justifyContent: 'center',
@@ -63,7 +63,7 @@ export default {
 
   cascadeselectbyText: {
     color: colors.feishu7,
-    fontWeight:'bold',
+    fontWeight: 'bold',
     fontSize: getFontDp(28)
   },
   cascadenoselectbyText: {
@@ -82,21 +82,21 @@ export default {
   },
 
   headerStyle: {
-    height: getHeightDp(220),
+    height: getHeightDp(100),
     backgroundColor: colors.headerBg,
     borderBottomWidth: 0,
     elevation: 0
   },
-//   headerStyleDashBoardDark:{
-//     height: getHeightDp(160),
-    
-//     backgroundColor: colors.black,
-//     borderBottomWidth: 0,
-//     elevation: 0
-//   },
+  //   headerStyleDashBoardDark:{
+  //     height: getHeightDp(160),
+
+  //     backgroundColor: colors.black,
+  //     borderBottomWidth: 0,
+  //     elevation: 0
+  //   },
   headerStyleDashBoard: {
     height: getHeightDp(160),
-    
+
     // backgroundColor: colors.headerBg,
     borderBottomWidth: 0,
     elevation: 0

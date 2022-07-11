@@ -48,17 +48,21 @@ export default function LockTableView(props) {
                     fontSize: props.textSize,
                     color: props.textColor,
                     width: props.isLockTable ? columnMaxWidth[i + 1] + props.textSize : columnMaxWidth[i] + props.textSize,
-                    height: props.cellHeight,
                     textAlign: 'center',
-                    textAlignVertical: 'center',
+                    // textAlignVertical: 'center',
                     borderWidth: border_width,
                     borderColor: '#e7e7e7',
+                    height: props.cellHeight,
+                    lineHeight: props.cellHeight,
                     backgroundColor: !props.isLockTable && i === 0 ? props.firstColumnBackGroundColor : 'transparent',
                 }}>
                 {item}
             </Text>);
         });
-        return <View style={{ flexDirection: 'row', alignItems: 'center' }}>{childrenViews}</View>;
+        return <View style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+        }}>{childrenViews}</View>;
     }
 
     function renderFirstRowCell(rowData) {
@@ -72,7 +76,8 @@ export default function LockTableView(props) {
                     width: props.isLockTable ? columnMaxWidth[i + 1] + props.textSize : columnMaxWidth[i] + props.textSize,
                     height: props.cellHeight,
                     textAlign: 'center',
-                    textAlignVertical: 'center',
+                    // textAlignVertical: 'center',
+                    lineHeight: props.cellHeight,
                     borderWidth: border_width,
                     borderColor: '#e7e7e7',
                     backgroundColor: props.isLockTable ? 'transparent' : props.firstRowBackGroundColor,
@@ -84,6 +89,7 @@ export default function LockTableView(props) {
     }
 
     function renderHeaderView() {
+        console.log('renderHeaderView===============')
         let first = props.titleData.shift();
         return (<View style={{ flexDirection: 'row', backgroundColor: props.firstRowBackGroundColor }}>
             <View style={{
@@ -103,7 +109,19 @@ export default function LockTableView(props) {
                     {first}
                 </Text>
             </View>
-            <ScrollView ref={headScrollView} style={{ borderRightWidth: border_width, borderColor: '#e7e7e7' }} horizontal={true} removeClippedSubviews={true} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false} bounces={false} scrollEnabled={false} keyboardShouldPersistTaps={'handled'}>
+            <ScrollView
+                ref={headScrollView}
+                style={{ borderRightWidth: border_width, borderColor: '#e7e7e7' }}
+
+                // removeClippedSubviews={true}
+                showsHorizontalScrollIndicator={false}
+                showsVerticalScrollIndicator={false}
+                bounces={false} scrollEnabled={false}
+                keyboardShouldPersistTaps={'handled'}
+                horizontal={true}
+
+
+            >
                 {renderFirstRowCell(props.titleData)}
             </ScrollView>
         </View>);

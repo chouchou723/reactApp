@@ -140,7 +140,7 @@ export default (props) => {
     setShowFoot(0)
     setPage(init ? 1 : page)
     setIsrefresh(false);
-    if (init&&scrollRef?.current?.scrollToOffset) {
+    if (init && scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
   }
@@ -176,10 +176,12 @@ export default (props) => {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       //   tabBarIcon: props => <TabBarIcon {...props} />,
-      headerStyle:{  height: getHeightDp(220),
+      headerStyle: {
+        height: getHeightDp(220),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
-        elevation: 0},
+        elevation: 0
+      },
       headerTitle: () => <HeaderTool
         title='告警'
         pathName='search'
@@ -214,37 +216,37 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
-          <AnimatedViewFilter
-            ref={baseRef}
-            isOpen={isOpen}
-            setIsOpen={setIsOpen}
-            fadeAnim={fadeAnim}
-            options={getList(warnList)}
-            handleSubmitSearch={handleSubmitSearch}
-            conditions={conditionsRef.current}
-          />
-          <FlatList
-            ref={scrollRef}
-            showsVerticalScrollIndicator={false}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.08}
-            data={data}
-            ListEmptyComponent={<Empty otherHeight={45} />}
-            renderItem={({item},isDark=isDarkMode)=> GjRenderItem(item,isDark)}
-            keyExtractor={item => item.id}
-            ListFooterComponent={<RenderFooter showFoot={showFoot} />}
-            refreshControl={
-              <RefreshControl
-                title="正在加载中……"
-                colors={[colors.blue200, colors.blue]}
-                refreshing={isrefresh}
-                onRefresh={() => {
-                  handleSearch(true)
-                }}
-              />
-            }
-          />
-        </View>
+        <AnimatedViewFilter
+          ref={baseRef}
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+          fadeAnim={fadeAnim}
+          options={getList(warnList)}
+          handleSubmitSearch={handleSubmitSearch}
+          conditions={conditionsRef.current}
+        />
+        <FlatList
+          ref={scrollRef}
+          showsVerticalScrollIndicator={false}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.08}
+          data={data}
+          ListEmptyComponent={<Empty otherHeight={45} />}
+          renderItem={({ item }, isDark = isDarkMode) => GjRenderItem(item, isDark)}
+          keyExtractor={item => item.id}
+          ListFooterComponent={<RenderFooter showFoot={showFoot} />}
+          refreshControl={
+            <RefreshControl
+              title="正在加载中……"
+              colors={[colors.blue200, colors.blue]}
+              refreshing={isrefresh}
+              onRefresh={() => {
+                handleSearch(true)
+              }}
+            />
+          }
+        />
+      </View>
     </WaterMarkViewCom>
 
   );

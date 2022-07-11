@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     height: getHeightDp(60),
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: getHeightDp(30),
+    marginTop: getHeightDp(15),
     marginHorizontal: getWidthDp(13)
   },
   iconSty: {
