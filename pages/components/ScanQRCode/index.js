@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { getWidthDp, getHeightDp } from '@size';
+import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import { color } from 'react-native-reanimated';
 import { colors } from '@config';
 import { request, requestMultiple, check, checkMultiple, RESULTS, PERMISSIONS } from 'react-native-permissions';
@@ -118,7 +118,7 @@ const ScanQRCode = (props) => {
       <View style={styles.iconView}>
         <Icon
           name="close-circle-sharp"
-          size={80}
+          size={getFontDp(120)}
           color={colors.pwhite}
           onPress={() => navigation.goBack()}
         />

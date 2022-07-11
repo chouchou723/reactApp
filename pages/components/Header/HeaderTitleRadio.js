@@ -26,10 +26,11 @@ const HeaderTitleRadio = ({
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginTop: getHeightDp(30),
-      marginBottom: getHeightDp(8),
-      paddingLeft: getWidthDp(30),
-      paddingRight: getWidthDp(30),
+     paddingTop: getHeightDp(15),
+     paddingBottom: getHeightDp(15),
+      backgroundColor:colors.pwhite,
+      paddingLeft: getWidthDp(40),
+      paddingRight: getWidthDp(40),
     }}>
       {data.map(({ name, id }) =>
         <TouchableOpacity key={id + 'radio'} onPress={() => {

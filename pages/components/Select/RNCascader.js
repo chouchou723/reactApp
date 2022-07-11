@@ -46,8 +46,8 @@ export default ({
             ]
             }>{filterNum}</Text> :
             <Icon
-              name={isOpen ? 'caret-down' : 'caret-up'}
-              size={12}
+              name={isOpen ? 'caret-up': 'caret-down'}
+              size={getFontDp(24)}
               color={colors.grey500}
             />
           }

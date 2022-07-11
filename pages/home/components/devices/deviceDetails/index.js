@@ -131,7 +131,7 @@ export default (props) => {
           <Icon
             key={index}
             name={'caret-' + status}
-            size={15}
+            size={getFontDp(30)}
             color={status === 'down' ? colors.ok : colors.critical}
           />,
           typeDesc,
