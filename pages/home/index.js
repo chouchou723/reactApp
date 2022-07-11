@@ -60,7 +60,7 @@ function MyTabs({ navigation }) {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarStyle: { height: getHeightDp(100) + bottom, paddingTop: getHeightDp(10) },
+        tabBarStyle: { height: getHeightDp(100) + 0.7 * bottom, paddingTop: getHeightDp(10) },
         tabBarActiveTintColor: colors.feishu1,
         tabBarInactiveTintColor: tit,
       }}
