@@ -48,8 +48,9 @@ const useCapsuleButton = (data = [], navigation) => {
             flexDirection: 'row',
             borderRadius: borderRadiusValue,
             alignSelf: 'center',
+            paddingBottom: 0.5,
             borderColor: colors.grey5,
-            borderWidth: 1,
+            borderWidth: 0.5,
           }}>
             {
               data.map((name, index) =>

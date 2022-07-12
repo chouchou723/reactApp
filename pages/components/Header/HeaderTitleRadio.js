@@ -31,6 +31,7 @@ const HeaderTitleRadio = ({
       backgroundColor: isDarkMode ? colors.greyheader : colors.pwhite,
       paddingLeft: getWidthDp(40),
       paddingRight: getWidthDp(40),
+      zIndex: 999
     }}>
       {data.map(({ name, id }) =>
         <TouchableOpacity key={id + 'radio'} onPress={() => {

@@ -49,7 +49,7 @@ export default forwardRef(({
     }
 
     if (isOpen) {
-      fade(0, 500)
+      fade(getHeightDp(60), 500)
     } else {
       fade(-height, 0)
     }
