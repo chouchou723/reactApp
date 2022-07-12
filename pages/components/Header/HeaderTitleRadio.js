@@ -26,9 +26,9 @@ const HeaderTitleRadio = ({
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-     paddingTop: getHeightDp(15),
-     paddingBottom: getHeightDp(15),
-      backgroundColor:colors.pwhite,
+      paddingTop: getHeightDp(15),
+      paddingBottom: getHeightDp(15),
+      backgroundColor: isDarkMode ? colors.greyheader : colors.pwhite,
       paddingLeft: getWidthDp(40),
       paddingRight: getWidthDp(40),
     }}>

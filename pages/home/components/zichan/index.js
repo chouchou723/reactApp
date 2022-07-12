@@ -192,9 +192,8 @@ export default (props) => {
       //   tabBarIcon: props => <TabBarIcon {...props} />,
       headerStyle: {
         height: getHeightDp(150),
-        // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
-        borderBottomWidth: 0,
-        elevation: 0
+        elevation: 0, // remove shadow on Android
+        shadowOpacity: 0, // remove shadow on iOS
       },
       headerTitle: () => <HeaderTool
         title='资产'
@@ -295,7 +294,8 @@ const styles = StyleSheet.create({
   text: {
     color: colors.pwhite,
     fontSize: getFontDp(60),
-    marginTop: -getHeightDp(5)
+    marginTop: -getHeightDp(5),
+
   }
 
 })

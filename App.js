@@ -55,9 +55,11 @@ const RootRouteScreen = () => {
       <Stack.Navigator
       // screenOptions={{
       //   headerStyle: {
-      //     backgroundColor: colors.headerBg,
-      //     borderBottomWidth: 0,
-      //     elevation: 0
+      //     // backgroundColor: colors.headerBg,
+      //     // borderBottomWidth: 0,
+      //     // elevation: 0
+      //     elevation: 0, // remove shadow on Android
+      //     shadowOpacity: 0, // remove shadow on iOS
       //   },
       //   headerTintColor: 'black',
       //   headerTitleAlign: 'center',
@@ -75,7 +77,7 @@ const RootRouteScreen = () => {
           //   component={Home}
           component={React.useMemo(() => Home)}
 
-          options={{ headerShown: false ,gestureEnabled:false}}
+          options={{ headerShown: false, gestureEnabled: false }}
         />
 
         <Stack.Screen
@@ -182,7 +184,7 @@ const App = () => {
         flex: 1,
       }}
     >
-      <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)} 
+      <NavigationContainer ref={navigationRef} theme={useDynamicValue(DefaultTheme, DarkTheme)}
       >
         <Drawer.Navigator
           screenOptions={{ swipeEnabled: false }}

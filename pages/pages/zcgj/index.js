@@ -4,13 +4,13 @@ import { useCapsuleButton } from '@usehooks';
 import ManageDetails from '../components/ManageDetails'
 import ConfigDetails from '../components/ConfigDetails'
 
-const ZcGj = ({ info }) => {
+const ZcGj = ({ info, navigation }) => {
 
   const index = useCapsuleButton([
     '资产信息',
     '配置信息',
     '管理信息',
-  ])
+  ], navigation)
 
   return (
     <>

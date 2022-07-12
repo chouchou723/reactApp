@@ -180,7 +180,8 @@ export default (props) => {
         height: getHeightDp(150),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
-        elevation: 0
+        elevation: 0,
+        shadowOpacity: 0, // remove shadow on iOS
       },
       headerTitle: () => <HeaderTool
         title='告警'
@@ -204,7 +205,7 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <View style={styles.container}>
-      <HeaderTitleRadio
+        <HeaderTitleRadio
           data={[
             { name: '待处理', id: 'untreated' },
             { name: '已处理', id: 'processed' },

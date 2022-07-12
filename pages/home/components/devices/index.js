@@ -181,7 +181,8 @@ export default ({ navigation }) => {
         height: getHeightDp(150),
         // backgroundColor: isDarkMode?colors.pblack:colors.pwhite,
         borderBottomWidth: 0,
-        elevation: 0
+        elevation: 0,
+        shadowOpacity: 0, // remove shadow on iOS
       },
       headerTitle: () => <HeaderTool
         title='监测'

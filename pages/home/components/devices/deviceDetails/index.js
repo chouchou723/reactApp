@@ -19,7 +19,7 @@ import { useDarkMode } from 'react-native-dynamic';
 import { color } from 'react-native-reanimated';
 
 export default (props) => {
-  const { route } = props
+  const { route, navigation } = props
   const { id, deviceType } = route.params
   const isDarkMode = useDarkMode()
 
@@ -27,7 +27,7 @@ export default (props) => {
     '基础信息',
     '监控信息',
     '告警信息'
-  ])
+  ], navigation)
 
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
   const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }

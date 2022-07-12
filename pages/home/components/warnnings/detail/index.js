@@ -14,7 +14,7 @@ import { DetailRenderItem } from '@components/RenderItems';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { ColorSchemeProvider, useDarkMode } from 'react-native-dynamic';
 import { WaterMarkViewCom } from '@components'
-
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 export default (props) => {
@@ -22,6 +22,8 @@ export default (props) => {
   const isDarkMode = useDarkMode()
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
+  const { top, bottom } = useSafeAreaInsets();
+
   console.log(route.params.item, 'route.params.item')
   const item = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
@@ -193,9 +195,9 @@ export default (props) => {
               setModalVisible(!modalVisible);
             }}
           >
-            <View style={{ flex: 1, }}>
+            <View style={{ flex: 1, paddingTop: top, }}>
               <Header
-                backgroundColor={isDarkMode ? colors.pblack : colors.pwhite}
+                backgroundColor={isDarkMode ? colors.greyheader : colors.pwhite}
                 placement="center"
                 rightComponent={
                   <Button
@@ -230,7 +232,7 @@ export default (props) => {
               flex: 1
             }}> */}
 
-              <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+              <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, }]}>
                 <TextInput
                   // placeholderTextColor={colors.primary}
                   selectionColor={colors.primary}
@@ -238,7 +240,7 @@ export default (props) => {
                   maxLength={200}
                   autoFocus
                   multiline
-                  style={styles.adviceInput}
+                  style={[styles.adviceInput, { borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5, }]}
                   onSubmitEditing={submitProcess}
                   onChangeText={text => onChangeText(text)}
                   value={value}
@@ -356,8 +358,11 @@ const styles = StyleSheet.create({
   },
   adviceInput: {
     textAlignVertical: 'top',
-    margin: getHeightDp(10),
-    borderColor: colors.grey5,
+    marginLeft: getHeightDp(20),
+    marginRight: getHeightDp(20),
+    marginTop: getHeightDp(40),
+
+    height: getHeightDp(300),
     borderWidth: 1,
     paddingLeft: getWidthDp(20),
     paddingRight: getWidthDp(20),

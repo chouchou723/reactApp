@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   TouchableOpacity,
-//   TouchableHighlight,
+  //   TouchableHighlight,
   View, RefreshControl,
   TextInput
 } from 'react-native';
@@ -59,7 +59,7 @@ export default function SwipeListViewCom({ guid }) {
       underlayColor={colors.pwhite}
       onPress={() => navigate('warnDetails', { item: JSON.stringify(data.item) })}
       style={[styles.rowFront, {
-        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+        backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite,
         borderBottomColor: isDarkMode ? colors.grey500 : colors.underlayColor,
       }]}
     >
@@ -335,7 +335,6 @@ export default function SwipeListViewCom({ guid }) {
 
 const styles = StyleSheet.create({
   container: {
-
     flex: 1,
   },
   backTextWhite: {
@@ -343,8 +342,6 @@ const styles = StyleSheet.create({
   },
   rowFront: {
     // alignItems: 'center',
-
-
     borderBottomWidth: 1,
     justifyContent: 'center',
     // height:getHeightDp(150),

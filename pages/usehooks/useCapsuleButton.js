@@ -14,8 +14,8 @@ import colors from '../config/colors';
 
 const borderRadiusValue = 20
 
-const useCapsuleButton = (data = []) => {
-  const navigation = useNavigation();
+const useCapsuleButton = (data = [], navigation) => {
+  // const navigation = useNavigation();
   const [sindex, setSindex] = useState(0)
   const isDarkMode = useDarkMode()
 
@@ -33,10 +33,16 @@ const useCapsuleButton = (data = []) => {
   }
   React.useLayoutEffect(() => {
     navigation.setOptions({
+      headerStyle: {
+        elevation: 0, // remove shadow on Android
+        shadowOpacity: 0, // remove shadow on iOS
+        borderBottomWidth: 0,
+
+      },
       headerTitle: () =>
         <View
           style={{
-            width: '80%',
+            width: '80%', height: getHeightDp(200)
           }}>
           <View style={{
             flexDirection: 'row',
@@ -58,7 +64,7 @@ const useCapsuleButton = (data = []) => {
                     height: getHeightDp(60),
                     justifyContent: 'center',
                     alignItems: 'center',
-                    backgroundColor: sindex === index ? colors.primary2 : isDarkMode ? colors.dkGreyBg : colors.pwhite,
+                    backgroundColor: sindex === index ? colors.primary2 : isDarkMode ? colors.dkGreyBgno : colors.pwhite,
                   }, index === 0 ? left : index === 2 ? right : '',
                   ]}>
                     <Text style={[{ color: sindex === index ? colors.pwhite : colors.primary2 },
