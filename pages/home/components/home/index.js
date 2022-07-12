@@ -390,20 +390,20 @@ export default ({ navigation }) => {
 
                   <View
                     style={[
-                      styles.yy,
+                      styles.yy
                     ]}
                     key={name + 'dc'}
                   >
-                    <View style={{ alignItems: 'center', marginTop: getHeightDp(20), width: '100%' }}>
+                    <View style={styles.nameView}>
                       <Text style={[styles.dcText, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>
                         {name}
                       </Text>
 
-                      <Text style={{ marginTop: getHeightDp(20) }}>
+                      <Text style={styles.mt10}>
                         <Badge value={`正常:${health > 99999 ? '99999+' : health}`}
                           badgeStyle={styles.badgeStyleOk} />
                       </Text>
-                      <Text style={{ marginTop: getHeightDp(10) }}>
+                      <Text style={styles.mt10}>
                         <Badge value={`异常:${warning > 99999 ? '99999+' : warning}`}
                           badgeStyle={styles.badgeStyleCritical} />
                       </Text>
@@ -449,15 +449,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "flex-start",
-
     marginTop: getHeightDp(40),
     alignSelf: 'center',
   },
   item3: {
     marginBottom: getHeightDp(60),
     width: "31%",
-    paddingBottom: getHeightDp(10),
-    height: getHeightDp(160),
+    paddingTop:getHeightDp(20),
+    height: getHeightDp(170),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
@@ -525,6 +524,9 @@ const styles = StyleSheet.create({
     width: windowWidth * 0.9,
     borderRadius: 5,
   },
+  nameView:{ alignItems: 'center', width: '100%',
+ },
+  mt10:{ marginTop: getHeightDp(10) },
   realTimeStatus: {
     // paddingLeft: getWidthDp(30),
     marginBottom: '4%',

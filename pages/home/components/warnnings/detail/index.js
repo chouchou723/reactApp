@@ -5,7 +5,7 @@ import {
   View,
   Alert,
   Modal,
-  ScrollView, StyleSheet
+  ScrollView, StyleSheet, Platform
 } from 'react-native';
 import { ConfirmUtil, fetchApi, TopMessageUtil, WarnningsKeyToValue } from '@utils'
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
@@ -23,7 +23,7 @@ export default (props) => {
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
   const { top, bottom } = useSafeAreaInsets();
-
+  const platform = Platform.OS;
   console.log(route.params.item, 'route.params.item')
   const item = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
@@ -195,7 +195,7 @@ export default (props) => {
               setModalVisible(!modalVisible);
             }}
           >
-            <View style={{ flex: 1, paddingTop: top, }}>
+            <View style={{ flex: 1, paddingTop:platform==='ios'?top:0, }}>
               <Header
                 backgroundColor={isDarkMode ? colors.greyheader : colors.pwhite}
                 placement="center"
