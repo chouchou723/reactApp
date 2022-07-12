@@ -21,8 +21,8 @@ import { AlertModal } from '@components/Modal'
 const ScanQRCode = (props) => {
   const { navigation, route } = props
   const { fromTo } = route.params;
-  const [alertModalFlag, setAlertModalFlag] = useState(false);
-  const [alertMessage, setAlertMessage] = useState('');
+  // const [alertModalFlag, setAlertModalFlag] = useState(false);
+  // const [alertMessage, setAlertMessage] = useState('');
 
   const moveAnim = useRef(new Animated.Value(-2)).current;
 
@@ -71,7 +71,7 @@ const ScanQRCode = (props) => {
     <View style={styles.container}>
 
 
-      <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} />
+      {/* <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} /> */}
 
       <RNCamera
         autoFocus={RNCamera.Constants.AutoFocus.on} /*自动对焦*/

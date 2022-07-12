@@ -4,6 +4,7 @@ import ZcGj from '@/pages/zcgj'
 import { View } from 'react-native';
 
 export default (props) => {
+
   const guid = props.route.params.guid
   const code = props.route.params.code  // 序列号
 

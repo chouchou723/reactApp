@@ -3,7 +3,7 @@ import { getWidthDp, getHeightDp } from '@size';
 import { color } from "react-native-reanimated";
 // import { first } from "lodash";
 
-function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt,isDarkMode) {
+function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt, isDarkMode) {
   this.radius = radius;    // 圆环半径
   this.lineWidth = lineWidth;  // 圆环边的宽度
   this.strokeStyle = strokeStyle; //边的颜色
@@ -37,8 +37,8 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
       return item
     }
   })
-  console.log(percentArray,'testcircle')
-let firstEle = null;
+  console.log(percentArray, 'testcircle')
+  let firstEle = null;
   ctx.lineWidth = this.lineWidth;
 
   // angle
@@ -109,26 +109,26 @@ let firstEle = null;
   ctx.beginPath();
   ctx.arc(criclex, cricley, getWidthDp(100), 0, 2 * Math.PI, false); //这里的圆心坐标要和cirle的保持一致
   //   ctx.strokeStyle = '#fff';// colors.grey4;
-  ctx.fillStyle =  this.isDarkMode?colors.dkGreyBg:colors.pwhite;// colors.grey4;
+  ctx.fillStyle = this.isDarkMode ? colors.dkGreyBg : colors.pwhite;// colors.grey4;
 
   ctx.shadowOffsetX = 5;
   ctx.shadowOffsetY = 5;
-  ctx.shadowColor = this.isDarkMode?colors.dkGreyBg: colors.grey4;
+  ctx.shadowColor = this.isDarkMode ? colors.dkGreyBg : colors.grey4;
   ctx.shadowBlur = 20;
   ctx.lineCap = this.lineCap;
   //   ctx.stroke();
   ctx.fill();
   ctx.closePath();
   ctx.font = 'bold 28px Helvetica';
-  let colorSt =(((this.healthCnt)/(this.total))*100).toFixed(0);
-  colorSt=(colorSt==='NaN')?0:colorSt;
-  ctx.fillStyle = colorSt>=60?colors.ok:colorSt>=50?colors.minor:colorSt>=40?colors.warning:colors.critical//colors.blue200;
+  let colorSt = (((this.healthCnt) / (this.total)) * 100).toFixed(0);
+  colorSt = (colorSt === 'NaN') ? 0 : colorSt;
+  ctx.fillStyle = colorSt >= 60 ? colors.ok : colorSt >= 50 ? colors.minor : colorSt >= 40 ? colors.warning : colors.critical//colors.blue200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(colorSt + '%', criclex, cricley - 10);
 
   ctx.font = 'bold 14px Helvetica';
-  ctx.fillStyle =  this.isDarkMode?colors.pwhite:colors.grey200;
+  ctx.fillStyle = this.isDarkMode ? colors.pwhite : colors.grey200;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('设备健康率', criclex, cricley + 20);
