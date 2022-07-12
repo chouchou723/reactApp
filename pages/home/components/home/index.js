@@ -176,8 +176,17 @@ export default ({ navigation }) => {
     { title: '机柜数量', source: img2, total: countDateCeter?.cabinet || 0 },]);
     setTotal(res2.total);
     setHealthCnt(res2.data[0]?.value || 0);
-    let nowA = [{ value: 2 * (res2.total) / 98 }, ...(res2.data)].map(item => (item.value / ((res2.total) + 2 * (res2.total) / 98)) * 100);
+    let nowA = [];
+    if (Platform.OS === 'android') {
+      nowA = [{ value: 2 * (res2.total) / 98 }, ...(res2.data)].map(item => (item.value / ((res2.total) + 2 * (res2.total) / 98)) * 100);
+
+    } else {
+      nowA = [...(res2.data)].map(item => (item.value / (res2.total)) * 100);
+    }
+    // console.log(nowA)
     setArrPre(nowA.join(','))
+
+
   }
 
   useEffect(() => {//初次获取数据
@@ -455,7 +464,7 @@ const styles = StyleSheet.create({
   item3: {
     marginBottom: getHeightDp(60),
     width: "31%",
-    paddingTop:getHeightDp(20),
+    paddingTop: getHeightDp(20),
     height: getHeightDp(170),
     alignItems: 'center',
     justifyContent: 'center',
@@ -524,9 +533,10 @@ const styles = StyleSheet.create({
     width: windowWidth * 0.9,
     borderRadius: 5,
   },
-  nameView:{ alignItems: 'center', width: '100%',
- },
-  mt10:{ marginTop: getHeightDp(10) },
+  nameView: {
+    alignItems: 'center', width: '100%',
+  },
+  mt10: { marginTop: getHeightDp(10) },
   realTimeStatus: {
     // paddingLeft: getWidthDp(30),
     marginBottom: '4%',

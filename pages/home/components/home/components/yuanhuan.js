@@ -3,15 +3,16 @@ import { getWidthDp, getHeightDp } from '@size';
 import { color } from "react-native-reanimated";
 // import { first } from "lodash";
 
-function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt, isDarkMode) {
+function Ring(radius, lineWidth, strokeStyle, fillStyleArray, capType, total, healthCnt, isDarkMode, os) {
   this.radius = radius;    // 圆环半径
   this.lineWidth = lineWidth;  // 圆环边的宽度
   this.strokeStyle = strokeStyle; //边的颜色
-  this.fillStyle = fillStyleArray;  //填充色
+  this.fillStyle = os === 'android' ? fillStyleArray : fillStyleArray.slice(1);  //填充色ios时去掉透明颜色配置
   this.lineCap = capType;
   this.total = total;
   this.healthCnt = healthCnt
   this.isDarkMode = isDarkMode
+  this.os = os
 }
 Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cricley) {
   startAngle = 0//startAngle || 3 * Math.PI / 2;
@@ -26,17 +27,20 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
   //[2,0,0,9.8,88.2,0]
   let remainPercent = 100 - (2 + 4 * (less4Length - 1));
   //[2,4,4,9,99,4]  86
-  percentArray = percentArray.map((item, index) => {
-    if (index !== 0) {
-      if (item <= 4 && (item > 0)) {
-        return 4
+  if (this.os === 'android') {//安卓才需要进行原点配置
+    percentArray = percentArray.map((item, index) => {
+      if (index !== 0) {
+        if (item <= 4 && (item > 0)) {
+          return 4
+        } else {
+          return remainPercent * (item / remainTotal)
+        }
       } else {
-        return remainPercent * (item / remainTotal)
+        return item
       }
-    } else {
-      return item
-    }
-  })
+    })
+  }
+
   console.log(percentArray, 'testcircle')
   let firstEle = null;
   ctx.lineWidth = this.lineWidth;
@@ -69,7 +73,7 @@ Ring.prototype.drawRing = function (ctx, startAngle, percentArray, criclex, cric
         // ctx.closePath();
       })
         .then(() => {
-          if (firstEle) {
+          if (firstEle && this.os === 'android') {
             ctx.beginPath();
             console.log(firstEle.anglePerSec, 'firstEle.anglePerSec')
             ctx.arc(criclex, cricley, this.radius, 0, firstEle.anglePerSec * 0.4, false); //这里的圆心坐标要和cirle的保持一致
