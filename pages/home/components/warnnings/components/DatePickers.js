@@ -41,8 +41,9 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
   return (
     <View
       style={{
-        transform: [{ scale: 0.65 }],
+        transform: [{ scale: 0.60 }],
         alignSelf: 'center',
+        marginTop: getHeightDp(65)
       }}>
       <DatePicker
         date={date}
