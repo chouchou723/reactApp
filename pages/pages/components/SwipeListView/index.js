@@ -5,6 +5,7 @@ import {
   //   TouchableHighlight,
   View, RefreshControl,
   TextInput,
+  Platform
 } from 'react-native';
 import { fetchApi, TopMessageUtil } from '@utils'
 import { Text, Overlay, Button } from '@rneui/themed';
@@ -287,14 +288,20 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
       <Overlay
         isVisible={visible}
         onBackdropPress={toggleOverlay}
-        overlayStyle={{
+        overlayStyle={[{
           padding: 0,
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
           paddingBottom: getHeightDp(40),
-          marginTop: -getHeightDp(300)
-        }}
+
+        },
+        Platform.OS == "ios" ? { marginTop: -getHeightDp(300) } : {}
+        ]}
       >
-        <View style={[styles.operationView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+        <View style={[styles.operationView,
+        {
+          backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+        }
+        ]}>
           <Button
             title="取消"
             type="clear"
@@ -336,7 +343,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
 
         </View>
 
-      </Overlay>
+      </Overlay >
 
 
       <SwipeListView
@@ -365,7 +372,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
         ListFooterComponent={renderFooter}
         ListEmptyComponent={<Empty isBottom={false} />}
       />
-    </View>
+    </View >
   );
 }
 
@@ -452,10 +459,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    alignSelf: 'center',
     width: getWidthDp(680),
     height: getHeightDp(100),
     paddingLeft: getWidthDp(20),
     paddingRight: getWidthDp(20),
+
   },
   textInputView: {
     // backgroundColor: value,
@@ -487,6 +496,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingLeft: getWidthDp(20),
     paddingRight: getWidthDp(20),
-    width: getWidthDp(600)
+    width: getWidthDp(600),
+    alignSelf: 'center'
   },
 });

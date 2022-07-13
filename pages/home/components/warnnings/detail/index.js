@@ -195,7 +195,6 @@ export default (props) => {
             data={state === 'processed' ? data_list : data_list.filter(item => item.name !== '处理方案')}
           />
 
-
           <Modal
             animationType="slide"
             transparent={true}
@@ -210,8 +209,8 @@ export default (props) => {
                 placement="center"
                 rightComponent={
                   <Button
+                    buttonStyle={{ width: getWidthDp(150) }}
                     type="clear"
-                    style={{ width: getWidthDp(120) }}
                     onPress={() => submitProcess()}
                     title="确定"
                   />
@@ -227,7 +226,7 @@ export default (props) => {
                 leftComponent={
                   <Button
                     type="clear"
-                    style={{ width: getWidthDp(120) }}
+                    buttonStyle={{ width: getWidthDp(150) }}
                     onPress={() => {
                       setModalVisible(false);
                     }}
