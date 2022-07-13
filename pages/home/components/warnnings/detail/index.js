@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Text, Button, Header } from '@rneui/themed';
 import {
   TextInput,
@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 export default (props) => {
+  const EnterRef = useRef()
   const [modalVisible, setModalVisible] = useState(false);
   const [errorInput, setErrorInput] = useState(false);
   const isDarkMode = useDarkMode()
@@ -177,6 +178,9 @@ export default (props) => {
       //   Alert.alert(res?.resultDesc)
     }
   }
+  const onKeyPress = ({ nativeEvent }) => {
+    EnterRef.current = nativeEvent.key
+  }
 
   return (
     <WaterMarkViewCom>
@@ -247,12 +251,18 @@ export default (props) => {
                   blurOnSubmit={false}
                   autoFocus
                   multiline
+                  onKeyPress={onKeyPress}
                   style={[styles.adviceInput, {
                     borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5,
                     color: isDarkMode ? colors.pwhite : colors.pblack
                   }]}
                   // onSubmitEditing={submitProcess}
-                  onChangeText={text => { text && setErrorInput(false); onChangeText(text.replace(/\s/g, '')); }}
+                  onChangeText={text => {
+                    text && setErrorInput(false);
+                    if (EnterRef.current !== 'Enter') {
+                      onChangeText(text);
+                    }
+                  }}
                   value={value}
                 />
                 {errorInput ? (<View><Text style={styles.tipError}>请输入处理建议</Text></View>) : (null)}

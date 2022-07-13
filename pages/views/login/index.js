@@ -104,8 +104,8 @@ function Login(props) {
   const [selectedHttp, setSelectedHttp] = useState('http');
   const [isinit, setIsInit] = useState(false)
   //   const [globalInfo, setGlobalInfo] = useContext(GlobalContext);
-  const { top,bottom } = useSafeAreaInsets();
-  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2+1.5*bottom;
+  const { top, bottom } = useSafeAreaInsets();
+  const mtpx = (Dimensions.get('screen').height - getHeightDp(1000)) / 2 + 1.5 * bottom;
   // const {x, y, width, height} = useSafeAreaFrame();
   //   const {x, y, width, height,} = useSafeAreaFrame();
   console.log(useSafeAreaInsets(), 'top')
@@ -114,20 +114,23 @@ function Login(props) {
 
   useEffect(() => {
     const getTokenFun = async () => {
-     
-        const token = await AsyncStorage.getItem('token')
-        if (token) {
-            setTimeout(() => {
+
+      const token = await AsyncStorage.getItem('token');
+      const userInfo = await AsyncStorage.getItem('userInfo')
+
+      if (token) {
+        global.userName = JSON.parse(userInfo).userName;
+        setTimeout(() => {
           navigation.navigate('Home');
         }, 1000)
         setTimeout(() => {
-                setIsInit(true)
-        }, 2000)
-        }else{
           setIsInit(true)
-        }
-    
-}
+        }, 2000)
+      } else {
+        setIsInit(true)
+      }
+
+    }
     getTokenFun()
   }, [])
 
@@ -182,7 +185,7 @@ function Login(props) {
   }
 
   const login = async () => {
-  
+
 
     setIsUserNameValidMsg(userName ? '' : '用户名不能为空')
     setIsPassWordValidMsg(password ? '' : '密码不能为空')
@@ -246,7 +249,7 @@ function Login(props) {
           color: 'feishu' + (Math.floor(Math.random() * 12) + 1)
         }
       ))
-
+      global.userName = res?.data?.user?.userName;
       AsyncStorage.setItem('token', res?.data['X-Auth-Token']);
       AsyncStorage.setItem('ip', ip)
       if (!!ischecked) {
@@ -260,7 +263,7 @@ function Login(props) {
       navigation.replace('Home')
 
     } else {
-      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000,mt:20+bottom })
+      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 3000, mt: 20 + bottom })
 
       // console.log(res?.resultDesc)
       //   setAlertModalFlag(true);
@@ -296,7 +299,7 @@ function Login(props) {
     setIsVisible(true);
   }
   if (!isinit) {
-    return <Lottie autoPlay  source={require('../../home/components/lottieHomeIcon/icon/register.json')}></Lottie>
+    return <Lottie autoPlay source={require('../../home/components/lottieHomeIcon/icon/register.json')}></Lottie>
   }
   return (
     <View style={{
@@ -392,16 +395,16 @@ function Login(props) {
               right: 0,
             }}
             activeOpacity={0.5}>
-          <Icon
-          
-            name="gear"
-            size={getFontDp(50)}
-            color={colors.grey500}
-          
-          />
+            <Icon
+
+              name="gear"
+              size={getFontDp(50)}
+              color={colors.grey500}
+
+            />
           </TouchableOpacity>
 
-       
+
         </View>
       </View>
       <Modal

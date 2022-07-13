@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   View,
   TouchableHighlight,
+  Platform
 } from 'react-native';
 import {
   Text
@@ -38,12 +39,15 @@ const useCapsuleButton = (data = [], navigation) => {
         shadowOpacity: 0, // remove shadow on iOS
         borderBottomWidth: 0,
 
+
       },
       headerTitle: () =>
         <View
-          style={{
+          style={[{
             width: '80%',
-          }}>
+            // height: getHeightDp(60)
+          },
+          Platform.OS == "ios" ? { marginBottom: getHeightDp(10) } : {}]}>
           <View style={{
             flexDirection: 'row',
             borderRadius: borderRadiusValue,
@@ -75,7 +79,7 @@ const useCapsuleButton = (data = [], navigation) => {
               )
             }
           </View >
-        </View>
+        </View >
     });
   }, [sindex, isDarkMode]);
 

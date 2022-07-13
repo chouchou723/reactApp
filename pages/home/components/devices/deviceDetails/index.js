@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -28,12 +28,14 @@ export default (props) => {
     '监控信息',
     '告警信息'
   ], navigation)
+  const [refreshurl, setRefreshurl] = useState(+(new Date()))
 
-  const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
+  const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}&${refreshurl}`)
+
   const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }
 
   const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?deviceGuid=${id}`)
-  console.log(id, warningInfo, 'fefefe')
+
   const partsObj = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
 
   const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
@@ -71,7 +73,7 @@ export default (props) => {
       renderItem={data => <DetailRenderItem data={data} />}
     />
   } else if (index === 2) {
-    return <SwipeListViewCom guid={id} />
+    return <SwipeListViewCom guid={id} setRefreshurl={setRefreshurl} />
   }
 
   if (isType(partsObj) !== 'object' || Object.keys(partsObj).length === 0) {

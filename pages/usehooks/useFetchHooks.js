@@ -3,7 +3,7 @@ import { fetchApi } from '@utils'
 
 const useFetchHooks = (url, init = {}) => {
   const [res, setRes] = useState(init)
-
+  console.log(url, 'rulurlurl')
   useEffect(() => {
     const getApi = async () => {
       const res = await fetchApi({ url });

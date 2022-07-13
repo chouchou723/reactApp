@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   TouchableOpacity,
   //   TouchableHighlight,
   View, RefreshControl,
-  TextInput
+  TextInput,
 } from 'react-native';
 import { fetchApi, TopMessageUtil } from '@utils'
 import { Text, Overlay, Button } from '@rneui/themed';
@@ -15,10 +15,10 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
 import { navigate } from '../../../../RootNavigation';
 import { useDarkMode } from 'react-native-dynamic';
-import { color } from 'react-native-reanimated';
 
 
-export default function SwipeListViewCom({ guid }) {
+export default function SwipeListViewCom({ guid, setRefreshurl }) {
+
   const [visible, setVisible] = useState(false);
   const [value, onChangeText] = useState('')
   const [errorInput, setErrorInput] = useState(false);
@@ -32,6 +32,8 @@ export default function SwipeListViewCom({ guid }) {
   // const opt = false
   const isDarkMode = useDarkMode()
   const [isrefresh, setIsrefresh] = useState(false)
+
+  const EnterRef = useRef()
 
   const onRowDidOpen = rowKey => {
     console.log('This row opened', rowKey);
@@ -205,7 +207,7 @@ export default function SwipeListViewCom({ guid }) {
     }
   }, [page, guid])
 
-  const closeRow = async (rowMap, rowKey) => {
+  const closeRow = async (rowMap, rowKey) => {//屏蔽
     const url = '/warning/addUpdateShieldingRules'
     let formdata = new FormData();
     formdata.append("warnId", rowKey);
@@ -217,6 +219,7 @@ export default function SwipeListViewCom({ guid }) {
       if (rowMap[rowKey]) {
         rowMap[rowKey].closeRow();
       }
+      setRefreshurl(+(new Date()))
       TopMessageUtil.showLoading({ type: 'success', message: '屏蔽成功!', time: 4000 });
       const newData = [...data];
       const prevIndex = data.findIndex(item => item.id === rowKey);
@@ -244,6 +247,7 @@ export default function SwipeListViewCom({ guid }) {
         curRowMap[curRowKey].closeRow();
       }
       TopMessageUtil.showLoading({ type: 'success', message: '处理成功!', time: 4000 });
+      setRefreshurl(+(new Date()))
       setVisible(false);
       const newData = [...data];
       const prevIndex = data.findIndex(item => item.id === curRowKey);
@@ -273,10 +277,22 @@ export default function SwipeListViewCom({ guid }) {
 
   }
 
+  const onKeyPress = ({ nativeEvent }) => {
+    EnterRef.current = nativeEvent.key
+  }
+
   return (
     <View style={styles.container}>
-      <Overlay isVisible={visible} onBackdropPress={toggleOverlay}
-        overlayStyle={{ padding: 0, backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, paddingBottom: getHeightDp(40) }}
+
+      <Overlay
+        isVisible={visible}
+        onBackdropPress={toggleOverlay}
+        overlayStyle={{
+          padding: 0,
+          backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+          paddingBottom: getHeightDp(40),
+          marginTop: -getHeightDp(300)
+        }}
       >
         <View style={[styles.operationView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
           <Button
@@ -296,6 +312,7 @@ export default function SwipeListViewCom({ guid }) {
 
         <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, }]}>
           <TextInput
+            onKeyPress={onKeyPress}
             // placeholderTextColor={colors.primary}
             selectionColor={colors.primary}
             numberOfLines={10}
@@ -307,7 +324,12 @@ export default function SwipeListViewCom({ guid }) {
               color: isDarkMode ? colors.pwhite : colors.pblack
             }]}
             // onSubmitEditing={handleChuli}
-            onChangeText={text => { text && setErrorInput(false); onChangeText(text.replace(/\s/g, '')); }}
+            onChangeText={text => {
+              text && setErrorInput(false);
+              if (EnterRef.current !== 'Enter') {
+                onChangeText(text);
+              }
+            }}
             value={value}
           />
           {errorInput ? (<View><Text style={styles.tipError}>请输入处理建议</Text></View>) : (null)}
@@ -315,6 +337,8 @@ export default function SwipeListViewCom({ guid }) {
         </View>
 
       </Overlay>
+
+
       <SwipeListView
         data={data}
         renderItem={renderItem}
@@ -463,5 +487,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingLeft: getWidthDp(20),
     paddingRight: getWidthDp(20),
+    width: getWidthDp(600)
   },
 });
