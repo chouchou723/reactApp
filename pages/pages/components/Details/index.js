@@ -20,22 +20,22 @@ const Details = ({ info = {} }) => {
     joinBussiness,
     chargePerson
   } = info
-  let usedTime='还未使用'
-    const getUseTime=(v)=> {
-        if (v) {
-            if (new Date(v) > new Date()) {
-                usedTime = '还未使用'
-                return
-            }
-            // return
-            let time = getNewDiff(v,moment(new Date()).format("YYYY-MM-DD"));
-            let y = time.y ? time.y + '年' : '';
-            let m = time.m ? time.m + '月' : '';
-            let d = time.d ? time.d + '天' : '';
-            return usedTime = y + m + d;
-        }
+  let usedTime = '还未使用'
+  const getUseTime = (v) => {
+    if (v) {
+      if (new Date(v) > new Date()) {
+        usedTime = '还未使用'
+        return
+      }
+      // return
+      let time = getNewDiff(v, moment(new Date()).format("YYYY-MM-DD"));
+      let y = time.y ? time.y + '年' : '';
+      let m = time.m ? time.m + '月' : '';
+      let d = time.d ? time.d + '天' : '';
+      return usedTime = y + m + d;
     }
-    const getNewDiff=(sDate1, sDate2)=> {
+  }
+  const getNewDiff = (sDate1, sDate2) => {
     let flag = [1, 3, 5, 7, 8, 10, 12, 4, 6, 9, 11, 2];
     let start = new Date(sDate1);
     let end = new Date(sDate2);
@@ -80,12 +80,12 @@ const Details = ({ info = {} }) => {
     { name: '资产额定功率(W)', value: deviceRatedPower },
     { name: '资产智能标签', value: tag },
     { name: '投入使用日期', value: productionDate },
-    { name: '使用年限', value:getUseTime(productionDate) },
+    { name: '使用年限', value: getUseTime(productionDate) },
     { name: '资产责任人', value: chargePerson },
     { name: '描述', value: description },
   ]
   const data2 = [
-   
+
     {
       name: '资产状态', value: [{
         label: '已接收',
@@ -112,11 +112,13 @@ const Details = ({ info = {} }) => {
     // { name: '资产序列号', value: serialNum },
     // { name: '资产类型', value: joinDeviceType },
     { name: '维保信息', value: +info?.maintenanceStatus == 1 ? '已填写' : '未填写' },
-    { name: '维保状态',color:info.maintenanceDeadLineStatus==='passed'?colors.critical:
-    info.maintenanceDeadLineStatus==='unknown'?'':colors.ok,
-     value: info.maintenanceDeadLineStatus==='unknown'? '未知' :info.maintenanceDeadLineStatus==='passed'? `已过保(过保${info.maintenanceSurplusDay}天)`:`未过保(剩余${info.maintenanceSurplusDay}天)` },
-    
-  
+    {
+      name: '维保状态', color: info.maintenanceDeadLineStatus === 'passed' ? colors.critical :
+        info.maintenanceDeadLineStatus === 'unknown' ? '' : colors.ok,
+      value: info.maintenanceDeadLineStatus === 'unknown' ? '未知' : info.maintenanceDeadLineStatus === 'passed' ? `已过保(过保${info.maintenanceSurplusDay}天)` : `未过保(剩余${info.maintenanceSurplusDay}天)`
+    },
+
+
   ]
 
   const data3 = [
@@ -135,16 +137,16 @@ const Details = ({ info = {} }) => {
 
   ]
   const contractType = {
-    '0':'第三方维保',
-    '1':'原厂维保',
-    '2':'混合维保',
+    '0': '第三方维保',
+    '1': '原厂维保',
+    '2': '混合维保',
   }
   const data5 = [
     { name: '合同名称', value: info?.contractName },
     { name: '合同编号', value: info?.contractId },
-    { name: '维保类型', value: info?.maintenanceType?contractType[ info.maintenanceType]:'' },
+    { name: '维保类型', value: info?.maintenanceType ? contractType[info.maintenanceType] : '' },
     { name: '维保商', value: info?.maintenanceManufacturer },
-    { name: '维保日期', value: info?.endDate?info.startDate+'~'+info.endDate:'' },
+    { name: '维保日期', value: info?.endDate ? info.startDate + '~' + info.endDate : '' },
     { name: '维保期限', value: info?.maintenanceDeadLine },
     { name: '维保服务方式', value: info?.maintenanceServerWay },
     { name: '维保联系方式', value: info?.maintenanceContactWay },
@@ -152,13 +154,13 @@ const Details = ({ info = {} }) => {
   ]
   return (
     <TabNavigator key="zidee"
-    
+
       titleItem={[
-        { name: "资产基本信息", data: data1,key:'zjx1' },
-        { name: "资产状态信息", data: data2,key:'zjx2' },
-        { name: "资产位置信息", data: data3,key:'zjx3' },
-        { name: "资产采购信息", data: data4,key:'zjx4' },
-        { name: "资产维保信息", data: data5,key:'zjx5' },
+        { name: "基本信息", data: data1, key: 'zjx1' },
+        { name: "状态信息", data: data2, key: 'zjx2' },
+        { name: "位置信息", data: data3, key: 'zjx3' },
+        { name: "采购信息", data: data4, key: 'zjx4' },
+        { name: "维保信息", data: data5, key: 'zjx5' },
       ]}
       renderItem={data => <DetailRenderItem data={data} />}
     />

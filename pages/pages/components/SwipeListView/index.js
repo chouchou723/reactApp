@@ -305,15 +305,16 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
           <Button
             title="取消"
             type="clear"
-            titleStyle={styles.leftComponentTitleStyle}
+            titleStyle={[styles.leftComponentTitleStyle, { fontSize: getFontDp(32) }]}
             onPress={handleCancle}
 
           />
-          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(30) }}>处理方案</Text>
+          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(32) }}>处理方案</Text>
           <Button
             title="确认"
             type="clear"
             onPress={handleOk}
+            titleStyle={[{ fontSize: getFontDp(32) }]}
           />
         </View>
 
