@@ -19,6 +19,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default (props) => {
   const [modalVisible, setModalVisible] = useState(false);
+  const [errorInput, setErrorInput] = useState(false);
   const isDarkMode = useDarkMode()
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
@@ -154,6 +155,10 @@ export default (props) => {
   }
 
   const submitProcess = async () => {
+    if (!value) {
+      setErrorInput(true)
+      return
+    }
     let formdata = new FormData();
     formdata.append("TreatmentPlan", value);
     formdata.append("id", id);
@@ -195,13 +200,14 @@ export default (props) => {
               setModalVisible(!modalVisible);
             }}
           >
-            <View style={{ flex: 1, paddingTop:platform==='ios'?top:0, }}>
+            <View style={{ flex: 1, paddingTop: platform === 'ios' ? top : 0, }}>
               <Header
                 backgroundColor={isDarkMode ? colors.greyheader : colors.pwhite}
                 placement="center"
                 rightComponent={
                   <Button
                     type="clear"
+                    style={{ width: getWidthDp(120) }}
                     onPress={() => submitProcess()}
                     title="确定"
                   />
@@ -217,6 +223,7 @@ export default (props) => {
                 leftComponent={
                   <Button
                     type="clear"
+                    style={{ width: getWidthDp(120) }}
                     onPress={() => {
                       setModalVisible(false);
                     }}
@@ -236,16 +243,22 @@ export default (props) => {
                 <TextInput
                   // placeholderTextColor={colors.primary}
                   selectionColor={colors.primary}
-                  numberOfLines={10}
                   maxLength={200}
+                  blurOnSubmit={false}
                   autoFocus
                   multiline
-                  style={[styles.adviceInput, { borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5, }]}
-                  onSubmitEditing={submitProcess}
-                  onChangeText={text => onChangeText(text)}
+                  style={[styles.adviceInput, {
+                    borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5,
+                    color: isDarkMode ? colors.pwhite : colors.pblack
+                  }]}
+                  // onSubmitEditing={submitProcess}
+                  onChangeText={text => { text && setErrorInput(false); onChangeText(text.replace(/\s/g, '')); }}
                   value={value}
                 />
+                {errorInput ? (<View><Text style={styles.tipError}>请输入处理建议</Text></View>) : (null)}
+
               </View>
+
 
 
               {/* </View> */}
@@ -356,6 +369,11 @@ const styles = StyleSheet.create({
     paddingLeft: getWidthDp(30),
     paddingRight: getWidthDp(30),
   },
+  tipError: {
+    paddingLeft: getWidthDp(30),
+    marginTop: getHeightDp(10),
+    color: colors.critical
+  },
   adviceInput: {
     textAlignVertical: 'top',
     marginLeft: getHeightDp(20),
@@ -371,7 +389,8 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingLeft: getWidthDp(40),
     paddingRight: getWidthDp(40),
-    height: getHeightDp(100),
+    paddingBottom: getHeightDp(40),
+    height: getHeightDp(140),
 
     justifyContent: 'space-around',
     flexDirection: 'row',

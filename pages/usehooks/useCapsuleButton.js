@@ -42,7 +42,7 @@ const useCapsuleButton = (data = [], navigation) => {
       headerTitle: () =>
         <View
           style={{
-            width: '80%', height: getHeightDp(200)
+            width: '80%',
           }}>
           <View style={{
             flexDirection: 'row',

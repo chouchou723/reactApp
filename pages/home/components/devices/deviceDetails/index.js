@@ -32,8 +32,8 @@ export default (props) => {
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
   const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }
 
-  const warningInfo = { critical: 1, warning: 2, minor: 3 }// useFetchHooks(`/warning/countWarningBySerialNum?guid=${id}`)
-
+  const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?deviceGuid=${id}`)
+  console.log(id, warningInfo, 'fefefe')
   const partsObj = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
 
   const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
@@ -56,9 +56,9 @@ export default (props) => {
   const data3 = [
     { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['critical'] : colors['ok'] },
     { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['critical'] : colors['ok'] },
-    { name: '严重告警', value: warningInfo.critical, color: colors['Critical'] },
-    { name: '警告告警', value: warningInfo.warning, color: colors['Warning'] },
-    { name: '轻微告警', value: warningInfo.minor, color: colors['Minor'] },
+    { name: '严重告警', value: warningInfo.critical, color: colors['critical'] },
+    { name: '警告告警', value: warningInfo.warning, color: colors['warning'] },
+    { name: '轻微告警', value: warningInfo.minor, color: colors['minor'] },
   ]
 
   if (index === 0) {

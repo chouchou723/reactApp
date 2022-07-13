@@ -21,6 +21,8 @@ import { color } from 'react-native-reanimated';
 export default function SwipeListViewCom({ guid }) {
   const [visible, setVisible] = useState(false);
   const [value, onChangeText] = useState('')
+  const [errorInput, setErrorInput] = useState(false);
+
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
   const [data, setData] = useState([])
@@ -225,6 +227,10 @@ export default function SwipeListViewCom({ guid }) {
   };
 
   const handleChuli = async () => {
+    if (!value) {
+      setErrorInput(true)
+      return
+    }
     const url = '/warning/addTreatmentPlan'
     let formdata = new FormData();
     formdata.append("TreatmentPlan", value);
@@ -238,7 +244,7 @@ export default function SwipeListViewCom({ guid }) {
         curRowMap[curRowKey].closeRow();
       }
       TopMessageUtil.showLoading({ type: 'success', message: '处理成功!', time: 4000 });
-
+      setVisible(false);
       const newData = [...data];
       const prevIndex = data.findIndex(item => item.id === curRowKey);
       newData.splice(prevIndex, 1);
@@ -264,7 +270,7 @@ export default function SwipeListViewCom({ guid }) {
 
   const handleOk = () => {
     handleChuli()
-    setVisible(false);
+
   }
 
   return (
@@ -287,19 +293,25 @@ export default function SwipeListViewCom({ guid }) {
             onPress={handleOk}
           />
         </View>
-        <View
-          style={[styles.textInputView, {
-            backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-            borderColor: isDarkMode ? colors.greyOutline : colors.greyOutline,
-          }]}>
-          <TextInput
 
-            style={{ color: isDarkMode ? colors.pwhite : colors.pblack, }}
-            editable
-            maxLength={100}
-            onChangeText={onChangeText}
+        <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, }]}>
+          <TextInput
+            // placeholderTextColor={colors.primary}
+            selectionColor={colors.primary}
+            numberOfLines={10}
+            maxLength={200}
+            autoFocus
+            multiline
+            style={[styles.adviceInput, {
+              borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5,
+              color: isDarkMode ? colors.pwhite : colors.pblack
+            }]}
+            // onSubmitEditing={handleChuli}
+            onChangeText={text => { text && setErrorInput(false); onChangeText(text.replace(/\s/g, '')); }}
             value={value}
           />
+          {errorInput ? (<View><Text style={styles.tipError}>请输入处理建议</Text></View>) : (null)}
+
         </View>
 
       </Overlay>
@@ -430,5 +442,26 @@ const styles = StyleSheet.create({
   },
   leftComponentTitleStyle: {
     color: colors.grey100
+  },
+  processInput: {
+    height: getHeightDp(320),
+    paddingLeft: getWidthDp(30),
+    paddingRight: getWidthDp(30),
+  },
+  tipError: {
+    paddingLeft: getWidthDp(30),
+    marginTop: getHeightDp(10),
+    color: colors.critical
+  },
+  adviceInput: {
+    textAlignVertical: 'top',
+    marginLeft: getHeightDp(20),
+    marginRight: getHeightDp(20),
+    marginTop: getHeightDp(20),
+
+    height: getHeightDp(280),
+    borderWidth: 1,
+    paddingLeft: getWidthDp(20),
+    paddingRight: getWidthDp(20),
   },
 });
