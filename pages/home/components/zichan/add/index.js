@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   Keyboard
 } from 'react-native';
-import { fetchApi } from '@utils'
+import { fetchApi, TopMessageUtil } from '@utils'
 import { Text, Button } from '@rneui/themed'
 import { CascadePickerCom } from '@components/Select'
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -43,7 +43,7 @@ const ZhiChanAdd = (props) => {
   const [isVisible, setIsVisible] = useState(false);
   const [zclxdata, setzclxdata] = useState([]);
   const [zccsdata, setzccsdata] = useState([]);
-  const [menuLevel, setmenuLevel] = useState(1);
+//   const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
   const [err1, seterr1] = useState('');
   const [errIp, seterrIp] = useState('');
@@ -91,11 +91,11 @@ const ZhiChanAdd = (props) => {
   const onselect = (index) => {
     setsindex(index)
     setIsVisible(true)
-    if (index === 1) {
-      setmenuLevel(3)
-    } else {
-      setmenuLevel(1)
-    }
+    // if (index === 1) {
+    //   setmenuLevel(3)
+    // } else {
+    //   setmenuLevel(1)
+    // }
   }
 
   const cascadesData = sindex === 1 ? zclxdata : zccsdata
@@ -142,13 +142,21 @@ const ZhiChanAdd = (props) => {
     formdata.append('manufacturerId', manufacturerId)
     formdata.append('assetStatus', 'receive')
     formdata.append('deviceUNumber', deviceUNumber||1)
+    formdata.append('usedState', 0)
+    
     formdata.append('checked', false)
     formdata.append('powerSupplyStatus', 0)
     formdata.append('bussinessStatus', 0)
-    formdata.append('deploymentStatus', 0)
 
     const res = await fetchApi({ url: '/assetManagement/addOrUpdateAsset', method: 'POST', data: formdata })
     console.log(res)
+    if(res.resultCode===0){
+      TopMessageUtil.showLoading({ type: 'success', message: '新增成功!', time: 3000 })
+      setTimeout(() => {
+        navigation.navigate('zichan', { opt: String(+new Date()) })
+      }, 500);
+
+    }
     // navigation.navigate('zichan', { opt: String(+new Date()) }
     // )
   }
@@ -320,7 +328,7 @@ const ZhiChanAdd = (props) => {
       cascadesData={cascadesData}
       handleCancel={handleCancel}
       handleConfirm={handleConfirm}
-      menuLevel={menuLevel}
+      menuLevel={2}
       setIsVisible={setIsVisible}
     />
   </>
