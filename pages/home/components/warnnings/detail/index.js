@@ -59,6 +59,7 @@ export default (props) => {
     { name: '处理方案', value: treatmentPlan }
   ]
 
+  const userNameInput = useRef(null);
 
   const blockAlarm = async () => {
     let formdata = new FormData();
@@ -211,6 +212,7 @@ export default (props) => {
                   <Button
                     buttonStyle={{ width: getWidthDp(150) }}
                     type="clear"
+                    titleStyle={{color:colors.feishu1,fontWeight:'bold'}}
                     onPress={() => submitProcess()}
                     title="确定"
                   />
@@ -227,9 +229,9 @@ export default (props) => {
                   <Button
                     type="clear"
                     buttonStyle={{ width: getWidthDp(150) }}
-                    onPress={() => {
-                      setModalVisible(false);
-                    }}
+                    onPress={ ()=>{
+                        onChangeText('')
+                        setModalVisible(false)}}
                     titleStyle={styles.leftComponentTitleStyle}
                     title="取消"
                   />
@@ -244,6 +246,7 @@ export default (props) => {
 
               <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, }]}>
                 <TextInput
+                ref={userNameInput}
                   // placeholderTextColor={colors.primary}
                   selectionColor={colors.primary}
                   maxLength={200}
@@ -262,6 +265,7 @@ export default (props) => {
                       onChangeText(text);
                     }
                   }}
+                  onSubmitEditing={()=>userNameInput.current.blur()}
                   value={value}
                 />
                 {errorInput ? (<View><Text style={styles.tipError}>请输入处理建议</Text></View>) : (null)}

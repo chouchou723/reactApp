@@ -81,12 +81,13 @@ const Details = ({ info = {} }) => {
     { name: '资产智能标签', value: tag },
     { name: '投入使用日期', value: productionDate },
     { name: '使用年限', value:getUseTime(productionDate) },
+    { name: '资产责任人', value: chargePerson },
     { name: '描述', value: description },
   ]
   const data2 = [
    
     {
-      name: '资产状态信息', value: [{
+      name: '资产状态', value: [{
         label: '已接收',
         value: 'receive'
       }, {
@@ -103,8 +104,9 @@ const Details = ({ info = {} }) => {
         value: 'emigrate'
       }].find(item => item.value === info?.assetStatus)?.label
     },
-    { name: '供电状态', value: +info?.powerSupplyStatus === 1 ? '已上电' : '未上电' },
     { name: '纳管状态', value: +info?.incorporateManagementStatus == 1 ? '已纳管' : '未纳管' },
+    { name: '使用状态', value: +info?.usedState == '1' ? '在用' : info?.usedState == '0' ? '闲置' : '报废' },
+    { name: '供电状态', value: +info?.powerSupplyStatus === 1 ? '已上电' : '未上电' },
     { name: '业务状态', value: +info?.bussinessStatus == 1 ? '已上线' : '未上线' },
     { name: '关联业务', value: joinBussiness },
     // { name: '资产序列号', value: serialNum },
@@ -114,7 +116,7 @@ const Details = ({ info = {} }) => {
     info.maintenanceDeadLineStatus==='unknown'?'':colors.ok,
      value: info.maintenanceDeadLineStatus==='unknown'? '未知' :info.maintenanceDeadLineStatus==='passed'? `已过保(过保${info.maintenanceSurplusDay}天)`:`未过保(剩余${info.maintenanceSurplusDay}天)` },
     
-    { name: '资产责任人', value: chargePerson },
+  
   ]
 
   const data3 = [

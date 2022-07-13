@@ -4,7 +4,8 @@ import {
   View,
   StyleSheet,
   TextInput,
-  TouchableOpacity
+  TouchableOpacity,
+  Keyboard
 } from 'react-native';
 import { fetchApi } from '@utils'
 import { Text, Button } from '@rneui/themed'
@@ -35,6 +36,8 @@ const ZhiChanAdd = (props) => {
   const [zcmc, setzcmc] = useState('')
   const [xlh, setxlh] = useState('')
   const [ip, setip] = useState('')
+  const [deviceUNumber, setdeviceUNumber] = useState('')
+  
   const [zclx, setzclx] = useState('')
   const [zccs, setzccs] = useState('')
   const [isVisible, setIsVisible] = useState(false);
@@ -43,9 +46,25 @@ const ZhiChanAdd = (props) => {
   const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
   const [err1, seterr1] = useState('');
+  const [errIp, seterrIp] = useState('');
+  const [errUNumber, seterrUNumber] = useState('');
+  
   const [err2, seterr2] = useState('');
   const [err3, seterr3] = useState('');
-
+  const validateIP = ip => {
+    const regexIP = /^((25[0-5]|2[0-4]\d|((1\d{2})|([1-9]?\d)))\.){3}(25[0-5]|2[0-4]\d|((1\d{2})|([1-9]?\d)))$/g;
+    if (regexIP.test(ip)) {
+      return true;
+    }
+    return false
+  }
+  const validatePort = port => {
+    const regexPort = /^[1-9]+$/;
+    if (regexPort.test(port)) {
+      return true;
+    }
+    return false
+  }
   const erweima = props?.route?.params?.code
 
   useEffect(() => {
@@ -109,18 +128,20 @@ const ZhiChanAdd = (props) => {
       seterr3('资产厂商必填')
       return
     }
+    if(errIp||errUNumber){
+        return
+    }
     const deviceType = (zclx || []).map(it => it?.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id
 
     let formdata = new FormData();
-
     formdata.append('serialNum', xlh)
     formdata.append('deviceName', zcmc)
     formdata.append('ip', ip)
     formdata.append('deviceType', deviceType)
     formdata.append('manufacturerId', manufacturerId)
     formdata.append('assetStatus', 'receive')
-    formdata.append('deviceUNumber', 1)
+    formdata.append('deviceUNumber', deviceUNumber||1)
     formdata.append('checked', false)
     formdata.append('powerSupplyStatus', 0)
     formdata.append('bussinessStatus', 0)
@@ -137,12 +158,13 @@ const ZhiChanAdd = (props) => {
     navigation.setOptions({
       headerRight: () => <Button
         title="保存"
+        buttonStyle={{width:getWidthDp(150)}}
         titleStyle={{color:colors.feishu1,fontWeight:'bold'}}
         type="clear"
         onPress={onPress}
       />
     });
-  }, [zcmc, xlh, ip, zclx, zccs]);
+  }, [zcmc, xlh, ip, zclx, zccs,deviceUNumber]);
 
 
 
@@ -155,7 +177,7 @@ const ZhiChanAdd = (props) => {
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产名称</Text>
         </View>
         <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
+          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
           placeholder='请输入资产名称'
           placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
           onChangeText={text => {
@@ -180,7 +202,7 @@ const ZhiChanAdd = (props) => {
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>序列号</Text>
         </View>
         <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
+          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
           placeholder='请输入资产序列号'
           placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
           onChangeText={text => setxlh(text)}
@@ -194,22 +216,53 @@ const ZhiChanAdd = (props) => {
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产IP</Text>
         </View>
         <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
+          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
 
           placeholder='请输入资产IP'
           placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onChangeText={text => setip(text)}
+          onChangeText={text =>{
+            if(validateIP(text)||!text){
+                seterrIp('')
+            }else{
+                seterrIp('IP格式错误')
+            }
+            setip(text)
+          }}
           value={ip}
         />
       </View>
+      <Text style={styles.errFontSize}>{errIp}</Text>
+      <View style={styles.inputSty}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text> </Text>
+          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产U数</Text>
+        </View>
+        <TextInput
+          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
+
+          placeholder='请输入资产U数'
+          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+        
+          onChangeText={text =>{
+            if(validatePort(text)||!text){
+                seterrUNumber('')
+            }else{
+                seterrUNumber('请填写正确的U数')
+            }
+            setdeviceUNumber(text)
+          }}
+          value={deviceUNumber}
+        />
+      </View>
+      <Text style={styles.errFontSize}>{errUNumber}</Text>
 
       <View style={styles.selectSty}>
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
-          <TouchableOpacity onPressIn={() => onselect(1)}>
+          <TouchableOpacity onPressIn={() =>{Keyboard.dismiss(); onselect(1)}}>
             <View style={styles.zclxView}>
-              <Text style={[styles.zclxText, { color: isDarkMode ? colors.grey200 : colors.grey100 }]}>
+              <Text style={[styles.zclxText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
                 {(zclx || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
               <Icon
@@ -231,10 +284,10 @@ const ZhiChanAdd = (props) => {
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产厂商</Text>
-          <TouchableOpacity onPressIn={() => onselect(2)}>
+          <TouchableOpacity onPressIn={() =>{Keyboard.dismiss(); onselect(2)}}>
             <View style={styles.zccsView}>
 
-              <Text style={[styles.zccsText, { color: isDarkMode ? colors.grey200 : colors.grey100 }]}>
+              <Text style={[styles.zccsText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
                 {(zccs || []).map(it => it?.name).join('/') || '请选择'}
               </Text>
               <Icon
