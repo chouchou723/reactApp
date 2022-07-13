@@ -53,17 +53,18 @@ const RootRouteScreen = () => {
       </StatusBar>
 
       <Stack.Navigator
-      // screenOptions={{
-      //   headerStyle: {
-      //     // backgroundColor: colors.headerBg,
-      //     // borderBottomWidth: 0,
-      //     // elevation: 0
-      //     elevation: 0, // remove shadow on Android
-      //     shadowOpacity: 0, // remove shadow on iOS
-      //   },
-      //   headerTintColor: 'black',
-      //   headerTitleAlign: 'center',
-      // }}
+        screenOptions={{
+          // headerStyle: {
+          //   // backgroundColor: colors.headerBg,
+          //   // borderBottomWidth: 0,
+          //   // elevation: 0
+          //   elevation: 0, // remove shadow on Android
+          //   shadowOpacity: 0, // remove shadow on iOS
+          // },
+          // headerTintColor: 'black',
+          // headerTitleAlign: 'center',
+          headerBackTitleVisible: false
+        }}
       >
 
         <Stack.Screen
