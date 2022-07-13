@@ -37,18 +37,18 @@ const ZhiChanAdd = (props) => {
   const [xlh, setxlh] = useState('')
   const [ip, setip] = useState('')
   const [deviceUNumber, setdeviceUNumber] = useState('')
-  
+
   const [zclx, setzclx] = useState('')
   const [zccs, setzccs] = useState('')
   const [isVisible, setIsVisible] = useState(false);
   const [zclxdata, setzclxdata] = useState([]);
   const [zccsdata, setzccsdata] = useState([]);
-//   const [menuLevel, setmenuLevel] = useState(1);
+  //   const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
   const [err1, seterr1] = useState('');
   const [errIp, seterrIp] = useState('');
   const [errUNumber, seterrUNumber] = useState('');
-  
+
   const [err2, seterr2] = useState('');
   const [err3, seterr3] = useState('');
   const validateIP = ip => {
@@ -128,8 +128,8 @@ const ZhiChanAdd = (props) => {
       seterr3('资产厂商必填')
       return
     }
-    if(errIp||errUNumber){
-        return
+    if (errIp || errUNumber) {
+      return
     }
     const deviceType = (zclx || []).map(it => it?.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id
@@ -141,16 +141,16 @@ const ZhiChanAdd = (props) => {
     formdata.append('deviceType', deviceType)
     formdata.append('manufacturerId', manufacturerId)
     formdata.append('assetStatus', 'receive')
-    formdata.append('deviceUNumber', deviceUNumber||1)
+    formdata.append('deviceUNumber', deviceUNumber || 1)
     formdata.append('usedState', 0)
-    
+
     formdata.append('checked', false)
     formdata.append('powerSupplyStatus', 0)
     formdata.append('bussinessStatus', 0)
 
     const res = await fetchApi({ url: '/assetManagement/addOrUpdateAsset', method: 'POST', data: formdata })
     console.log(res)
-    if(res.resultCode===0){
+    if (res.resultCode === 0) {
       TopMessageUtil.showLoading({ type: 'success', message: '新增成功!', time: 3000 })
       setTimeout(() => {
         navigation.navigate('zichan', { opt: String(+new Date()) })
@@ -166,18 +166,18 @@ const ZhiChanAdd = (props) => {
     navigation.setOptions({
       headerRight: () => <Button
         title="保存"
-        buttonStyle={{width:getWidthDp(150)}}
-        titleStyle={{color:colors.feishu1,fontWeight:'bold'}}
+        buttonStyle={{ width: getWidthDp(150) }}
+        titleStyle={{ color: colors.feishu1, fontWeight: 'bold' }}
         type="clear"
         onPress={onPress}
       />
     });
-  }, [zcmc, xlh, ip, zclx, zccs,deviceUNumber]);
+  }, [zcmc, xlh, ip, zclx, zccs, deviceUNumber]);
 
 
 
   return <>
-    <View style={[styles.container, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.defaultGrey, }]} >
+    <View style={[styles.container, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]} >
 
       <View style={styles.inputSty}>
         <View style={{ flexDirection: 'row' }}>
@@ -228,11 +228,11 @@ const ZhiChanAdd = (props) => {
 
           placeholder='请输入资产IP'
           placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onChangeText={text =>{
-            if(validateIP(text)||!text){
-                seterrIp('')
-            }else{
-                seterrIp('IP格式错误')
+          onChangeText={text => {
+            if (validateIP(text) || !text) {
+              seterrIp('')
+            } else {
+              seterrIp('IP格式错误')
             }
             setip(text)
           }}
@@ -250,12 +250,12 @@ const ZhiChanAdd = (props) => {
 
           placeholder='请输入资产U数'
           placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-        
-          onChangeText={text =>{
-            if(validatePort(text)||!text){
-                seterrUNumber('')
-            }else{
-                seterrUNumber('请填写正确的U数')
+
+          onChangeText={text => {
+            if (validatePort(text) || !text) {
+              seterrUNumber('')
+            } else {
+              seterrUNumber('请填写正确的U数')
             }
             setdeviceUNumber(text)
           }}
@@ -268,7 +268,7 @@ const ZhiChanAdd = (props) => {
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
-          <TouchableOpacity onPressIn={() =>{Keyboard.dismiss(); onselect(1)}}>
+          <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
             <View style={styles.zclxView}>
               <Text style={[styles.zclxText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
                 {(zclx || []).map(it => it?.name).join('/') || '请选择'}
@@ -292,7 +292,7 @@ const ZhiChanAdd = (props) => {
         <View style={{ flexDirection: 'row' }}>
           <Text style={styles.requiredColor}>*</Text>
           <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产厂商</Text>
-          <TouchableOpacity onPressIn={() =>{Keyboard.dismiss(); onselect(2)}}>
+          <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
             <View style={styles.zccsView}>
 
               <Text style={[styles.zccsText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
