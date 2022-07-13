@@ -276,7 +276,7 @@ export default (props) => {
           </Modal>
         </ScrollView >
 
-        <View style={[styles.scView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+        <View style={[styles.scView, { paddingBottom: bottom * 0.5, backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
           {state === 'untreated' ?
             <>
               <Button
@@ -399,7 +399,7 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingLeft: getWidthDp(40),
     paddingRight: getWidthDp(40),
-    paddingBottom: getHeightDp(40),
+    // paddingBottom: getHeightDp(40),
     height: getHeightDp(140),
 
     justifyContent: 'space-around',
