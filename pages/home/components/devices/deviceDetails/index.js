@@ -30,11 +30,11 @@ export default (props) => {
   ], navigation)
   const [refreshurl, setRefreshurl] = useState(+(new Date()))
 
-  const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}&${refreshurl}`)
+  const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
 
   const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }
 
-  const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?deviceGuid=${id}`)
+  const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?deviceGuid=${id}&${refreshurl}`)
 
   const partsObj = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
 
