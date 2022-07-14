@@ -19,7 +19,7 @@ const TabNavigator = ({ titleItem, renderItem }) => {
           elevation: 0,
         },
         tabBarItemStyle: {
-          width: getWidthDp(220),
+          width: titleItem.length === 1 ? getWidthDp(300) : getWidthDp(220),
         },
         tabBarScrollEnabled: true
       }}

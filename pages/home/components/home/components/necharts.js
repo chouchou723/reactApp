@@ -37,7 +37,7 @@ export default ({ arrPre = '', colorList, total, healthCnt }) => {
     elem.height = getHeightDp(450);
     elem.width = windowWidth;
     //   const ctx = canvas.getContext('2d');
-    const ring = new Ring(getHeightDp(180), getHeightDp(60), "#ccc", colorList, "round", total, healthCnt, isDarkMode, Platform.OS);
+    const ring = new Ring(getHeightDp(180), getHeightDp(60), "#ccc", colorList, "round", total, healthCnt, isDarkMode, global.os);
     ring.drawRing(ctx, 2 * Math.PI / 3, arrpercent, windowWidth / 2, getHeightDp(220));//占据的百分比分别是20%，50%，30%
     // }
   }

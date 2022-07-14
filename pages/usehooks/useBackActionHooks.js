@@ -6,9 +6,9 @@ const useBackActionHooks = (navigation, clearState) => {
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
-       if(Platform.OS==='android'){
-        NativeModules.BackHome.go();
-       }
+        if (global.os === 'android') {
+          NativeModules.BackHome.go();
+        }
         // Alert.alert("提示", "确定要退出？", [
         //   {
         //     text: "取消",

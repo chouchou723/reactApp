@@ -39,12 +39,12 @@ const ConfigDetails = ({ info = {} }) => {
 
   const tabItem = info.deviceType.indexOf('2') === 0 ? netDevice : (info.protocolType === 'ipmi' || info.redfishVersion || info.deviceType.indexOf('1') === 0) ? server :
     (info.deviceType.indexOf('3') === 0 && info.deviceType !== '3-14-16') ? storage : [];
+  // if ((info.deviceType.indexOf('2') === 0||)) { }
 
-
-  if (Object.keys(serverData).length === 0) {
-    return null
-  }
-
+  // if (Object.keys(serverData).length === 0)|| {
+  //   return null
+  // }
+  console.log(tabItem, 'item')
   return (tabItem.length > 0 ?
 
     (<TabNavigator

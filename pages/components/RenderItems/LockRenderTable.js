@@ -6,7 +6,7 @@ import { colors } from '@/config';
 export default function LockTableView(props) {
 
 
-    const border_width = Platform.OS === 'ios' ? StyleSheet.hairlineWidth : StyleSheet.hairlineWidth * 2;
+    const border_width = global.os === 'ios' ? StyleSheet.hairlineWidth : StyleSheet.hairlineWidth * 2;
     let columnMaxWidth = [];
     let firstColumnData = [];
     //计算每列最大宽度、分割数据
