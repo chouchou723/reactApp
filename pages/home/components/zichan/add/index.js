@@ -206,7 +206,7 @@ const ZhiChanAdd = (props) => {
 
         <View style={styles.inputSty}>
           <View style={{ flexDirection: 'row' }}>
-            <Text> </Text>
+
             <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>序列号</Text>
           </View>
           <TextInput
@@ -220,7 +220,6 @@ const ZhiChanAdd = (props) => {
 
         <View style={styles.inputSty}>
           <View style={{ flexDirection: 'row' }}>
-            <Text> </Text>
             <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产IP</Text>
           </View>
           <TextInput
@@ -242,7 +241,7 @@ const ZhiChanAdd = (props) => {
         <Text style={styles.errFontSize}>{errIp}</Text>
         <View style={styles.inputSty}>
           <View style={{ flexDirection: 'row' }}>
-            <Text> </Text>
+
             <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产U数</Text>
           </View>
           <TextInput
