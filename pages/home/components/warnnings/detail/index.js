@@ -188,7 +188,7 @@ export default (props) => {
 
       <View
         style={[styles.container]}>
-        <ScrollView
+        <ScrollView keyboardShouldPersistTaps={'always'}
           showsVerticalScrollIndicator={false}
           style={[styles.scrollViewSty]}>
 
@@ -252,8 +252,8 @@ export default (props) => {
                   selectionColor={colors.primary}
                   maxLength={200}
                   blurOnSubmit={false}
-                  autoFocus
                   multiline
+                  autoFocus
                   onKeyPress={onKeyPress}
                   style={[styles.adviceInput, {
                     borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5,

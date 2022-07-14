@@ -195,7 +195,7 @@ export default (props) => {
               <Text style={styles.textHis}>搜索历史</Text>
               <Icon onPress={handleDeleteHis} size={getFontDp(30)} name="trash-outline" style={{ color: 'black' }} />
             </View>
-<ScrollView   style={[{
+<ScrollView  keyboardShouldPersistTaps={'always'} style={[{
         height: getHeightDp(132),
       }]}>
             <View style={{
@@ -208,7 +208,7 @@ export default (props) => {
               {historyContent
                 .slice(0,  10)
                 .map((content, index) =>
-                  <TouchableOpacity key={index} onPress={() => handleSearchByHis(content)}>
+                  <TouchableOpacity key={index} keyboardShouldPersistTaps={'handled'} onPress={() => handleSearchByHis(content)}>
                     <View style={{
                       padding: getHeightDp(5),
                       margin: '5%',
