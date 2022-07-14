@@ -7,7 +7,7 @@ import {
   TextInput,
   Platform
 } from 'react-native';
-import { fetchApi, TopMessageUtil } from '@utils'
+import { fetchApi, TopMessageUtil,ConfirmUtil } from '@utils'
 import { Text, Overlay, Button } from '@rneui/themed';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
@@ -207,32 +207,8 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
       handleSearch(false)
     }
   }, [page, guid])
-  const jiepingbi = () => {
-    ConfirmUtil.showModal({
-      title: '取消屏蔽',
-      message: '确定要取消屏蔽该告警吗?',
-      confirmBtnName: '确定',
-      fnConfirm: cancelBlock,
-      theme: true
-    })
-    // Alert.alert(
-    //   "提示",
-    //   "确定要取消屏蔽吗?",
-    //   [
-    //     {
-    //       text: "取消",
-    //       onPress: () => console.log("Cancel Pressed"),
-    //       style: "cancel"
-    //     },
-    //     {
-    //       text: "确定", onPress: 
-    //     }
-    //   ]
-    // );
-  }
-
-  const closeRow = async (rowMap, rowKey) => {//屏蔽
-    
+  const jiepingbi = async (rowMap, rowKey) => {
+   
     const url = '/warning/addUpdateShieldingRules'
     let formdata = new FormData();
     formdata.append("warnId", rowKey);
@@ -251,7 +227,28 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
       newData.splice(prevIndex, 1);
       setData(newData);
       // handleSearch(true)
-    }
+    }else {
+        TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 4000 })
+  
+      }
+    ConfirmUtil.closeModal();
+  }
+const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
+    rowMap[rowKey].closeRow();
+  }};
+  const closeRow = (rowMap, rowKey) => {//屏蔽
+    ConfirmUtil.showModal({
+        title: '屏蔽告警',
+        message: '确定要屏蔽该告警吗?',
+        confirmBtnName: '确定',
+        fnConfirm: jiepingbi,
+        theme: isDarkMode,
+        cb:closeRowOne,
+        para:[rowMap,rowKey]
+      })
+
+
+
   };
 
   const handleChuli = async () => {

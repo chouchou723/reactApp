@@ -21,20 +21,25 @@ export default class ConfirmModal extends React.Component {
       message: '系统提示',
       confirmBtnName: '确定',
       fnConfirm: null,
-      theme: false
+      theme: false,
+      cb:null,
+      para:[],
     };
   }
 
-  showModal = (title = '系统提示', message = '系统提示', confirmBtnName = '确定', fnConfirm, theme = false) => {
+  showModal = (title = '系统提示', message = '系统提示', confirmBtnName = '确定', fnConfirm, theme = false,cb=null,para=[]) => {
     console.log(title, 'message')
     this.setState({
-      ...this.state, title, message, confirmBtnName, fnConfirm, theme, isVisible: true
+      ...this.state, title, message, confirmBtnName, fnConfirm, theme,cb, para,isVisible: true
     })
   };
   closeModal = () => {
     this.setState({
       ...this.state, isVisible: false
     })
+    if(this.state.cb){
+        this.state.cb(...this.state.para);
+    }
 
   };
 
@@ -77,7 +82,7 @@ export default class ConfirmModal extends React.Component {
               type="clear"
               titleStyle={styles.confirmBtnTitleStyle}
               containerStyle={styles.confirmBtnContainerStyle}
-              onPress={this.state.fnConfirm}
+              onPress={()=>this.state.fnConfirm(...this.state.para)}
             />
           </View>
         </View>

@@ -198,11 +198,11 @@ export default ({ data = [], tabtype = '' }) => {
             } else if (tabtype === 'netDevice1' && im === 'speed') {
                 nowv = nowv ? (nowv / 1000000) + ' ' + 'Mbps' : 0
             }
-            return nowv
+            return nowv||'-'
         });
         return [...c]
     })
-    console.log(title, curProps, 'fefee')
+    console.log(datac, 'fefee')
     if (datac.length !== 0) {
         return (
             <LockTableView

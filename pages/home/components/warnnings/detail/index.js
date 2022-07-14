@@ -87,7 +87,7 @@ export default (props) => {
       message: '确定要屏蔽该告警吗?',
       confirmBtnName: '确定',
       fnConfirm: blockAlarm,
-      theme: true
+      theme: isDarkMode
     })
     // Alert.alert(
     //   "提示",
@@ -138,7 +138,7 @@ export default (props) => {
       message: '确定要取消屏蔽该告警吗?',
       confirmBtnName: '确定',
       fnConfirm: cancelBlock,
-      theme: true
+      theme: isDarkMode
     })
     // Alert.alert(
     //   "提示",

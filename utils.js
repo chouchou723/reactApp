@@ -51,8 +51,8 @@ export const LoadingUtil = {
 };
 
 export const ConfirmUtil = {//确认框使用
-  showModal({ title, message, confirmBtnName, fnConfirm, theme }) {
-    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm, theme);
+  showModal({ title, message, confirmBtnName, fnConfirm, theme,cb,para }) {
+    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm, theme,cb,para);
   },
   closeModal() {
     global.confirmModalComponentRef && global.confirmModalComponentRef.closeModal();

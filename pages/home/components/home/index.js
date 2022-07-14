@@ -139,7 +139,7 @@ export default ({ navigation }) => {
         console.log(ConfirmUtil.showModal)
         ConfirmUtil.showModal({
           title: '需要获得相机权限'
-          , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem, theme: true
+          , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem, theme: isDarkMode
         })
       } else if (result === 'granted') {
         navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
