@@ -44,8 +44,8 @@ const useCapsuleButton = (data = [], navigation) => {
       headerTitle: () =>
         <View
           style={[{
-            width: '90%',
-            justifyContent:'center'
+            // width: '90%',
+            // justifyContent:'center'
             // height: getHeightDp(60)
           },
           global.os == "ios" ? { marginBottom: getHeightDp(30) } : {}]}>
@@ -53,10 +53,9 @@ const useCapsuleButton = (data = [], navigation) => {
             flexDirection: 'row',
             borderRadius: borderRadiusValue,
             alignSelf: 'center',
-            paddingBottom: 0.5,
-            borderColor: colors.grey5,
-            borderWidth: 0.5,
-            marginLeft:'-20%'
+            // paddingBottom: 0.5,
+            borderColor: colors.greyline,
+            borderWidth: 2,
           }}>
             {
               data.map((name, index) =>

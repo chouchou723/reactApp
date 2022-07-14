@@ -72,33 +72,33 @@ const RootRouteScreen = () => {
           // headerTintColor: 'black',
           // headerTitleAlign: 'center',
           headerBackTitleVisible: false,
-          headerBackVisible:false,
+        //   headerBackVisible:false,
           // headerBackImageSource: require('./imgs/d.png')
-          headerLeft: () => {
+        //   headerLeft: () => {
 
-            // return (
-            //   <TouchableOpacity
-            //     activeOpacity={1}
-            //     underlayColor="#DDDDDD"
-            //     onPress={() => navigation.goBack()}
-            //   >
-            //     <Image
-            //       source={backImg}
-            //       style={{ width: 30, height: 30 }}
-            //     //PlaceholderContent={<ActivityIndicator />}
-            //     />
-            //   </TouchableOpacity>
-            // )
+        //     // return (
+        //     //   <TouchableOpacity
+        //     //     activeOpacity={1}
+        //     //     underlayColor="#DDDDDD"
+        //     //     onPress={() => navigation.goBack()}
+        //     //   >
+        //     //     <Image
+        //     //       source={backImg}
+        //     //       style={{ width: 30, height: 30 }}
+        //     //     //PlaceholderContent={<ActivityIndicator />}
+        //     //     />
+        //     //   </TouchableOpacity>
+        //     // )
 
 
-            return <Icon
-              name="md-chevron-back-sharp"
-              size={getFontDp(60)}
-              style={{marginRight:getWidthDp(20)}}
-              color={colors.feishu1}
-              onPress={() => navigation.goBack()}
-            />
-          }
+        //     return <Icon
+        //       name="md-chevron-back-sharp"
+        //       size={getFontDp(60)}
+        //       style={{marginRight:getWidthDp(20)}}
+        //       color={colors.feishu1}
+        //       onPress={() => navigation.goBack()}
+        //     />
+        //   }
         }}
       >
 
