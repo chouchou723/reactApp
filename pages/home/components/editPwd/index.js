@@ -98,12 +98,13 @@ const EditPwd = (props) => {
     navigation.setOptions({
       headerRight: () => <Button
         title="保存"
+        buttonStyle={{ width: getWidthDp(150) }}
         titleStyle={{ color: colors.feishu1, fontWeight: 'bold' }}
         type="clear"
         onPress={onPress}
       />
     });
-  }, []);
+  }, [oriPwd,newPwd,confirmPwd]);
 
 
 
