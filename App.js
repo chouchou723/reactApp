@@ -1,5 +1,5 @@
 import React, { useEffect, useContext, createContext } from 'react';
-import { StatusBar, View, useColorScheme, Appearance, Platform,Image } from 'react-native';
+import { StatusBar, View, useColorScheme, Appearance, Platform, TouchableOpacity } from 'react-native';
 import {
   NavigationContainer,
   DefaultTheme,
@@ -25,7 +25,13 @@ import { navigationRef } from './RootNavigation';
 // import { GlobalContext, GlobalProvider } from './globalContext'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
 // import AsyncStorage from '@react-native-community/async-storage';
-import {  useDynamicValue, useDarkMode } from 'react-native-dynamic'
+import { useDynamicValue, useDarkMode } from 'react-native-dynamic'
+import { Image } from "@rneui/themed";
+import Icon from 'react-native-vector-icons/Ionicons';
+import { useNavigation } from '@react-navigation/native';
+import { colors } from '@/config';
+import { getFontDp } from '@size';
+import backImg from './pages/images/back.png'
 // import Icon from 'react-native-vector-icons/Ionicons';
 // import { getFontDp, getWidthDp } from '@size';
 // import { colors } from '@/config';
@@ -37,7 +43,9 @@ const Drawer = createDrawerNavigator();
 // setCustomText();
 const RootRouteScreen = () => {
   const isDarkMode = useDarkMode()
+  const navigation = useNavigation();
   const { bottom } = useSafeAreaInsets();
+
   global.deviceBottom = bottom;
   // console.log( global.token'roooooooooooooooot')
 
@@ -64,6 +72,32 @@ const RootRouteScreen = () => {
           // headerTintColor: 'black',
           // headerTitleAlign: 'center',
           headerBackTitleVisible: false,
+          // headerBackImageSource: require('./imgs/d.png')
+          headerLeft: () => {
+
+            return (
+              <TouchableOpacity
+                activeOpacity={1}
+                underlayColor="#DDDDDD"
+                onPress={() => navigation.goBack()}
+              >
+                <Image
+                  source={backImg}
+                  style={{ width: 30, height: 30 }}
+                //PlaceholderContent={<ActivityIndicator />}
+                />
+              </TouchableOpacity>
+            )
+
+
+            return <Icon
+
+              name="arrow-back-outline"
+              size={getFontDp(50)}
+              // color={colors.grey3}
+              onPress={() => navigation.goBack()}
+            />
+          }
         }}
       >
 

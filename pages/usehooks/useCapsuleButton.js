@@ -44,7 +44,7 @@ const useCapsuleButton = (data = [], navigation) => {
       headerTitle: () =>
         <View
           style={[{
-            width: '80%',
+            // width: '80%',
             // height: getHeightDp(60)
           },
           global.os == "ios" ? { marginBottom: getHeightDp(30) } : {}]}>
