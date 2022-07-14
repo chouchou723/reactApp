@@ -314,7 +314,7 @@ const ZhiChanAdd = (props) => {
         <Text style={styles.errFontSize}>{err3}</Text>
 
 
-        <View style={{ marginTop: getHeightDp(50) }}>
+        <View style={styles.tipView}>
           <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>
           <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
           <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>2.此处添加的资产默认状态为已接收</Text>
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   containerView: {
-    height: getHeightDp(1000),
+    // height: getHeightDp(1000),
     width: getWidthDp(700),
     borderRadius: 10,
     paddingLeft: getWidthDp(40),
@@ -405,5 +405,9 @@ const styles = StyleSheet.create({
   zccsText: {
     // color: colors.textColor,
     fontSize: getFontDp(30)
+  },
+  tipView: {
+    marginTop: getHeightDp(50),
+    marginBottom: getHeightDp(40)
   }
 })

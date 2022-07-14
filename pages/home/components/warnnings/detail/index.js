@@ -212,7 +212,7 @@ export default (props) => {
                   <Button
                     buttonStyle={{ width: getWidthDp(150) }}
                     type="clear"
-                    titleStyle={{color:colors.feishu1,fontWeight:'bold', fontSize: getFontDp(30)}}
+                    titleStyle={{ color: colors.feishu1, fontWeight: 'bold', fontSize: getFontDp(30) }}
                     onPress={() => submitProcess()}
                     title="确定"
                   />
@@ -221,7 +221,7 @@ export default (props) => {
                   <Button
                     type="clear"
                     title='处理建议'
-                    titleStyle={{ color: isDarkMode ? colors.pwhite : colors.pblack,fontSize: getFontDp(34),marginTop:-getHeightDp(5) }}
+                    titleStyle={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(34), marginTop: -getHeightDp(5) }}
                   />
 
                 }
@@ -229,9 +229,10 @@ export default (props) => {
                   <Button
                     type="clear"
                     buttonStyle={{ width: getWidthDp(150) }}
-                    onPress={ ()=>{
-                        onChangeText('')
-                        setModalVisible(false)}}
+                    onPress={() => {
+                      onChangeText('')
+                      setModalVisible(false)
+                    }}
                     titleStyle={[styles.leftComponentTitleStyle, { fontSize: getFontDp(30) }]}
                     title="取消"
                   />
@@ -256,7 +257,7 @@ export default (props) => {
                   onKeyPress={onKeyPress}
                   style={[styles.adviceInput, {
                     borderColor: isDarkMode ? colors.bgwhitep9 : colors.grey5,
-                    color: isDarkMode ? colors.pwhite : colors.pblack
+                    color: isDarkMode ? colors.pwhite : colors.pblack,
                   }]}
                   // onSubmitEditing={submitProcess}
                   onChangeText={text => {
