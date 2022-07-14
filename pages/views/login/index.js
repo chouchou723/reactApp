@@ -109,7 +109,7 @@ function Login(props) {
   // const {x, y, width, height} = useSafeAreaFrame();
   //   const {x, y, width, height,} = useSafeAreaFrame();
   console.log(useSafeAreaInsets(), 'top')
-  const platform = Platform.OS;
+  const platform = global.os;
   const isDarkMode = useDarkMode()
 
   useEffect(() => {

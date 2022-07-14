@@ -25,7 +25,7 @@ export default (props) => {
   const [value, onChangeText] = React.useState('');
   const { route, navigation } = props
   const { top, bottom } = useSafeAreaInsets();
-  const platform = Platform.OS;
+  const platform = global.os;
   console.log(route.params.item, 'route.params.item')
   const item = JSON.parse(route.params.item)
   const state = item?.state //untreated待处理 processe已处理 masked已屏蔽
@@ -246,7 +246,7 @@ export default (props) => {
 
               <View style={[styles.processInput, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, }]}>
                 <TextInput
-                ref={userNameInput}
+                  ref={userNameInput}
                   // placeholderTextColor={colors.primary}
                   selectionColor={colors.primary}
                   maxLength={200}
@@ -265,7 +265,7 @@ export default (props) => {
                       onChangeText(text);
                     }
                   }}
-                  onSubmitEditing={()=>userNameInput.current.blur()}
+                  onSubmitEditing={() => userNameInput.current.blur()}
                   value={value}
                 />
                 {errorInput ? (<View><Text style={styles.tipError}>请输入处理建议</Text></View>) : (null)}

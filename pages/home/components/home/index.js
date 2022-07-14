@@ -133,7 +133,7 @@ export default ({ navigation }) => {
   ];
 
   const checkScan = () => {//检查权限
-    request(Platform.OS === 'android' ? PERMISSIONS.ANDROID.CAMERA : PERMISSIONS.IOS.CAMERA).then((result) => {
+    request(global.os === 'android' ? PERMISSIONS.ANDROID.CAMERA : PERMISSIONS.IOS.CAMERA).then((result) => {
       console.log(result);
       if (result !== 'granted') {
         console.log(ConfirmUtil.showModal)
@@ -177,7 +177,7 @@ export default ({ navigation }) => {
     setTotal(res2.total);
     setHealthCnt(res2.data[0]?.value || 0);
     let nowA = [];
-    if (Platform.OS === 'android') {
+    if (global.os === 'android') {
       nowA = [{ value: 2 * (res2.total) / 98 }, ...(res2.data)].map(item => (item.value / ((res2.total) + 2 * (res2.total) / 98)) * 100);
 
     } else {
@@ -274,7 +274,7 @@ export default ({ navigation }) => {
   useFocusEffect(
     React.useCallback(() => {
       const backAction = () => {
-        if (Platform.OS === 'android') {
+        if (global.os === 'android') {
           NativeModules.BackHome.go();
         }
         return true;

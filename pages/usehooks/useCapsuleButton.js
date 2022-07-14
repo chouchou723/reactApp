@@ -47,7 +47,7 @@ const useCapsuleButton = (data = [], navigation) => {
             width: '80%',
             // height: getHeightDp(60)
           },
-          Platform.OS == "ios" ? { marginBottom: getHeightDp(30) } : {}]}>
+          global.os == "ios" ? { marginBottom: getHeightDp(30) } : {}]}>
           <View style={{
             flexDirection: 'row',
             borderRadius: borderRadiusValue,

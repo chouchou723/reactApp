@@ -318,7 +318,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
           paddingBottom: getHeightDp(40),
 
         },
-        Platform.OS == "ios" ? { marginTop: -getHeightDp(300) } : {}
+        global.os == "ios" ? { marginTop: -getHeightDp(300) } : {}
         ]}
       >
         <View style={[styles.operationView,

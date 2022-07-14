@@ -1,5 +1,5 @@
 import React, { useEffect, useContext, createContext } from 'react';
-import { StatusBar, View, useColorScheme, Appearance } from 'react-native';
+import { StatusBar, View, useColorScheme, Appearance, Platform } from 'react-native';
 import {
   NavigationContainer,
   DefaultTheme,
@@ -175,7 +175,7 @@ const RootRouteScreen = () => {
 
 const App = () => {
   React.useEffect(() => {
-
+    global.os = Platform.OS;
     SplashScreen.hide()
   }, [])
   return (

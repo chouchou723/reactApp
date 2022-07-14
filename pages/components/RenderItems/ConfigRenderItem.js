@@ -202,7 +202,7 @@ export default ({ data = [], tabtype = '' }) => {
         });
         return [...c]
     })
-
+    console.log(title, curProps, 'fefee')
     if (datac.length !== 0) {
         return (
             <LockTableView
