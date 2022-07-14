@@ -104,7 +104,7 @@ const EditPwd = (props) => {
         onPress={onPress}
       />
     });
-  }, [oriPwd,newPwd,confirmPwd]);
+  }, [oldpwd,oriPwd,newPwd,confirmPwd]);
 
 
 
