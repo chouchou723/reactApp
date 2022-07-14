@@ -98,7 +98,7 @@ const EditPwd = (props) => {
     navigation.setOptions({
       headerRight: () => <Button
         title="保存"
-        titleStyle={{color:colors.feishu1,fontWeight:'bold'}}
+        titleStyle={{ color: colors.feishu1, fontWeight: 'bold' }}
         type="clear"
         onPress={onPress}
       />
@@ -108,83 +108,84 @@ const EditPwd = (props) => {
 
 
   return <WaterMarkViewCom>
-    <View style={[styles.outContent,{ backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,}]} >
+    <View style={[styles.outContent,]} >
+      <View style={[styles.outContentView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+        <View style={styles.inputSty}>
+          <View style={styles.titleView}>
+            <Text style={styles.textColor}>*</Text>
+            <Text style={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>原密码</Text>
+          </View>
+          <Input
+            secureTextEntry={true}
+            inputContainerStyle={styles.inputUserPwd}
+            containerStyle={styles.text_input2}
+            inputStyle={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
+            placeholder={'请输入原密码'}
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+            onBlur={() => {
+              if (oriPwd !== oldpwd) {
+                seterr1('原密码错误')
+              } else {
+                seterr1('')
+              }
+            }}
+            onChangeText={password => setOriPwd(password)}
+            value={oriPwd}
+            textContentType={'password'}
+          />
 
-      <View style={styles.inputSty}>
-        <View style={styles.titleView}>
-          <Text style={styles.textColor}>*</Text>
-          <Text style={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>原密码</Text>
         </View>
-        <Input
-          secureTextEntry={true}
-          inputContainerStyle={styles.inputUserPwd}
-          containerStyle={styles.text_input2}
-          inputStyle={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
-          placeholder={'请输入原密码'}
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onBlur={() => {
-            if (oriPwd !== oldpwd) {
-              seterr1('原密码错误')
-            } else {
-              seterr1('')
-            }
-          }}
-          onChangeText={password => setOriPwd(password)}
-          value={oriPwd}
-          textContentType={'password'}
-        />
 
-      </View>
-
-      <Text style={styles.errFontSize}>{err1}</Text>
+        <Text style={styles.errFontSize}>{err1}</Text>
 
 
-      <View style={styles.inputSty}>
-        <View style={styles.titleView}>
-          <Text style={styles.textColor}>*</Text>
-          <Text style={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>新密码</Text>
+        <View style={styles.inputSty}>
+          <View style={styles.titleView}>
+            <Text style={styles.textColor}>*</Text>
+            <Text style={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>新密码</Text>
+          </View>
+          <Input
+            secureTextEntry={true}
+            inputContainerStyle={styles.inputUserPwd}
+            containerStyle={styles.text_input2}
+            inputStyle={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
+            placeholder={'请输入原密码'}
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+            onBlur={isValidNewPwd}
+            onChangeText={password => setNewPwd(password)}
+            value={newPwd}
+            textContentType={'password'}
+          />
         </View>
-        <Input
-          secureTextEntry={true}
-          inputContainerStyle={styles.inputUserPwd}
-          containerStyle={styles.text_input2}
-          inputStyle={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
-          placeholder={'请输入原密码'}
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onBlur={isValidNewPwd}
-          onChangeText={password => setNewPwd(password)}
-          value={newPwd}
-          textContentType={'password'}
-        />
-      </View>
-      <Text style={styles.errFontSize}>{err2}</Text>
+        <Text style={styles.errFontSize}>{err2}</Text>
 
 
-      <View style={styles.inputSty}>
-        <View style={styles.titleView}>
-          <Text style={styles.textColor}>*</Text>
-          <Text style={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>确认新密码</Text>
+        <View style={styles.inputSty}>
+          <View style={styles.titleView}>
+            <Text style={styles.textColor}>*</Text>
+            <Text style={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>确认新密码</Text>
+          </View>
+          <Input
+            secureTextEntry={true}
+            inputContainerStyle={styles.inputUserPwd}
+            containerStyle={styles.text_input2}
+            inputStyle={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
+            placeholder={'请确认新密码'}
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+            onBlur={() => {
+              if (confirmPwd !== newPwd) {
+                seterr3('两次密码不一致!')
+              } else {
+                seterr3('')
+              }
+            }}
+            onChangeText={password => setConfirmPwd(password)}
+            value={confirmPwd}
+            textContentType={'password'}
+          />
         </View>
-        <Input
-          secureTextEntry={true}
-          inputContainerStyle={styles.inputUserPwd}
-          containerStyle={styles.text_input2}
-          inputStyle={[styles.inputStyle, { color: isDarkMode ? colors.pwhite : colors.pblack }]}
-          placeholder={'请确认新密码'}
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onBlur={() => {
-            if (confirmPwd !== newPwd) {
-              seterr3('两次密码不一致!')
-            } else {
-              seterr3('')
-            }
-          }}
-          onChangeText={password => setConfirmPwd(password)}
-          value={confirmPwd}
-          textContentType={'password'}
-        />
+        <Text style={styles.errFontSize}>{err3}</Text>
       </View>
-      <Text style={styles.errFontSize}>{err3}</Text>
     </View>
   </WaterMarkViewCom>
 
@@ -195,9 +196,19 @@ export default EditPwd
 const styles = StyleSheet.create({
   outContent: {
     flex: 1,
-    paddingLeft: getWidthDp(50),
-    paddingRight: getWidthDp(50),
-    paddingTop: getHeightDp(40)
+
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  },
+  outContentView: {
+    height: getHeightDp(520),
+    width: getWidthDp(700),
+    borderRadius: 10,
+    paddingLeft: getWidthDp(30),
+    paddingRight: getWidthDp(30),
+    paddingTop: getHeightDp(20),
+    marginTop: getHeightDp(40),
+
   },
   errFontSize: {
     color: colors.critical,

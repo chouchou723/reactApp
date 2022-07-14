@@ -63,7 +63,7 @@ const RootRouteScreen = () => {
           // },
           // headerTintColor: 'black',
           // headerTitleAlign: 'center',
-          headerBackTitleVisible: false
+          headerBackTitleVisible: false,
         }}
       >
 

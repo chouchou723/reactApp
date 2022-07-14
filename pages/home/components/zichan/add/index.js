@@ -177,150 +177,150 @@ const ZhiChanAdd = (props) => {
 
 
   return <>
-    <View style={[styles.container, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]} >
-
-      <View style={styles.inputSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.requiredColor}>*</Text>
-          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产名称</Text>
-        </View>
-        <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
-          placeholder='请输入资产名称'
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onChangeText={text => {
-            if (text) {
-              seterr1('')
-            } else {
-              seterr1('资产名称必填')
-            }
-            setzcmc(text)
-          }}
-          value={zcmc}
-          errorMessage='ENTER A VALID ERROR HERE'
-        />
-      </View>
-
-      <Text style={styles.errFontSize}>{err1}</Text>
-
-
-      <View style={styles.inputSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text> </Text>
-          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>序列号</Text>
-        </View>
-        <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
-          placeholder='请输入资产序列号'
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onChangeText={text => setxlh(text)}
-          value={xlh}
-        />
-      </View>
-
-      <View style={styles.inputSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text> </Text>
-          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产IP</Text>
-        </View>
-        <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
-
-          placeholder='请输入资产IP'
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-          onChangeText={text => {
-            if (validateIP(text) || !text) {
-              seterrIp('')
-            } else {
-              seterrIp('IP格式错误')
-            }
-            setip(text)
-          }}
-          value={ip}
-        />
-      </View>
-      <Text style={styles.errFontSize}>{errIp}</Text>
-      <View style={styles.inputSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text> </Text>
-          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产U数</Text>
-        </View>
-        <TextInput
-          style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
-
-          placeholder='请输入资产U数'
-          placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
-
-          onChangeText={text => {
-            if (validatePort(text) || !text) {
-              seterrUNumber('')
-            } else {
-              seterrUNumber('请填写正确的U数')
-            }
-            setdeviceUNumber(text)
-          }}
-          value={deviceUNumber}
-        />
-      </View>
-      <Text style={styles.errFontSize}>{errUNumber}</Text>
-
-      <View style={styles.selectSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.requiredColor}>*</Text>
-          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
-          <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
-            <View style={styles.zclxView}>
-              <Text style={[styles.zclxText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
-                {(zclx || []).map(it => it?.name).join('/') || '请选择'}
-              </Text>
-              <Icon
-                name="chevron-forward-outline"
-                size={getFontDp(40)}
-                color={colors.grey4}
-                style={{ alignSelf: 'flex-end' }}
-              />
-
-            </View>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      <Text style={styles.errFontSize}>{err2}</Text>
-
-
-      <View style={styles.selectSty}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.requiredColor}>*</Text>
-          <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产厂商</Text>
-          <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
-            <View style={styles.zccsView}>
-
-              <Text style={[styles.zccsText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
-                {(zccs || []).map(it => it?.name).join('/') || '请选择'}
-              </Text>
-              <Icon
-                name="chevron-forward-outline"
-                size={getFontDp(40)}
-                color={colors.grey4}
-                style={{ alignSelf: 'flex-end' }}
-              />
-            </View>
-          </TouchableOpacity>
+    <View style={[styles.container,]} >
+      <View style={[styles.containerView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
+        <View style={styles.inputSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={styles.requiredColor}>*</Text>
+            <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产名称</Text>
+          </View>
+          <TextInput
+            style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
+            placeholder='请输入资产名称'
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+            onChangeText={text => {
+              if (text) {
+                seterr1('')
+              } else {
+                seterr1('资产名称必填')
+              }
+              setzcmc(text)
+            }}
+            value={zcmc}
+            errorMessage='ENTER A VALID ERROR HERE'
+          />
         </View>
 
+        <Text style={styles.errFontSize}>{err1}</Text>
+
+
+        <View style={styles.inputSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text> </Text>
+            <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>序列号</Text>
+          </View>
+          <TextInput
+            style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
+            placeholder='请输入资产序列号'
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+            onChangeText={text => setxlh(text)}
+            value={xlh}
+          />
+        </View>
+
+        <View style={styles.inputSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text> </Text>
+            <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产IP</Text>
+          </View>
+          <TextInput
+            style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
+
+            placeholder='请输入资产IP'
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+            onChangeText={text => {
+              if (validateIP(text) || !text) {
+                seterrIp('')
+              } else {
+                seterrIp('IP格式错误')
+              }
+              setip(text)
+            }}
+            value={ip}
+          />
+        </View>
+        <Text style={styles.errFontSize}>{errIp}</Text>
+        <View style={styles.inputSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text> </Text>
+            <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产U数</Text>
+          </View>
+          <TextInput
+            style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
+
+            placeholder='请输入资产U数'
+            placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
+
+            onChangeText={text => {
+              if (validatePort(text) || !text) {
+                seterrUNumber('')
+              } else {
+                seterrUNumber('请填写正确的U数')
+              }
+              setdeviceUNumber(text)
+            }}
+            value={deviceUNumber}
+          />
+        </View>
+        <Text style={styles.errFontSize}>{errUNumber}</Text>
+
+        <View style={styles.selectSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={styles.requiredColor}>*</Text>
+            <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
+            <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
+              <View style={styles.zclxView}>
+                <Text style={[styles.zclxText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
+                  {(zclx || []).map(it => it?.name).join('/') || '请选择'}
+                </Text>
+                <Icon
+                  name="chevron-forward-outline"
+                  size={getFontDp(40)}
+                  color={colors.grey4}
+                  style={{ alignSelf: 'flex-end' }}
+                />
+
+              </View>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <Text style={styles.errFontSize}>{err2}</Text>
+
+
+        <View style={styles.selectSty}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={styles.requiredColor}>*</Text>
+            <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产厂商</Text>
+            <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
+              <View style={styles.zccsView}>
+
+                <Text style={[styles.zccsText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
+                  {(zccs || []).map(it => it?.name).join('/') || '请选择'}
+                </Text>
+                <Icon
+                  name="chevron-forward-outline"
+                  size={getFontDp(40)}
+                  color={colors.grey4}
+                  style={{ alignSelf: 'flex-end' }}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+
+
+        </View>
+
+        <Text style={styles.errFontSize}>{err3}</Text>
+
+
+        <View style={{ marginTop: getHeightDp(50) }}>
+          <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>
+          <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
+          <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>2.此处添加的资产默认状态为已接收</Text>
+        </View>
 
       </View>
-
-      <Text style={styles.errFontSize}>{err3}</Text>
-
-
-      <View style={{ marginTop: getHeightDp(50) }}>
-        <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>
-        <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-        <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>2.此处添加的资产默认状态为已接收</Text>
-      </View>
-
-
     </View>
     <CascadePickerCom
       key={isDarkMode + 'fwf'}
@@ -366,9 +366,17 @@ const styles = StyleSheet.create({
   container: {
 
     flex: 1,
-    paddingLeft: getWidthDp(50),
-    paddingRight: getWidthDp(50),
-    paddingTop: getHeightDp(10)
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  },
+  containerView: {
+    height: getHeightDp(1000),
+    width: getWidthDp(700),
+    borderRadius: 10,
+    paddingLeft: getWidthDp(40),
+    paddingRight: getWidthDp(40),
+    paddingTop: getHeightDp(20),
+    marginTop: getHeightDp(40),
   },
   requiredColor: {
     color: colors.red,
