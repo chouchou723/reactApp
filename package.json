@@ -52,7 +52,7 @@
     "react-native-safe-area-context": "^4.1.2",
     "react-native-screens": "^3.9.0",
     "react-native-secharts": "^1.7.0",
-    "react-native-slidepicker": "^1.1.2",
+    "react-native-slidepicker": "1.2.0",
     "react-native-splash-screen": "^3.3.0",
     "react-native-swipe-list-view": "^3.2.9",
     "react-native-tab-view": "^3.1.1",

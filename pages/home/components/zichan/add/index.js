@@ -22,7 +22,7 @@ const getList = (arr, arrList = []) => {
     obj.id = item.id
     arrList.push(obj)
     if (item.children) {
-      obj.list = []
+      obj.list = [{name:'',id:0}]
       getList(item.children, obj.list)
     }
   })
@@ -37,17 +37,17 @@ const ZhiChanAdd = (props) => {
   const [xlh, setxlh] = useState('')
   const [ip, setip] = useState('')
   const [deviceUNumber, setdeviceUNumber] = useState('')
-
   const [zclx, setzclx] = useState('')
   const [zccs, setzccs] = useState('')
   const [isVisible, setIsVisible] = useState(false);
   const [zclxdata, setzclxdata] = useState([]);
   const [zccsdata, setzccsdata] = useState([]);
-  //   const [menuLevel, setmenuLevel] = useState(1);
+    const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
   const [err1, seterr1] = useState('');
   const [errIp, seterrIp] = useState('');
   const [errUNumber, seterrUNumber] = useState('');
+//   const [cascadesData,setcascadesData] = useState([])
 
   const [err2, seterr2] = useState('');
   const [err3, seterr3] = useState('');
@@ -91,26 +91,27 @@ const ZhiChanAdd = (props) => {
   const onselect = (index) => {
     setsindex(index)
     setIsVisible(true)
-    // if (index === 1) {
-    //   setmenuLevel(3)
-    // } else {
-    //   setmenuLevel(1)
-    // }
+    if (index === 1) {
+      setmenuLevel(3)
+    } else {
+      setmenuLevel(1)
+    }
   }
 
-  const cascadesData = sindex === 1 ? zclxdata : zccsdata
+const cascadesData =  sindex === 1 ? zclxdata : zccsdata
 
   const handleCancel = () => {
     setIsVisible(false)
   }
 
   const handleConfirm = (dataArray) => {
+    console.log(dataArray,'1221')
     if (sindex === 1) {
-      setzclx(dataArray)
-      seterr2('')
+        setzclx(dataArray)
+        seterr2('')
     } else {
-      setzccs(dataArray)
-      seterr3('')
+        setzccs(dataArray)
+        seterr3('')
     }
     setIsVisible(false)
   }
@@ -131,9 +132,8 @@ const ZhiChanAdd = (props) => {
     if (errIp || errUNumber) {
       return
     }
-    const deviceType = (zclx || []).map(it => it?.id)?.join('-')
-    const manufacturerId = (zccs || [])[0]?.id
-
+    const deviceType = (zclx || []).filter(ite=>ite.id).map(it => it.id)?.join('-')
+    const manufacturerId = (zccs || [])[0]?.id||''
     let formdata = new FormData();
     formdata.append('serialNum', xlh)
     formdata.append('deviceName', zcmc)
@@ -269,8 +269,8 @@ const ZhiChanAdd = (props) => {
             <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
             <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
               <View style={styles.zclxView}>
-                <Text style={[styles.zclxText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
-                  {(zclx || []).map(it => it?.name).join('/') || '请选择'}
+                <Text style={[styles.zclxText, { color: isDarkMode ? zclx.length===0?colors.grey200 :colors.greyOutline:zclx.length===0? colors.grey100 : colors.pblack }]}>
+                  {(zclx || []).filter(im=>im.id).map(it => it?.name).join('/') || '请选择'}
                 </Text>
                 <Icon
                   name="chevron-forward-outline"
@@ -294,7 +294,7 @@ const ZhiChanAdd = (props) => {
             <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
               <View style={styles.zccsView}>
 
-                <Text style={[styles.zccsText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
+                <Text style={[styles.zccsText,{ color: isDarkMode ? zccs.length===0?colors.grey200 :colors.greyOutline:zccs.length===0? colors.grey100 : colors.pblack }]}>
                   {(zccs || []).map(it => it?.name).join('/') || '请选择'}
                 </Text>
                 <Icon
@@ -327,7 +327,8 @@ const ZhiChanAdd = (props) => {
       cascadesData={cascadesData}
       handleCancel={handleCancel}
       handleConfirm={handleConfirm}
-      menuLevel={2}
+      selectValue={sindex===1?zclx:zccs}
+      menuLevel={menuLevel}
       setIsVisible={setIsVisible}
     />
   </>
@@ -382,7 +383,7 @@ const styles = StyleSheet.create({
     marginRight: getWidthDp(10)
   },
   zclxView: {
-    height: getHeightDp(30),
+    height: getHeightDp(35),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -394,7 +395,7 @@ const styles = StyleSheet.create({
     fontSize: getFontDp(30)
   },
   zccsView: {
-    height: getHeightDp(30),
+    height: getHeightDp(35),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
