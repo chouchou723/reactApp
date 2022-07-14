@@ -207,8 +207,32 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
       handleSearch(false)
     }
   }, [page, guid])
+  const jiepingbi = () => {
+    ConfirmUtil.showModal({
+      title: '取消屏蔽',
+      message: '确定要取消屏蔽该告警吗?',
+      confirmBtnName: '确定',
+      fnConfirm: cancelBlock,
+      theme: true
+    })
+    // Alert.alert(
+    //   "提示",
+    //   "确定要取消屏蔽吗?",
+    //   [
+    //     {
+    //       text: "取消",
+    //       onPress: () => console.log("Cancel Pressed"),
+    //       style: "cancel"
+    //     },
+    //     {
+    //       text: "确定", onPress: 
+    //     }
+    //   ]
+    // );
+  }
 
   const closeRow = async (rowMap, rowKey) => {//屏蔽
+    
     const url = '/warning/addUpdateShieldingRules'
     let formdata = new FormData();
     formdata.append("warnId", rowKey);
@@ -305,16 +329,16 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
           <Button
             title="取消"
             type="clear"
-            titleStyle={[styles.leftComponentTitleStyle, { fontSize: getFontDp(32) }]}
+            titleStyle={[styles.leftComponentTitleStyle, { fontSize: getFontDp(30) }]}
             onPress={handleCancle}
 
           />
-          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(32) }}>处理方案</Text>
+          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(34)}}>处理方案</Text>
           <Button
             title="确认"
             type="clear"
             onPress={handleOk}
-            titleStyle={[{ fontSize: getFontDp(32) }]}
+            titleStyle={[{ fontSize: getFontDp(30),color:colors.feishu1,fontWeight:'bold'  }]}
           />
         </View>
 

@@ -212,7 +212,7 @@ export default (props) => {
                   <Button
                     buttonStyle={{ width: getWidthDp(150) }}
                     type="clear"
-                    titleStyle={{color:colors.feishu1,fontWeight:'bold'}}
+                    titleStyle={{color:colors.feishu1,fontWeight:'bold', fontSize: getFontDp(30)}}
                     onPress={() => submitProcess()}
                     title="确定"
                   />
@@ -221,7 +221,7 @@ export default (props) => {
                   <Button
                     type="clear"
                     title='处理建议'
-                    titleStyle={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
+                    titleStyle={{ color: isDarkMode ? colors.pwhite : colors.pblack,fontSize: getFontDp(34),marginTop:-getHeightDp(5) }}
                   />
 
                 }
@@ -232,7 +232,7 @@ export default (props) => {
                     onPress={ ()=>{
                         onChangeText('')
                         setModalVisible(false)}}
-                    titleStyle={styles.leftComponentTitleStyle}
+                    titleStyle={[styles.leftComponentTitleStyle, { fontSize: getFontDp(30) }]}
                     title="取消"
                   />
                 }
