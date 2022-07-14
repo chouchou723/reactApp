@@ -386,7 +386,7 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
         rightOpenValue={-75}
         stopRightSwipe={-75}
         stopLeftSwipe={75}
-        previewRowKey={'0'}
+        // previewRowKey={'0'}
         // previewOpenValue={-10}
         // previewOpenDelay={3000}
         onRowDidOpen={onRowDidOpen}

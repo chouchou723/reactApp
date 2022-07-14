@@ -24,7 +24,7 @@ const RenderFooter = ({ showFoot }) => {
   } else if (showFoot === 0) {
     return (
       <View style={styles.footer}>
-        <Text></Text>
+        <Text style={styles.textColor}>没有更多数据了</Text>
       </View>
     );
   }
