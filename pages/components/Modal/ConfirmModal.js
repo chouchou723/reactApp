@@ -72,7 +72,7 @@ export default class ConfirmModal extends React.Component {
             <Button
               type="clear"
               title="取消"
-              titleStyle={{ color: this.state.theme ? colors.pwhite : colors.pgrey2 }}
+              titleStyle={{ color: colors.grey100 }}
               containerStyle={styles.clearContainerStyle}
               onPress={() => this.closeModal()}
             />

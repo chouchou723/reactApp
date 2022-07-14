@@ -60,7 +60,7 @@ const CascadePickerCom = ({
               confirmText: '确认',
               backgroundColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
               confirmStyle: styles.confirmStyle,
-              cancelStyle: {color: colors.grey2}
+              cancelStyle: {color: colors.grey100}
             }}
           /> : null}
       </View>

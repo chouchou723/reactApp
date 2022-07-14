@@ -6247,7 +6247,7 @@ react-native-iphone-x-helper@^1.0.3:
 
 react-native-keyboard-aware-scroll-view@^0.9.5:
   version "0.9.5"
-  resolved "https://registry.npmmirror.com/react-native-keyboard-aware-scroll-view/-/react-native-keyboard-aware-scroll-view-0.9.5.tgz#e2e9665d320c188e6b1f22f151b94eb358bf9b71"
+  resolved "https://registry.yarnpkg.com/react-native-keyboard-aware-scroll-view/-/react-native-keyboard-aware-scroll-view-0.9.5.tgz#e2e9665d320c188e6b1f22f151b94eb358bf9b71"
   integrity sha512-XwfRn+T/qBH9WjTWIBiJD2hPWg0yJvtaEw6RtPCa5/PYHabzBaWxYBOl0usXN/368BL1XktnZPh8C2lmTpOREA==
   dependencies:
     prop-types "^15.6.2"
@@ -6329,11 +6329,7 @@ react-native-size-matters@^0.4.0:
 
 react-native-slidepicker@1.2.0:
   version "1.2.0"
-<<<<<<< HEAD
-  resolved "https://registry.npmmirror.com/react-native-slidepicker/-/react-native-slidepicker-1.2.0.tgz#e9bfbb89ecbe2cab7a3bec021f28e24ff5dffaf8"
-=======
   resolved "https://registry.yarnpkg.com/react-native-slidepicker/-/react-native-slidepicker-1.2.0.tgz#e9bfbb89ecbe2cab7a3bec021f28e24ff5dffaf8"
->>>>>>> aa6785650d2e0e638f132e51c49d3140baed87de
   integrity sha512-5P86ZPkG0rbaj1Ec6jyiuX9pYuYSmx4uNd5NxKzn6J/zv0q4Lp5j7Arnc39HAn5f//xAqycX7HeDHvgGvHqVag==
 
 react-native-splash-screen@^3.3.0:

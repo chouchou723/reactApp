@@ -30,7 +30,7 @@ import { Image } from "@rneui/themed";
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { colors } from '@/config';
-import { getFontDp } from '@size';
+import { getFontDp, getWidthDp } from '@size';
 import backImg from './pages/images/back.png'
 // import Icon from 'react-native-vector-icons/Ionicons';
 // import { getFontDp, getWidthDp } from '@size';
@@ -72,29 +72,30 @@ const RootRouteScreen = () => {
           // headerTintColor: 'black',
           // headerTitleAlign: 'center',
           headerBackTitleVisible: false,
+          headerBackVisible:false,
           // headerBackImageSource: require('./imgs/d.png')
           headerLeft: () => {
 
-            return (
-              <TouchableOpacity
-                activeOpacity={1}
-                underlayColor="#DDDDDD"
-                onPress={() => navigation.goBack()}
-              >
-                <Image
-                  source={backImg}
-                  style={{ width: 30, height: 30 }}
-                //PlaceholderContent={<ActivityIndicator />}
-                />
-              </TouchableOpacity>
-            )
+            // return (
+            //   <TouchableOpacity
+            //     activeOpacity={1}
+            //     underlayColor="#DDDDDD"
+            //     onPress={() => navigation.goBack()}
+            //   >
+            //     <Image
+            //       source={backImg}
+            //       style={{ width: 30, height: 30 }}
+            //     //PlaceholderContent={<ActivityIndicator />}
+            //     />
+            //   </TouchableOpacity>
+            // )
 
 
             return <Icon
-
-              name="arrow-back-outline"
-              size={getFontDp(50)}
-              // color={colors.grey3}
+              name="md-chevron-back-sharp"
+              size={getFontDp(60)}
+              style={{marginRight:getWidthDp(20)}}
+              color={colors.feishu1}
               onPress={() => navigation.goBack()}
             />
           }

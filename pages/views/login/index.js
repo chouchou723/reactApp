@@ -546,7 +546,7 @@ function Login(props) {
               type="clear"
               title="取消"
               titleStyle={{
-                color: colors.pgrey2,
+                color: colors.grey100,
               }}
               containerStyle={{ flex: 1, justifyContent: 'center' }}
               onPress={() => {

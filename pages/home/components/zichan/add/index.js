@@ -181,7 +181,7 @@ const ZhiChanAdd = (props) => {
 
     <>
 
-      <KeyboardAwareScrollView>
+      <KeyboardAwareScrollView keyboardShouldPersistTaps={'always'}>
         <View style={[styles.container,]} >
           <View style={[styles.containerView, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, }]}>
             <View style={styles.inputSty}>
@@ -274,8 +274,9 @@ const ZhiChanAdd = (props) => {
                 <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
                   <View style={styles.zclxView}>
-                    <Text style={[styles.zclxText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
-                      {(zclx || []).map(it => it?.name).join('/') || '请选择'}
+                      <Text style={[styles.zclxText, { color: isDarkMode ? zclx.length===0?colors.grey200 :colors.greyOutline:zclx.length===0? colors.grey100 : colors.pblack }]}>
+                  {(zclx || []).filter(im=>im.id).map(it => it?.name).join('/') || '请选择'}
+
                     </Text>
                     <Icon
                       name="chevron-forward-outline"
@@ -299,7 +300,7 @@ const ZhiChanAdd = (props) => {
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
                   <View style={styles.zccsView}>
 
-                    <Text style={[styles.zccsText, { color: isDarkMode ? colors.greyOutline : colors.grey100 }]}>
+                  <Text style={[styles.zccsText,{ color: isDarkMode ? zccs.length===0?colors.grey200 :colors.greyOutline:zccs.length===0? colors.grey100 : colors.pblack }]}>
                       {(zccs || []).map(it => it?.name).join('/') || '请选择'}
                     </Text>
 
@@ -332,7 +333,8 @@ const ZhiChanAdd = (props) => {
         cascadesData={cascadesData}
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
-        menuLevel={2}
+        menuLevel={menuLevel}
+        selectValue={sindex===1?zclx:zccs}
         setIsVisible={setIsVisible}
       />
     </>
