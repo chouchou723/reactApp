@@ -37,6 +37,7 @@ import { openSettings, PERMISSIONS, request } from 'react-native-permissions';
 import { useBottomAnimatedHooks, userInfohooks } from '@usehooks';
 import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 import { HeaderTool } from '@/components/Header';
+import { color } from 'react-native-reanimated';
 
 
 const RenderItem = ({ index, item, total, colorList }) => {
@@ -291,6 +292,7 @@ export default ({ navigation }) => {
       ref={scrollViewRef}
       style={{
         flex: 1,
+        backgroundColor:isDarkMode?colors.dkGreyBg:colors.bgwhitep9
       }}
       showsVerticalScrollIndicator={false}
 

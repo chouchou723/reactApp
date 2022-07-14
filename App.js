@@ -1,5 +1,5 @@
 import React, { useEffect, useContext, createContext } from 'react';
-import { StatusBar, View, useColorScheme, Appearance, Platform } from 'react-native';
+import { StatusBar, View, useColorScheme, Appearance, Platform,Image } from 'react-native';
 import {
   NavigationContainer,
   DefaultTheme,
@@ -24,22 +24,22 @@ import EditPwd from '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
 // import { GlobalContext, GlobalProvider } from './globalContext'
 import { AlertModal, ConfirmModal, CustomDrawerContent, MyLoading } from '@components/Modal'
-import AsyncStorage from '@react-native-community/async-storage';
-import { ColorSchemeProvider, DynamicValue, useDynamicValue, useDarkMode } from 'react-native-dynamic'
-
+// import AsyncStorage from '@react-native-community/async-storage';
+import {  useDynamicValue, useDarkMode } from 'react-native-dynamic'
+// import Icon from 'react-native-vector-icons/Ionicons';
+// import { getFontDp, getWidthDp } from '@size';
+// import { colors } from '@/config';
 // import { defaultTheme } from '@rneui/base';
-
+// import Icon from 'react-native-vector-icons/Feather';
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
 
 // setCustomText();
-
 const RootRouteScreen = () => {
   const isDarkMode = useDarkMode()
   const { bottom } = useSafeAreaInsets();
   global.deviceBottom = bottom;
   // console.log( global.token'roooooooooooooooot')
-
 
   return (
     <SafeAreaProvider initialMetrics={null}>
@@ -144,7 +144,7 @@ const RootRouteScreen = () => {
           //   component={ZhiChanAdd}
           component={EditPwd}
 
-          options={{ headerShown: true, title: '修改密码' }}
+          options={{ headerShown: true, title: '修改密码', }}
         />
         <Stack.Screen
           name="aboutApp"
