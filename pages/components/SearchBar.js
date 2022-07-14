@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   TextInput,
@@ -20,7 +20,7 @@ export default ({
   onChangeText,
   placeholder
 }) => {
-
+const [inputValue,setInputValue] = useState('')
   const navigation = useNavigation()
   const inputRef = useRef(null)
   const isDarkMode = useDarkMode()
@@ -32,8 +32,14 @@ export default ({
   }
 
   useEffect(() => {
-    getfocus()
-  }, [])
+    if(!inputValue&&!value){
+        getfocus()
+    }
+    // console.log(value,inputValue,'9999')
+    if(value){
+        setInputValue(value)
+    }
+  }, [value])
 
   return (
     <View style={styles.container}>
@@ -45,19 +51,17 @@ export default ({
           color={colors.grey3}
         />
         <TextInput
-          autoFocus={true}
-          value={value}
-          onChangeText={onChangeText}
+          value={inputValue}
+          onChangeText={(text)=>{setInputValue(text);}}
           ref={inputRef}
-          blurOnSubmit={true}
           underlineColorAndroid="transparent"
           placeholder={placeholder}
           placeholderTextColor={useDynamicValue(colors.grey4, colors.grey3)}
           style={[styles.TextInputSty,{color:isDarkMode?colors.pwhite:colors.pblack}]}
-          onSubmitEditing={onSubmitEditing}
+          onSubmitEditing={(e)=>onSubmitEditing(e.nativeEvent.text)}
         >
         </TextInput>
-        {value?(  <TouchableOpacity
+        {inputValue?(  <TouchableOpacity
          onPress={() => {
           handleClearInput()
           getfocus()

@@ -23,7 +23,7 @@ const getList = (arr, arrList = []) => {
     obj.id = item.id
     arrList.push(obj)
     if (item.children) {
-      obj.list = []
+      obj.list = [{ name: '', id: 0 }]
       getList(item.children, obj.list)
     }
   })
@@ -38,17 +38,17 @@ const ZhiChanAdd = (props) => {
   const [xlh, setxlh] = useState('')
   const [ip, setip] = useState('')
   const [deviceUNumber, setdeviceUNumber] = useState('')
-
   const [zclx, setzclx] = useState('')
   const [zccs, setzccs] = useState('')
   const [isVisible, setIsVisible] = useState(false);
   const [zclxdata, setzclxdata] = useState([]);
   const [zccsdata, setzccsdata] = useState([]);
-  //   const [menuLevel, setmenuLevel] = useState(1);
+  const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
   const [err1, seterr1] = useState('');
   const [errIp, seterrIp] = useState('');
   const [errUNumber, seterrUNumber] = useState('');
+  //   const [cascadesData,setcascadesData] = useState([])
 
   const [err2, seterr2] = useState('');
   const [err3, seterr3] = useState('');
@@ -92,11 +92,11 @@ const ZhiChanAdd = (props) => {
   const onselect = (index) => {
     setsindex(index)
     setIsVisible(true)
-    // if (index === 1) {
-    //   setmenuLevel(3)
-    // } else {
-    //   setmenuLevel(1)
-    // }
+    if (index === 1) {
+      setmenuLevel(3)
+    } else {
+      setmenuLevel(1)
+    }
   }
 
   const cascadesData = sindex === 1 ? zclxdata : zccsdata
@@ -106,6 +106,7 @@ const ZhiChanAdd = (props) => {
   }
 
   const handleConfirm = (dataArray) => {
+    console.log(dataArray, '1221')
     if (sindex === 1) {
       setzclx(dataArray)
       seterr2('')
@@ -132,9 +133,8 @@ const ZhiChanAdd = (props) => {
     if (errIp || errUNumber) {
       return
     }
-    const deviceType = (zclx || []).map(it => it?.id)?.join('-')
-    const manufacturerId = (zccs || [])[0]?.id
-
+    const deviceType = (zclx || []).filter(ite => ite.id).map(it => it.id)?.join('-')
+    const manufacturerId = (zccs || [])[0]?.id || ''
     let formdata = new FormData();
     formdata.append('serialNum', xlh)
     formdata.append('deviceName', zcmc)
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     marginRight: getWidthDp(10)
   },
   zclxView: {
-    height: getHeightDp(30),
+    height: getHeightDp(35),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -399,7 +399,7 @@ const styles = StyleSheet.create({
     fontSize: getFontDp(30)
   },
   zccsView: {
-    height: getHeightDp(30),
+    height: getHeightDp(35),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

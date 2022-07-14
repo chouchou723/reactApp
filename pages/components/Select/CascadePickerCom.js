@@ -17,7 +17,8 @@ const CascadePickerCom = ({
   cascadesData,
   handleCancel,
   handleConfirm,
-  menuLevel
+  menuLevel,
+  selectValue
 }) => {
   const isDarkMode = useDarkMode()
   return (
@@ -42,6 +43,7 @@ const CascadePickerCom = ({
             cancel={handleCancel}
             confirm={handleConfirm}
             pickerDeep={menuLevel}
+            values={selectValue}
             pickerStyle={{
                 visibleNum: 5,
                 activeBgOpacity: 0.5,

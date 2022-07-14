@@ -3,7 +3,7 @@ import {
   View,
   FlatList,
   TouchableOpacity, StyleSheet,
-  Dimensions
+  Dimensions,ScrollView
 } from 'react-native';
 import { Text, Header } from '@rneui/themed';
 import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
@@ -56,9 +56,9 @@ export default (props) => {
         setHistoryContent(result.split(','))
       }
     })
-  }, [])
+  }, [inputv])
 
-  const handleSearch = (searchv = '') => {
+  const handleSearch = (searchv = '',type='') => {//type标记翻页时才进行...,不然替换data
     const getData = async () => {
       let url
       if (from === FROM.ZICHAN) {
@@ -85,7 +85,8 @@ export default (props) => {
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
       setCount(res.count)
-      setData([...data, ...res.data])
+      type&&setData([...data, ...res.data])
+      !type&&setData([...res.data])
       setShowFoot(0)
       setPage(page)
     }
@@ -94,7 +95,7 @@ export default (props) => {
 
   useEffect(() => {
     if (inputv) {
-      handleSearch()
+      handleSearch('','page')
     }
   }, [page])
 
@@ -112,10 +113,11 @@ export default (props) => {
     }
   }
 
-  const onSubmitEditing = () => {
-    if (inputv) {
-      handleSearch()
-      saveHistorySearchContent(from, inputv)
+  const onSubmitEditing = (input) => {
+    if (input) {
+        setInputv(input)
+      handleSearch(input)
+      saveHistorySearchContent(from, input)
     }
   }
 
@@ -172,13 +174,15 @@ export default (props) => {
           }}
            
         />
-        {/* {count > 0 ?
+        {(count > 0||historyContent.length==0)||inputv ?
           null :
           <View style={{
             width: '100%',
             position: 'absolute',
-            top: getHeightDp(180),
-            zIndex: 2
+            top: getHeightDp(200),
+            paddingLeft:getWidthDp(40),
+            paddingRight:getWidthDp(40),
+            zIndex: 2,
           }}>
             <View style={{
               width: '95%',
@@ -191,7 +195,9 @@ export default (props) => {
               <Text style={styles.textHis}>搜索历史</Text>
               <Icon onPress={handleDeleteHis} size={getFontDp(30)} name="trash-outline" style={{ color: 'black' }} />
             </View>
-
+<ScrollView   style={[{
+        height: getHeightDp(132),
+      }]}>
             <View style={{
               width: '95%',
               alignSelf: 'center',
@@ -200,7 +206,7 @@ export default (props) => {
               flexWrap: 'wrap'
             }}>
               {historyContent
-                .slice(0, isOpen ? historyContent.length - 1 : 5)
+                .slice(0,  10)
                 .map((content, index) =>
                   <TouchableOpacity key={index} onPress={() => handleSearchByHis(content)}>
                     <View style={{
@@ -218,7 +224,7 @@ export default (props) => {
 
 
                 )}
-                {
+                {/* {
                  historyContent.length>3?(   <Icon
                     style={{ marginLeft: getWidthDp(5), color: 'black' }}
                     onPress={() => setIsOpen(!isOpen)}
@@ -226,12 +232,12 @@ export default (props) => {
                     name={isOpen ? "chevron-up-sharp" : "chevron-down-sharp"}>
     
                   </Icon>):(null)   
-                }
+                } */}
            
             </View>
-
+            </ScrollView>
           </View>
-        } */}
+        }
 
 
         <FlatList

@@ -384,9 +384,11 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
         renderHiddenItem={renderHiddenItem}
         leftOpenValue={75}
         rightOpenValue={-75}
-        previewRowKey={'0'}
-        previewOpenValue={-40}
-        previewOpenDelay={3000}
+        stopRightSwipe={-75}
+        stopLeftSwipe={75}
+        // previewRowKey={'0'}
+        // previewOpenValue={-10}
+        // previewOpenDelay={3000}
         onRowDidOpen={onRowDidOpen}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.08}
