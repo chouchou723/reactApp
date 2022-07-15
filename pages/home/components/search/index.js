@@ -3,7 +3,7 @@ import {
   View,
   FlatList,
   TouchableOpacity, StyleSheet,
-  Dimensions,ScrollView
+  Dimensions, ScrollView
 } from 'react-native';
 import { Text, Header } from '@rneui/themed';
 import { fetchApi, saveHistorySearchContent, getHistorySearchContent, removeHistorySearchContent, LoadingUtil } from '@utils'
@@ -25,8 +25,8 @@ const FROM = {
 
 // const zichan jiance gaojing
 export default (props) => {
-  const {top,bottom} = useSafeAreaInsets();
-  const {  route: { params: { from } } } = props
+  const { top, bottom } = useSafeAreaInsets();
+  const { route: { params: { from } } } = props
   const navigation = useNavigation()
   const [inputv, setInputv] = useState('')
   const [count, setCount] = useState(0)
@@ -60,7 +60,7 @@ export default (props) => {
     })
   }, [inputv])
 
-  const handleSearch = (searchv = '',type='') => {//type标记翻页时才进行...,不然替换data
+  const handleSearch = (searchv = '', type = '') => {//type标记翻页时才进行...,不然替换data
     const getData = async () => {
       let url
       if (from === FROM.ZICHAN) {
@@ -86,11 +86,11 @@ export default (props) => {
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
       setCount(res.count)
-      type&&setData([...data, ...res.data])
-      !type&&setData([...res.data])
+      type && setData([...data, ...res.data])
+      !type && setData([...res.data])
       setShowFoot(0)
-    //   setPage(page)
-      if (page===1&&scrollRef?.current?.scrollToOffset) {
+      //   setPage(page)
+      if (page === 1 && scrollRef?.current?.scrollToOffset) {
         scrollRef.current.scrollToOffset({ offset: 0 })
       }
     }
@@ -99,14 +99,14 @@ export default (props) => {
 
   useEffect(() => {
     if (inputv) {
-      handleSearch('','page')
+      handleSearch('', 'page')
     }
   }, [page])
 
   const onEndReached = () => {
-    console.log(page,count,123)
-      //如果是正在加载中或没有更多数据了，则返回
-      if (showFoot != 0) {
+    console.log(page, count, 123)
+    //如果是正在加载中或没有更多数据了，则返回
+    if (showFoot != 0) {
       return;
     }
     //如果当前页大于或等于总页数，那就是到最后一页了，返回
@@ -120,11 +120,11 @@ export default (props) => {
 
   const onSubmitEditing = (input) => {
     if (input) {
-        setPage(1)
-        setCount(0)
-        setData([])
-        setShowFoot(0)
-        setInputv(input)
+      setPage(1)
+      setCount(0)
+      setData([])
+      setShowFoot(0)
+      setInputv(input)
       handleSearch(input)
       saveHistorySearchContent(from, input)
     }
@@ -154,44 +154,47 @@ export default (props) => {
       <View style={styles.container}>
         <Header
           statusBarProps={{ backgroundColor: isDarkMode ? colors.greyheader : colors.pwhite }}
-         
-          ViewComponent={()=>{
-            return <View style={{paddingTop:top+getHeightDp(30),flexDirection:'row',paddingLeft:getWidthDp(40),paddingBottom:getHeightDp(20),
-            backgroundColor:isDarkMode ?colors.greyheader:colors.pwhite}}>
-                <SearchBar
-            value={inputv}
-            onChangeText={v => setInputv(v)}
-            placeholder={placeholder}
-            onSubmitEditing={onSubmitEditing}
-            handleClearInput={handleClearInput}
-          />
-           <TouchableOpacity
-            onPress={() => {
-              handleClearInput()
-              navigation.goBack()
+
+          ViewComponent={() => {
+            return <View style={{
+              paddingTop: top + getHeightDp(30), flexDirection: 'row', paddingLeft: getWidthDp(40), paddingBottom: getHeightDp(20),
+              backgroundColor: isDarkMode ? colors.greyheader : colors.pwhite,
+              zIndex: 999
             }}>
-            <View style={{
-              width:getWidthDp(80),
-              height:getHeightDp(60),
-              justifyContent:'center',
-              alignItems:'center'
-            }}>
-              <Text style={styles.textColor}>取消</Text>
+              <SearchBar
+                value={inputv}
+                onChangeText={v => setInputv(v)}
+                placeholder={placeholder}
+                onSubmitEditing={onSubmitEditing}
+                handleClearInput={handleClearInput}
+              />
+              <TouchableOpacity
+                onPress={() => {
+                  handleClearInput()
+                  navigation.goBack()
+                }}>
+                <View style={{
+                  width: getWidthDp(80),
+                  height: getHeightDp(60),
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}>
+                  <Text style={styles.textColor}>取消</Text>
+                </View>
+              </TouchableOpacity>
             </View>
-          </TouchableOpacity>
-              </View>
-            
+
           }}
-           
+
         />
-        {(count > 0||historyContent.length==0)||inputv ?
+        {(count > 0 || historyContent.length == 0) || inputv ?
           null :
           <View style={{
             width: '100%',
             position: 'absolute',
             top: getHeightDp(200),
-            paddingLeft:getWidthDp(40),
-            paddingRight:getWidthDp(40),
+            paddingLeft: getWidthDp(40),
+            paddingRight: getWidthDp(40),
             zIndex: 2,
           }}>
             <View style={{
@@ -205,35 +208,35 @@ export default (props) => {
               <Text style={styles.textHis}>搜索历史</Text>
               <Icon onPress={handleDeleteHis} size={getFontDp(30)} name="trash-outline" style={{ color: 'black' }} />
             </View>
-<ScrollView  keyboardShouldPersistTaps={'always'} style={[{
-        height: getHeightDp(132),
-      }]}>
-            <View style={{
-              width: '95%',
-              alignSelf: 'center',
-              flexDirection: 'row',
-              alignItems: 'center',
-              flexWrap: 'wrap'
-            }}>
-              {historyContent
-                .slice(0,  10)
-                .map((content, index) =>
-                  <TouchableOpacity key={index} keyboardShouldPersistTaps={'handled'} onPress={() => handleSearchByHis(content)}>
-                    <View style={{
-                      padding: getHeightDp(5),
-                      margin: '5%',
-                      backgroundColor: colors.white,
-                      borderRadius: 5,
-                      minWidth: getWidthDp(30),
-                      justifyContent: 'center',
-                      alignItems: 'center'
-                    }}>
-                      <Text style={{ color: colors.grey1 }}>{content}</Text>
-                    </View>
-                  </TouchableOpacity>
+            <ScrollView keyboardShouldPersistTaps={'always'} style={[{
+              height: getHeightDp(132),
+            }]}>
+              <View style={{
+                width: '95%',
+                alignSelf: 'center',
+                flexDirection: 'row',
+                alignItems: 'center',
+                flexWrap: 'wrap'
+              }}>
+                {historyContent
+                  .slice(0, 10)
+                  .map((content, index) =>
+                    <TouchableOpacity key={index} keyboardShouldPersistTaps={'handled'} onPress={() => handleSearchByHis(content)}>
+                      <View style={{
+                        padding: getHeightDp(5),
+                        margin: '5%',
+                        backgroundColor: colors.white,
+                        borderRadius: 5,
+                        minWidth: getWidthDp(30),
+                        justifyContent: 'center',
+                        alignItems: 'center'
+                      }}>
+                        <Text style={{ color: colors.grey1 }}>{content}</Text>
+                      </View>
+                    </TouchableOpacity>
 
 
-                )}
+                  )}
                 {/* {
                  historyContent.length>3?(   <Icon
                     style={{ marginLeft: getWidthDp(5), color: 'black' }}
@@ -243,25 +246,25 @@ export default (props) => {
     
                   </Icon>):(null)   
                 } */}
-           
-            </View>
+
+              </View>
             </ScrollView>
           </View>
         }
 
-{data.length===0?(<Empty  isBottom={false} />):( <FlatList
+        {data.length === 0 ? (<Empty isBottom={false} />) : (<FlatList
           ref={scrollRef}
           showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
-          ListHeaderComponent={<Count count={count}/>}
-        //   ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
+          ListHeaderComponent={<Count count={count} />}
+          //   ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
           onEndReachedThreshold={0.08}
           data={data}
-          renderItem={({ item,index }, isDark = isDarkMode) => renderItem(item, isDark,index)}
+          renderItem={({ item, index }, isDark = isDarkMode) => renderItem(item, isDark, index)}
           keyExtractor={item => item.id}
           ListFooterComponent={<RenderFooter showFoot={showFoot} />}
         />)}
-       
+
       </View>
     </>
   );
@@ -282,6 +285,6 @@ const styles = StyleSheet.create({
   },
   textColor: {
     color: colors.feishu1,
-    fontSize:getFontDp(30)
+    fontSize: getFontDp(30)
   }
 })
