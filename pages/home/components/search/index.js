@@ -159,7 +159,7 @@ export default (props) => {
             return <View style={{
               paddingTop: top + getHeightDp(30), flexDirection: 'row', paddingLeft: getWidthDp(40), paddingBottom: getHeightDp(20),
               backgroundColor: isDarkMode ? colors.greyheader : colors.pwhite,
-              zIndex: 999
+              zIndex: 1
             }}>
               <SearchBar
                 value={inputv}
