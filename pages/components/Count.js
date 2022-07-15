@@ -14,20 +14,19 @@ import Lottie from 'lottie-react-native';
 // import { getWidthDp } from "@size";
 
 
-export default ({ count = 0,  }) => {
+export default ({ count = 0,type=''  }) => {
   return (
-    <View style={styles.container}><Text style={styles.textSty}>共{count}条</Text></View>
+    <View style={[styles.container,{paddingBottom:type?getHeightDp(10):0}]}><Text style={styles.textSty}>共{count}条</Text></View>
   )
 }
 
 const styles = StyleSheet.create({
   container: {
-    paddingLeft:getWidthDp(40),
-    alignItems: 'flex-start',
+    alignItems: 'center',
     justifyContent:"center",
     marginTop:getHeightDp(10)
   },
   textSty: {
-    color: colors.grey2
+    color: colors.grey100
   }
 })

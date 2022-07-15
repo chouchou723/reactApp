@@ -16,6 +16,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { colors } from '@config';
 import { navigate } from '../../../../RootNavigation';
 import { useDarkMode } from 'react-native-dynamic';
+import Count from '@/components/Count';
 
 
 export default function SwipeListViewCom({ guid, setRefreshurl }) {
@@ -122,6 +123,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
   );
 
   const renderHiddenItem = (data, rowMap) => (
+    
     <View style={[styles.rowBack, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.underlayColor, }]}>
       {/* <Text>Left</Text> */}
       <TouchableOpacity
@@ -367,8 +369,7 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
 
       </Overlay >
 
-
-      <SwipeListView
+{data.length===0?(<Empty isBottom={false} />):(<SwipeListView
         data={data}
         renderItem={renderItem}
         refreshControl={
@@ -381,6 +382,7 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
             }}
           />
         }
+        ListHeaderComponent={<Count count={count} type="info"/>}
         renderHiddenItem={renderHiddenItem}
         leftOpenValue={75}
         rightOpenValue={-75}
@@ -394,8 +396,9 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
         onEndReachedThreshold={0.08}
         keyExtractor={item => item.id}
         ListFooterComponent={renderFooter}
-        ListEmptyComponent={<Empty isBottom={false} />}
-      />
+        // ListEmptyComponent={<Empty isBottom={false} />}
+      />)}
+      
     </View >
   );
 }

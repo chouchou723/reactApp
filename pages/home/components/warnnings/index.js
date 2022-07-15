@@ -64,9 +64,9 @@ export default (props) => {
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
     }
-    if (scrollRef?.current?.scrollToOffset) {
-      scrollRef.current.scrollToOffset({ offset: 0 })
-    }
+    // if (scrollRef?.current?.scrollToOffset) {
+    //   scrollRef.current.scrollToOffset({ offset: 0 })
+    // }
     conditionsRef.current = {
       warnLevel: undefined,
       deviceType: undefined,
