@@ -590,7 +590,7 @@ function Login(props) {
         }}
       >
         <View style={{
-          width: getWidthDp(650), marginTop: mtpx - top,
+          width: getWidthDp(650), marginTop: platform === 'ios' ? mtpx - top - getHeightDp(8) : mtpx - top,
           height: getHeightDp(1000),
         }}>
           <Icon
@@ -601,7 +601,7 @@ function Login(props) {
               right: getWidthDp(50),
             }}
             name="gear"
-            size={getFontDp(50)}
+            size={getFontDp(60)}
             color={colors.grey500}
             onPress={switchModal}
           />
