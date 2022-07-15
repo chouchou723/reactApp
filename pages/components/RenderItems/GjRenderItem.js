@@ -26,11 +26,12 @@ const warnTypeObj = {
   Minor: "轻微",
 }
 
-export default (renderProps, isDarkMode) => {
+export default (renderProps, isDarkMode,index) => {
   const { deviceName, ip, message, createTime, severity, objectName } = renderProps
   return (
       <Card
-        containerStyle={[styles.cardTitle, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite }]}
+        containerStyle={[styles.cardTitle, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+            marginTop:index===0?getHeightDp(10):getHeightDp(25) }]}
       >
     <TouchableOpacity
       activeOpacity={0.6}

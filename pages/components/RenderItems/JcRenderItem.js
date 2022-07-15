@@ -13,13 +13,14 @@ import { colors } from '@config';
 import { getHeightDp, getFontDp, getWidthDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
-export default (renderProps, isDarkMode) => {
+export default (renderProps, isDarkMode,index) => {
   const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType } = renderProps
   return (
     <Card
       containerStyle={{
         borderRadius: 10, elevation: 5, borderWidth: 0,
-        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite
+        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+        marginTop:index===0?getHeightDp(10):getHeightDp(25)
       }}>
       <TouchableOpacity
         activeOpacity={0.6}

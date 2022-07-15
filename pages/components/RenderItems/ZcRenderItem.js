@@ -12,8 +12,7 @@ import { colors } from '@config';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
-export default (renderProps,isDarkMode) => {
-    console.log(isDarkMode,999)
+export default (renderProps,isDarkMode,index) => {
     // const isDarkMode = useDarkMode()
   const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
 
@@ -30,7 +29,7 @@ export default (renderProps,isDarkMode) => {
   const dt = deviceType.split('-')[0];
   const color = colorList[dt]
   return (
-      <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite}]}>
+      <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite,marginTop:index===0?getHeightDp(10):getHeightDp(25)}]}>
           <TouchableOpacity
             activeOpacity={0.6}
             onPress={() => navigate('zichan_details', { guid: guid })}>

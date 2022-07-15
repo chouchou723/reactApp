@@ -8,23 +8,23 @@ import { Text } from '@rneui/themed';
 import { getHeightDp } from '@size';
 import { colors } from '@config';
 
-const RenderFooter = ({ showFoot }) => {
+const RenderFooter = ({ showFoot,type='' }) => {
+    const footHight = type?getHeightDp(60):0;
   if (showFoot === 1) {
     return (
-      <View style={styles.footer}>
+      <View style={[styles.footer,{marginBottom:footHight}]}>
         <Text style={styles.textColor}>没有更多数据了</Text>
       </View>
     );
   } else if (showFoot === 2) {
     return (
-      <View style={styles.footer}>
+        <View style={[styles.footer,{marginBottom:footHight}]}>
         <Text style={styles.textColor}>正在加载更多数据...</Text>
       </View>
     );
   } else if (showFoot === 0) {
     return (
-      <View style={styles.footer}>
-        <Text style={styles.textColor}>没有更多数据了</Text>
+        <View style={[styles.footer,{marginBottom:footHight}]}>
       </View>
     );
   }

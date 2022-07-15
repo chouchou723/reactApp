@@ -16,6 +16,7 @@ import { GjRenderItem, RenderFooter } from '@components/RenderItems';
 import { useBackActionHooks, useBackCloseOpen, useBottomAnimatedHooks } from '@usehooks';
 import { useDarkMode } from 'react-native-dynamic';
 import { getHeightDp } from '@size';
+import Count from '@/components/Count';
 const getList = (arr, arrList = []) => {
   arr.map(item => {
     const obj = {}
@@ -190,7 +191,9 @@ export default (props) => {
         closeModal={() => setIsOpen(false)}
       />
     });
-  }, [isOpen, state, filterNum, compositeAnim]);
+  }, [
+    // isOpen, state, filterNum, compositeAnim
+]);
 
   const handleSubmitSearch = () => {
     const num = !!conditionsRef.current.warnLevel
@@ -226,27 +229,31 @@ export default (props) => {
           handleSubmitSearch={handleSubmitSearch}
           conditions={conditionsRef.current}
         />
-        <FlatList
-          ref={scrollRef}
-          showsVerticalScrollIndicator={false}
-          onEndReached={onEndReached}
-          onEndReachedThreshold={0.08}
-          data={data}
-          ListEmptyComponent={<Empty otherHeight={45} />}
-          renderItem={({ item }, isDark = isDarkMode) => GjRenderItem(item, isDark)}
-          keyExtractor={item => item.id}
-          ListFooterComponent={<RenderFooter showFoot={showFoot} />}
-          refreshControl={
-            <RefreshControl
-              title="正在加载中……"
-              colors={[colors.blue200, colors.blue]}
-              refreshing={isrefresh}
-              onRefresh={() => {
-                handleSearch(true)
-              }}
+        {data.length===0?(<Empty otherHeight={45} />):(
+              <FlatList
+              ref={scrollRef}
+              showsVerticalScrollIndicator={false}
+              onEndReached={onEndReached}
+              onEndReachedThreshold={0.08}
+              data={data}
+              ListHeaderComponent={<Count count={count}/>}
+            //   ListEmptyComponent={<Empty otherHeight={45} />}
+              renderItem={({ item,index }, isDark = isDarkMode) => GjRenderItem(item, isDark,index)}
+              keyExtractor={item => item.id}
+              ListFooterComponent={<RenderFooter showFoot={showFoot} />}
+              refreshControl={
+                <RefreshControl
+                  title="正在加载中……"
+                  colors={[colors.blue200, colors.blue]}
+                  refreshing={isrefresh}
+                  onRefresh={() => {
+                    handleSearch(true)
+                  }}
+                />
+              }
             />
-          }
-        />
+        )}
+      
       </View>
     </WaterMarkViewCom>
 

@@ -15,6 +15,7 @@ import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem } from '@compone
 import { useDarkMode } from 'react-native-dynamic';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Count from '@/components/Count';
 
 const FROM = {
   ZICHAN: 'zichan',
@@ -35,6 +36,7 @@ export default (props) => {
   const [historyContent, setHistoryContent] = useState([])
   const [isOpen, setIsOpen] = useState(false)
   const isDarkMode = useDarkMode()
+  const scrollRef = useRef(null)
 
 
   const renderItem = {
@@ -80,7 +82,6 @@ export default (props) => {
         }
       }
 
-
       LoadingUtil.showLoading()
       const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
@@ -88,7 +89,10 @@ export default (props) => {
       type&&setData([...data, ...res.data])
       !type&&setData([...res.data])
       setShowFoot(0)
-      setPage(page)
+    //   setPage(page)
+      if (page===1&&scrollRef?.current?.scrollToOffset) {
+        scrollRef.current.scrollToOffset({ offset: 0 })
+      }
     }
     getData()
   }
@@ -100,8 +104,9 @@ export default (props) => {
   }, [page])
 
   const onEndReached = () => {
-    //如果是正在加载中或没有更多数据了，则返回
-    if (showFoot != 0) {
+    console.log(page,count,123)
+      //如果是正在加载中或没有更多数据了，则返回
+      if (showFoot != 0) {
       return;
     }
     //如果当前页大于或等于总页数，那就是到最后一页了，返回
@@ -115,6 +120,10 @@ export default (props) => {
 
   const onSubmitEditing = (input) => {
     if (input) {
+        setPage(1)
+        setCount(0)
+        setData([])
+        setShowFoot(0)
         setInputv(input)
       handleSearch(input)
       saveHistorySearchContent(from, input)
@@ -130,8 +139,9 @@ export default (props) => {
   }
 
   const handleSearchByHis = (contentv) => {
-    handleSearch(contentv)
+    setPage(1)
     setInputv(contentv)
+    handleSearch(contentv)
   }
 
   const handleDeleteHis = () => {
@@ -239,17 +249,19 @@ export default (props) => {
           </View>
         }
 
-
-        <FlatList
+{data.length===0?(<Empty  isBottom={false} />):( <FlatList
+          ref={scrollRef}
           showsVerticalScrollIndicator={false}
           onEndReached={onEndReached}
-          ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
+          ListHeaderComponent={<Count count={count}/>}
+        //   ListEmptyComponent={<Empty otherHeight={getHeightDp(150)} isBottom={false} />}
           onEndReachedThreshold={0.08}
           data={data}
-          renderItem={({ item }, isDark = isDarkMode) => renderItem(item, isDark)}
+          renderItem={({ item,index }, isDark = isDarkMode) => renderItem(item, isDark,index)}
           keyExtractor={item => item.id}
           ListFooterComponent={<RenderFooter showFoot={showFoot} />}
-        />
+        />)}
+       
       </View>
     </>
   );

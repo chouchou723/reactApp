@@ -17,6 +17,7 @@ import { WaterMarkViewCom, Empty } from '@components'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { DynamicValue, useDarkMode } from 'react-native-dynamic';
+import Count from '@/components/Count';
 
 const getList = (arr, arrList = []) => {
   if (Array.isArray(arr) && arr.length > 0) {
@@ -203,10 +204,10 @@ export default (props) => {
       />
     });
   }, [
-    createType,
-    isOpen,
-    filterNum,
-    compositeAnim
+    // createType,
+    // isOpen,
+    // filterNum,
+    // compositeAnim
   ]);
 
 
@@ -237,17 +238,17 @@ export default (props) => {
           conditions={conditionRef.current}
         />
 
-        <View style={[{ width: '100%' }]}>
-          <FlatList
+     {data.length===0?(<Empty otherHeight={45}/>):(     <FlatList
             ref={scrollRef}
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
-            ListEmptyComponent={<Empty />}
+            // ListEmptyComponent={<Empty />}
+            ListHeaderComponent={<Count count={count}/>}
             onEndReachedThreshold={0.08}
             data={data}
-            renderItem={({ item }, isDark = isDarkMode) => ZcRenderItem(item, isDark)}
+            renderItem={({ item,index }, isDark = isDarkMode,) => ZcRenderItem(item, isDark,index)}
             keyExtractor={item => item.id}
-            ListFooterComponent={<RenderFooter showFoot={showFoot} />}
+            ListFooterComponent={<RenderFooter showFoot={showFoot}/>}
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
@@ -258,8 +259,8 @@ export default (props) => {
                 }}
               />
             }
-          />
-        </View>
+          />)}
+     
       </View>
       {isOpen ? (null) : (<TouchableOpacity
         activeOpacity={0.6}

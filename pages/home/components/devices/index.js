@@ -15,6 +15,7 @@ import { HeaderTitleRadio, HeaderTool } from '@components/Header'
 import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedHooks } from '@usehooks'
 import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 import { getHeightDp } from '@size';
+import Count from '@/components/Count';
 const getList = (arr = [], arrList = [], type = '') => {
 
   let curArr = arr
@@ -63,6 +64,14 @@ export default ({ navigation }) => {
 
   const clearState = () => {
     setFilterNum(0)
+    setSearchResult({
+        count: 0,
+        page: 1,
+        data: [],
+        code: 0,
+        //网络请求状态
+        showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
+      })
     setHealthStatus(undefined)
     conditionRef.current = {
       manufacturer: undefined,
@@ -72,9 +81,9 @@ export default ({ navigation }) => {
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
     }
-    if (scrollRef?.current?.scrollToOffset) {
-      scrollRef.current.scrollToOffset({ offset: 0 })
-    }
+    // if (scrollRef?.current?.scrollToOffset) {
+    //   scrollRef.current.scrollToOffset({ offset: 0 })
+    // }
     setIsOpen(false);
     handleSearch(true);
   }
@@ -145,7 +154,8 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {
-    if (searchResult.page > 0) {
+    console.log(searchResult.page,'searchResult.page')
+    if (searchResult.page > 1) {
       handleSearch(false)
     }
   }, [searchResult.page])
@@ -155,6 +165,7 @@ export default ({ navigation }) => {
   }, [healthStatus])
 
   const onEndReached = () => {
+    console.log(searchResult.page,searchResult.count,searchResult.showFoot)
     //如果是正在加载中或没有更多数据了，则返回
     if (searchResult.showFoot != 0) {
       return;
@@ -191,10 +202,10 @@ export default ({ navigation }) => {
       />
     });
   }, [
-    healthStatus,
-    isOpen,
-    filterNum,
-    compositeAnim
+    // healthStatus,
+    // isOpen,
+    // filterNum,
+    // compositeAnim
   ]);
 
   const handleSubmitSearch = () => {
@@ -239,17 +250,17 @@ export default ({ navigation }) => {
         <View style={[
           { width: '100%' }
         ]}>
-
-          <FlatList
+{searchResult.data.length===0?(<Empty otherHeight={45}/>):( <FlatList
             ref={scrollRef}
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.08}
-            ListEmptyComponent={<Empty />}
-            data={searchResult?.data}
-            renderItem={({ item }, isDark = isDarkMode) => JcRenderItem(item, isDark)}
-            keyExtractor={item => item.id}
-            ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} />}
+            // ListEmptyComponent={<Empty />}
+          ListHeaderComponent={<Count count={searchResult.count}/>}
+            data={searchResult.data}
+            renderItem={({ item,index }, isDark = isDarkMode) => JcRenderItem(item, isDark,index)}
+            keyExtractor={item => item.guid}
+            ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} type='bottom' />}
             refreshControl={
               <RefreshControl
                 title="正在加载中……"
@@ -260,7 +271,8 @@ export default ({ navigation }) => {
                 }}
               />
             }
-          />
+          />)}
+         
 
         </View>
       </View>
