@@ -39,10 +39,12 @@ const ZhiChanAdd = (props) => {
   const [ip, setip] = useState('')
   const [deviceUNumber, setdeviceUNumber] = useState('')
   const [zclx, setzclx] = useState('')
-  const [zccs, setzccs] = useState('')
+  const [zccs, setzccs] = useState('');
+  const [zcxh, setzcxh] = useState('');
   const [isVisible, setIsVisible] = useState(false);
   const [zclxdata, setzclxdata] = useState([]);
   const [zccsdata, setzccsdata] = useState([]);
+  const [zcxhdata, setzcxhdata] = useState([]);
   const [menuLevel, setmenuLevel] = useState(1);
   const [sindex, setsindex] = useState(1);
   const [err1, seterr1] = useState('');
@@ -85,8 +87,19 @@ const ZhiChanAdd = (props) => {
       const cs = getList(res)
       setzccsdata(cs)
     }
+    const getApi3 = async () => {
+        const res = await fetchApi({ url: `/systemSettings/queryDeviceTypeConfigByRole` })
+        const cs = res.map(item=>{
+            return{
+                id:item.id,
+                label:item.deviceModel
+            }
+        })//getList(res)
+        setzcxhdata(cs)
+      }
     getApi1()
     getApi2()
+    getApi3()
   }, [])
 
   const onselect = (index) => {
@@ -99,7 +112,7 @@ const ZhiChanAdd = (props) => {
     }
   }
 
-  const cascadesData = sindex === 1 ? zclxdata : zccsdata
+  const cascadesData = sindex === 1 ? zclxdata :sindex === 3 ? zcxhdata : zccsdata
 
   const handleCancel = () => {
     setIsVisible(false)
@@ -110,7 +123,9 @@ const ZhiChanAdd = (props) => {
     if (sindex === 1) {
       setzclx(dataArray)
       seterr2('')
-    } else {
+    } else if(sindex===3){
+        setzcxh(dataArray)
+    }else {
       setzccs(dataArray)
       seterr3('')
     }
@@ -135,12 +150,15 @@ const ZhiChanAdd = (props) => {
     }
     const deviceType = (zclx || []).filter(ite => ite.id).map(it => it.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id || ''
+    const productName = (zcxh || [])[0]?.deviceModel || ''
+    
     let formdata = new FormData();
     formdata.append('serialNum', xlh)
     formdata.append('deviceName', zcmc)
     formdata.append('ip', ip)
     formdata.append('deviceType', deviceType)
     formdata.append('manufacturerId', manufacturerId)
+    formdata.append('productName', productName)
     formdata.append('assetStatus', 'receive')
     formdata.append('deviceUNumber', deviceUNumber || 1)
     formdata.append('usedState', 0)
@@ -173,7 +191,7 @@ const ZhiChanAdd = (props) => {
         onPress={onPress}
       />
     });
-  }, [zcmc, xlh, ip, zclx, zccs, deviceUNumber]);
+  }, [zcmc, xlh, ip, zclx, zccs, zcxh,deviceUNumber]);
 
 
 
@@ -301,7 +319,7 @@ const ZhiChanAdd = (props) => {
                   <View style={styles.zccsView}>
 
                   <Text style={[styles.zccsText,{ color: isDarkMode ? zccs.length===0?colors.grey200 :colors.greyOutline:zccs.length===0? colors.grey100 : colors.pblack }]}>
-                      {(zccs || []).map(it => it?.name).join('/') || '请选择'}
+                      {zccs.length>0?zccs[0] :'请选择'}
                     </Text>
 
                     <Icon
@@ -316,7 +334,26 @@ const ZhiChanAdd = (props) => {
             </View>
 
             <Text style={styles.errFontSize}>{err3}</Text>
+            <View style={styles.selectSty}>
+              <View style={{ flexDirection: 'row' }}>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产型号</Text>
+                <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(3) }}>
+                  <View style={styles.zccsView}>
 
+                  <Text style={[styles.zccsText,{ color: isDarkMode ? zcxh.length===0?colors.grey200 :colors.greyOutline:zccs.length===0? colors.grey100 : colors.pblack }]}>
+                  {zcxh.length>0?zcxh[0] :'请选择'}
+                    </Text>
+
+                    <Icon
+                      name="chevron-forward-outline"
+                      size={getFontDp(40)}
+                      color={colors.grey4}
+                      style={{ alignSelf: 'flex-end' }}
+                    />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
 
             <View style={styles.tipView}>
               <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>

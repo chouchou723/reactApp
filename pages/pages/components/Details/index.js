@@ -71,7 +71,7 @@ const Details = ({ info = {} }) => {
   const data1 = [
     { name: '资产名称', value: deviceName },
     { name: '资产厂商', value: manufacturer },
-    { name: '资产型号', value: deviceName },
+    { name: '资产型号', value: productName },
     { name: '资产IP', value: ip },
     { name: '资产序列号', value: serialNum },
     { name: '资产类型', value: joinDeviceType },
