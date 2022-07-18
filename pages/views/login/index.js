@@ -114,7 +114,6 @@ function Login(props) {
 
   useEffect(() => {
     const getTokenFun = async () => {
-
       const token = await AsyncStorage.getItem('token');
       const userInfo = await AsyncStorage.getItem('userInfo')
 
@@ -155,7 +154,7 @@ function Login(props) {
       //   if (userNamev) {
       //     setIsUserNameValid(true)
       //   }
-      if (!ipValuev) {
+      if (!ipValuev||!portValuev) {
         setModalvisible(true)
       }
 
@@ -590,7 +589,7 @@ function Login(props) {
         }}
       >
         <View style={{
-          width: getWidthDp(650), marginTop: mtpx - top,
+          width: getWidthDp(650), marginTop: platform === 'ios' ? bottom ? mtpx - top - getHeightDp(8) : mtpx : mtpx - top,
           height: getHeightDp(1000),
         }}>
           <Icon
@@ -601,7 +600,7 @@ function Login(props) {
               right: getWidthDp(50),
             }}
             name="gear"
-            size={getFontDp(50)}
+            size={getFontDp(60)}
             color={colors.grey500}
             onPress={switchModal}
           />
