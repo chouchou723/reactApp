@@ -114,7 +114,6 @@ function Login(props) {
 
   useEffect(() => {
     const getTokenFun = async () => {
-
       const token = await AsyncStorage.getItem('token');
       const userInfo = await AsyncStorage.getItem('userInfo')
 
@@ -155,7 +154,7 @@ function Login(props) {
       //   if (userNamev) {
       //     setIsUserNameValid(true)
       //   }
-      if (!ipValuev) {
+      if (!ipValuev||!portValuev) {
         setModalvisible(true)
       }
 
