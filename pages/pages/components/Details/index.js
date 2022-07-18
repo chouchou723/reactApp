@@ -18,6 +18,7 @@ const Details = ({ info = {} }) => {
     usefulLife,
     description,
     joinBussiness,
+    productName,
     chargePerson
   } = info
   let usedTime = '还未使用'

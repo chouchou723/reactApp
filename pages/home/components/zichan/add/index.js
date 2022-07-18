@@ -84,19 +84,25 @@ const ZhiChanAdd = (props) => {
     }
     const getApi2 = async () => {
       const res = await fetchApi({ url: `/assetManagement/queryManufacturerTree` })
-      const cs = getList(res)
+      const cs = res.map(item => {
+        return {
+          id: item.id,
+          name: item.label
+        }
+      })//getList(res)
       setzccsdata(cs)
     }
     const getApi3 = async () => {
-        const res = await fetchApi({ url: `/systemSettings/queryDeviceTypeConfigByRole` })
-        const cs = res.map(item=>{
-            return{
-                id:item.id,
-                label:item.deviceModel
-            }
-        })//getList(res)
-        setzcxhdata(cs)
-      }
+      const res = await fetchApi({ url: `/systemSettings/queryDeviceTypeConfigByRole` })
+      const cs = res.map(item => {
+        return {
+          ...item,
+          id: item.id,
+          name: item.deviceModel
+        }
+      })//getList(res)
+      setzcxhdata([{ id: 0, name: '' }, ...cs])
+    }
     getApi1()
     getApi2()
     getApi3()
@@ -112,27 +118,81 @@ const ZhiChanAdd = (props) => {
     }
   }
 
-  const cascadesData = sindex === 1 ? zclxdata :sindex === 3 ? zcxhdata : zccsdata
+  const cascadesData = sindex === 1 ? zclxdata : sindex === 3 ? zcxhdata : zccsdata
 
   const handleCancel = () => {
     setIsVisible(false)
   }
-
+  const getqueryProduct = async (ii, mid) => {
+    let data = {
+      classifyId: ii[0],
+      subClassId: ii[1] ? ii[1] : '',
+      flagId: ii[2] ? ii[2] : '',
+      manufacturerId: mid.length > 0 ? mid[0].id : ''
+    }
+    console.log(data, '898989')
+    const res = await fetchApi({
+      url: `/systemSettings/queryDeviceTypeConfigByRole?classifyId=${ii[0] ? ii[0] : ''}&subClassId=${ii[1] ? ii[1] : ''}&
+      &flagId=${ii[2] ? ii[2] : ''}&manufacturerId=${mid.length > 0 ? mid[0].id : ''}`
+    })
+    const cs = res.length > 0 ? res.map(item => {
+      return {
+        ...item,
+        id: item.id,
+        name: item.deviceModel
+      }
+    }) : [{ id: 0, name: '无型号可选' }]//getList(res)
+    setzcxhdata(cs)
+  }
   const handleConfirm = (dataArray) => {
     console.log(dataArray, '1221')
-    if (sindex === 1) {
+    if (sindex === 1) {//类型
       setzclx(dataArray)
       seterr2('')
-    } else if(sindex===3){
-        setzcxh(dataArray)
-    }else {
+      zcxh.length > 0 && setzcxh([])
+      let ii = dataArray.map(item => item.id);
+      getqueryProduct(ii, zccs)
+    } else if (sindex === 3) {//如果选了，需要赋值厂商和类型
+      if (!dataArray[0].id) {
+        setzcxh('')
+        setIsVisible(false)
+        return
+      }
+      let mid = dataArray[0].manufacturerId - 0;
+      let mname = dataArray[0].simpleName;
+      let classiyId = dataArray[0].classifyId - 0;//1
+      let subClassId = dataArray[0].subClassId - 0;//2
+      let flagId = dataArray[0].flagId - 0;//3
+      let classiyIdName = dataArray[0].classLabel;//1
+      let subClassIdName = dataArray[0].subLabel;//2
+      let flagIdName = dataArray[0].flagLabel;//3
+      let typeArr = [];
+      if (flagId) {
+        typeArr = [{ id: classiyId, name: classiyIdName }, { id: subClassId, name: subClassIdName }, { id: flagId, name: flagIdName },]
+      } else if (subClassId) {
+        typeArr = [{ id: classiyId, name: classiyIdName }, { id: subClassId, name: subClassIdName }, { id: 0, name: '' },]
+      } else {
+        typeArr = [{ id: classiyId, name: classiyIdName }, { id: 0, name: '' }, { id: 0, name: '' },]
+      }
+      setzclx(typeArr)//类型
+      seterr2('')
+      setzccs([{ id: mid, name: mname }])//厂商
+      seterr3('')
+      setzcxh(dataArray)
+    } else {
       setzccs(dataArray)
       seterr3('')
+      zcxh.length > 0 && setzcxh([])
+      let ii = zclx.length > 0 ? zclx.map(item => item.id) : [];
+      console.log(ii, 9090909)
+      getqueryProduct(ii, dataArray)
+
     }
     setIsVisible(false)
   }
 
   const onPress = async () => {
+
     if (!zcmc) {
       seterr1('资产名称必填')
       return
@@ -151,7 +211,7 @@ const ZhiChanAdd = (props) => {
     const deviceType = (zclx || []).filter(ite => ite.id).map(it => it.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id || ''
     const productName = (zcxh || [])[0]?.deviceModel || ''
-    
+    console.log(deviceType, manufacturerId, productName)
     let formdata = new FormData();
     formdata.append('serialNum', xlh)
     formdata.append('deviceName', zcmc)
@@ -191,7 +251,7 @@ const ZhiChanAdd = (props) => {
         onPress={onPress}
       />
     });
-  }, [zcmc, xlh, ip, zclx, zccs, zcxh,deviceUNumber]);
+  }, [zcmc, xlh, ip, zclx, zccs, zcxh, deviceUNumber]);
 
 
 
@@ -285,15 +345,34 @@ const ZhiChanAdd = (props) => {
               />
             </View>
             <Text style={styles.errFontSize}>{errUNumber}</Text>
+            <View style={styles.selectSty1}>
+              <View style={{ flexDirection: 'row' }}>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产型号</Text>
+                <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(3) }}>
+                  <View style={styles.zccsView}>
 
+                    <Text style={[styles.zccsText, { color: isDarkMode ? !(zcxh[0]?.id) ? colors.grey200 : colors.greyOutline : !(zcxh[0]?.id) ? colors.grey100 : colors.pblack }]}>
+                      {zcxh[0]?.id ? zcxh[0].name : '请选择'}
+                    </Text>
+
+                    <Icon
+                      name="chevron-forward-outline"
+                      size={getFontDp(40)}
+                      color={colors.grey4}
+                      style={{ alignSelf: 'flex-end' }}
+                    />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
             <View style={styles.selectSty}>
               <View style={{ flexDirection: 'row' }}>
                 <Text style={styles.requiredColor}>*</Text>
                 <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
                   <View style={styles.zclxView}>
-                      <Text style={[styles.zclxText, { color: isDarkMode ? zclx.length===0?colors.grey200 :colors.greyOutline:zclx.length===0? colors.grey100 : colors.pblack }]}>
-                  {(zclx || []).filter(im=>im.id).map(it => it?.name).join('/') || '请选择'}
+                    <Text style={[styles.zclxText, { color: isDarkMode ? zclx.length === 0 ? colors.grey200 : colors.greyOutline : zclx.length === 0 ? colors.grey100 : colors.pblack }]}>
+                      {(zclx || []).filter(im => im.id).map(it => it?.name).join('/') || '请选择'}
 
                     </Text>
                     <Icon
@@ -318,8 +397,8 @@ const ZhiChanAdd = (props) => {
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
                   <View style={styles.zccsView}>
 
-                  <Text style={[styles.zccsText,{ color: isDarkMode ? zccs.length===0?colors.grey200 :colors.greyOutline:zccs.length===0? colors.grey100 : colors.pblack }]}>
-                      {zccs.length>0?zccs[0] :'请选择'}
+                    <Text style={[styles.zccsText, { color: isDarkMode ? zccs.length === 0 ? colors.grey200 : colors.greyOutline : zccs.length === 0 ? colors.grey100 : colors.pblack }]}>
+                      {zccs.length > 0 ? zccs[0].name : '请选择'}
                     </Text>
 
                     <Icon
@@ -334,26 +413,7 @@ const ZhiChanAdd = (props) => {
             </View>
 
             <Text style={styles.errFontSize}>{err3}</Text>
-            <View style={styles.selectSty}>
-              <View style={{ flexDirection: 'row' }}>
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产型号</Text>
-                <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(3) }}>
-                  <View style={styles.zccsView}>
 
-                  <Text style={[styles.zccsText,{ color: isDarkMode ? zcxh.length===0?colors.grey200 :colors.greyOutline:zccs.length===0? colors.grey100 : colors.pblack }]}>
-                  {zcxh.length>0?zcxh[0] :'请选择'}
-                    </Text>
-
-                    <Icon
-                      name="chevron-forward-outline"
-                      size={getFontDp(40)}
-                      color={colors.grey4}
-                      style={{ alignSelf: 'flex-end' }}
-                    />
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
 
             <View style={styles.tipView}>
               <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>
@@ -371,7 +431,7 @@ const ZhiChanAdd = (props) => {
         handleCancel={handleCancel}
         handleConfirm={handleConfirm}
         menuLevel={menuLevel}
-        selectValue={sindex===1?zclx:zccs}
+        selectValue={sindex === 1 ? zclx : sindex === 2 ? zccs : zcxh}
         setIsVisible={setIsVisible}
       />
     </>
@@ -398,6 +458,14 @@ const styles = StyleSheet.create({
   selectSty: {
     marginVertical: getHeightDp(20),
     marginTop: getHeightDp(30),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+  selectSty1: {
+    marginVertical: getHeightDp(20),
+    marginTop: getHeightDp(30),
+    paddingLeft: getWidthDp(20),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
