@@ -154,7 +154,7 @@ function Login(props) {
       //   if (userNamev) {
       //     setIsUserNameValid(true)
       //   }
-      if (!ipValuev||!portValuev) {
+      if (!ipValuev || !portValuev) {
         setModalvisible(true)
       }
 
@@ -455,7 +455,7 @@ function Login(props) {
               }}
               containerStyle={{
                 marginTop: getHeightDp(10),
-                width: getWidthDp(180)
+                width: getWidthDp(180),
               }}
               // inputSearchStyle={{
               //   fontSize: 15,
@@ -464,7 +464,7 @@ function Login(props) {
               style={styles.dropdown}
 
               imageStyle={styles.imageStyle}
-              maxHeight={getHeightDp(110)}
+              maxHeight={70}
               value={selectedHttp}
               data={local_data}
               valueField="value"
