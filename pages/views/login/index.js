@@ -465,7 +465,7 @@ function Login(props) {
               style={styles.dropdown}
 
               imageStyle={styles.imageStyle}
-              maxHeight={getHeightDp(130)}
+              maxHeight={getHeightDp(110)}
               value={selectedHttp}
               data={local_data}
               valueField="value"
@@ -488,6 +488,7 @@ function Login(props) {
                   color: isDarkMode ? colors.pwhite : colors.pgrey2
                 }}
                 maxLength={15}
+                keyboardType="numeric"
                 returnKeyType={"next"}
                 onSubmitEditing={() => portInput.current.focus()}
                 // style={styles.text_input}  http://172.16.5.27:5001

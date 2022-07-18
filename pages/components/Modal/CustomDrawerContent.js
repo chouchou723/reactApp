@@ -30,7 +30,7 @@ export default (props) => {
     const getUserInfo = async () => {
       const res = await AsyncStorage.getItem('userInfo')
       res && setUserInfo(JSON.parse(res))
-      console.log(isDrawerOpen)
+      console.log(res, isDrawerOpen)
     }
     !userInfo.roleName && getUserInfo();
   }, [isDrawerOpen])
@@ -41,7 +41,7 @@ export default (props) => {
   return (
     <WaterMarkViewCom>
       <DrawerContentScrollView {...props}
-       
+
         scrollEnabled={false}
 
       >
@@ -110,6 +110,7 @@ export default (props) => {
             }}
             onPress={() => {
               AsyncStorage.removeItem('token', (e) => {
+                setUserInfo({ userName: 'N/A', roleName: '', color: 'feishu1' })
                 AsyncStorage.removeItem('userInfo');
                 navigation.navigate('Login')
               })
@@ -143,8 +144,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     height: getHeightDp(120),
   },
-//   drawerContentScrollViewBgColor: {
-//   },
+  //   drawerContentScrollViewBgColor: {
+  //   },
   userNameText: {
     marginTop: getHeightDp(25),
     fontSize: getFontDp(50),
