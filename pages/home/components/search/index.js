@@ -221,7 +221,7 @@ export default (props) => {
                 {historyContent
                   .slice(0, 10)
                   .map((content, index) =>
-                    <TouchableOpacity key={index} keyboardShouldPersistTaps={'handled'} onPress={() => handleSearchByHis(content)}>
+                    <TouchableOpacity key={index} onPress={() => handleSearchByHis(content)}>
                       <View style={{
                         padding: getHeightDp(5),
                         margin: '5%',

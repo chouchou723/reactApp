@@ -82,7 +82,7 @@ const local_data = [
 function Login(props) {
   const { navigation } = props
   const [modalvisible, setModalvisible] = useState(false);
-  const [isLoading, setLoading] = useState(false);
+//   const [isLoading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
   const [password, setPassWord] = useState('');
   const [ipValue, setIpValue] = useState('');
@@ -212,7 +212,7 @@ function Login(props) {
     //   return
     // }
     LoadingUtil.showLoading('账号登录中...');
-    setLoading(true)
+    // setLoading(true)
     const ip = selectedHttp + '://' + ipValue + ':' + portValue
 
     let formdata = new FormData();
@@ -268,7 +268,7 @@ function Login(props) {
       //   setAlertModalFlag(true);
       //   setAlertMessage(res?.resultDesc);
       LoadingUtil.dismissLoading();
-      setLoading(false)
+    //   setLoading(false)
       // setTimeout(() => {
       //     setAlertModalFlag(false);
       // }, 2000);
@@ -383,8 +383,6 @@ function Login(props) {
             // containerStyle={{ marginTop: getHeightDp(80) }}
             activeOpacity={0.8}
             titleStyle={styles.loginTextButton}
-            loading={isLoading}
-            disabled={isLoading}
           />
           <TouchableOpacity
             onPress={openIpModal}
@@ -464,7 +462,7 @@ function Login(props) {
               style={styles.dropdown}
 
               imageStyle={styles.imageStyle}
-              maxHeight={getHeightDp(120)}
+              maxHeight={(70)}
               value={selectedHttp}
               data={local_data}
               valueField="value"
