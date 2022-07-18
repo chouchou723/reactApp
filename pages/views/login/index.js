@@ -113,9 +113,7 @@ function Login(props) {
   const isDarkMode = useDarkMode()
 
   useEffect(() => {
-    AsyncStorage.removeItem('portValue');
     const getTokenFun = async () => {
-
       const token = await AsyncStorage.getItem('token');
       const userInfo = await AsyncStorage.getItem('userInfo')
 
