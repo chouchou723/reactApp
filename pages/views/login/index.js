@@ -591,7 +591,7 @@ function Login(props) {
         }}
       >
         <View style={{
-          width: getWidthDp(650), marginTop: platform === 'ios' ? mtpx - top - getHeightDp(8) : mtpx - top,
+          width: getWidthDp(650), marginTop: platform === 'ios' ? bottom ? mtpx - top - getHeightDp(8) : mtpx : mtpx - top,
           height: getHeightDp(1000),
         }}>
           <Icon
