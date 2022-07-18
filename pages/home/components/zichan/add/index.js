@@ -148,15 +148,15 @@ const ZhiChanAdd = (props) => {
     console.log(dataArray, '1221')
     if (sindex === 1) {//类型
       setzclx(dataArray)
-      seterr2('')
-      setdeviceUNumber('')
-      zcxh.length > 0 && setzcxh([])
+      err2 && seterr2('')
+      deviceUNumber && setdeviceUNumber('')
+      zcxh && setzcxh('')
       let ii = dataArray.map(item => item.id);
       getqueryProduct(ii, zccs)
     } else if (sindex === 3) {//如果选了，需要赋值厂商和类型
       if (!dataArray[0].id) {
-        setzcxh('')
-        setdeviceUNumber('')
+        zcxh && setzcxh('')
+        deviceUNumber & setdeviceUNumber('')
         setIsVisible(false)
         return
       }
@@ -178,17 +178,17 @@ const ZhiChanAdd = (props) => {
         typeArr = [{ id: classiyId, name: classiyIdName }, { id: 0, name: '' }, { id: 0, name: '' },]
       }
       setzclx(typeArr)//类型
-      seterr2('')
+      err2 && seterr2('')
       setzccs([{ id: mid, name: mname }])//厂商
-      seterr3('')
+      err3 && seterr3('')
       setzcxh(dataArray)
     } else {
       setzccs(dataArray)
-      seterr3('')
-      setdeviceUNumber('')
-      zcxh.length > 0 && setzcxh([])
+      err3 && seterr3('')
+      deviceUNumber && setdeviceUNumber('')
+      zcxh && setzcxh('')
       let ii = zclx.length > 0 ? zclx.map(item => item.id) : [];
-      console.log(ii, 9090909)
+      // console.log(ii, 9090909)
       getqueryProduct(ii, dataArray)
 
     }
@@ -214,8 +214,8 @@ const ZhiChanAdd = (props) => {
     }
     const deviceType = (zclx || []).filter(ite => ite.id).map(it => it.id)?.join('-')
     const manufacturerId = (zccs || [])[0]?.id || ''
-    const productName = (zcxh || [])[0]?.deviceModel || ''
-    console.log(deviceType, manufacturerId, productName)
+    const productName = (zcxh || [])[0]?.name || ''
+    // console.log(deviceType, manufacturerId, productName)
     let formdata = new FormData();
     formdata.append('serialNum', xlh)
     formdata.append('deviceName', zcmc)
