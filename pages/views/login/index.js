@@ -455,7 +455,7 @@ function Login(props) {
               }}
               containerStyle={{
                 marginTop: getHeightDp(10),
-                width: getWidthDp(180)
+                width: getWidthDp(180),
               }}
               // inputSearchStyle={{
               //   fontSize: 15,
@@ -464,7 +464,7 @@ function Login(props) {
               style={styles.dropdown}
 
               imageStyle={styles.imageStyle}
-              maxHeight={getHeightDp(110)}
+              maxHeight={getHeightDp(120)}
               value={selectedHttp}
               data={local_data}
               valueField="value"
@@ -772,11 +772,11 @@ const styles = StyleSheet.create({
   dropdown: {
     // height: getHeightDp(30),
     height: getHeightDp(40),
-
     width: getWidthDp(180),
     marginLeft: getWidthDp(20),
     marginRight: getWidthDp(20),
     paddingLeft: getWidthDp(20),
+    
     // backgroundColor: '#EEEEEE',
     // borderRadius: 22,
     // paddingHorizontal: 8,
