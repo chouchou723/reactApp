@@ -149,15 +149,18 @@ const ZhiChanAdd = (props) => {
     if (sindex === 1) {//类型
       setzclx(dataArray)
       seterr2('')
+      setdeviceUNumber('')
       zcxh.length > 0 && setzcxh([])
       let ii = dataArray.map(item => item.id);
       getqueryProduct(ii, zccs)
     } else if (sindex === 3) {//如果选了，需要赋值厂商和类型
       if (!dataArray[0].id) {
         setzcxh('')
+        setdeviceUNumber('')
         setIsVisible(false)
         return
       }
+      setdeviceUNumber(dataArray[0].deviceUNum)
       let mid = dataArray[0].manufacturerId - 0;
       let mname = dataArray[0].simpleName;
       let classiyId = dataArray[0].classifyId - 0;//1
@@ -182,6 +185,7 @@ const ZhiChanAdd = (props) => {
     } else {
       setzccs(dataArray)
       seterr3('')
+      setdeviceUNumber('')
       zcxh.length > 0 && setzcxh([])
       let ii = zclx.length > 0 ? zclx.map(item => item.id) : [];
       console.log(ii, 9090909)
