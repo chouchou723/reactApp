@@ -345,8 +345,9 @@ const ZhiChanAdd = (props) => {
               />
             </View>
             <Text style={styles.errFontSize}>{errUNumber}</Text>
-            <View style={styles.selectSty1}>
-              <View style={{ flexDirection: 'row' }}>
+            <View style={styles.selectSty}>
+              <View style={{ flexDirection: 'row', }}>
+                <Text style={styles.requiredColor}></Text>
                 <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产型号</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(3) }}>
                   <View style={styles.zccsView}>
@@ -370,7 +371,7 @@ const ZhiChanAdd = (props) => {
                 <Text style={styles.requiredColor}>*</Text>
                 <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
-                  <View style={styles.zclxView}>
+                  <View style={styles.zccsView}>
                     <Text style={[styles.zclxText, { color: isDarkMode ? zclx.length === 0 ? colors.grey200 : colors.greyOutline : zclx.length === 0 ? colors.grey100 : colors.pblack }]}>
                       {(zclx || []).filter(im => im.id).map(it => it?.name).join('/') || '请选择'}
 
@@ -458,14 +459,7 @@ const styles = StyleSheet.create({
   selectSty: {
     marginVertical: getHeightDp(20),
     marginTop: getHeightDp(30),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between'
-  },
-  selectSty1: {
-    marginVertical: getHeightDp(20),
-    marginTop: getHeightDp(30),
-    paddingLeft: getWidthDp(20),
+
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
@@ -491,22 +485,25 @@ const styles = StyleSheet.create({
   },
   requiredColor: {
     color: colors.red,
-    marginRight: getWidthDp(10)
+    marginRight: getWidthDp(10),
+    width: 10,
   },
-  zclxView: {
-    height: getHeightDp(35),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: getWidthDp(450),
-    marginLeft: getWidthDp(50)
-  },
+  // zclxView: {
+  //   height: getHeightDp(35),
+  //   paddingRight: getWidthDp(20),
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   justifyContent: 'space-between',
+  //   width: getWidthDp(450),
+  //   marginLeft: getWidthDp(50)
+  // },
   zclxText: {
 
     fontSize: getFontDp(30)
   },
   zccsView: {
     height: getHeightDp(35),
+    paddingRight: getWidthDp(20),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
