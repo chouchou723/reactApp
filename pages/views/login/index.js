@@ -113,6 +113,7 @@ function Login(props) {
   const isDarkMode = useDarkMode()
 
   useEffect(() => {
+    AsyncStorage.removeItem('portValue');
     const getTokenFun = async () => {
 
       const token = await AsyncStorage.getItem('token');
@@ -155,7 +156,7 @@ function Login(props) {
       //   if (userNamev) {
       //     setIsUserNameValid(true)
       //   }
-      if (!ipValuev) {
+      if (!ipValuev||!portValuev) {
         setModalvisible(true)
       }
 
