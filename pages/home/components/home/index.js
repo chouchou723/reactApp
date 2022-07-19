@@ -292,7 +292,7 @@ export default ({ navigation }) => {
       ref={scrollViewRef}
       style={{
         flex: 1,
-        backgroundColor:isDarkMode?colors.dkGreyBg:colors.bgwhitep9
+        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9
       }}
       showsVerticalScrollIndicator={false}
 
@@ -466,8 +466,10 @@ const styles = StyleSheet.create({
   item3: {
     marginBottom: getHeightDp(60),
     width: "31%",
-    paddingTop: getHeightDp(20),
-    height: getHeightDp(170),
+    paddingTop: getHeightDp(35),
+    paddingBottom: getHeightDp(10),
+    paddingLeft: getWidthDp(10),
+    paddingRight: getWidthDp(10),
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
