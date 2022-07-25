@@ -550,7 +550,8 @@ function Login(props) {
               }}
               containerStyle={{ flex: 1, justifyContent: 'center' }}
               onPress={() => {
-                setIsVisible(false)
+                setIsVisible(false);
+                initIpPort();
                 Keyboard.dismiss();
               }}
             />
