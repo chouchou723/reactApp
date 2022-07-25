@@ -178,7 +178,6 @@ export default forwardRef(({
 
       {isShowDateSelect ?
         <View style={[styles.showDateSelectView, {
-          marginTop: global.os === 'android' ? getHeightDp(20) : 0
         }]}>
 
           <DatePickerSelect
@@ -270,7 +269,7 @@ const styles = StyleSheet.create({
   DatePickerSty: {
     // height: getHeightDp(0),
     width: getWidthDp(470),
-    marginTop: -getHeightDp(20),
+    // marginTop: -getHeightDp(20),
     transform: [{ scale: 0.70 }],
   },
   container: {
