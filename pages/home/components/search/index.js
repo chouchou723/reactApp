@@ -205,8 +205,8 @@ export default (props) => {
               flexDirection: "row",
               alignItems: 'center'
             }}>
-              <Text style={styles.textHis}>搜索历史</Text>
-              <Icon onPress={handleDeleteHis} size={getFontDp(30)} name="trash-outline" style={{ color: 'black' }} />
+              <Text style={[styles.textHis, { color: isDarkMode ? colors.grey4 : colors.pblack, }]}>搜索历史</Text>
+              <Icon onPress={handleDeleteHis} size={getFontDp(30)} name="trash-outline" style={{ color: isDarkMode ? colors.grey4 : colors.pblack, }} />
             </View>
             <ScrollView keyboardShouldPersistTaps={'always'} style={[{
               height: getHeightDp(132),
@@ -225,13 +225,13 @@ export default (props) => {
                       <View style={{
                         padding: getHeightDp(5),
                         margin: '5%',
-                        backgroundColor: colors.white,
+                        backgroundColor: isDarkMode ? colors.greysearch : colors.pwhite,
                         borderRadius: 5,
                         minWidth: getWidthDp(30),
                         justifyContent: 'center',
                         alignItems: 'center'
                       }}>
-                        <Text style={{ color: colors.grey1 }}>{content}</Text>
+                        <Text style={{ color: isDarkMode ? colors.grey4 : colors.grey1 }}>{content}</Text>
                       </View>
                     </TouchableOpacity>
 
