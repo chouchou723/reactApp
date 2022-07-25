@@ -51,7 +51,7 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
       onDateChange={setDate}
       mode='date'
       locale='zh-Hans'
-      fadeToColor={isDarkMode ? colors.grey500 : colors.pwhite}
+      fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
       textColor={isDarkMode ? colors.pwhite : colors.pblack}
       maximumDate={maximumDate}
       minimumDate={minimumDate}
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
   },
   container: {
     marginTop: getHeightDp(30),
-    height: getHeightDp(360)
+    height: getHeightDp(360),
   },
   timeView: {
     flexDirection: 'row',
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     paddingLeft: getWidthDp(60),
     paddingRight: getWidthDp(60),
-    // height: getHeightDp(100)
+    // marginTop: getHeightDp(20)
   },
   pickerRightView: {
     height: getHeightDp(230),
