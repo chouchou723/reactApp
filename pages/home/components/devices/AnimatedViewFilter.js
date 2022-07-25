@@ -96,7 +96,7 @@ export default forwardRef(({
                 name="trash-outline"
               />
             </View>
-            <View style={styles.deviceTypeSelectView}>
+            <View style={[styles.deviceTypeSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={deviceTypeRef}
@@ -125,7 +125,7 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={styles.manufacturerSelectView}>
+            <View style={[styles.manufacturerSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={manufacturerRef}
@@ -153,7 +153,7 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={styles.dcSelectView}>
+            <View style={[styles.dcSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={locationRef}
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   manufacturerSelectView: {
     flexDirection: 'row',
     marginTop: getHeightDp(15),
-    borderColor: colors.blue100,
+    // borderColor: colors.blue100,
     borderWidth: 1,
   },
   dcView: {
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
   dcSelectView: {
     flexDirection: 'row',
     marginTop: getHeightDp(15),
-    borderColor: colors.blue100,
+    // borderColor: colors.blue100,
     borderWidth: 1,
   },
   operationView: {
@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
   deviceTypeSelectView: {
     flexDirection: 'row',
     marginTop: getHeightDp(15),
-    borderColor: colors.blue100,
+    // borderColor: colors.blue100,
     borderWidth: 1,
   },
 })

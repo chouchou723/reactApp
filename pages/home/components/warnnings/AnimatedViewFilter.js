@@ -113,7 +113,7 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={styles.deviceTypeSelectView}>
+            <View style={[styles.deviceTypeSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
               <AnimatedBaseView
                 screenStyle={true}
                 ref={deviceTypeRef}
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   deviceTypeSelectView: {
     flexDirection: 'row',
     marginTop: getHeightDp(15),
-    borderColor: colors.blue100,
+    // borderColor: colors.blue100,
     borderWidth: 1,
   },
   operationView: {

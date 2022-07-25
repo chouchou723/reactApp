@@ -14,12 +14,13 @@ import moment from 'moment'
 import { useDarkMode } from 'react-native-dynamic';
 
 const DatePickerInput = ({ date, setDate, curDate, isShowDateSelect }) => {
+  const isDarkMode = useDarkMode()
 
   return (
     <TouchableHighlight
       style={{ width: '45%', zIndex: 99 }}
       activeOpacity={0.6}
-      underlayColor={colors.underlayColor}
+      underlayColor={isDarkMode ? colors.greysearch : colors.underlayColor}
       onPress={() => {
         setDate(curDate)
       }}
@@ -39,24 +40,23 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
   const isDarkMode = useDarkMode()
 
   return (
-    <View
-      style={{
-        transform: [{ scale: 0.60 }],
-        alignSelf: 'center',
-        marginTop: getHeightDp(65)
-      }}>
-      <DatePicker
-        date={date}
-        onDateChange={setDate}
-        mode='date'
-        locale='zh-Hans'
-        fadeToColor={isDarkMode ? colors.grey500 : colors.pwhite}
-        textColor={isDarkMode ? colors.pwhite : colors.pblack}
-        maximumDate={maximumDate}
-        minimumDate={minimumDate}
-        style={styles.DatePickerSty}
-      />
-    </View>
+    // <View
+    //   style={{
+    //     transform: [{ scale: 0.60 }],
+    //     alignSelf: 'center',
+    //     marginTop: getHeightDp(50)
+    //   }}>
+    <DatePicker
+      date={date}
+      onDateChange={setDate}
+      mode='date'
+      locale='zh-Hans'
+      fadeToColor={isDarkMode ? colors.grey500 : colors.pwhite}
+      textColor={isDarkMode ? colors.pwhite : colors.pblack}
+      maximumDate={maximumDate}
+      minimumDate={minimumDate}
+      style={styles.DatePickerSty}
+    />
   )
 }
 
@@ -186,14 +186,14 @@ export default forwardRef(({
           />
 
 
-          <View
+          {/* <View
             style={styles.pickerRightView}>
             <Icon
               style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
               size={getFontDp(30)}
               name="chevron-forward-outline"
             />
-          </View>
+          </View> */}
 
           <DatePickerSelect
             date={date2}
@@ -266,9 +266,10 @@ const styles = StyleSheet.create({
     color: colors.primary
   },
   DatePickerSty: {
-    height: getHeightDp(300),
-    width: getWidthDp(500),
-    marginTop: getHeightDp(120)
+    // height: getHeightDp(0),
+    // width: getWidthDp(500),
+    marginTop: -getHeightDp(20),
+    transform: [{ scale: 0.70 }],
   },
   container: {
     marginTop: getHeightDp(30),
@@ -288,10 +289,11 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   showDateSelectView: {
-    marginTop: getHeightDp(10),
     flexDirection: 'row',
     justifyContent: 'space-evenly',
-    height: getHeightDp(150)
+    paddingLeft: getWidthDp(60),
+    paddingRight: getWidthDp(60),
+    // height: getHeightDp(100)
   },
   pickerRightView: {
     height: getHeightDp(230),
