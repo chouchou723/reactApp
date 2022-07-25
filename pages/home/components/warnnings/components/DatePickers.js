@@ -55,7 +55,7 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
       textColor={isDarkMode ? colors.pwhite : colors.pblack}
       maximumDate={maximumDate}
       minimumDate={minimumDate}
-      style={styles.DatePickerSty}
+      style={[styles.DatePickerSty, { marginTop: global.os === 'ios' ? -getHeightDp(20) : 0, }]}
     />
   )
 }
