@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   },
   DatePickerSty: {
     // height: getHeightDp(0),
-    // width: getWidthDp(500),
+    width: getWidthDp(470),
     marginTop: -getHeightDp(20),
     transform: [{ scale: 0.70 }],
   },
