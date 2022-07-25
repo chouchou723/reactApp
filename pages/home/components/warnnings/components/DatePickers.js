@@ -138,7 +138,7 @@ export default forwardRef(({
   }))
 
   return (
-    <View style={[styles.container, { marginBottom: global.os === 'android' ? getHeightDp(40) : 0 }]}>
+    <View style={styles.container}>
 
       <View style={styles.timeView}>
         <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>发生时间</Text>
@@ -267,15 +267,14 @@ const styles = StyleSheet.create({
     color: colors.primary
   },
   DatePickerSty: {
-    // height: getHeightDp(0),
+    height: getHeightDp(250),
     width: getWidthDp(470),
     // marginTop: -getHeightDp(20),
     transform: [{ scale: 0.70 }],
   },
   container: {
     marginTop: getHeightDp(30),
-    height: getHeightDp(360),
-
+    minHeight: getHeightDp(200)
   },
   timeView: {
     flexDirection: 'row',
