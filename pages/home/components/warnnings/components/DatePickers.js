@@ -51,7 +51,7 @@ const DatePickerSelect = ({ date, setDate, maximumDate = new Date(), minimumDate
       onDateChange={setDate}
       mode='date'
       locale='zh-Hans'
-      fadeToColor={isDarkMode ? colors.grey500 : colors.pwhite}
+      fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
       textColor={isDarkMode ? colors.pwhite : colors.pblack}
       maximumDate={maximumDate}
       minimumDate={minimumDate}
@@ -138,7 +138,7 @@ export default forwardRef(({
   }))
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container,{marginBottom:global.os === 'android'?getHeightDp(40):0}]}>
 
       <View style={styles.timeView}>
         <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>发生时间</Text>
@@ -177,7 +177,8 @@ export default forwardRef(({
       </View>
 
       {isShowDateSelect ?
-        <View style={styles.showDateSelectView}>
+        <View style={[styles.showDateSelectView,{
+            marginTop: global.os === 'android'?getHeightDp(20):0}]}>
 
           <DatePickerSelect
             date={date1}
@@ -273,7 +274,8 @@ const styles = StyleSheet.create({
   },
   container: {
     marginTop: getHeightDp(30),
-    height: getHeightDp(360)
+    height: getHeightDp(360),
+    
   },
   timeView: {
     flexDirection: 'row',
@@ -293,7 +295,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     paddingLeft: getWidthDp(60),
     paddingRight: getWidthDp(60),
-    // height: getHeightDp(100)
+    // marginTop: getHeightDp(20)
   },
   pickerRightView: {
     height: getHeightDp(230),
