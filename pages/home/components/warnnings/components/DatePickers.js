@@ -177,8 +177,7 @@ export default forwardRef(({
       </View>
 
       {isShowDateSelect ?
-        <View style={[styles.showDateSelectView, {
-        }]}>
+        <View style={styles.showDateSelectView}>
 
           <DatePickerSelect
             date={date1}
@@ -267,14 +266,14 @@ const styles = StyleSheet.create({
     color: colors.primary
   },
   DatePickerSty: {
-    height: getHeightDp(250),
+    height: getHeightDp(300),
     width: getWidthDp(470),
     // marginTop: -getHeightDp(20),
     transform: [{ scale: 0.70 }],
   },
   container: {
     marginTop: getHeightDp(30),
-    minHeight: getHeightDp(200)
+    minHeight: getHeightDp(200),
   },
   timeView: {
     flexDirection: 'row',
