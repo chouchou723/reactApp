@@ -160,10 +160,12 @@ export default ({ navigation }) => {
     LoadingUtil.showLoading('数据加载中...');
     const res1 = await fetchApi({ url: '/statisticalReport/statisticalHeader' })
     const res2 = await fetchApi({ url: '/statisticalReport/countServerHealth' })
-    initChart(res1, res2)
     const res3 = await fetchApi({ url: '/dataCenter/queryDeviceStatusGroupByDataCenter' })
-    setDClist(res3)
-    LoadingUtil.dismissLoading();
+    setTimeout(() => {
+      initChart(res1, res2)
+      setDClist(res3)
+      LoadingUtil.dismissLoading();
+    }, 1000);
     setIsrefresh(false);
   }
   const initChart = (res1, res2) => {//设置上中数据

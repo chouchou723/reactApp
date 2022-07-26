@@ -65,13 +65,13 @@ export default ({ navigation }) => {
   const clearState = () => {
     setFilterNum(0)
     setSearchResult({
-        count: 0,
-        page: 1,
-        data: [],
-        code: 0,
-        //网络请求状态
-        showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
-      })
+      count: 0,
+      page: 1,
+      data: [],
+      code: 0,
+      //网络请求状态
+      showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
+    })
     setHealthStatus(undefined)
     conditionRef.current = {
       manufacturer: undefined,
@@ -100,6 +100,57 @@ export default ({ navigation }) => {
   const list3 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
   const deviceClassCascade = getList(list3?.data)
 
+  const handleSearchRefresh = (init) => {//手动刷新用
+    const getData = async () => {
+
+      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
+      const { manufacturer, location, deviceType } = conditionRef.current
+      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
+
+      if (manufacturerId !== undefined) {
+        url += `&manufacturerId=${manufacturerId}`
+      }
+      if (healthStatus !== undefined) {
+        url += `&healthStatus=${healthStatus}`
+      }
+      if (productName !== undefined) {
+        url += `&productName=${productName}`
+      }
+
+      if (gid !== undefined) {
+        url += `&gid=${gid}`
+      }
+      if (fid !== undefined) {
+        url += `&fid=${fid}`
+      }
+      if (pid !== undefined) {
+        url += `&pid=${pid}`
+      }
+      if (deviceType !== undefined) {
+        const deviceTypeList = deviceType.filter(item => item?.name)
+        if (deviceTypeList.length > 0) {
+          url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
+        }
+      }
+      console.log('url', url)
+      LoadingUtil.showLoading('监测更新中...')
+      const res = await fetchApi({ url })
+      setTimeout(() => {
+        setSearchResult({
+          ...res,
+          data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
+          showFoot: 0,
+          page: init ? 1 : searchResult.page
+        })
+        LoadingUtil.dismissLoading();
+      }, 1000);
+      setIsrefresh(false)
+
+    }
+
+    getData();
+  }
   const handleSearch = (init) => {
     const getData = async () => {
 
@@ -144,9 +195,9 @@ export default ({ navigation }) => {
         showFoot: 0,
         page: init ? 1 : searchResult.page
       })
+      setIsrefresh(false)
     }
 
-    setIsrefresh(false)
     getData();
     if (init && scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
@@ -154,7 +205,7 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {
-    console.log(searchResult.page,'searchResult.page')
+    console.log(searchResult.page, 'searchResult.page')
     if (searchResult.page > 1) {
       handleSearch(false)
     }
@@ -165,7 +216,7 @@ export default ({ navigation }) => {
   }, [healthStatus])
 
   const onEndReached = () => {
-    console.log(searchResult.page,searchResult.count,searchResult.showFoot)
+    console.log(searchResult.page, searchResult.count, searchResult.showFoot)
     //如果是正在加载中或没有更多数据了，则返回
     if (searchResult.showFoot != 0) {
       return;
@@ -250,15 +301,15 @@ export default ({ navigation }) => {
         <View style={[
           { width: '100%' }
         ]}>
-{searchResult.data.length===0?(<Empty otherHeight={45}/>):( <FlatList
+          {searchResult.data.length === 0 ? (<Empty otherHeight={45} />) : (<FlatList
             ref={scrollRef}
             showsVerticalScrollIndicator={false}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.08}
             // ListEmptyComponent={<Empty />}
-          ListHeaderComponent={<Count count={searchResult.count}/>}
+            ListHeaderComponent={<Count count={searchResult.count} />}
             data={searchResult.data}
-            renderItem={({ item,index }, isDark = isDarkMode) => JcRenderItem(item, isDark,index)}
+            renderItem={({ item, index }, isDark = isDarkMode) => JcRenderItem(item, isDark, index)}
             keyExtractor={item => item.guid}
             ListFooterComponent={<RenderFooter showFoot={searchResult.showFoot} type='bottom' />}
             refreshControl={
@@ -267,12 +318,12 @@ export default ({ navigation }) => {
                 colors={[colors.blue200, colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
-                  handleSearch(true)
+                  handleSearchRefresh(true)
                 }}
               />
             }
           />)}
-         
+
 
         </View>
       </View>
