@@ -451,11 +451,11 @@ function Login(props) {
                 color: isDarkMode ? colors.pwhite : colors.pgrey2
                 //   width:100
               }}
-              activeColor={isDarkMode ?colors.greysearch: colors.pwhite }
+              activeColor={isDarkMode ? colors.greysearch : colors.greyline}
               containerStyle={{
                 marginTop: getHeightDp(10),
                 width: getWidthDp(180),
-                backgroundColor:isDarkMode ?colors.dkGreyBgno: colors.pwhite 
+                backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite
               }}
               // inputSearchStyle={{
               //   fontSize: 15,
@@ -492,7 +492,7 @@ function Login(props) {
                 onSubmitEditing={() => portInput.current.focus()}
                 // style={styles.text_input}  http://172.16.5.27:5001
                 placeholder={'IP地址'}
-                placeholderTextColor={isDarkMode?colors.grey200:colors.grey100}
+                placeholderTextColor={isDarkMode ? colors.grey200 : colors.grey100}
                 onChangeText={value => setIpValue(value)}
                 value={ipValue}
                 errorMessage={isIpValid ? '' : '格式错误'}
@@ -520,7 +520,7 @@ function Login(props) {
                 maxLength={4}
                 // style={styles.text_input}  http://172.16.5.27:5001
                 placeholder={'端口'}
-                placeholderTextColor={isDarkMode?colors.grey200:colors.grey100}
+                placeholderTextColor={isDarkMode ? colors.grey200 : colors.grey100}
                 onChangeText={value => setPortValue(value)}
                 value={portValue}
                 errorMessage={isPortValid ? '' : '格式错误'}
