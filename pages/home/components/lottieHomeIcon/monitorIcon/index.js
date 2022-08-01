@@ -18,7 +18,7 @@ export default function MonitorIcon(focused) {
 
   return (
      <Lottie 
-     key="testlottie"
+     key="testlottie4"
       source={require('../icon/monitor.json')}
       progress={animationProgress.current}
     />

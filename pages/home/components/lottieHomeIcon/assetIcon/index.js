@@ -18,7 +18,7 @@ export default function AssetIcon(focused) {
 
   return (
     <Lottie
-      key="testlottie"
+      key="testlottie2"
       source={require('../icon/asset.json')}
       progress={animationProgress.current}
     />

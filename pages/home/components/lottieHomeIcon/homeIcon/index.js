@@ -18,7 +18,7 @@ export default function HomeIcon(focused) {
 
   return (
      <Lottie 
-     key="testlottie"
+     key="testlottie3"
       source={require('../icon/home.json')}
       progress={animationProgress.current}
 

@@ -13,6 +13,7 @@ import Zichan from '@/home/components/zichan'
 import Warnnings from '@/home/components/warnnings'
 import HomeIcon from '@/home/components/lottieHomeIcon/homeIcon'
 import MonitorIcon from '@/home/components/lottieHomeIcon/monitorIcon'
+import EnergyIcon from '@/home/components/lottieHomeIcon/energyIcon'
 import AlarmIcon from '@/home/components/lottieHomeIcon/alarmIcon'
 import AssetIcon from '@/home/components/lottieHomeIcon/assetIcon'
 import { getFontDp, getHeightDp } from '@size';
@@ -148,7 +149,33 @@ function MyTabs({ navigation }) {
         }}
         component={Devices}
       />
+  <Tab.Screen
+        name="enegry"
+        options={{
+          tabBarLabel: '能耗',
+          tabBarLabelStyle: {
+            fontSize: getFontDp(26),
+            marginBottom: getHeightDp(10),
+            marginTop: -getHeightDp(5)
 
+
+          },
+          //   headerShown: true,
+          title: '能耗',
+          tabBarIconStyle: {
+            height: 200
+          },
+          tabBarIcon: ({ color, size, focused }) => {
+
+            //   focused && runDong()
+            return focused ? <EnergyIcon focused={focused} /> : <Lottie
+              source={require('./components/lottieHomeIcon/icon/energy.json')}
+              progress={1}
+            />
+          },
+        }}
+        component={Devices}
+      />
       <Tab.Screen
         name="warnnings"
         options={{

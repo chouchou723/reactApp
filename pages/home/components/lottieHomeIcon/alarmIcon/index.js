@@ -18,7 +18,7 @@ export default function AlarmIcon(focused) {
 
   return (
      <Lottie 
-     key="testlottie"
+     key="testlottie1"
       source={require('../icon/alarm.json')}
       progress={animationProgress.current}
     />
