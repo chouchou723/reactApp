@@ -87,6 +87,49 @@ export default (props) => {
   const list2 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
   const deviceClassCascade = getList(list2?.data)
 
+  const handleSearchRefresh = (init) => {//手动刷新用
+    const getData = async () => {
+      const { manufacturer, deviceType, assetStatus } = conditionRef.current
+
+      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+
+      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
+
+      if (createType !== undefined) {
+        url += `&createType=${createType}`
+      }
+      if (manufacturerId !== undefined) {
+        url += `&manufacturerId=${manufacturerId}`
+      }
+      if (productName !== undefined) {
+        url += `&productName=${productName}`
+      }
+      if (assetStatus !== undefined) {
+        url += `&assetStatus=${assetStatus}`
+      }
+      if (deviceType !== undefined) {
+        const deviceTypeList = deviceType.filter(item => item?.name)
+        if (deviceTypeList.length > 0) {
+          url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
+        }
+      }
+      console.log('url', url)
+      LoadingUtil.showLoading('资产更新中...')
+      const res = await fetchApi({ url })
+      setTimeout(() => {
+        setCount(res.count)
+        setData(init ? res.data : [...data, ...res.data])
+        setShowFoot(0)
+        setPage(init ? 1 : page)
+        LoadingUtil.dismissLoading();
+      }, 1000);
+
+      setIsrefresh(false)
+    }
+    getData()
+  }
+
+
   const handleSearch = (init) => {
     const getData = async () => {
 
@@ -238,29 +281,29 @@ export default (props) => {
           conditions={conditionRef.current}
         />
 
-     {data.length===0?(<Empty otherHeight={45}/>):(     <FlatList
-            ref={scrollRef}
-            showsVerticalScrollIndicator={false}
-            onEndReached={onEndReached}
-            // ListEmptyComponent={<Empty />}
-            ListHeaderComponent={<Count count={count}/>}
-            onEndReachedThreshold={0.08}
-            data={data}
-            renderItem={({ item,index }, isDark = isDarkMode,) => ZcRenderItem(item, isDark,index)}
-            keyExtractor={item => item.id}
-            ListFooterComponent={<RenderFooter showFoot={showFoot}/>}
-            refreshControl={
-              <RefreshControl
-                title="正在加载中……"
-                colors={[colors.blue200, colors.blue]}
-                refreshing={isrefresh}
-                onRefresh={() => {
-                  handleSearch(true)
-                }}
-              />
-            }
-          />)}
-     
+        {data.length === 0 ? (<Empty otherHeight={45} />) : (<FlatList
+          ref={scrollRef}
+          showsVerticalScrollIndicator={false}
+          onEndReached={onEndReached}
+          // ListEmptyComponent={<Empty />}
+          ListHeaderComponent={<Count count={count} />}
+          onEndReachedThreshold={0.08}
+          data={data}
+          renderItem={({ item, index }, isDark = isDarkMode,) => ZcRenderItem(item, isDark, index)}
+          keyExtractor={item => item.id}
+          ListFooterComponent={<RenderFooter showFoot={showFoot} />}
+          refreshControl={
+            <RefreshControl
+              title="正在加载中……"
+              colors={[colors.blue200, colors.blue]}
+              refreshing={isrefresh}
+              onRefresh={() => {
+                handleSearchRefresh(true)
+              }}
+            />
+          }
+        />)}
+
       </View>
       {isOpen ? (null) : (<TouchableOpacity
         activeOpacity={0.6}

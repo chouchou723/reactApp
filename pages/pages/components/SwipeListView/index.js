@@ -7,7 +7,7 @@ import {
   TextInput,
   Platform
 } from 'react-native';
-import { fetchApi, TopMessageUtil,ConfirmUtil } from '@utils'
+import { fetchApi, TopMessageUtil, ConfirmUtil } from '@utils'
 import { Text, Overlay, Button } from '@rneui/themed';
 import { SwipeListView } from 'react-native-swipe-list-view';
 import Empty from '@components/Empty';
@@ -123,7 +123,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
   );
 
   const renderHiddenItem = (data, rowMap) => (
-    
+
     <View style={[styles.rowBack, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.underlayColor, }]}>
       {/* <Text>Left</Text> */}
       <TouchableOpacity
@@ -210,7 +210,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
     }
   }, [page, guid])
   const jiepingbi = async (rowMap, rowKey) => {
-   
+
     const url = '/warning/addUpdateShieldingRules'
     let formdata = new FormData();
     formdata.append("warnId", rowKey);
@@ -229,25 +229,27 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
       newData.splice(prevIndex, 1);
       setData(newData);
       // handleSearch(true)
-    }else {
-        TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 4000 })
-  
-      }
+    } else {
+      TopMessageUtil.showLoading({ type: 'error', message: res?.resultDesc, time: 4000 })
+
+    }
     ConfirmUtil.closeModal();
   }
-const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
-    rowMap[rowKey].closeRow();
-  }};
+  const closeRowOne = (rowMap, rowKey) => {
+    if (rowMap[rowKey]) {
+      rowMap[rowKey].closeRow();
+    }
+  };
   const closeRow = (rowMap, rowKey) => {//屏蔽
     ConfirmUtil.showModal({
-        title: '屏蔽告警',
-        message: '确定要屏蔽该告警吗?',
-        confirmBtnName: '确定',
-        fnConfirm: jiepingbi,
-        theme: isDarkMode,
-        cb:closeRowOne,
-        para:[rowMap,rowKey]
-      })
+      title: '屏蔽告警',
+      message: '确定要屏蔽该告警吗?',
+      confirmBtnName: '确定',
+      fnConfirm: jiepingbi,
+      theme: isDarkMode,
+      cb: closeRowOne,
+      para: [rowMap, rowKey]
+    })
 
 
 
@@ -332,12 +334,12 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
             onPress={handleCancle}
 
           />
-          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(34)}}>处理方案</Text>
+          <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(34) }}>处理方案</Text>
           <Button
             title="确认"
             type="clear"
             onPress={handleOk}
-            titleStyle={[{ fontSize: getFontDp(30),color:colors.feishu1,fontWeight:'bold'  }]}
+            titleStyle={[{ fontSize: getFontDp(30), color: colors.feishu1, fontWeight: 'bold' }]}
           />
         </View>
 
@@ -369,7 +371,7 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
 
       </Overlay >
 
-{data.length===0?(<Empty isBottom={false} />):(<SwipeListView
+      {data.length === 0 ? (<Empty isBottom={false} />) : (<SwipeListView
         data={data}
         renderItem={renderItem}
         refreshControl={
@@ -382,7 +384,7 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
             }}
           />
         }
-        ListHeaderComponent={<Count count={count} type="info"/>}
+        ListHeaderComponent={<Count count={count} type="info" />}
         renderHiddenItem={renderHiddenItem}
         leftOpenValue={75}
         rightOpenValue={-75}
@@ -396,9 +398,9 @@ const closeRowOne = (rowMap, rowKey)=>{ if (rowMap[rowKey]) {
         onEndReachedThreshold={0.08}
         keyExtractor={item => item.id}
         ListFooterComponent={renderFooter}
-        // ListEmptyComponent={<Empty isBottom={false} />}
+      // ListEmptyComponent={<Empty isBottom={false} />}
       />)}
-      
+
     </View >
   );
 }

@@ -103,7 +103,44 @@ export default (props) => {
       setShowFoot(2)
     }
   }
+  const handleSearchRefresh = async (init) => {
 
+    const { startDate, endDate, warnLevel, deviceType } = conditionsRef.current
+
+    let url = `/warning/queryAllWarning?page=${init ? 1 : page}`
+    if (state) {
+      url += `&state=${state}`
+    }
+
+    if (startDate) {
+      url += `&startTime=${moment(startDate).format('YYYY-MM-DD')}`
+    }
+    if (endDate) {
+      url += `&endTime=${moment(endDate).format('YYYY-MM-DD')}`
+    }
+
+    if (warnLevel) {
+      url += `&severity=${warnLevel}`
+    }
+    if (Array.isArray(deviceType) && deviceType[0]) {
+      url += `&type=${deviceType[0].id}`
+    }
+
+    if (Array.isArray(deviceType) && deviceType[deviceType.length - 1].id) {
+      url += `&deviceType=${deviceType[deviceType.length - 1].id}`
+    }
+
+    LoadingUtil.showLoading('告警获取中...')
+    const res = await fetchApi({ url })
+    setTimeout(() => {
+      setCount(res.count)
+      setData(init ? res.data : [...data, ...res.data])
+      setShowFoot(0)
+      setPage(init ? 1 : page)
+      LoadingUtil.dismissLoading();
+    }, 1000);
+    setIsrefresh(false);
+  }
 
   const handleSearch = async (init) => {
 
@@ -193,7 +230,7 @@ export default (props) => {
     });
   }, [
     // isOpen, state, filterNum, compositeAnim
-]);
+  ]);
 
   const handleSubmitSearch = () => {
     const num = !!conditionsRef.current.warnLevel
@@ -229,31 +266,31 @@ export default (props) => {
           handleSubmitSearch={handleSubmitSearch}
           conditions={conditionsRef.current}
         />
-        {data.length===0?(<Empty otherHeight={45} />):(
-              <FlatList
-              ref={scrollRef}
-              showsVerticalScrollIndicator={false}
-              onEndReached={onEndReached}
-              onEndReachedThreshold={0.08}
-              data={data}
-              ListHeaderComponent={<Count count={count}/>}
+        {data.length === 0 ? (<Empty otherHeight={45} />) : (
+          <FlatList
+            ref={scrollRef}
+            showsVerticalScrollIndicator={false}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.08}
+            data={data}
+            ListHeaderComponent={<Count count={count} />}
             //   ListEmptyComponent={<Empty otherHeight={45} />}
-              renderItem={({ item,index }, isDark = isDarkMode) => GjRenderItem(item, isDark,index)}
-              keyExtractor={item => item.id}
-              ListFooterComponent={<RenderFooter showFoot={showFoot} />}
-              refreshControl={
-                <RefreshControl
-                  title="正在加载中……"
-                  colors={[colors.blue200, colors.blue]}
-                  refreshing={isrefresh}
-                  onRefresh={() => {
-                    handleSearch(true)
-                  }}
-                />
-              }
-            />
+            renderItem={({ item, index }, isDark = isDarkMode) => GjRenderItem(item, isDark, index)}
+            keyExtractor={item => item.id}
+            ListFooterComponent={<RenderFooter showFoot={showFoot} />}
+            refreshControl={
+              <RefreshControl
+                title="正在加载中……"
+                colors={[colors.blue200, colors.blue]}
+                refreshing={isrefresh}
+                onRefresh={() => {
+                  handleSearchRefresh(true)
+                }}
+              />
+            }
+          />
         )}
-      
+
       </View>
     </WaterMarkViewCom>
 
