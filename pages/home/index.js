@@ -84,7 +84,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused ? <HomeIcon focused={focused} /> : <Lottie
-              source={require('./components/lottieHomeIcon/icon/home.json')}
+              source={require('./components/lottieHomeIcon/icon/home11.json')}
               progress={1}
             />
           },
@@ -112,7 +112,7 @@ function MyTabs({ navigation }) {
             // focused?testAni():'';
             //   focused && runDong()
             return focused ? <AssetIcon focused={focused} /> : <Lottie
-              source={require('./components/lottieHomeIcon/icon/asset.json')}
+              source={require('./components/lottieHomeIcon/icon/asset11.json')}
               progress={1}
             />
 
@@ -142,7 +142,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused ? <MonitorIcon focused={focused} /> : <Lottie
-              source={require('./components/lottieHomeIcon/icon/monitor.json')}
+              source={require('./components/lottieHomeIcon/icon/monitor11.json')}
               progress={1}
             />
           },
@@ -169,7 +169,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused ? <EnergyIcon focused={focused} /> : <Lottie
-              source={require('./components/lottieHomeIcon/icon/energy.json')}
+              source={require('./components/lottieHomeIcon/icon/energy11.json')}
               progress={1}
             />
           },
@@ -193,7 +193,7 @@ function MyTabs({ navigation }) {
 
             //   focused && runDong()
             return focused ? <AlarmIcon focused={focused} /> : <Lottie
-              source={require('./components/lottieHomeIcon/icon/alarm.json')}
+              source={require('./components/lottieHomeIcon/icon/alarm11.json')}
               progress={1}
             />
           },
