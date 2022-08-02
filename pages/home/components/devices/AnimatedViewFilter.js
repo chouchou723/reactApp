@@ -6,6 +6,7 @@ import {
   Dimensions,
   Animated,
   TouchableHighlight,
+  ScrollView
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -15,7 +16,8 @@ import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 import { useDarkMode } from 'react-native-dynamic';
-import { ShelfPosition } from '@/components/Select';
+import { RadioPicker, ShelfPosition } from '@/components/Select';
+
 
 export default forwardRef(({
   isOpen,
@@ -29,9 +31,12 @@ export default forwardRef(({
 }, ref) => {
   const isDarkMode = useDarkMode()
 
-  const manufacturerRef = useRef();
-  const locationRef = useRef();
-  const deviceTypeRef = useRef();
+  const manufacturerRef = useRef()
+  const locationRef = useRef()
+  const deviceTypeRef = useRef()
+  const monitStateRef = useRef()
+  const powerStateRef = useRef()
+  const monitorStatusRef = useRef()
 
   useEffect(() => {
     const fade = (v, t) => {
@@ -53,20 +58,29 @@ export default forwardRef(({
       manufacturerRef.current.handelSetState(conditions.manufacturer || {})
       locationRef.current.handelSetState(conditions.location || {})
       deviceTypeRef.current.handelSetState(conditions.deviceType || {})
+      monitStateRef.current.handelSetState(conditions.monitState)
+      powerStateRef.current.handelSetState(conditions.powerState)
+      monitorStatusRef.current.handelSetState(conditions.monitorStatus)
     }
   }, [isOpen])
 
   const handleSubmit = () => {
+    conditions.monitState = monitStateRef.current.handleGetState()
     conditions.manufacturer = manufacturerRef.current.handleGetState()
     conditions.location = locationRef.current.handleGetState()
     conditions.deviceType = deviceTypeRef.current.handleGetState()
+    conditions.powerState = powerStateRef.current.handleGetState()
+    conditions.monitorStatus = monitorStatusRef.current.handleGetState()
     handleSubmitSearch()
   }
 
   const handleReset = () => {
+    monitStateRef.current.handleClearState()
     manufacturerRef.current.handleClearState()
     locationRef.current.handleClearState()
     deviceTypeRef.current.handleClearState()
+    powerStateRef.current.handleClearState()
+    monitorStatusRef.current.handleClearState()
   }
 
   useImperativeHandle(ref, () => ({
@@ -84,71 +98,99 @@ export default forwardRef(({
         ]}
       >
         <View>
-          <View style={styles.container}>
+          <ScrollView style={{ height: height * 0.6 }}>
+            <View style={styles.container}>
 
-            <View style={styles.deviceTypeView}>
-              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
-              <Icon
-                style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
-                onPress={() => {
-                  deviceTypeRef.current.handleClearState()
-                }}
-                size={getFontDp(35)}
-                name="trash-outline"
+              <RadioPicker
+                ref={monitStateRef}
+                title='网络状态'
+                data={[{ name: "在线", id: 1 },
+                { name: "离线", id: 0 },
+                { name: "未知", id: 2 }]}
               />
-            </View>
-            <View style={[styles.deviceTypeSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
-              <AnimatedBaseView
-                screenStyle={true}
-                ref={deviceTypeRef}
+
+              <RadioPicker
+                ref={powerStateRef}
+                title='电源状态'
+                data={[
+                  { name: "开", id: 'On' },
+                  { name: "关", id: 'Off' },
+                ]}
+              />
+
+              <RadioPicker
+                ref={monitorStatusRef}
+                title='监测状态'
+                data={[
+                  { name: "监测中", id: 1 },
+                  { name: "已托管", id: 0 },
+                ]}
+              />
+
+              <View style={styles.deviceTypeView}>
+                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
+                <Icon
+                  style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
+                  onPress={() => {
+                    deviceTypeRef.current.handleClearState()
+                  }}
+                  size={getFontDp(35)}
+                  name="trash-outline"
+                />
+              </View>
+              <View style={[styles.deviceTypeSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
+                <AnimatedBaseView
+                  screenStyle={true}
+                  ref={deviceTypeRef}
+                  isOpen={isOpen}
+                  selectColor={''}
+                  options={deviceClassCascade}
+                  labelWidth1='33%'
+                  labelWidth2='33%'
+                  labelWidth3='33%'
+                  labelSty={{
+                    alignItems: 'flex-start',
+                    paddingLeft: getWidthDp(30),
+                  }}
+                />
+              </View>
+
+              <View style={styles.manufacturerView}>
+                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>厂商型号</Text>
+                <Icon
+                  style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
+                  onPress={() => {
+                    manufacturerRef.current.handleClearState()
+                  }}
+                  size={getFontDp(35)}
+                  name="trash-outline"
+                />
+              </View>
+
+              <View style={[styles.manufacturerSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
+                <AnimatedBaseView
+                  screenStyle={true}
+                  ref={manufacturerRef}
+                  isOpen={isOpen}
+                  selectColor={''}
+                  options={manufacturerCascade}
+                  labelWidth1='33%'
+                  labelWidth2='67%'
+                  labelSty={{
+                    alignItems: 'flex-start',
+                    paddingLeft: getWidthDp(60),
+                  }}
+                />
+              </View>
+
+              <ShelfPosition
+                locationRef={locationRef}
+                options={dataCenterTreeCascade}
                 isOpen={isOpen}
-                selectColor={''}
-                options={deviceClassCascade}
-                labelWidth1='33%'
-                labelWidth2='33%'
-                labelWidth3='33%'
-                labelSty={{
-                  alignItems: 'flex-start',
-                  paddingLeft: getWidthDp(30),
-                }}
               />
+
             </View>
-
-            <View style={styles.manufacturerView}>
-              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>厂商型号</Text>
-              <Icon
-                style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
-                onPress={() => {
-                  manufacturerRef.current.handleClearState()
-                }}
-                size={getFontDp(35)}
-                name="trash-outline"
-              />
-            </View>
-
-            <View style={[styles.manufacturerSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
-              <AnimatedBaseView
-                screenStyle={true}
-                ref={manufacturerRef}
-                isOpen={isOpen}
-                selectColor={''}
-                options={manufacturerCascade}
-                labelWidth1='33%'
-                labelWidth2='67%'
-                labelSty={{
-                  alignItems: 'flex-start',
-                  paddingLeft: getWidthDp(60),
-                }}
-              />
-            </View>
-
-            <ShelfPosition
-              locationRef={locationRef}
-              options={dataCenterTreeCascade}
-              isOpen={isOpen}
-            />
-
-          </View>
+          </ScrollView>
           <View style={styles.operationView}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={styles.resetView}>

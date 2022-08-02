@@ -52,6 +52,9 @@ export default ({ navigation }) => {
     manufacturer: undefined,
     location: undefined,
     deviceType: undefined,
+    monitState: undefined,
+    powerState: undefined,
+    monitorStatus: undefined
   })
 
   const scrollRef = useRef(null)
@@ -77,6 +80,9 @@ export default ({ navigation }) => {
       manufacturer: undefined,
       location: undefined,
       deviceType: undefined,
+      monitState: undefined,
+      powerState: undefined,
+      monitorStatus: undefined
     }
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
@@ -100,64 +106,81 @@ export default ({ navigation }) => {
   const list3 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
   const deviceClassCascade = getList(list3?.data)
 
-  const handleSearchRefresh = (init) => {//手动刷新用
-    const getData = async () => {
+  // const handleSearchRefresh = (init) => {//手动刷新用
+  //   const getData = async () => {
 
-      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
-      const { manufacturer, location, deviceType } = conditionRef.current
-      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
-      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
+  //     let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
+  //     const { manufacturer, location, deviceType } = conditionRef.current
+  //     const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+  //     const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
 
-      if (manufacturerId !== undefined) {
-        url += `&manufacturerId=${manufacturerId}`
-      }
-      if (healthStatus !== undefined) {
-        url += `&healthStatus=${healthStatus}`
-      }
-      if (productName !== undefined) {
-        url += `&productName=${productName}`
-      }
+  //     if (manufacturerId !== undefined) {
+  //       url += `&manufacturerId=${manufacturerId}`
+  //     }
+  //     if (healthStatus !== undefined) {
+  //       url += `&healthStatus=${healthStatus}`
+  //     }
+  //     if (productName !== undefined) {
+  //       url += `&productName=${productName}`
+  //     }
+  //     if (monitState !== undefined) {
+  //       url += `&monitState=${monitState}`
+  //     }
 
-      if (gid !== undefined) {
-        url += `&gid=${gid}`
-      }
-      if (fid !== undefined) {
-        url += `&fid=${fid}`
-      }
-      if (pid !== undefined) {
-        url += `&pid=${pid}`
-      }
-      if (deviceType !== undefined) {
-        const deviceTypeList = deviceType.filter(item => item?.name)
-        if (deviceTypeList.length > 0) {
-          url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
-        }
-      }
-      console.log('url', url)
-      LoadingUtil.showLoading('监测更新中...')
-      const res = await fetchApi({ url })
-      setTimeout(() => {
-        setSearchResult({
-          ...res,
-          data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
-          showFoot: 0,
-          page: init ? 1 : searchResult.page
-        })
-        LoadingUtil.dismissLoading();
-      }, 1000);
-      setIsrefresh(false)
+  //     if (gid !== undefined) {
+  //       url += `&gid=${gid}`
+  //     }
+  //     if (fid !== undefined) {
+  //       url += `&fid=${fid}`
+  //     }
+  //     if (pid !== undefined) {
+  //       url += `&pid=${pid}`
+  //     }
+  //     if (deviceType !== undefined) {
+  //       const deviceTypeList = deviceType.filter(item => item?.name)
+  //       if (deviceTypeList.length > 0) {
+  //         url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
+  //       }
+  //     }
+  //     console.log('url', url)
+  //     LoadingUtil.showLoading('监测更新中...')
+  //     const res = await fetchApi({ url })
+  //     setTimeout(() => {
+  //       setSearchResult({
+  //         ...res,
+  //         data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
+  //         showFoot: 0,
+  //         page: init ? 1 : searchResult.page
+  //       })
+  //       LoadingUtil.dismissLoading();
+  //     }, 1000);
+  //     setIsrefresh(false)
 
-    }
+  //   }
 
-    getData();
-  }
+  //   getData();
+  // }
   const handleSearch = (init) => {
     const getData = async () => {
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
-      const { manufacturer, location, deviceType } = conditionRef.current
-      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
-      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
+      const {
+        manufacturer,
+        location,
+        deviceType,
+        monitState,
+        powerState,
+        monitorStatus
+      } = conditionRef.current
+      const [
+        { id: manufacturerId },
+        { name: productName }
+      ] = manufacturer || [{ id: undefined }, { name: undefined }]
+      const [
+        { id: gid },
+        { id: fid },
+        { id: pid }
+      ] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
 
       if (manufacturerId !== undefined) {
         url += `&manufacturerId=${manufacturerId}`
@@ -167,6 +190,15 @@ export default ({ navigation }) => {
       }
       if (productName !== undefined) {
         url += `&productName=${productName}`
+      }
+      if (monitState !== undefined) {
+        url += `&monitState=${monitState}`
+      }
+      if (powerState !== undefined) {
+        url += `&powerState=${powerState}`
+      }
+      if (monitorStatus !== undefined) {
+        url += `&monitorStatus=${monitorStatus}`
       }
 
       if (gid !== undefined) {
@@ -263,7 +295,12 @@ export default ({ navigation }) => {
 
     const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
     const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.current.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
-    const num = !!(id || name) + !!(gid || fid || pid) + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
+    const num =
+      !!(id || name) + !!(gid || fid || pid)
+      + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
+      + !!(conditionRef.current.monitState !== undefined)
+      + !!(conditionRef.current.powerState)
+      + !!(conditionRef.current.monitorStatus !== undefined)
 
     setIsOpen(false)
     handleSearch(true)
@@ -318,7 +355,7 @@ export default ({ navigation }) => {
                 colors={[colors.blue200, colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
-                  handleSearchRefresh(true)
+                  handleSearch(true)
                 }}
               />
             }

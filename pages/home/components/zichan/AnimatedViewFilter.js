@@ -126,6 +126,7 @@ export default forwardRef(({
         <View>
           <ScrollView style={{ height: height * 0.6 }}>
             <View style={styles.container}>
+
               <RadioPicker
                 ref={assetStatusRef}
                 title='资产状态'
