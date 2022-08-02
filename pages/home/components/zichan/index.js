@@ -87,11 +87,16 @@ export default (props) => {
   const list2 = useFetchHooks(`/assetManagement/queryDeviceClassifyByRole`, { data: [] })
   const deviceClassCascade = getList(list2?.data)
 
+  const list3 = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
+  const dataCenterTreeCascade = getList(list3, [], 'dc')
+
   const handleSearchRefresh = (init) => {//手动刷新用
     const getData = async () => {
-      const { manufacturer, deviceType, assetStatus } = conditionRef.current
+      const { manufacturer, deviceType, assetStatus, location } = conditionRef.current
 
       const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+
+      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
 
@@ -106,6 +111,15 @@ export default (props) => {
       }
       if (assetStatus !== undefined) {
         url += `&assetStatus=${assetStatus}`
+      }
+      if (gid !== undefined) {
+        url += `&gid=${gid}`
+      }
+      if (fid !== undefined) {
+        url += `&fid=${fid}`
+      }
+      if (pid !== undefined) {
+        url += `&pid=${pid}`
       }
       if (deviceType !== undefined) {
         const deviceTypeList = deviceType.filter(item => item?.name)
@@ -133,9 +147,11 @@ export default (props) => {
   const handleSearch = (init) => {
     const getData = async () => {
 
-      const { manufacturer, deviceType, assetStatus } = conditionRef.current
+      const { manufacturer, deviceType, assetStatus, location } = conditionRef.current
 
       const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+
+      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
 
@@ -150,6 +166,15 @@ export default (props) => {
       }
       if (assetStatus !== undefined) {
         url += `&assetStatus=${assetStatus}`
+      }
+      if (gid !== undefined) {
+        url += `&gid=${gid}`
+      }
+      if (fid !== undefined) {
+        url += `&fid=${fid}`
+      }
+      if (pid !== undefined) {
+        url += `&pid=${pid}`
       }
       if (deviceType !== undefined) {
         const deviceTypeList = deviceType.filter(item => item?.name)
@@ -214,11 +239,12 @@ export default (props) => {
   const handleSubmitSearch = () => {
 
     const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
-
+    const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.current.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
     const num =
       !!(id || name)
       + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
       + !!(conditionRef.current.assetStatus)
+      + !!(id || name) + !!(gid || fid || pid)
 
     setIsOpen(false)
     setFilterNum(num)
@@ -275,6 +301,7 @@ export default (props) => {
           isOpen={isOpen}
           setIsOpen={setIsOpen}
           manufacturerCascade={manufacturerCascade}
+          dataCenterTreeCascade={dataCenterTreeCascade}
           deviceClassCascade={deviceClassCascade}
           fadeAnim={fadeAnim}
           handleSubmitSearch={handleSubmitSearch}

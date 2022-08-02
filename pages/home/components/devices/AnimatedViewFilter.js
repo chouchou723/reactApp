@@ -15,6 +15,7 @@ import { getWidthDp, getHeightDp, getFontDp } from '@size'
 import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 import { useDarkMode } from 'react-native-dynamic';
+import { ShelfPosition } from '@/components/Select';
 
 export default forwardRef(({
   isOpen,
@@ -141,34 +142,12 @@ export default forwardRef(({
               />
             </View>
 
-            <View style={styles.dcView}>
-              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>上架位置</Text>
-              <Icon
-                style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
-                onPress={() => {
-                  locationRef.current.handleClearState()
-                }}
-                size={getFontDp(35)}
-                name="trash-outline"
-              />
-            </View>
+            <ShelfPosition
+              locationRef={locationRef}
+              options={dataCenterTreeCascade}
+              isOpen={isOpen}
+            />
 
-            <View style={[styles.dcSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
-              <AnimatedBaseView
-                screenStyle={true}
-                ref={locationRef}
-                isOpen={isOpen}
-                selectColor={''}
-                options={dataCenterTreeCascade}
-                labelWidth1='33%'
-                labelWidth2='33%'
-                labelWidth3='34%'
-                labelSty={{
-                  alignItems: 'flex-start',
-                  paddingLeft: getWidthDp(60),
-                }}
-              />
-            </View>
           </View>
           <View style={styles.operationView}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
