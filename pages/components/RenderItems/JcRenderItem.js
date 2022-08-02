@@ -14,7 +14,28 @@ import { getHeightDp, getFontDp, getWidthDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
 export default (renderProps, isDarkMode,index) => {
-  const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType } = renderProps
+  const { manufacturer, deviceName, healthStatus, ip, serialNum, productName, joinDeviceType, guid, deviceType,powerState,monitState,policyArray,authenticationState } = renderProps;
+  const netStatus = policyArray.length===0?'unknown':monitState===0?'offline':'online';
+  const powerStatus =  policyArray.length===0?'off':powerState===0?'off':'on';
+  const monitorStat = policyArray.length===0?'out':authenticationState===1?'out':'in'
+  const textColorList = {
+    'unknown':colors.grey3,
+    'offline':colors.critical,
+    'online':colors.ok,
+    'on':colors.ok,
+    'off':colors.grey3,
+    'out':colors.critical,
+    'in':colors.ok,
+  }
+  const textMap = {
+    'unknown':'未知',
+    'offline':'离线',
+    'online':'在线',
+    'off':'关闭',
+    'on':'开启',
+    'out':'已脱管',
+    'in':'监测中'
+  }
   return (
     <Card
       containerStyle={{
@@ -27,7 +48,7 @@ export default (renderProps, isDarkMode,index) => {
         onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
         <View
           style={{
-            marginBottom: getHeightDp(10),
+            marginBottom: getHeightDp(20),
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
@@ -41,6 +62,7 @@ export default (renderProps, isDarkMode,index) => {
           />
         </View>
         <Card.Divider style={styles.divider} />
+       
         <View >
           {[
             { name: 'IP', value: ip || '暂无' },
@@ -54,6 +76,23 @@ export default (renderProps, isDarkMode,index) => {
               <Text style={[styles.labelColor, { color: isDarkMode ? colors.greyOutline : colors.grey3, }]}>{value}</Text>
             </View>
           )}
+        </View>
+        <Card.Divider style={styles.divider1} />
+        <View style={styles.statusView}>
+        <View style={styles.statusPartView1}>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>监测:</Text>
+            <Text style={[styles.textColor1, { color: textColorList[monitorStat]}]}>{textMap[monitorStat]}</Text>
+
+            </View>
+            <View style={styles.statusPartView1}>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>网络:</Text>
+            <Text style={[styles.textColor1, { color: textColorList[netStatus]}]}>{textMap[netStatus]}</Text>
+
+            </View>
+            <View style={styles.statusPartView}>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>电源:</Text>
+            <Text style={[styles.textColor1, { color: textColorList[powerStatus]}]}>{textMap[powerStatus]}</Text>
+            </View>
         </View>
       </TouchableOpacity>
     </Card>
@@ -75,6 +114,11 @@ const styles = StyleSheet.create({
   divider: {
     borderBottomColor: colors.grey100
   },
+  divider1:{
+    borderBottomColor: colors.grey100,
+    marginTop:getHeightDp(10)
+
+  },
   title: {
     marginBottom: getHeightDp(20),
     flexDirection: 'row',
@@ -91,6 +135,12 @@ const styles = StyleSheet.create({
     // fontWeight:'bold',
     fontSize: getFontDp(30),
   },
+  textColor1: {
+    // color: colors.grey500,
+    // fontWeight:'bold',
+    fontSize: getFontDp(30),
+    marginLeft:getWidthDp(5)
+  },
   labelColor: {
     // color: colors.grey3,
     fontSize: getFontDp(30),
@@ -101,6 +151,18 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     // color: colors.grey200,
     width: '75%'
+  },
+  statusView:{
+    justifyContent:'flex-end',
+    flexDirection:'row',
+    marginTop:-getHeightDp(10)
+  },
+  statusPartView:{
+    flexDirection:'row'
+  },
+  statusPartView1:{
+    flexDirection:'row',
+    marginRight:getWidthDp(20)
   }
 })
 
