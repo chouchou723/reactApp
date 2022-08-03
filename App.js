@@ -13,6 +13,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import Login from '@/views/login'
 import Home from '@/home'
 import deviceDetails from '@/home/components/devices/deviceDetails'
+import energyDetails from '@/home/components/energy/detail.js'
 import warnDetails from '@/home/components/warnnings/detail'
 import aboutApp from '@/home/components/aboutApp'
 import { ScanQRCode } from '@components'
@@ -72,33 +73,33 @@ const RootRouteScreen = () => {
           // headerTintColor: 'black',
           // headerTitleAlign: 'center',
           headerBackTitleVisible: false,
-        //   headerBackVisible:false,
+          //   headerBackVisible:false,
           // headerBackImageSource: require('./imgs/d.png')
-        //   headerLeft: () => {
+          //   headerLeft: () => {
 
-        //     // return (
-        //     //   <TouchableOpacity
-        //     //     activeOpacity={1}
-        //     //     underlayColor="#DDDDDD"
-        //     //     onPress={() => navigation.goBack()}
-        //     //   >
-        //     //     <Image
-        //     //       source={backImg}
-        //     //       style={{ width: 30, height: 30 }}
-        //     //     //PlaceholderContent={<ActivityIndicator />}
-        //     //     />
-        //     //   </TouchableOpacity>
-        //     // )
+          //     // return (
+          //     //   <TouchableOpacity
+          //     //     activeOpacity={1}
+          //     //     underlayColor="#DDDDDD"
+          //     //     onPress={() => navigation.goBack()}
+          //     //   >
+          //     //     <Image
+          //     //       source={backImg}
+          //     //       style={{ width: 30, height: 30 }}
+          //     //     //PlaceholderContent={<ActivityIndicator />}
+          //     //     />
+          //     //   </TouchableOpacity>
+          //     // )
 
 
-        //     return <Icon
-        //       name="md-chevron-back-sharp"
-        //       size={getFontDp(60)}
-        //       style={{marginRight:getWidthDp(20)}}
-        //       color={colors.feishu1}
-        //       onPress={() => navigation.goBack()}
-        //     />
-        //   }
+          //     return <Icon
+          //       name="md-chevron-back-sharp"
+          //       size={getFontDp(60)}
+          //       style={{marginRight:getWidthDp(20)}}
+          //       color={colors.feishu1}
+          //       onPress={() => navigation.goBack()}
+          //     />
+          //   }
         }}
       >
 
@@ -128,6 +129,16 @@ const RootRouteScreen = () => {
           name="deviceDetails"
           //   component={deviceDetails}
           component={deviceDetails}
+
+          options={{
+            title: '监控详情'
+          }}
+        />
+
+        <Stack.Screen
+          name="energyDetails"
+          //   component={deviceDetails}
+          component={energyDetails}
 
           options={{
             title: '监控详情'

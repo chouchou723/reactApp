@@ -4,6 +4,7 @@ import RenderFooter from "./RenderFooter"
 import TabNavigator from "./TabNavigator"
 import ZcRenderItem from "./ZcRenderItem"
 import GjRenderItem from './GjRenderItem'
+import EnergyRenderItem from "./EnergyRenderItem"
 
 export {
   ZcRenderItem,
@@ -11,5 +12,6 @@ export {
   RenderFooter,
   JcRenderItem,
   DetailRenderItem,
-  GjRenderItem
+  GjRenderItem,
+  EnergyRenderItem
 }

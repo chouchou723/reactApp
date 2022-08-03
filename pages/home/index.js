@@ -9,6 +9,7 @@ import {
 import Lottie from 'lottie-react-native';
 import Home from '@/home/components/home'
 import Devices from '@/home/components/devices'
+import Energy from '@/home/components/energy'
 import Zichan from '@/home/components/zichan'
 import Warnnings from '@/home/components/warnnings'
 import HomeIcon from '@/home/components/lottieHomeIcon/homeIcon'
@@ -149,7 +150,7 @@ function MyTabs({ navigation }) {
         }}
         component={Devices}
       />
-  <Tab.Screen
+      <Tab.Screen
         name="enegry"
         options={{
           tabBarLabel: '能耗',
@@ -157,8 +158,6 @@ function MyTabs({ navigation }) {
             fontSize: getFontDp(26),
             marginBottom: getHeightDp(10),
             marginTop: -getHeightDp(5)
-
-
           },
           //   headerShown: true,
           title: '能耗',
@@ -174,7 +173,7 @@ function MyTabs({ navigation }) {
             />
           },
         }}
-        component={Devices}
+        component={Energy}
       />
       <Tab.Screen
         name="warnnings"

@@ -8,6 +8,17 @@ import { colors, commonSty } from '@config';
 import RNCascader from '@components/Select/RNCascader';
 import { useDarkMode } from 'react-native-dynamic';
 import { getFontDp, getHeightDp, getWidthDp } from "@size"
+import Icon from 'react-native-vector-icons/Ionicons';
+
+function* sortFun() {
+  while (true) {
+    yield 'ASC'
+    yield 'DESC'
+    yield undefined
+  }
+}
+
+const execFun = sortFun()
 
 const HeaderTitleRadio = ({
   data = [],
@@ -16,7 +27,9 @@ const HeaderTitleRadio = ({
   state,
   filterNum,
   isOpen,
-  handleClickMenu
+  handleClickMenu,
+  sorteItem,
+  setSorteItem
 }) => {
   const isDarkMode = useDarkMode()
 
@@ -33,28 +46,80 @@ const HeaderTitleRadio = ({
       paddingRight: getWidthDp(40),
       zIndex: 999
     }}>
-      {data.map(({ name, id }) =>
-        <TouchableOpacity key={id + 'radio'} onPress={() => {
-          closeModal()
-          setState(id)
-        }}>
-          <View>
-            <Text
-              style={[
-                state === id ? {
-                  color: colors.feishu7,
-                  fontWeight: 'bold',
-                  fontSize: getFontDp(32)
-                } : {
-                  color: isDarkMode ? colors.pwhite : colors.pblack,
-                  fontSize: getFontDp(32)
-                }
-              ]}>
-              {name}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      )}
+      {data.map(({ name, id, isSort = false, sortField = undefined }) => {
+
+        if (isSort) {
+          return (
+            <TouchableOpacity
+              key={id + 'radio'}
+              onPress={() => {
+                closeModal()
+                setState(id)
+                setSorteItem({
+                  sortField: sortField,
+                  sortType: execFun.next().value
+                })
+              }}>
+              <View style={{ flexDirection: 'row' }}>
+                <Text
+                  style={[
+                    sorteItem.sortField === sortField && sorteItem.sortType ? {
+                      color: colors.feishu7,
+                      fontWeight: 'bold',
+                      fontSize: getFontDp(32)
+                    } : {
+                      color: isDarkMode ? colors.pwhite : colors.pblack,
+                      fontSize: getFontDp(32)
+                    }
+                  ]}>
+                  {name}
+                </Text>
+
+                <View style={{ justifyContent: 'center' }}>
+                  <Icon
+                    name='caret-up-outline'
+                    size={10}
+                    color={sorteItem.sortField === sortField && sorteItem.sortType === 'ASC' ? colors.feishu7 : 'black'}
+                  />
+                  <Icon
+                    name='caret-down-outline'
+                    size={10}
+                    color={sorteItem.sortField === sortField && sorteItem.sortType === 'DESC' ? colors.feishu7 : 'black'}
+                  />
+                </View>
+
+              </View>
+            </TouchableOpacity>
+          )
+        }
+
+        return (
+          <TouchableOpacity key={id + 'radio'} onPress={() => {
+            closeModal()
+            setState(id)
+            setSorteItem({
+              sortField: undefined,
+              sortType: undefined
+            })
+          }}>
+            <View>
+              <Text
+                style={[
+                  state === id ? {
+                    color: colors.feishu7,
+                    fontWeight: 'bold',
+                    fontSize: getFontDp(32)
+                  } : {
+                    color: isDarkMode ? colors.pwhite : colors.pblack,
+                    fontSize: getFontDp(32)
+                  }
+                ]}>
+                {name}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        )
+      })}
 
       <RNCascader
         filterNum={filterNum}
