@@ -6,7 +6,7 @@ import {
   Dimensions,
   TouchableHighlight
 } from 'react-native';
-import { Text } from '@rneui/themed'
+import { Text, ButtonGroup } from '@rneui/themed'
 import moment from 'moment'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -14,7 +14,6 @@ import { isType, nameByServer, nameByStorages } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-import LockTableView from '@components/RenderItems/LockRenderTable';
 import Card from './Card'
 import { Empty } from '@/components';
 import SwipeListViewCom from '@/pages/components/SwipeListView';
@@ -34,6 +33,12 @@ import { fetchApi } from '@utils'
 
 const Tab = createMaterialTopTabNavigator();
 
+const selectDate = {
+  0: [moment().toDate(), moment().toDate()],
+  1: [moment().subtract(6, 'days').toDate(), moment().toDate()],
+  2: [moment().subtract(1, 'months').toDate(), moment().toDate()],
+  3: [moment().subtract(1, 'years').toDate(), moment().toDate()]
+}
 
 export default (props) => {
   const { route, navigation } = props
@@ -55,20 +60,18 @@ export default (props) => {
   const [powObj, setPowObj] = useState({})
   const [tempObj, setTempObj] = useState({})
 
+  const [selectedIndex1, setSelectedIndex1] = useState(0);
+  const [selectedIndex2, setSelectedIndex2] = useState(0);
+
   const index = useCapsuleButton([
     '基础信息',
     '能耗概况',
     '统计信息'
   ], navigation)
-  // const [refreshurl, setRefreshurl] = useState(+(new Date()))
 
   const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
 
   const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }
-
-  // const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?deviceGuid=${id}&${refreshurl}`)
-
-  const partsObj = useFetchHooks(`/inventory/queryAllPartsListByGuid?deviceGuid=${id}`)
 
   const [loaction1 = '', loaction2 = '', loaction3 = ''] = (info?.joinDataCenter || '')?.split('-')
 
@@ -87,20 +90,8 @@ export default (props) => {
     { name: '所在U位', value: info.startU ? info.startU + '~' + info?.endU : '' },
   ]
 
-  // const data3 = [
-  //   { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['critical'] : colors['ok'] },
-  //   { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['critical'] : colors['ok'] },
-  //   { name: '严重告警', value: warningInfo.critical, color: colors['critical'] },
-  //   { name: '警告告警', value: warningInfo.warning, color: colors['warning'] },
-  //   { name: '轻微告警', value: warningInfo.minor, color: colors['minor'] },
-  // ]
-
   const powerData = useFetchHooks(`/energy/analysis/physical/statPowerConsumptionLineChartData?startDate=2022-08-03&endDate=2022-08-03&deviceLocationType=DEVICE&deviceLocationId=b5001cd0-7ef8-4a9b-9e86-5140503580fd`)
   const TempData = useFetchHooks(`/energy/analysis/physical/statInletAndOutletTempLineChartData?startDate=2022-08-03&endDate=2022-08-03&deviceLocationType=DEVICE&deviceLocationId=b5001cd0-7ef8-4a9b-9e86-5140503580fd`)
-
-  // const powerAndTempData = useFetchHooks(`/energy/analysis/statDeviceEnergyInfoList?multiCondi=${info.serialNum}`, {}, info?.serialNum)
-
-  const powerAndTempData = {}
 
   const getApi = async (serialNum, startDate, endDate, setSelectObj) => {
     let url = `/energy/analysis/statDeviceEnergyInfoList?pageNum=1&pageSize=10&multiCondi=${serialNum}`
@@ -110,7 +101,6 @@ export default (props) => {
     if (endDate) {
       url += `&endDate=${moment(endDate).format('YYYY-MM-DD')}`
     }
-    console.log('url', url)
     const res = await fetchApi({ url });
     const obj = Array.isArray(res?.data?.data) ? res.data.data[0] : {}
     setSelectObj(obj)
@@ -124,7 +114,15 @@ export default (props) => {
     getApi(info?.serialNum, tempStartDate, tempEndDate, setTempObj)
   }, [info?.serialNum, tempStartDate, tempEndDate])
 
-  console.log(powStartDate, powEndDate, tempStartDate, tempEndDate)
+  useEffect(() => {
+    setPowStartDate(selectDate[selectedIndex1][0])
+    setPowEndDate(selectDate[selectedIndex1][1])
+  }, [selectedIndex1])
+
+  useEffect(() => {
+    setTempStartDate(selectDate[selectedIndex2][0])
+    setTempEndDate(selectDate[selectedIndex2][1])
+  }, [selectedIndex2])
 
   if (index === 0) {
     return <TabNavigator
@@ -136,12 +134,14 @@ export default (props) => {
     />
   } else if (index === 1) {
     return (<>
-
       <Tab.Navigator
         screenOptions={{
           tabBarStyle: {
             borderBottomWidth: 0,
             elevation: 0,
+          },
+          tabBarItemStyle: {
+            width: Dimensions.get("window").width * 0.5
           },
           tabBarScrollEnabled: true
         }}
@@ -164,13 +164,23 @@ export default (props) => {
             key={id}
             name={name}
             component={() => <>
+              <View>
+                <ButtonGroup
+                  buttons={['今日', '近一周', '近一个月', '近一年']}
+                  selectedIndex={id === 1 ? selectedIndex1 : selectedIndex2}
+                  onPress={(value) => {
+                    id === 1 ? setSelectedIndex1(value) : setSelectedIndex2(value)
+                  }}
+                  containerStyle={{ marginBottom: 20 }}
+                />
+              </View>
               <View
                 style={{
                   flexDirection: 'row',
                   justifyContent: 'space-around',
-                  width: '90%',
+                  width: '100%',
                   justifyContent: 'center',
-                  marginTop: getHeightDp(10)
+                  // marginTop: getHeightDp(10),
                 }}>
                 <TouchableHighlight
                   onPress={() => {
@@ -201,18 +211,20 @@ export default (props) => {
                 </TouchableHighlight>
               </View>
 
-              {
-                id === 1 ?
-                  <>
-                    <Text>总值:{powObj.totalPowerConsumption}</Text>
-                    <Text>平均:{powObj.avgPowerConsumption}</Text>
-                    <Text>最高:{powObj.maxPowerConsumption}</Text>
-                  </> : <>
-                    <Text>平均:{tempObj.avgTemp}</Text>
-                    <Text>最高:{tempObj.avgOutletTemp}</Text>
-                    <Text>最低:{tempObj.minOutletTemp}</Text>
-                  </>
-              }
+              <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
+                {
+                  id === 1 ?
+                    <>
+                      <Text>总值:{powObj.totalPowerConsumption}</Text>
+                      <Text>平均:{powObj.avgPowerConsumption}</Text>
+                      <Text>最高:{powObj.maxPowerConsumption}</Text>
+                    </> : <>
+                      <Text>平均:{tempObj.avgTemp}</Text>
+                      <Text>最高:{tempObj.avgOutletTemp}</Text>
+                      <Text>最低:{tempObj.minOutletTemp}</Text>
+                    </>
+                }
+              </View>
 
               <DatePicker
                 modal
