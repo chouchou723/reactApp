@@ -6,17 +6,13 @@ import {
   Dimensions,
   TouchableHighlight
 } from 'react-native';
-import { Text, ButtonGroup } from '@rneui/themed'
+import { Text, ButtonGroup, Card } from '@rneui/themed'
 import moment from 'moment'
 import { colors } from '@config'
-import Icon from 'react-native-vector-icons/Ionicons';
-import { isType, nameByServer, nameByStorages } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-import Card from './Card'
 import { Empty } from '@/components';
-import SwipeListViewCom from '@/pages/components/SwipeListView';
 import { useDarkMode } from 'react-native-dynamic';
 import DatePicker from 'react-native-date-picker'
 import {
@@ -254,17 +250,18 @@ export default (props) => {
                 </TouchableHighlight>
               </View>
 
-              <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
+              <View style={{ marginTop: getHeightDp(80), alignSelf: 'center' }}>
                 {
                   id === 1 ?
                     <>
-                      <Text>总值:{powObj.totalPowerConsumption}</Text>
-                      <Text>平均:{powObj.avgPowerConsumption}</Text>
-                      <Text>最高:{powObj.maxPowerConsumption}</Text>
-                    </> : <>
-                      <Text>平均:{tempObj.avgTemp}</Text>
-                      <Text>最高:{tempObj.avgOutletTemp}</Text>
-                      <Text>最低:{tempObj.minOutletTemp}</Text>
+                      <Text h4>总值:{powObj.totalPowerConsumption}</Text>
+                      <Text h4>平均:{powObj.avgPowerConsumption}</Text>
+                      <Text h4>最高:{powObj.maxPowerConsumption}</Text>
+                    </> :
+                    <>
+                      <Text h4>平均:{tempObj.avgTemp}</Text>
+                      <Text h4>最高:{tempObj.avgOutletTemp}</Text>
+                      <Text h4>最低:{tempObj.minOutletTemp}</Text>
                     </>
                 }
               </View>
@@ -336,9 +333,6 @@ export default (props) => {
           const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
           const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
-          console.log('xaxis', xaxis)
-          console.log('yaxis1', yaxis1)
-          console.log('yaxis2', yaxis2)
           return <Tab.Screen
             key={id}
             name={name}
@@ -359,7 +353,6 @@ export default (props) => {
                   justifyContent: 'space-around',
                   width: '100%',
                   justifyContent: 'center',
-                  // marginTop: getHeightDp(10),
                 }}>
                 <TouchableHighlight
                   onPress={() => {
@@ -398,7 +391,6 @@ export default (props) => {
                   <View style={{}}>
                     {xaxis && yaxis1 && yaxis2 ?
                       <LineChart
-
                         data={{
                           labels: xaxis,
                           datasets: [{
@@ -427,60 +419,11 @@ export default (props) => {
                           color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
                           labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
                           backgroundColor: (opacity = 0) => `rgba(255, 255, 255, ${opacity})`,
-                          strokeWidth: 2, // optional, default 3                       
-
+                          strokeWidth: 2,
                         }}
-                        bezier // type of line chart  
-                      // style={{
-                      //   marginVertical: 18,
-                      //   borderRadius: 16
-                      // }}
-
-                      // data={{
-                      //   labels: xaxis,
-                      //   datasets: [
-                      //     {
-                      //       data: yaxis1,
-                      //       strokeWidth: 50
-                      //     },
-                      //     {
-                      //       data: yaxis2,
-                      //       strokeWidth: 50
-                      //     }
-                      //   ]
-                      // }}
-                      // width={
-                      //   Dimensions.get("window").width
-                      // }
-                      // height={getHeightDp(600)}
-                      // yAxisLabel='℃'
-                      //   yAxisSuffix={id === 3 ? 'w' : "℃"}
-                      //    yAxisInterval={1} // optional, defaults to 1
-                      // chartConfig={{
-                      //   backgroundColor: "#e26a00",
-                      //   backgroundGradientFrom: "#fb8c00",
-                      //   backgroundGradientTo: "#ffa726",
-                      //   // decimalPlaces: 2, // optional, defaults to 2dp
-                      //   color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-                      //   labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-                      // style: {
-                      //   borderRadius: 16
-                      // },
-                      // propsForDots: {
-                      //   r: "6",
-                      //   strokeWidth: "2",
-                      //   stroke: "#ffa726"
-                      // }
-                      // }}
-                      // verticalLabelRotation={30}
-                      // bezier
-                      // style={{
-                      //   marginVertical: 18,
-                      //   borderRadius: 16
-                      // }}
+                        bezier
                       /> : null
                     }
-
                   </View>
                 </ScrollView>
               </View>
@@ -518,8 +461,6 @@ export default (props) => {
 
       </Tab.Navigator>
     </>)
-
-
   }
   return null
 }
