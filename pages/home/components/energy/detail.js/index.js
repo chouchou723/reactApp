@@ -18,15 +18,9 @@ import Card from './Card'
 import { Empty } from '@/components';
 import SwipeListViewCom from '@/pages/components/SwipeListView';
 import { useDarkMode } from 'react-native-dynamic';
-import { color } from 'react-native-reanimated';
 import DatePicker from 'react-native-date-picker'
 import {
   LineChart,
-  BarChart,
-  PieChart,
-  ProgressChart,
-  ContributionGraph,
-  StackedBarChart
 } from "react-native-chart-kit";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { fetchApi } from '@utils'
@@ -63,6 +57,25 @@ export default (props) => {
   const [selectedIndex1, setSelectedIndex1] = useState(0);
   const [selectedIndex2, setSelectedIndex2] = useState(0);
 
+  //
+  const [powStartDateByEchart, setPowStartDateByEchart] = useState(new Date())
+  const [powStartOpenByEchart, setPowStartOpenByEchart] = useState(false)
+
+  const [powEndDateByEchart, setPowEndDateByEchart] = useState(new Date())
+  const [powEndOpenByEchart, setPowEndOpenByEchart] = useState(false)
+
+  const [tempStartDateByEchart, setTempStartDateByEchart] = useState(new Date())
+  const [tempStartOpenByEchart, setTempStartOpenByEchart] = useState(false)
+
+  const [tempEndDateByEchart, setTempEndDateByEchart] = useState(new Date())
+  const [tempEndOpenByEchart, setTempEndOpenByEchart] = useState(false)
+
+  const [powObjByEchart, setPowObjByEchart] = useState({})
+  const [tempObjByEchart, setTempObjByEchart] = useState({})
+
+  const [selectedIndex3, setSelectedIndex3] = useState(0);
+  const [selectedIndex4, setSelectedIndex4] = useState(0);
+
   const index = useCapsuleButton([
     '基础信息',
     '能耗概况',
@@ -89,9 +102,6 @@ export default (props) => {
     { name: '所在机柜', value: loaction3 },
     { name: '所在U位', value: info.startU ? info.startU + '~' + info?.endU : '' },
   ]
-
-  const powerData = useFetchHooks(`/energy/analysis/physical/statPowerConsumptionLineChartData?startDate=2022-08-03&endDate=2022-08-03&deviceLocationType=DEVICE&deviceLocationId=b5001cd0-7ef8-4a9b-9e86-5140503580fd`)
-  const TempData = useFetchHooks(`/energy/analysis/physical/statInletAndOutletTempLineChartData?startDate=2022-08-03&endDate=2022-08-03&deviceLocationType=DEVICE&deviceLocationId=b5001cd0-7ef8-4a9b-9e86-5140503580fd`)
 
   const getApi = async (serialNum, startDate, endDate, setSelectObj) => {
     let url = `/energy/analysis/statDeviceEnergyInfoList?pageNum=1&pageSize=10&multiCondi=${serialNum}`
@@ -123,6 +133,39 @@ export default (props) => {
     setTempStartDate(selectDate[selectedIndex2][0])
     setTempEndDate(selectDate[selectedIndex2][1])
   }, [selectedIndex2])
+
+
+  const getApiByEchart = async (guid, startDate, endDate, setSelectObj, id) => {
+
+    let url = id === 3 ? `/energy/analysis/physical/statPowerConsumptionLineChartData?deviceLocationType=DEVICE&deviceLocationId=${guid}`
+      : `/energy/analysis/physical/statInletAndOutletTempLineChartData?deviceLocationType=DEVICE&deviceLocationId=${guid}`
+    if (startDate) {
+      url += `&startDate=${moment(startDate).format('YYYY-MM-DD')}`
+    }
+    if (endDate) {
+      url += `&endDate=${moment(endDate).format('YYYY-MM-DD')}`
+    }
+    const res = await fetchApi({ url });
+    setSelectObj(res?.data || {})
+  }
+
+  useEffect(() => {
+    getApiByEchart(info?.guid, powStartDateByEchart, powEndDateByEchart, setPowObjByEchart, 3)
+  }, [info?.guid, powStartDateByEchart, powEndDateByEchart])
+
+  useEffect(() => {
+    getApiByEchart(info?.guid, tempStartDateByEchart, tempEndDateByEchart, setTempObjByEchart, 4)
+  }, [info?.guid, tempStartDateByEchart, tempEndDateByEchart])
+
+  useEffect(() => {
+    setPowStartDateByEchart(selectDate[selectedIndex3][0])
+    setPowEndDateByEchart(selectDate[selectedIndex3][1])
+  }, [selectedIndex3])
+
+  useEffect(() => {
+    setTempStartDateByEchart(selectDate[selectedIndex4][0])
+    setTempEndDateByEchart(selectDate[selectedIndex4][1])
+  }, [selectedIndex4])
 
   if (index === 0) {
     return <TabNavigator
@@ -262,58 +305,181 @@ export default (props) => {
 
   } else if (index === 2) {
 
-    return (
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator
+    return (<>
+      <Tab.Navigator
+        screenOptions={{
+          tabBarStyle: {
+            borderBottomWidth: 0,
+            elevation: 0,
+          },
+          tabBarItemStyle: {
+            width: Dimensions.get("window").width * 0.5
+          },
+          tabBarScrollEnabled: true
+        }}
       >
-        <View>
-          {/* <Text>Bezier Line Chart</Text> */}
-          <LineChart
-            data={{
-              labels: TempData.data.xaxis,
-              datasets: [
-                {
-                  data: TempData.data.inletTempYaxis
-                },
-                {
-                  data: TempData.data.outletTempYaxis
-                }
-              ]
-            }}
-            width={
-              Dimensions.get("window").width * 10
-            } // from react-native
-            height={500}
-            // yAxisLabel='℃'
-            yAxisSuffix="℃"
-            yAxisInterval={1} // optional, defaults to 1
-            chartConfig={{
-              backgroundColor: "#e26a00",
-              backgroundGradientFrom: "#fb8c00",
-              backgroundGradientTo: "#ffa726",
-              decimalPlaces: 2, // optional, defaults to 2dp
-              color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-              labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-              style: {
-                borderRadius: 16
-              },
-              propsForDots: {
-                r: "6",
-                strokeWidth: "2",
-                stroke: "#ffa726"
-              }
-            }}
-            verticalLabelRotation={30}
-            bezier
-            style={{
-              marginVertical: 18,
-              borderRadius: 16
-            }}
-          />
-        </View>
-      </ScrollView>
-    )
+        {[{ name: '功耗', id: 3 }, { name: '温度', id: 4 }].map(({ id, name }) => {
+
+          const setStartOpenByEchart = id === 3 ? setPowStartOpenByEchart : setTempStartOpenByEchart
+          const setEndOpenByEchart = id === 3 ? setPowEndOpenByEchart : setTempEndOpenByEchart
+
+          const startOpenByEchart = id === 3 ? powStartOpenByEchart : tempStartOpenByEchart
+          const endOpenByEchart = id === 3 ? powEndOpenByEchart : tempEndOpenByEchart
+
+          const setStartDateByEchart = id === 3 ? setPowStartDateByEchart : setTempStartDateByEchart
+          const setEndDateByEchart = id === 3 ? setPowEndDateByEchart : setTempEndDateByEchart
+
+          const startDateByEchart = id === 3 ? powStartDateByEchart : tempStartDateByEchart
+          const endDateByEchart = id === 3 ? powEndDateByEchart : tempEndDateByEchart
+
+          const xaxis = id === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
+          const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
+          const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
+
+          console.log('xaxis', xaxis)
+          console.log('yaxis1', yaxis1)
+          console.log('yaxis2', yaxis2)
+          return <Tab.Screen
+            key={id}
+            name={name}
+            component={() => <>
+              <View>
+                <ButtonGroup
+                  buttons={['今日', '近一周', '近一个月', '近一年']}
+                  selectedIndex={id === 3 ? selectedIndex3 : selectedIndex4}
+                  onPress={(value) => {
+                    id === 3 ? setSelectedIndex3(value) : setSelectedIndex4(value)
+                  }}
+                  containerStyle={{ marginBottom: 20 }}
+                />
+              </View>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-around',
+                  width: '100%',
+                  justifyContent: 'center',
+                  // marginTop: getHeightDp(10),
+                }}>
+                <TouchableHighlight
+                  onPress={() => {
+                    setStartOpenByEchart(true)
+                  }}
+                >
+                  <View style={styles.selectItem}>
+                    <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
+                  </View>
+                </TouchableHighlight>
+                <View
+                  style={{
+                    width: 50,
+                    height: 30,
+                    justifyContent: 'center',
+                    alignItems: 'center'
+                  }}>
+                  <Text>到</Text>
+                </View>
+                <TouchableHighlight
+                  onPress={() => {
+                    setEndOpenByEchart(true)
+                  }}
+                >
+                  <View style={styles.selectItem}>
+                    <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
+                  </View>
+                </TouchableHighlight>
+              </View>
+
+              <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator
+                >
+                  <View>
+                    {xaxis && yaxis1 && yaxis2 ?
+                      <LineChart
+                        data={{
+                          labels: xaxis,
+                          datasets: [
+                            {
+                              data: yaxis1
+                            },
+                            {
+                              data: yaxis2
+                            }
+                          ]
+                        }}
+                        width={
+                          Dimensions.get("window").width
+                        } // from react-native
+                        height={getHeightDp(600)}
+                        // yAxisLabel='℃'
+                        yAxisSuffix={id === 3 ? 'w' : "℃"}
+                        yAxisInterval={1} // optional, defaults to 1
+                        chartConfig={{
+                          backgroundColor: "#e26a00",
+                          backgroundGradientFrom: "#fb8c00",
+                          backgroundGradientTo: "#ffa726",
+                          decimalPlaces: 2, // optional, defaults to 2dp
+                          color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+                          labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+                          style: {
+                            borderRadius: 16
+                          },
+                          propsForDots: {
+                            r: "6",
+                            strokeWidth: "2",
+                            stroke: "#ffa726"
+                          }
+                        }}
+                        verticalLabelRotation={30}
+                        bezier
+                        style={{
+                          marginVertical: 18,
+                          borderRadius: 16
+                        }}
+                      /> : null
+                    }
+
+                  </View>
+                </ScrollView>
+              </View>
+
+              <DatePicker
+                modal
+                mode='date'
+                locale='zh-Hans'
+                open={startOpenByEchart}
+                date={startDateByEchart}
+                onConfirm={(date) => {
+                  setStartOpenByEchart(false)
+                  setStartDateByEchart(date)
+                }}
+                onCancel={() => {
+                  setStartOpenByEchart(false)
+                }}
+              />
+              <DatePicker
+                modal
+                mode='date'
+                locale='zh-Hans'
+                open={endOpenByEchart}
+                date={endDateByEchart}
+                onConfirm={(date) => {
+                  setEndOpenByEchart(false)
+                  setEndDateByEchart(date)
+                }}
+                onCancel={() => {
+                  setEndOpenByEchart(false)
+                }}
+              />
+            </>} />
+        })}
+
+      </Tab.Navigator>
+    </>)
+
+
   }
   return null
 }

@@ -29,7 +29,7 @@ const HeaderTitleRadio = ({
   isOpen,
   handleClickMenu,
   sorteItem,
-  setSorteItem
+  setSorteItem = undefined
 }) => {
   const isDarkMode = useDarkMode()
 
@@ -97,7 +97,7 @@ const HeaderTitleRadio = ({
           <TouchableOpacity key={id + 'radio'} onPress={() => {
             closeModal()
             setState(id)
-            setSorteItem({
+            setSorteItem && setSorteItem({
               sortField: undefined,
               sortType: undefined
             })
