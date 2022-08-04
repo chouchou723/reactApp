@@ -395,49 +395,89 @@ export default (props) => {
                   horizontal
                   showsHorizontalScrollIndicator
                 >
-                  <View>
+                  <View style={{}}>
                     {xaxis && yaxis1 && yaxis2 ?
                       <LineChart
+
                         data={{
                           labels: xaxis,
-                          datasets: [
-                            {
-                              data: yaxis1
-                            },
-                            {
-                              data: yaxis2
-                            }
+                          datasets: [{
+                            data: yaxis1,
+                            color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
+                            strokeWidth: 2
+                          },
+                          {
+                            data: yaxis2,
+                            color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
+                            strokeWidth: 2
+                          },
                           ]
                         }}
-                        width={
-                          Dimensions.get("window").width
-                        } // from react-native
-                        height={getHeightDp(600)}
-                        // yAxisLabel='℃'
+                        width={xaxis.length * 20 + 450}
+                        height={getHeightDp(880)}
+                        verticalLabelRotation={90}
+                        withInnerLines={false}
                         yAxisSuffix={id === 3 ? 'w' : "℃"}
-                        yAxisInterval={1} // optional, defaults to 1
+
                         chartConfig={{
-                          backgroundColor: "#e26a00",
-                          backgroundGradientFrom: "#fb8c00",
-                          backgroundGradientTo: "#ffa726",
-                          decimalPlaces: 2, // optional, defaults to 2dp
-                          color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-                          labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-                          style: {
-                            borderRadius: 16
-                          },
-                          propsForDots: {
-                            r: "6",
-                            strokeWidth: "2",
-                            stroke: "#ffa726"
-                          }
+                          backgroundGradientFrom: 0,
+                          backgroundGradientFromOpacity: 0,
+                          backgroundGradientTo: 0,
+                          backgroundGradientToOpacity: 0,
+                          color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                          labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                          backgroundColor: (opacity = 0) => `rgba(255, 255, 255, ${opacity})`,
+                          strokeWidth: 2, // optional, default 3                       
+
                         }}
-                        verticalLabelRotation={30}
-                        bezier
-                        style={{
-                          marginVertical: 18,
-                          borderRadius: 16
-                        }}
+                        bezier // type of line chart  
+                      // style={{
+                      //   marginVertical: 18,
+                      //   borderRadius: 16
+                      // }}
+
+                      // data={{
+                      //   labels: xaxis,
+                      //   datasets: [
+                      //     {
+                      //       data: yaxis1,
+                      //       strokeWidth: 50
+                      //     },
+                      //     {
+                      //       data: yaxis2,
+                      //       strokeWidth: 50
+                      //     }
+                      //   ]
+                      // }}
+                      // width={
+                      //   Dimensions.get("window").width
+                      // }
+                      // height={getHeightDp(600)}
+                      // yAxisLabel='℃'
+                      //   yAxisSuffix={id === 3 ? 'w' : "℃"}
+                      //    yAxisInterval={1} // optional, defaults to 1
+                      // chartConfig={{
+                      //   backgroundColor: "#e26a00",
+                      //   backgroundGradientFrom: "#fb8c00",
+                      //   backgroundGradientTo: "#ffa726",
+                      //   // decimalPlaces: 2, // optional, defaults to 2dp
+                      //   color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+                      //   labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+                      // style: {
+                      //   borderRadius: 16
+                      // },
+                      // propsForDots: {
+                      //   r: "6",
+                      //   strokeWidth: "2",
+                      //   stroke: "#ffa726"
+                      // }
+                      // }}
+                      // verticalLabelRotation={30}
+                      // bezier
+                      // style={{
+                      //   marginVertical: 18,
+                      //   borderRadius: 16
+                      // }}
                       /> : null
                     }
 
