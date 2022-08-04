@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -29,8 +29,9 @@ import {
   ContributionGraph,
   StackedBarChart
 } from "react-native-chart-kit";
-import { FA5Style } from '@expo/vector-icons/build/FontAwesome5';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import { fetchApi } from '@utils'
+
 const Tab = createMaterialTopTabNavigator();
 
 
@@ -51,7 +52,8 @@ export default (props) => {
   const [tempEndDate, setTempEndDate] = useState(new Date())
   const [tempEndOpen, setTempEndOpen] = useState(false)
 
-  console.log('powStartOpen', powStartOpen)
+  const [powObj, setPowObj] = useState({})
+  const [tempObj, setTempObj] = useState({})
 
   const index = useCapsuleButton([
     '基础信息',
@@ -96,16 +98,33 @@ export default (props) => {
   const powerData = useFetchHooks(`/energy/analysis/physical/statPowerConsumptionLineChartData?startDate=2022-08-03&endDate=2022-08-03&deviceLocationType=DEVICE&deviceLocationId=b5001cd0-7ef8-4a9b-9e86-5140503580fd`)
   const TempData = useFetchHooks(`/energy/analysis/physical/statInletAndOutletTempLineChartData?startDate=2022-08-03&endDate=2022-08-03&deviceLocationType=DEVICE&deviceLocationId=b5001cd0-7ef8-4a9b-9e86-5140503580fd`)
 
-  const powerAndTempData = useFetchHooks(`/energy/analysis/statDeviceEnergyInfoList?multiCondi=${info.serialNum}`, {}, info?.serialNum)
+  // const powerAndTempData = useFetchHooks(`/energy/analysis/statDeviceEnergyInfoList?multiCondi=${info.serialNum}`, {}, info?.serialNum)
 
-  const {
-    totalPowerConsumption,
-    avgPowerConsumption,
-    maxPowerConsumption,
-    avgTemp,
-    avgOutletTemp,
-    minOutletTemp
-  } = Array.isArray(powerAndTempData?.data?.data) ? powerAndTempData?.data?.data[0] : {}
+  const powerAndTempData = {}
+
+  const getApi = async (serialNum, startDate, endDate, setSelectObj) => {
+    let url = `/energy/analysis/statDeviceEnergyInfoList?pageNum=1&pageSize=10&multiCondi=${serialNum}`
+    if (startDate) {
+      url += `&startDate=${moment(startDate).format('YYYY-MM-DD')}`
+    }
+    if (endDate) {
+      url += `&endDate=${moment(endDate).format('YYYY-MM-DD')}`
+    }
+    console.log('url', url)
+    const res = await fetchApi({ url });
+    const obj = Array.isArray(res?.data?.data) ? res.data.data[0] : {}
+    setSelectObj(obj)
+  }
+
+  useEffect(() => {
+    getApi(info?.serialNum, powStartDate, powEndDate, setPowObj)
+  }, [info?.serialNum, powStartDate, powEndDate])
+
+  useEffect(() => {
+    getApi(info?.serialNum, tempStartDate, tempEndDate, setTempObj)
+  }, [info?.serialNum, tempStartDate, tempEndDate])
+
+  console.log(powStartDate, powEndDate, tempStartDate, tempEndDate)
 
   if (index === 0) {
     return <TabNavigator
@@ -185,13 +204,13 @@ export default (props) => {
               {
                 id === 1 ?
                   <>
-                    <Text>总值:{totalPowerConsumption}</Text>
-                    <Text>平均:{avgPowerConsumption}</Text>
-                    <Text>最高:{maxPowerConsumption}</Text>
+                    <Text>总值:{powObj.totalPowerConsumption}</Text>
+                    <Text>平均:{powObj.avgPowerConsumption}</Text>
+                    <Text>最高:{powObj.maxPowerConsumption}</Text>
                   </> : <>
-                    <Text>平均:{avgTemp}</Text>
-                    <Text>最高:{avgOutletTemp}</Text>
-                    <Text>最低:{minOutletTemp}</Text>
+                    <Text>平均:{tempObj.avgTemp}</Text>
+                    <Text>最高:{tempObj.avgOutletTemp}</Text>
+                    <Text>最低:{tempObj.minOutletTemp}</Text>
                   </>
               }
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { fetchApi } from '@utils'
 
-const useFetchHooks = (url, init = {}, condition = '') => {
+const useFetchHooks = (url, init = {}) => {
   const [res, setRes] = useState(init)
   useEffect(() => {
     const getApi = async () => {
@@ -10,7 +10,7 @@ const useFetchHooks = (url, init = {}, condition = '') => {
       setRes(res)
     }
     url && getApi()
-  }, [url, condition])
+  }, [url])
 
   return res
 }

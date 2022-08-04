@@ -51,8 +51,8 @@ export const LoadingUtil = {
 };
 
 export const ConfirmUtil = {//确认框使用
-  showModal({ title, message, confirmBtnName, fnConfirm, theme,cb,para }) {
-    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm, theme,cb,para);
+  showModal({ title, message, confirmBtnName, fnConfirm, theme, cb, para }) {
+    global.confirmModalComponentRef && global.confirmModalComponentRef.showModal(title, message, confirmBtnName, fnConfirm, theme, cb, para);
   },
   closeModal() {
     global.confirmModalComponentRef && global.confirmModalComponentRef.closeModal();
@@ -96,7 +96,7 @@ const alertInfo = debounce((info) => {
 export const fetchApi = async ({ url, method = 'GET', data = null, isAlert = true }) => {
   const curip = await AsyncStorage.getItem('ip') || ''
   const token = await AsyncStorage.getItem('token') || ''
-
+  console.log(' curip + url', curip + url)
   return fetch(
     url.includes('/dcmLogin/appLogin') ? url : curip + url,
     {
