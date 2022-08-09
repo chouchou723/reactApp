@@ -7,13 +7,14 @@ import {
   TouchableHighlight
 } from 'react-native';
 import { Text, ButtonGroup, Card } from '@rneui/themed'
+import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
 import { colors } from '@config'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import { Empty } from '@/components';
-import { useDarkMode } from 'react-native-dynamic';
+import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 import DatePicker from 'react-native-date-picker'
 import {
   LineChart,
@@ -250,20 +251,31 @@ export default (props) => {
                 </TouchableHighlight>
               </View>
 
-              <View style={{ marginTop: getHeightDp(80), alignSelf: 'center' }}>
-                {
-                  id === 1 ?
-                    <>
-                      <Text h4>总值:{powObj.totalPowerConsumption}</Text>
-                      <Text h4>平均:{powObj.avgPowerConsumption}</Text>
-                      <Text h4>最高:{powObj.maxPowerConsumption}</Text>
-                    </> :
-                    <>
-                      <Text h4>平均:{tempObj.avgTemp}</Text>
-                      <Text h4>最高:{tempObj.avgOutletTemp}</Text>
-                      <Text h4>最低:{tempObj.minOutletTemp}</Text>
-                    </>
-                }
+              <View style={{ alignSelf: 'center', marginTop: getHeightDp(80) }}>
+
+                <LinearGradient
+                  key={1}
+                  colors={[useDynamicValue(colors.pwhite, colors.dkGreyBg), colors.unknow]}
+                  locations={[0.95, 1]}
+                  style={[styles.yy, styles.LinearGradientSty]}>
+                  <View style={styles.LinearGradientView}>
+                    {
+                      id === 1 ?
+                        <>
+                          <Text>总值:{powObj.totalPowerConsumption}</Text>
+                          <Text>平均:{powObj.avgPowerConsumption}</Text>
+                          <Text>最高:{powObj.maxPowerConsumption}</Text>
+                        </> :
+                        <>
+                          <Text>平均:{tempObj.avgTemp}</Text>
+                          <Text>最高:{tempObj.avgOutletTemp}</Text>
+                          <Text>最低:{tempObj.minOutletTemp}</Text>
+                        </>
+                    }
+
+                  </View>
+                </LinearGradient>
+
               </View>
 
               <DatePicker
@@ -492,5 +504,45 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  yy: {
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 15,
+  },
+  item: {
+    // fontSize: getFontDp(20)
+  },
+  LinearGradientSty: {
+    marginBottom: getHeightDp(30),
+    width: "90%",
+    paddingTop: getHeightDp(30),
+    paddingBottom: getHeightDp(30),
+    paddingLeft: getWidthDp(30),
+    paddingRight: getWidthDp(30),
+    borderRadius: 5,
+    alignSelf: 'center'
+  },
+  LinearGradientView: {
+    flexDirection: 'column',
+    // backgroundColor: 'rgba(255,255,255,0.1)',
+    alignItems: 'center',
+  },
+  LinearGradientText: {
+    //  width: '100%',
+    fontSize: getFontDp(30),
+    // backgroundColor: 'green',
+    fontWeight: '500'
+  },
+  BadgeView: {
+    marginTop: getHeightDp(20),
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-around'
   }
 })

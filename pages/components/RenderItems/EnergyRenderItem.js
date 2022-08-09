@@ -25,10 +25,10 @@ export default (renderProps, isDarkMode, index) => {
     joinDeviceType,
     guid,
     deviceType,
-    powerState,
-    monitState,
-    policyArray,
-    authenticationState
+    totalRatedPower,
+    currentPowerConsumption,
+    avgTemp
+
   } = renderProps;
   // const netStatus = policyArray.length === 0 ? 'unknown' : monitState === 0 ? 'offline' : 'online';
   // const powerStatus = policyArray.length === 0 ? 'off' : powerState === 0 ? 'off' : 'on';
@@ -93,22 +93,21 @@ export default (renderProps, isDarkMode, index) => {
           )}
         </View>
         <Card.Divider style={styles.divider1} />
-        {/* <View style={styles.statusView}>
+        <View style={styles.statusView}>
+          {/* <View style={styles.statusPartView1}>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>额定功耗:</Text>
+            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{totalRatedPower}</Text>
+          </View> */}
           <View style={styles.statusPartView1}>
-            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>监测:</Text>
-            <Text style={[styles.textColor1, { color: textColorList[monitorStat] }]}>{textMap[monitorStat]}</Text>
-
-          </View>
-          <View style={styles.statusPartView1}>
-            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>网络:</Text>
-            <Text style={[styles.textColor1, { color: textColorList[netStatus] }]}>{textMap[netStatus]}</Text>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>当前功耗:</Text>
+            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{currentPowerConsumption + 'W'}</Text>
 
           </View>
           <View style={styles.statusPartView}>
-            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>电源:</Text>
-            <Text style={[styles.textColor1, { color: textColorList[powerStatus] }]}>{textMap[powerStatus]}</Text>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>当前温度:</Text>
+            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{avgTemp + '°C'}</Text>
           </View>
-        </View> */}
+        </View>
       </TouchableOpacity>
     </Card>
 
