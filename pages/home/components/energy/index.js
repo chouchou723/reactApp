@@ -174,10 +174,10 @@ export default ({ navigation }) => {
           url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
         }
       }
-      console.log('url======', url)
+
       LoadingUtil.showLoading('监测更新中...')
       const res = await fetchApi({ url })
-      console.log('res+++++++++++++++++++++++++++++++++++', res)
+
       LoadingUtil.dismissLoading();
 
       setSearchResult({
@@ -265,8 +265,6 @@ export default ({ navigation }) => {
     handleSearch(true)
     setFilterNum(num)
   }
-
-  console.log('searchResult', searchResult)
 
   return (
     <WaterMarkViewCom>
