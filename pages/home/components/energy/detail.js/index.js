@@ -406,7 +406,7 @@ export default (props) => {
                           ]
                         }}
                         width={xaxis.length * 20 + 450}
-                        height={getHeightDp(880)}
+                        height={getHeightDp(900)}
                         verticalLabelRotation={90}
                         withInnerLines={false}
                         yAxisSuffix={id === 3 ? 'w' : "℃"}
