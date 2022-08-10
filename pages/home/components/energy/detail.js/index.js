@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -6,6 +6,7 @@ import {
   Dimensions,
   TouchableHighlight
 } from 'react-native';
+import { Echarts } from 'react-native-secharts';
 import { Text, ButtonGroup, Card } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
@@ -340,10 +341,57 @@ export default (props) => {
 
           const startDateByEchart = id === 3 ? powStartDateByEchart : tempStartDateByEchart
           const endDateByEchart = id === 3 ? powEndDateByEchart : tempEndDateByEchart
-
           const xaxis = id === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
           const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
           const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
+
+
+          const option = {
+            tooltip: {
+              trigger: 'axis'
+            },
+            legend: {
+              data: ['平均功耗', '峰值功耗']
+            },
+            grid: {
+              left: '3%',
+              right: '4%',
+              bottom: '3%',
+              containLabel: true
+            },
+            xAxis: {
+              axisLabel: {
+                rotate: 75 //倾斜角度
+              },
+              type: 'category',
+              boundaryGap: false,
+              data: xaxis
+            },
+            yAxis: [
+              {
+                type: 'value',
+                axisLabel: {
+                  show: true,
+                  formatter: '{value}' + (id === 3 ? 'W' : "℃"),
+                },
+              }
+            ],
+            series: [
+              {
+                name: '平均功耗',
+                type: 'line',
+                stack: 'Total',
+                data: yaxis1
+              },
+              {
+                name: '峰值功耗',
+                type: 'line',
+                stack: 'Total',
+                data: yaxis2
+              }
+            ]
+          };
+
 
           return <Tab.Screen
             key={id}
@@ -400,43 +448,59 @@ export default (props) => {
                   horizontal
                   showsHorizontalScrollIndicator
                 >
-                  <View style={{}}>
-                    {xaxis && yaxis1 && yaxis2 ?
-                      <LineChart
-                        data={{
-                          labels: xaxis,
-                          datasets: [{
-                            data: yaxis1,
-                            color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
-                            strokeWidth: 2
-                          },
-                          {
-                            data: yaxis2,
-                            color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
-                            strokeWidth: 2
-                          },
-                          ]
-                        }}
-                        width={xaxis.length * 20 + 450}
-                        height={getHeightDp(900)}
-                        verticalLabelRotation={90}
-                        withInnerLines={false}
-                        yAxisSuffix={id === 3 ? 'w' : "℃"}
+                  {
+                    useMemo(() => {
+                      return xaxis && yaxis1 && yaxis2 ? <Echarts option={option} height={getHeightDp(800)} width={Dimensions.get("window").width} /> : null
+                    }, [xaxis, yaxis1, yaxis2])
+                  }
 
-                        chartConfig={{
-                          backgroundGradientFrom: 0,
-                          backgroundGradientFromOpacity: 0,
-                          backgroundGradientTo: 0,
-                          backgroundGradientToOpacity: 0,
-                          color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                          labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                          backgroundColor: (opacity = 0) => `rgba(255, 255, 255, ${opacity})`,
-                          strokeWidth: 2,
-                        }}
-                        bezier
-                      /> : null
+
+                  {/* <View>
+                    {xaxis && yaxis1 && yaxis2 ?
+
+
+                      // <LineChart
+                      //   data={{
+                      //     labels: xaxis,
+                      //     datasets: [{
+                      //       data: yaxis1,
+                      //       color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
+                      //       strokeWidth: 2
+                      //     },
+                      //     {
+                      //       data: yaxis2,
+                      //       color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
+                      //       strokeWidth: 2
+                      //     },
+                      //     ]
+                      //   }}
+                      //   width={
+                      //     300//xaxis.length * 20 + 450
+                      //   }
+                      //   height={getHeightDp(900)}
+                      //   verticalLabelRotation={90}
+                      //   withInnerLines={false}
+                      //   yAxisSuffix={id === 3 ? 'w' : "℃"}
+
+                      //   chartConfig={{
+                      //     backgroundGradientFrom: 0,
+                      //     backgroundGradientFromOpacity: 0,
+                      //     backgroundGradientTo: 0,
+                      //     backgroundGradientToOpacity: 0,
+                      //     color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                      //     labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                      //     backgroundColor: (opacity = 0) => `rgba(255, 255, 255, ${opacity})`,
+                      //     strokeWidth: 2,
+                      //   }}
+                      //   bezier
+                      // />
+                      :
+                      null
+
+
                     }
-                  </View>
+
+                  </View> */}
                 </ScrollView>
               </View>
 

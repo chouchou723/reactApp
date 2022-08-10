@@ -22,12 +22,15 @@ const getList = (arr = [], arrList = [], type = '') => {
   if (type === 'dc') {
     curArr = arr[0]?.children || []
   }
+  if (!Array.isArray(curArr)) {
+    return []
+  }
   curArr.map(item => {
     const obj = {}
     obj.name = item.label
     obj.id = item.id
     arrList.push(obj)
-    if (item.children) {
+    if (item?.children) {
       obj.list = []
       getList(item.children, obj.list)
     }
