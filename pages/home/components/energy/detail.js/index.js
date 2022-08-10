@@ -4,7 +4,7 @@ import {
   ScrollView,
   StyleSheet,
   Dimensions,
-  TouchableHighlight
+  TouchableOpacity
 } from 'react-native';
 import { Echarts } from 'react-native-secharts';
 import { Text, ButtonGroup, Card } from '@rneui/themed'
@@ -223,7 +223,7 @@ export default (props) => {
                   justifyContent: 'center',
                   // marginTop: getHeightDp(10),
                 }}>
-                <TouchableHighlight
+                <TouchableOpacity
                   onPress={() => {
                     setStartOpen(true)
                   }}
@@ -231,7 +231,7 @@ export default (props) => {
                   <View style={styles.selectItem}>
                     <Text>{moment(startDate).format('YYYY-MM-DD')}</Text>
                   </View>
-                </TouchableHighlight>
+                </TouchableOpacity>
                 <View
                   style={{
                     width: 50,
@@ -241,7 +241,7 @@ export default (props) => {
                   }}>
                   <Text>到</Text>
                 </View>
-                <TouchableHighlight
+                <TouchableOpacity
                   onPress={() => {
                     setEndOpen(true)
                   }}
@@ -249,10 +249,13 @@ export default (props) => {
                   <View style={styles.selectItem}>
                     <Text>{moment(endDate).format('YYYY-MM-DD')}</Text>
                   </View>
-                </TouchableHighlight>
+                </TouchableOpacity>
               </View>
 
-              <View style={{ alignSelf: 'center', marginTop: getHeightDp(80) }}>
+              <View style={{
+                alignSelf: 'center',
+                marginTop: getHeightDp(80)
+              }}>
 
                 <LinearGradient
                   key={1}
@@ -261,17 +264,36 @@ export default (props) => {
                   style={[styles.yy, styles.LinearGradientSty]}>
                   <View style={styles.LinearGradientView}>
                     {
-                      id === 1 ?
-                        <>
-                          <Text>总值:{powObj.totalPowerConsumption}</Text>
-                          <Text>平均:{powObj.avgPowerConsumption}</Text>
-                          <Text>最高:{powObj.maxPowerConsumption}</Text>
-                        </> :
-                        <>
-                          <Text>平均:{tempObj.avgTemp}</Text>
-                          <Text>最高:{tempObj.avgOutletTemp}</Text>
-                          <Text>最低:{tempObj.minOutletTemp}</Text>
-                        </>
+
+                      <>
+                        {(id === 1 ? [
+                          { name: '总值', value: powObj.totalPowerConsumption },
+                          { name: '平均', value: powObj.avgPowerConsumption },
+                          { name: '最高', value: powObj.maxPowerConsumption },
+                        ] :
+                          [
+                            { name: '平均', value: tempObj.avgTemp },
+                            { name: '最高', value: tempObj.avgOutletTemp },
+                            { name: '最低', value: tempObj.minOutletTemp },
+                          ])
+                          .map(({ name = '-', value = '-' }, index) =>
+                            <View style={{ flexDirection: 'row' }} key={name + index}>
+                              <View
+                                style={{
+                                  width: getWidthDp(80),
+                                }}>
+                                <Text>{name}:</Text>
+                              </View>
+                              <View
+                                style={{
+                                  width: getWidthDp(150),
+                                }}>
+                                <Text>{value || '-'}</Text>
+                              </View>
+                            </View>
+                          )}
+                      </>
+
                     }
 
                   </View>
@@ -414,7 +436,7 @@ export default (props) => {
                   width: '100%',
                   justifyContent: 'center',
                 }}>
-                <TouchableHighlight
+                <TouchableOpacity
                   onPress={() => {
                     setStartOpenByEchart(true)
                   }}
@@ -422,7 +444,7 @@ export default (props) => {
                   <View style={styles.selectItem}>
                     <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
                   </View>
-                </TouchableHighlight>
+                </TouchableOpacity>
                 <View
                   style={{
                     width: 50,
@@ -432,7 +454,7 @@ export default (props) => {
                   }}>
                   <Text>到</Text>
                 </View>
-                <TouchableHighlight
+                <TouchableOpacity
                   onPress={() => {
                     setEndOpenByEchart(true)
                   }}
@@ -440,7 +462,7 @@ export default (props) => {
                   <View style={styles.selectItem}>
                     <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
                   </View>
-                </TouchableHighlight>
+                </TouchableOpacity>
               </View>
 
               <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
