@@ -165,6 +165,8 @@ export default (props) => {
     setTempEndDateByEchart(selectDate[selectedIndex4][1])
   }, [selectedIndex4])
 
+  console.log('index', index)
+
   if (index === 0) {
     return <TabNavigator
       titleItem={[
@@ -305,6 +307,8 @@ export default (props) => {
                 modal
                 mode='date'
                 locale='zh-Hans'
+                confirmText='确认'
+                cancelText='取消'
                 open={startOpen}
                 date={startDate}
                 onConfirm={(date) => {
@@ -319,6 +323,8 @@ export default (props) => {
                 modal
                 mode='date'
                 locale='zh-Hans'
+                confirmText='确认'
+                cancelText='取消'
                 open={endOpen}
                 date={endDate}
                 onConfirm={(date) => {
@@ -447,8 +453,8 @@ export default (props) => {
                 </TouchableOpacity>
                 <View
                   style={{
-                    width: 50,
-                    height: 30,
+                    width: getWidthDp(80),
+                    height: getHeightDp(50),
                     justifyContent: 'center',
                     alignItems: 'center'
                   }}>
@@ -472,7 +478,11 @@ export default (props) => {
                 >
                   {
                     useMemo(() => {
-                      return xaxis && yaxis1 && yaxis2 ? <Echarts option={option} height={getHeightDp(800)} width={Dimensions.get("window").width} /> : null
+                      return <Echarts
+                        option={option}
+                        height={getHeightDp(800)}
+                        width={Dimensions.get("window").width}
+                      />
                     }, [xaxis, yaxis1, yaxis2])
                   }
 
@@ -530,6 +540,8 @@ export default (props) => {
                 modal
                 mode='date'
                 locale='zh-Hans'
+                confirmText='确认'
+                cancelText='取消'
                 open={startOpenByEchart}
                 date={startDateByEchart}
                 onConfirm={(date) => {
@@ -544,6 +556,8 @@ export default (props) => {
                 modal
                 mode='date'
                 locale='zh-Hans'
+                confirmText='确认'
+                cancelText='取消'
                 open={endOpenByEchart}
                 date={endDateByEchart}
                 onConfirm={(date) => {
