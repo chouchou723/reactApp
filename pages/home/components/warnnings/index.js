@@ -50,8 +50,6 @@ export default (props) => {
   const [state, setState] = useState('untreated')
   const [isOpen, setIsOpen] = useState(false)
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-
   const [isrefresh, setIsrefresh] = useState(false)
   const [filterNum, setFilterNum] = useState(0)
   const scrollRef = useRef(null)
@@ -103,46 +101,46 @@ export default (props) => {
       setShowFoot(2)
     }
   }
-  const handleSearchRefresh = async (init) => {
+  // const handleSearchRefresh = async (init) => {
 
-    const { startDate, endDate, warnLevel, deviceType } = conditionsRef.current
+  //   const { startDate, endDate, warnLevel, deviceType } = conditionsRef.current
 
-    let url = `/warning/queryAllWarning?page=${init ? 1 : page}`
-    if (state) {
-      url += `&state=${state}`
-    }
+  //   let url = `/warning/queryAllWarning?page=${init ? 1 : page}`
+  //   if (state) {
+  //     url += `&state=${state}`
+  //   }
 
-    if (startDate) {
-      url += `&startTime=${moment(startDate).format('YYYY-MM-DD')}`
-    }
-    if (endDate) {
-      url += `&endTime=${moment(endDate).format('YYYY-MM-DD')}`
-    }
+  //   if (startDate) {
+  //     url += `&startTime=${moment(startDate).format('YYYY-MM-DD')}`
+  //   }
+  //   if (endDate) {
+  //     url += `&endTime=${moment(endDate).format('YYYY-MM-DD')}`
+  //   }
 
-    if (warnLevel) {
-      url += `&severity=${warnLevel}`
-    }
-    if (Array.isArray(deviceType) && deviceType[0]) {
-      url += `&type=${deviceType[0].id}`
-    }
+  //   if (warnLevel) {
+  //     url += `&severity=${warnLevel}`
+  //   }
+  //   if (Array.isArray(deviceType) && deviceType[0]) {
+  //     url += `&type=${deviceType[0].id}`
+  //   }
 
-    if (Array.isArray(deviceType) && deviceType[deviceType.length - 1].id) {
-      url += `&deviceType=${deviceType[deviceType.length - 1].id}`
-    }
+  //   if (Array.isArray(deviceType) && deviceType[deviceType.length - 1].id) {
+  //     url += `&deviceType=${deviceType[deviceType.length - 1].id}`
+  //   }
 
-    LoadingUtil.showLoading('告警获取中...')
-    const res = await fetchApi({ url })
-    setTimeout(() => {
-      setCount(res.count)
-      setData(init ? res.data : [...data, ...res.data])
-      setShowFoot(0)
-      setPage(init ? 1 : page)
-      LoadingUtil.dismissLoading();
-    }, 1000);
-    setIsrefresh(false);
-  }
+  //   LoadingUtil.showLoading('告警获取中...')
+  //   const res = await fetchApi({ url })
+  //   setTimeout(() => {
+  //     setCount(res.count)
+  //     setData(init ? res.data : [...data, ...res.data])
+  //     setShowFoot(0)
+  //     setPage(init ? 1 : page)
+  //     LoadingUtil.dismissLoading();
+  //   }, 1000);
+  //   setIsrefresh(false);
+  // }
 
-  const handleSearch = async (init) => {
+  const handleSearch = async (init, isSetTimeout = false) => {
 
     const { startDate, endDate, warnLevel, deviceType } = conditionsRef.current
 
@@ -173,11 +171,25 @@ export default (props) => {
     const res = await fetchApi({ url })
     LoadingUtil.dismissLoading();
 
-    setCount(res.count)
-    setData(init ? res.data : [...data, ...res.data])
-    setShowFoot(0)
-    setPage(init ? 1 : page)
+    if (isSetTimeout) {
+      setTimeout(() => {
+        setCount(res.count)
+        setData(init ? res.data : [...data, ...res.data])
+        setShowFoot(0)
+        setPage(init ? 1 : page)
+
+      }, 1000);
+    }
+    else {
+      setCount(res.count)
+      setData(init ? res.data : [...data, ...res.data])
+      setShowFoot(0)
+      setPage(init ? 1 : page)
+    }
+
+    LoadingUtil.dismissLoading();
     setIsrefresh(false);
+
     if (init && scrollRef?.current?.scrollToOffset) {
       scrollRef.current.scrollToOffset({ offset: 0 })
     }
@@ -261,7 +273,6 @@ export default (props) => {
           ref={baseRef}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
-          fadeAnim={fadeAnim}
           options={getList(warnList)}
           handleSubmitSearch={handleSubmitSearch}
           conditions={conditionsRef.current}

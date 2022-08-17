@@ -23,12 +23,12 @@ import { ModalBg } from '@components/Modal';
 import RadioPicker from '@/components/Select/RadioPicker';
 import DatePickers from './components/DatePickers';
 import { useDarkMode } from 'react-native-dynamic';
+import { useFadeAnim } from '@usehooks';
 
 export default forwardRef(({
   isOpen,
   setIsOpen,
   options,
-  fadeAnim,
   handleSubmitSearch,
   conditions
 }, ref) => {
@@ -38,29 +38,13 @@ export default forwardRef(({
   const warnLevelRef = useRef()
   const dateRef = useRef()
 
+  const resetValue = () => {
+    deviceTypeRef.current.handelSetState(conditions.deviceType || {})
+    dateRef.current.handelSetState(conditions.startDate, conditions.endDate)
+    warnLevelRef.current.handelSetState(conditions.warnLevel)
+  }
 
-  useEffect(() => {
-    const fade = (v, t) => {
-      Animated.timing(fadeAnim, {
-        toValue: v,
-        duration: t,
-        useNativeDriver: false
-      }).start();
-    }
-
-    if (isOpen) {
-      fade(getHeightDp(60), 500)
-    } else {
-      fade(-height, 0)
-    }
-    if (!isOpen) {
-      // 还原值
-      deviceTypeRef.current.handelSetState(conditions.deviceType || {})
-      dateRef.current.handelSetState(conditions.startDate, conditions.endDate)
-      warnLevelRef.current.handelSetState(conditions.warnLevel)
-    }
-  }, [isOpen])
-
+  const { heightAnim, fadeAnim, scrollRef } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
     conditions.warnLevel = warnLevelRef.current.handleGetState()
@@ -87,46 +71,49 @@ export default forwardRef(({
         style={[
           styles.selectView,
           { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, },
-          { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim },
         ]}
       >
         <View>
-          <View style={styles.container}>
-            <RadioPicker
-              ref={warnLevelRef}
-              title='告警级别'
-              data={[{ name: "严重", id: 'Critical' },
-              { name: "警告", id: 'Warning' },
-              { name: "轻微", id: 'Minor' }]}
-            />
-
-            <View style={styles.deviceTypeView}>
-              <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
-              <Icon
-                style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
-                onPress={() => {
-                  deviceTypeRef.current.handleClearState()
-                }}
-                size={getFontDp(35)}
-                name="trash-outline"
+          <Animated.ScrollView
+            ref={scrollRef}
+            style={{ height: heightAnim }}
+          >
+            <View style={styles.container}>
+              <RadioPicker
+                ref={warnLevelRef}
+                title='告警级别'
+                data={[{ name: "严重", id: 'Critical' },
+                { name: "警告", id: 'Warning' },
+                { name: "轻微", id: 'Minor' }]}
               />
+
+              <View style={styles.deviceTypeView}>
+                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
+                <Icon
+                  style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
+                  onPress={() => {
+                    deviceTypeRef.current.handleClearState()
+                  }}
+                  size={getFontDp(35)}
+                  name="trash-outline"
+                />
+              </View>
+
+              <View style={[styles.deviceTypeSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
+                <AnimatedBaseView
+                  screenStyle={true}
+                  ref={deviceTypeRef}
+                  isOpen={isOpen}
+                  selectColor={''}
+                  options={options}
+                />
+              </View>
+
+              <DatePickers ref={dateRef} />
+
             </View>
-
-            <View style={[styles.deviceTypeSelectView, { borderColor: isDarkMode ? colors.greysearch : colors.blue100, }]}>
-              <AnimatedBaseView
-                screenStyle={true}
-                ref={deviceTypeRef}
-                isOpen={isOpen}
-                selectColor={''}
-                options={options}
-              />
-            </View>
-
-            <DatePickers ref={dateRef} />
-
-          </View>
-
+          </Animated.ScrollView>
           <View style={styles.operationView}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={styles.resetView}>

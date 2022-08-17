@@ -31,7 +31,6 @@ export default (props) => {
   const [data, setData] = useState([])
   const [showFoot, setShowFoot] = useState(0)
   const [createType, setCreateType] = useState(undefined)
-  const fadeAnim = useRef(new Animated.Value(0)).current;
   const isDarkMode = useDarkMode()
 
   const conditionRef = useRef({
@@ -302,7 +301,6 @@ export default (props) => {
           manufacturerCascade={manufacturerCascade}
           dataCenterTreeCascade={dataCenterTreeCascade}
           deviceClassCascade={deviceClassCascade}
-          fadeAnim={fadeAnim}
           handleSubmitSearch={handleSubmitSearch}
           conditions={conditionRef.current}
         />

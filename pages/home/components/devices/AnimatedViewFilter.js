@@ -6,7 +6,6 @@ import {
   Dimensions,
   Animated,
   TouchableHighlight,
-  ScrollView
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -17,12 +16,11 @@ import { AnimatedBaseView } from '@components/Animated';
 import { ModalBg } from '@components/Modal'
 import { useDarkMode } from 'react-native-dynamic';
 import { RadioPicker, ShelfPosition } from '@/components/Select';
-
+import { useFadeAnim } from '@usehooks';
 
 export default forwardRef(({
   isOpen,
   setIsOpen,
-  fadeAnim,
   handleSubmitSearch,
   manufacturerCascade, // 厂商型号
   dataCenterTreeCascade, // 上架位置
@@ -38,31 +36,16 @@ export default forwardRef(({
   const powerStateRef = useRef()
   const monitorStatusRef = useRef()
 
-  useEffect(() => {
-    const fade = (v, t) => {
-      Animated.timing(fadeAnim, {
-        toValue: v,
-        duration: t,
-        useNativeDriver: false
-      }).start();
-    }
+  const resetValue = () => {
+    manufacturerRef.current.handelSetState(conditions.manufacturer || {})
+    locationRef.current.handelSetState(conditions.location || {})
+    deviceTypeRef.current.handelSetState(conditions.deviceType || {})
+    monitStateRef.current.handelSetState(conditions.monitState)
+    powerStateRef.current.handelSetState(conditions.powerState)
+    monitorStatusRef.current.handelSetState(conditions.monitorStatus)
+  }
 
-    if (isOpen) {
-      fade(getHeightDp(60), 500)
-    } else {
-      fade(-height, 0)
-      //  handleReset()
-    }
-    if (!isOpen) {
-      // 还原值
-      manufacturerRef.current.handelSetState(conditions.manufacturer || {})
-      locationRef.current.handelSetState(conditions.location || {})
-      deviceTypeRef.current.handelSetState(conditions.deviceType || {})
-      monitStateRef.current.handelSetState(conditions.monitState)
-      powerStateRef.current.handelSetState(conditions.powerState)
-      monitorStatusRef.current.handelSetState(conditions.monitorStatus)
-    }
-  }, [isOpen])
+  const { heightAnim, fadeAnim, scrollRef } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
     conditions.monitState = monitStateRef.current.handleGetState()
@@ -93,12 +76,14 @@ export default forwardRef(({
         style={[
           styles.selectView,
           { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, },
-          { height: isOpen ? 'auto' : 0 },
           { top: fadeAnim }
         ]}
       >
         <View>
-          <ScrollView style={{ height: height * 0.6 }}>
+          <Animated.ScrollView
+            ref={scrollRef}
+            style={{ height: heightAnim }}
+          >
             <View style={styles.container}>
 
               <RadioPicker
@@ -190,7 +175,7 @@ export default forwardRef(({
               />
 
             </View>
-          </ScrollView>
+          </Animated.ScrollView>
           <View style={styles.operationView}>
             <TouchableOpacity onPress={handleReset} style={{ flex: 1 }}>
               <View style={styles.resetView}>

@@ -4,6 +4,7 @@ import useCapsuleButton from './useCapsuleButton'
 import userInfohooks from './userInfohooks'
 import useFetchHooks from './useFetchHooks'
 import useBottomAnimatedHooks from './useBottomAnimatedHooks'
+import useFadeAnim from './useFadeAnim'
 
 export {
   useBackActionHooks,
@@ -12,4 +13,5 @@ export {
   userInfohooks,
   useFetchHooks,
   useBottomAnimatedHooks,
+  useFadeAnim
 }

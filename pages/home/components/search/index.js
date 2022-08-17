@@ -11,7 +11,7 @@ import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { colors } from '@config'
 import { Empty, SearchBar } from '@components';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem } from '@components/RenderItems'
+import { RenderFooter, JcRenderItem, GjRenderItem, ZcRenderItem, EnergyRenderItem } from '@components/RenderItems'
 import { useDarkMode } from 'react-native-dynamic';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,7 +20,8 @@ import Count from '@/components/Count';
 const FROM = {
   ZICHAN: 'zichan',
   JIANCE: 'jiance',
-  GAOJING: 'gaojing'
+  GAOJING: 'gaojing',
+  ENERGY: 'energy'
 }
 
 // const zichan jiance gaojing
@@ -42,13 +43,15 @@ export default (props) => {
   const renderItem = {
     zichan: ZcRenderItem,
     jiance: JcRenderItem,
-    gaojing: GjRenderItem
+    gaojing: GjRenderItem,
+    energy: EnergyRenderItem
   }[from]
 
   const placeholder = {
     zichan: '资产名称/IP/序列号',
     jiance: '输入设备名称/序列号/IP',
-    gaojing: "流水号/告警设备/设备IP/序列号"
+    gaojing: "流水号/告警设备/设备IP/序列号",
+    energy: '输入设备名称/序列号/IP',
   }[from]
 
 
@@ -61,33 +64,58 @@ export default (props) => {
   }, [inputv])
 
   const handleSearch = (searchv = '', type = '') => {//type标记翻页时才进行...,不然替换data
+    LoadingUtil.showLoading()
     const getData = async () => {
+
       let url
       if (from === FROM.ZICHAN) {
+
         url = `/assetManagement/queryAssetsByCondition?page=${page}`
         if (searchv || inputv) {
           url += `&serialNum=${searchv || inputv}`
         }
+        const res = await fetchApi({ url })
+        setCount(res.count)
+        type && setData([...data, ...res.data])
+        !type && setData([...res.data])
+
       } else if (from === FROM.JIANCE) {
 
         url = `/assetManagement/queryAssetsByCondition?page=${page}&incorporateManagementStatus=1`
         if (searchv || inputv) {
           url += `&serialNum=${searchv || inputv}`
         }
+        const res = await fetchApi({ url })
+        setCount(res.count)
+        type && setData([...data, ...res.data])
+        !type && setData([...res.data])
+
       } else if (from === FROM.GAOJING) {
 
         url = `/warning/queryAllWarning?page=${page}&state=untreated`
         if (searchv || inputv) {
           url += `&warnContent=${searchv || inputv}`
         }
+        const res = await fetchApi({ url })
+        setCount(res.count)
+        type && setData([...data, ...res.data])
+        !type && setData([...res.data])
+
+      } else if (from === FROM.ENERGY) {
+
+        url = `/energy/analysis/statDeviceEnergyInfoList?page=${page}`
+        if (searchv || inputv) {
+          url += `&multiCondi=${searchv || inputv}`
+        }
+        const r = await fetchApi({ url })
+        const res = r.data
+        setCount(res.total)
+        type && setData([...data, ...res.data])
+        !type && setData([...res.data])
+
       }
 
-      LoadingUtil.showLoading()
-      const res = await fetchApi({ url })
       LoadingUtil.dismissLoading()
-      setCount(res.count)
-      type && setData([...data, ...res.data])
-      !type && setData([...res.data])
       setShowFoot(0)
       //   setPage(page)
       if (page === 1 && scrollRef?.current?.scrollToOffset) {

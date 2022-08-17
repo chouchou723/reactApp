@@ -29,7 +29,6 @@ export default ({ navigation }) => {
     showFoot: 0, // 控制foot， 0：隐藏footer  1：已加载完成,没有更多数据   2 ：显示加载中
   })
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
   const isDarkMode = useDarkMode()
 
   const conditionRef = useRef({
@@ -144,7 +143,7 @@ export default ({ navigation }) => {
 
   //   getData();
   // }
-  const handleSearch = (init) => {
+  const handleSearch = (init, isSetTimeout = false) => {
     const getData = async () => {
 
       let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
@@ -203,14 +202,27 @@ export default ({ navigation }) => {
       console.log('url', url)
       LoadingUtil.showLoading('监测更新中...')
       const res = await fetchApi({ url })
-      LoadingUtil.dismissLoading();
 
-      setSearchResult({
-        ...res,
-        data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
-        showFoot: 0,
-        page: init ? 1 : searchResult.page
-      })
+      if (isSetTimeout) {
+        setTimeout(() => {
+          setSearchResult({
+            ...res,
+            data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
+            showFoot: 0,
+            page: init ? 1 : searchResult.page
+          })
+          LoadingUtil.dismissLoading();
+        }, 1000);
+      } else {
+        setSearchResult({
+          ...res,
+          data: init ? res.data : [...searchResult.data, ...res.data],// 其他条件变化触发第一页更新
+          showFoot: 0,
+          page: init ? 1 : searchResult.page
+        })
+        LoadingUtil.dismissLoading();
+      }
+
       setIsrefresh(false)
     }
 
@@ -314,7 +326,6 @@ export default ({ navigation }) => {
           deviceClassCascade={deviceClassCascade}
           manufacturerCascade={manufacturerCascade}
           dataCenterTreeCascade={dataCenterTreeCascade}
-          fadeAnim={fadeAnim}
           handleSubmitSearch={handleSubmitSearch}
           conditions={conditionRef.current}
         />
@@ -339,7 +350,7 @@ export default ({ navigation }) => {
                 colors={[colors.blue200, colors.blue]}
                 refreshing={isrefresh}
                 onRefresh={() => {
-                  handleSearch(true)
+                  handleSearch(true, true)
                 }}
               />
             }
