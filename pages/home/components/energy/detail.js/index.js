@@ -288,9 +288,9 @@ export default (props) => {
                               </View>
                               <View
                                 style={{
-                                  width: getWidthDp(150),
+                                  width: getWidthDp(200),
                                 }}>
-                                <Text>{value || '-'}</Text>
+                                <Text>{(value || '-') + (id === 1 ? ' W' : ' °C')}</Text>
                               </View>
                             </View>
                           )}

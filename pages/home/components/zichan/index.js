@@ -8,7 +8,7 @@ import {
   StyleSheet
 } from 'react-native';
 import { Text } from '@rneui/themed';
-import { fetchApi, LoadingUtil } from '@utils'
+import { fetchApi, LoadingUtil, getList } from '@utils'
 import { HeaderTool, HeaderTitleRadio } from '@components/Header';
 import { colors, commonSty } from '@config'
 import AnimatedViewFilter from './AnimatedViewFilter';
@@ -19,21 +19,6 @@ import { getFontDp, getHeightDp, getWidthDp } from '@size';
 import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 import Count from '@/components/Count';
 
-const getList = (arr, arrList = []) => {
-  if (Array.isArray(arr) && arr.length > 0) {
-    arr.map(item => {
-      const obj = {}
-      obj.name = item.label
-      obj.id = item.id
-      arrList.push(obj)
-      if (item.children) {
-        obj.list = []
-        getList(item.children, obj.list)
-      }
-    })
-  }
-  return arrList
-}
 
 export default (props) => {
   const { navigation } = props
@@ -90,8 +75,63 @@ export default (props) => {
   const list3 = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
   const dataCenterTreeCascade = getList(list3, [], 'dc')
 
-  const handleSearchRefresh = (init) => {//手动刷新用
+  // const handleSearchRefresh = (init) => {//手动刷新用
+  //   const getData = async () => {
+  //     const { manufacturer, deviceType, assetStatus, location } = conditionRef.current
+
+  //     const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
+
+  //     const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
+
+  //     let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
+
+  //     if (createType !== undefined) {
+  //       url += `&createType=${createType}`
+  //     }
+  //     if (manufacturerId !== undefined) {
+  //       url += `&manufacturerId=${manufacturerId}`
+  //     }
+  //     if (productName !== undefined) {
+  //       url += `&productName=${productName}`
+  //     }
+  //     if (assetStatus !== undefined) {
+  //       url += `&assetStatus=${assetStatus}`
+  //     }
+  //     if (gid !== undefined) {
+  //       url += `&gid=${gid}`
+  //     }
+  //     if (fid !== undefined) {
+  //       url += `&fid=${fid}`
+  //     }
+  //     if (pid !== undefined) {
+  //       url += `&pid=${pid}`
+  //     }
+  //     if (deviceType !== undefined) {
+  //       const deviceTypeList = deviceType.filter(item => item?.name)
+  //       if (deviceTypeList.length > 0) {
+  //         url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
+  //       }
+  //     }
+  //     console.log('url', url)
+  //     LoadingUtil.showLoading('资产更新中...')
+  //     const res = await fetchApi({ url })
+  //     setTimeout(() => {
+  //       setCount(res.count)
+  //       setData(init ? res.data : [...data, ...res.data])
+  //       setShowFoot(0)
+  //       setPage(init ? 1 : page)
+  //       LoadingUtil.dismissLoading();
+  //     }, 1000);
+
+  //     setIsrefresh(false)
+  //   }
+  //   getData()
+  // }
+
+
+  const handleSearch = (init, isSetTimeout = false) => {
     const getData = async () => {
+
       const { manufacturer, deviceType, assetStatus, location } = conditionRef.current
 
       const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
@@ -130,68 +170,28 @@ export default (props) => {
       console.log('url', url)
       LoadingUtil.showLoading('资产更新中...')
       const res = await fetchApi({ url })
-      setTimeout(() => {
+
+
+      if (isSetTimeout) {
+
+        setTimeout(() => {
+          setCount(res.count)
+          setData(init ? res.data : [...data, ...res.data])
+          setShowFoot(0)
+          setPage(init ? 1 : page)
+        }, 1000);
+
+      } else {
+
         setCount(res.count)
         setData(init ? res.data : [...data, ...res.data])
         setShowFoot(0)
         setPage(init ? 1 : page)
-        LoadingUtil.dismissLoading();
-      }, 1000);
+
+      }
 
       setIsrefresh(false)
-    }
-    getData()
-  }
-
-
-  const handleSearch = (init) => {
-    const getData = async () => {
-
-      const { manufacturer, deviceType, assetStatus, location } = conditionRef.current
-
-      const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
-
-      const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
-
-      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
-
-      if (createType !== undefined) {
-        url += `&createType=${createType}`
-      }
-      if (manufacturerId !== undefined) {
-        url += `&manufacturerId=${manufacturerId}`
-      }
-      if (productName !== undefined) {
-        url += `&productName=${productName}`
-      }
-      if (assetStatus !== undefined) {
-        url += `&assetStatus=${assetStatus}`
-      }
-      if (gid !== undefined) {
-        url += `&gid=${gid}`
-      }
-      if (fid !== undefined) {
-        url += `&fid=${fid}`
-      }
-      if (pid !== undefined) {
-        url += `&pid=${pid}`
-      }
-      if (deviceType !== undefined) {
-        const deviceTypeList = deviceType.filter(item => item?.name)
-        if (deviceTypeList.length > 0) {
-          url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
-        }
-      }
-      console.log('url', url)
-      LoadingUtil.showLoading('资产更新中...')
-      const res = await fetchApi({ url })
       LoadingUtil.dismissLoading();
-
-      setCount(res.count)
-      setData(init ? res.data : [...data, ...res.data])
-      setShowFoot(0)
-      setPage(init ? 1 : page)
-      setIsrefresh(false)
     }
     getData()
     if (init && scrollRef?.current?.scrollToOffset) {
@@ -241,7 +241,6 @@ export default (props) => {
     const [{ id: id }, { name: name }] = conditionRef.current.manufacturer || [{ id: undefined }, { name: undefined }]
     const [{ id: gid }, { id: fid }, { id: pid }] = conditionRef.current.location || [{ id: undefined }, { id: undefined }, { id: undefined }]
     const num =
-      !!(id || name)
       + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
       + !!(conditionRef.current.assetStatus)
       + !!(id || name) + !!(gid || fid || pid)
@@ -325,7 +324,7 @@ export default (props) => {
               colors={[colors.blue200, colors.blue]}
               refreshing={isrefresh}
               onRefresh={() => {
-                handleSearchRefresh(true)
+                handleSearch(true, true)
               }}
             />
           }

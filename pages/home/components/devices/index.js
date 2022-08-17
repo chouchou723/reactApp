@@ -6,7 +6,7 @@ import {
   RefreshControl,
   StyleSheet
 } from 'react-native';
-import { fetchApi, LoadingUtil } from '@utils'
+import { fetchApi, LoadingUtil, getList } from '@utils'
 import { colors, commonSty } from '@config'
 import { WaterMarkViewCom, Empty } from '@components'
 import AnimatedViewFilter from './AnimatedViewFilter'
@@ -16,24 +16,8 @@ import { useBackActionHooks, useBackCloseOpen, useFetchHooks, useBottomAnimatedH
 import { DynamicValue, useDarkMode } from 'react-native-dynamic';
 import { getHeightDp } from '@size';
 import Count from '@/components/Count';
-const getList = (arr = [], arrList = [], type = '') => {
 
-  let curArr = arr
-  if (type === 'dc') {
-    curArr = arr[0]?.children || []
-  }
-  curArr.map(item => {
-    const obj = {}
-    obj.name = item.label
-    obj.id = item.id
-    arrList.push(obj)
-    if (item.children) {
-      obj.list = []
-      getList(item.children, obj.list)
-    }
-  })
-  return arrList
-}
+
 
 export default ({ navigation }) => {
   const [searchResult, setSearchResult] = useState({

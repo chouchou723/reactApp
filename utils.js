@@ -189,6 +189,24 @@ export const isType = (obj) => {
   return type
 };
 
+export const getList = (arr = [], arrList = [], type = '') => {
+
+  let curArr = arr
+  if (type === 'dc') {
+    curArr = arr[0]?.children || []
+  }
+  curArr.map(item => {
+    const obj = {}
+    obj.name = item.label
+    obj.id = item.id
+    arrList.push(obj)
+    if (item.children) {
+      obj.list = []
+      getList(item.children, obj.list)
+    }
+  })
+  return arrList
+}
 
 export const WarnningsKeyToValue = {
   Critical: "严重",

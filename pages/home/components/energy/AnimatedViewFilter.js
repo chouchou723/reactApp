@@ -122,8 +122,8 @@ export default forwardRef(({
                 ref={monitorStatusRef}
                 title='监测状态'
                 data={[
-                  { name: "监测中", id: 1 },
-                  { name: "已托管", id: 0 },
+                  { name: "监测中", id: 0 },
+                  { name: "已托管", id: 1 },
                 ]}
               />
 
