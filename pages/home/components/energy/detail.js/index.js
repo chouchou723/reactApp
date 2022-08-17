@@ -206,136 +206,142 @@ export default (props) => {
           return <Tab.Screen
             key={id}
             name={name}
-            component={() => <>
-              <View>
-                <ButtonGroup
-                  buttons={['今日', '近一周', '近一个月', '近一年']}
-                  selectedIndex={id === 1 ? selectedIndex1 : selectedIndex2}
-                  onPress={(value) => {
-                    id === 1 ? setSelectedIndex1(value) : setSelectedIndex2(value)
-                  }}
-                  containerStyle={{ marginBottom: 20 }}
-                />
-              </View>
+            component={() =>
               <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-around',
-                  width: '100%',
-                  justifyContent: 'center',
-                  // marginTop: getHeightDp(10),
-                }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    setStartOpen(true)
-                  }}
-                >
-                  <View style={styles.selectItem}>
-                    <Text>{moment(startDate).format('YYYY-MM-DD')}</Text>
-                  </View>
-                </TouchableOpacity>
+                style={[{
+                  backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
+                  margin: getHeightDp(30),
+                  borderRadius: 10
+                }]}>
+                <View>
+                  <ButtonGroup
+                    buttons={['今日', '近一周', '近一个月', '近一年']}
+                    selectedIndex={id === 1 ? selectedIndex1 : selectedIndex2}
+                    onPress={(value) => {
+                      id === 1 ? setSelectedIndex1(value) : setSelectedIndex2(value)
+                    }}
+                    containerStyle={{ marginBottom: 20 }}
+                  />
+                </View>
                 <View
                   style={{
-                    width: 50,
-                    height: 30,
+                    flexDirection: 'row',
+                    justifyContent: 'space-around',
+                    width: '100%',
                     justifyContent: 'center',
-                    alignItems: 'center'
+                    // marginTop: getHeightDp(10),
                   }}>
-                  <Text>到</Text>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setStartOpen(true)
+                    }}
+                  >
+                    <View style={styles.selectItem}>
+                      <Text>{moment(startDate).format('YYYY-MM-DD')}</Text>
+                    </View>
+                  </TouchableOpacity>
+                  <View
+                    style={{
+                      width: 50,
+                      height: 30,
+                      justifyContent: 'center',
+                      alignItems: 'center'
+                    }}>
+                    <Text>到</Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setEndOpen(true)
+                    }}
+                  >
+                    <View style={styles.selectItem}>
+                      <Text>{moment(endDate).format('YYYY-MM-DD')}</Text>
+                    </View>
+                  </TouchableOpacity>
                 </View>
-                <TouchableOpacity
-                  onPress={() => {
-                    setEndOpen(true)
+
+                <View style={{
+                  alignSelf: 'center',
+                  marginTop: getHeightDp(80)
+                }}>
+
+                  <LinearGradient
+                    key={1}
+                    colors={[useDynamicValue(colors.pwhite, colors.dkGreyBg), colors.unknow]}
+                    locations={[0.95, 1]}
+                    style={[styles.yy, styles.LinearGradientSty]}>
+                    <View style={styles.LinearGradientView}>
+                      {
+
+                        <>
+                          {(id === 1 ? [
+                            { name: '总值', value: powObj.totalPowerConsumption },
+                            { name: '平均', value: powObj.avgPowerConsumption },
+                            { name: '最高', value: powObj.maxPowerConsumption },
+                          ] :
+                            [
+                              { name: '平均', value: tempObj.avgTemp },
+                              { name: '最高', value: tempObj.avgOutletTemp },
+                              { name: '最低', value: tempObj.minOutletTemp },
+                            ])
+                            .map(({ name = '-', value = '-' }, index) =>
+                              <View style={{ flexDirection: 'row' }} key={name + index}>
+                                <View
+                                  style={{
+                                    width: getWidthDp(80),
+                                  }}>
+                                  <Text>{name}:</Text>
+                                </View>
+                                <View
+                                  style={{
+                                    width: getWidthDp(200),
+                                  }}>
+                                  <Text>{(value || '-') + (id === 1 ? ' W' : ' °C')}</Text>
+                                </View>
+                              </View>
+                            )}
+                        </>
+
+                      }
+
+                    </View>
+                  </LinearGradient>
+
+                </View>
+
+                <DatePicker
+                  modal
+                  mode='date'
+                  locale='zh-Hans'
+                  confirmText='确认'
+                  cancelText='取消'
+                  open={startOpen}
+                  date={startDate}
+                  onConfirm={(date) => {
+                    setStartOpen(false)
+                    setStartDate(date)
                   }}
-                >
-                  <View style={styles.selectItem}>
-                    <Text>{moment(endDate).format('YYYY-MM-DD')}</Text>
-                  </View>
-                </TouchableOpacity>
-              </View>
-
-              <View style={{
-                alignSelf: 'center',
-                marginTop: getHeightDp(80)
-              }}>
-
-                <LinearGradient
-                  key={1}
-                  colors={[useDynamicValue(colors.pwhite, colors.dkGreyBg), colors.unknow]}
-                  locations={[0.95, 1]}
-                  style={[styles.yy, styles.LinearGradientSty]}>
-                  <View style={styles.LinearGradientView}>
-                    {
-
-                      <>
-                        {(id === 1 ? [
-                          { name: '总值', value: powObj.totalPowerConsumption },
-                          { name: '平均', value: powObj.avgPowerConsumption },
-                          { name: '最高', value: powObj.maxPowerConsumption },
-                        ] :
-                          [
-                            { name: '平均', value: tempObj.avgTemp },
-                            { name: '最高', value: tempObj.avgOutletTemp },
-                            { name: '最低', value: tempObj.minOutletTemp },
-                          ])
-                          .map(({ name = '-', value = '-' }, index) =>
-                            <View style={{ flexDirection: 'row' }} key={name + index}>
-                              <View
-                                style={{
-                                  width: getWidthDp(80),
-                                }}>
-                                <Text>{name}:</Text>
-                              </View>
-                              <View
-                                style={{
-                                  width: getWidthDp(200),
-                                }}>
-                                <Text>{(value || '-') + (id === 1 ? ' W' : ' °C')}</Text>
-                              </View>
-                            </View>
-                          )}
-                      </>
-
-                    }
-
-                  </View>
-                </LinearGradient>
-
-              </View>
-
-              <DatePicker
-                modal
-                mode='date'
-                locale='zh-Hans'
-                confirmText='确认'
-                cancelText='取消'
-                open={startOpen}
-                date={startDate}
-                onConfirm={(date) => {
-                  setStartOpen(false)
-                  setStartDate(date)
-                }}
-                onCancel={() => {
-                  setStartOpen(false)
-                }}
-              />
-              <DatePicker
-                modal
-                mode='date'
-                locale='zh-Hans'
-                confirmText='确认'
-                cancelText='取消'
-                open={endOpen}
-                date={endDate}
-                onConfirm={(date) => {
-                  setEndOpen(false)
-                  setEndDate(date)
-                }}
-                onCancel={() => {
-                  setEndOpen(false)
-                }}
-              />
-            </>} />
+                  onCancel={() => {
+                    setStartOpen(false)
+                  }}
+                />
+                <DatePicker
+                  modal
+                  mode='date'
+                  locale='zh-Hans'
+                  confirmText='确认'
+                  cancelText='取消'
+                  open={endOpen}
+                  date={endDate}
+                  onConfirm={(date) => {
+                    setEndOpen(false)
+                    setEndDate(date)
+                  }}
+                  onCancel={() => {
+                    setEndOpen(false)
+                  }}
+                />
+              </View>} />
         })}
 
       </Tab.Navigator>
@@ -389,12 +395,27 @@ export default (props) => {
             },
             xAxis: {
               axisLabel: {
-                rotate: 75 //倾斜角度
+                rotate: 75, //倾斜角度
+                interval: 0
               },
               type: 'category',
               boundaryGap: false,
               data: xaxis
             },
+            dataZoom: [
+              {
+                show: true,
+                realtime: true,
+                start: 0,
+                end: 50
+              },
+              {
+                type: 'inside',
+                realtime: true,
+                start: 0,
+                end: 50
+              }
+            ],
             yAxis: [
               {
                 type: 'value',
@@ -424,7 +445,12 @@ export default (props) => {
           return <Tab.Screen
             key={id}
             name={name}
-            component={() => <>
+            component={() => <View
+              style={[{
+                backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
+                margin: getHeightDp(30),
+                borderRadius: 10
+              }]}>
               <View>
                 <ButtonGroup
                   buttons={['今日', '近一周', '近一个月', '近一年']}
@@ -472,22 +498,22 @@ export default (props) => {
               </View>
 
               <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
-                <ScrollView
+                {/* <ScrollView
                   horizontal
                   showsHorizontalScrollIndicator
-                >
-                  {
-                    useMemo(() => {
-                      return <Echarts
-                        option={option}
-                        height={getHeightDp(800)}
-                        width={Dimensions.get("window").width}
-                      />
-                    }, [xaxis, yaxis1, yaxis2])
-                  }
+                > */}
+                {
+                  useMemo(() => {
+                    return <Echarts
+                      option={option}
+                      //  height={getHeightDp(800)}
+                      width={xaxis.length * 12}
+                    />
+                  }, [xaxis, yaxis1, yaxis2])
+                }
 
 
-                  {/* <View>
+                {/* <View>
                     {xaxis && yaxis1 && yaxis2 ?
 
 
@@ -533,7 +559,7 @@ export default (props) => {
                     }
 
                   </View> */}
-                </ScrollView>
+                {/* </ScrollView> */}
               </View>
 
               <DatePicker
@@ -568,7 +594,7 @@ export default (props) => {
                   setEndOpenByEchart(false)
                 }}
               />
-            </>} />
+            </View>} />
         })}
 
       </Tab.Navigator>
