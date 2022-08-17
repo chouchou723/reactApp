@@ -75,15 +75,15 @@ const HeaderTitleRadio = ({
                   {name}
                 </Text>
 
-                <View style={{ justifyContent: 'center' }}>
+                <View style={{ justifyContent: 'center', height: getHeightDp(15), alignSelf: 'center' }}>
                   <Icon
                     name='caret-up-outline'
-                    size={8}
+                    size={12}
                     color={sorteItem.sortField === sortField && sorteItem.sortType === 'ASC' ? colors.feishu7 : 'black'}
                   />
                   <Icon
                     name='caret-down-outline'
-                    size={8}
+                    size={12}
                     color={sorteItem.sortField === sortField && sorteItem.sortType === 'DESC' ? colors.feishu7 : 'black'}
                   />
                 </View>

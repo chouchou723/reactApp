@@ -54,9 +54,6 @@ export default ({ navigation }) => {
     manufacturer: undefined,
     location: undefined,
     deviceType: undefined,
-    monitState: undefined,
-    powerState: undefined,
-    monitorStatus: undefined
   })
 
   const scrollRef = useRef(null)
@@ -88,9 +85,6 @@ export default ({ navigation }) => {
       manufacturer: undefined,
       location: undefined,
       deviceType: undefined,
-      monitState: undefined,
-      powerState: undefined,
-      monitorStatus: undefined
     }
     if (baseRef?.current?.handleReset) {
       baseRef?.current.handleReset()
@@ -122,9 +116,6 @@ export default ({ navigation }) => {
         manufacturer,
         location,
         deviceType,
-        monitState,
-        powerState,
-        monitorStatus
       } = conditionRef.current
       const [
         { id: manufacturerId },
@@ -144,15 +135,6 @@ export default ({ navigation }) => {
       // }
       if (productName !== undefined) {
         url += `&productName=${productName}`
-      }
-      if (monitState !== undefined) {
-        url += `&monitState=${monitState}`
-      }
-      if (powerState !== undefined) {
-        url += `&powerState=${powerState}`
-      }
-      if (monitorStatus !== undefined) {
-        url += `&monitorStatus=${monitorStatus}`
       }
 
       if (sorteItem.sortType) {
@@ -271,9 +253,6 @@ export default ({ navigation }) => {
     const num =
       !!(id || name) + !!(gid || fid || pid)
       + !!(conditionRef.current.deviceType.filter(it => it?.name).length > 0)
-      + !!(conditionRef.current.monitState !== undefined)
-      + !!(conditionRef.current.powerState)
-      + !!(conditionRef.current.monitorStatus !== undefined)
 
     setIsOpen(false)
     handleSearch(true)

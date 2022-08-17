@@ -33,38 +33,26 @@ export default forwardRef(({
   const manufacturerRef = useRef()
   const locationRef = useRef()
   const deviceTypeRef = useRef()
-  const monitStateRef = useRef()
-  const powerStateRef = useRef()
-  const monitorStatusRef = useRef()
 
   const resetValue = () => {
     manufacturerRef.current.handelSetState(conditions.manufacturer || {})
     locationRef.current.handelSetState(conditions.location || {})
     deviceTypeRef.current.handelSetState(conditions.deviceType || {})
-    monitStateRef.current.handelSetState(conditions.monitState)
-    powerStateRef.current.handelSetState(conditions.powerState)
-    monitorStatusRef.current.handelSetState(conditions.monitorStatus)
   }
 
   const { heightAnim, fadeAnim, scrollRef } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
-    conditions.monitState = monitStateRef.current.handleGetState()
     conditions.manufacturer = manufacturerRef.current.handleGetState()
     conditions.location = locationRef.current.handleGetState()
     conditions.deviceType = deviceTypeRef.current.handleGetState()
-    conditions.powerState = powerStateRef.current.handleGetState()
-    conditions.monitorStatus = monitorStatusRef.current.handleGetState()
     handleSubmitSearch()
   }
 
   const handleReset = () => {
-    monitStateRef.current.handleClearState()
     manufacturerRef.current.handleClearState()
     locationRef.current.handleClearState()
     deviceTypeRef.current.handleClearState()
-    powerStateRef.current.handleClearState()
-    monitorStatusRef.current.handleClearState()
   }
 
   useImperativeHandle(ref, () => ({
@@ -86,32 +74,6 @@ export default forwardRef(({
             style={{ height: heightAnim }}
           >
             <View style={styles.container}>
-
-              <RadioPicker
-                ref={monitStateRef}
-                title='网络状态'
-                data={[{ name: "在线", id: 1 },
-                { name: "离线", id: 0 },
-                { name: "未知", id: 2 }]}
-              />
-
-              <RadioPicker
-                ref={powerStateRef}
-                title='电源状态'
-                data={[
-                  { name: "开", id: 'On' },
-                  { name: "关", id: 'Off' },
-                ]}
-              />
-
-              <RadioPicker
-                ref={monitorStatusRef}
-                title='监测状态'
-                data={[
-                  { name: "监测中", id: 0 },
-                  { name: "已托管", id: 1 },
-                ]}
-              />
 
               <View style={styles.deviceTypeView}>
                 <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
