@@ -6,7 +6,7 @@ import {
   Dimensions,
   TouchableOpacity
 } from 'react-native';
-import { Echarts } from 'react-native-secharts';
+import { Echarts, echarts } from 'react-native-secharts';
 import { Text, ButtonGroup, Card } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
@@ -383,11 +383,12 @@ export default (props) => {
 
 
           const option = {
+            color: id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087'],
             tooltip: {
               trigger: 'axis'
             },
             legend: {
-              data: ['平均功耗', '峰值功耗']
+              data: id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']
             },
             grid: {
               left: '3%',
@@ -427,20 +428,86 @@ export default (props) => {
                 },
               }
             ],
-            series: [
+            series: id === 3 ? [
               {
                 name: '平均功耗',
                 type: 'line',
                 stack: 'Total',
-                data: yaxis1
+                data: yaxis1,
+                areaStyle: {
+                  opacity: 0.6,
+                  // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  //   {
+                  //     offset: 0,
+                  //     color: 'rgb(128, 255, 165)'
+                  //   },
+                  //   {
+                  //     offset: 1,
+                  //     color: 'rgb(1, 191, 236)'
+                  //   }
+                  // ])
+                },
               },
               {
                 name: '峰值功耗',
                 type: 'line',
                 stack: 'Total',
-                data: yaxis2
+                data: yaxis2,
+                areaStyle: {
+                  opacity: 0.6,
+                  // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  //   {
+                  //     offset: 0,
+                  //     color: 'rgb(128, 255, 165)'
+                  //   },
+                  //   {
+                  //     offset: 1,
+                  //     color: 'rgb(1, 191, 236)'
+                  //   }
+                  // ])
+                },
               }
-            ]
+            ] :
+              [
+                {
+                  name: '设备外温度',
+                  type: 'line',
+                  stack: 'Total',
+                  data: yaxis1,
+                  areaStyle: {
+                    opacity: 0.6,
+                    // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    //   {
+                    //     offset: 0,
+                    //     color: 'rgb(128, 255, 165)'
+                    //   },
+                    //   {
+                    //     offset: 1,
+                    //     color: 'rgb(1, 191, 236)'
+                    //   }
+                    // ])
+                  },
+                },
+                {
+                  name: '设备内温度',
+                  type: 'line',
+                  stack: 'Total',
+                  data: yaxis2,
+                  areaStyle: {
+                    opacity: 0.6,
+                    // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    //   {
+                    //     offset: 0,
+                    //     color: 'rgb(128, 255, 165)'
+                    //   },
+                    //   {
+                    //     offset: 1,
+                    //     color: 'rgb(1, 191, 236)'
+                    //   }
+                    // ])
+                  },
+                }
+              ]
           };
 
 
@@ -508,7 +575,7 @@ export default (props) => {
                   option={option}
                   //  height={getHeightDp(800)}
                   width={
-                    300
+                    getWidthDp(700)
                     // xaxis.length * 12
                   }
                 />
