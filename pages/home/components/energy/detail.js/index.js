@@ -186,7 +186,8 @@ export default (props) => {
           tabBarItemStyle: {
             width: Dimensions.get("window").width * 0.5
           },
-          tabBarScrollEnabled: true
+          tabBarScrollEnabled: true,
+          swipeEnabled: false,
         }}
       >
         {[{ name: '功耗', id: 1 }, { name: '温度', id: 2 }].map(({ id, name }) => {
@@ -359,7 +360,8 @@ export default (props) => {
           tabBarItemStyle: {
             width: Dimensions.get("window").width * 0.5
           },
-          tabBarScrollEnabled: true
+          tabBarScrollEnabled: true,
+          swipeEnabled: false,
         }}
       >
         {[{ name: '功耗', id: 3 }, { name: '温度', id: 4 }].map(({ id, name }) => {
