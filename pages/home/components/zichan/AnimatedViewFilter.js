@@ -72,7 +72,7 @@ export default forwardRef(({
     locationRef.current.handelSetState(conditions.location || {})
   }
 
-  const { heightAnim, fadeAnim, scrollRef } = useFadeAnim(isOpen, resetValue)
+  const { heightAnim, fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
     //
@@ -103,7 +103,7 @@ export default forwardRef(({
       <Animated.View
         style={[
           styles.selectView,
-          { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, },
+          { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite, opacity: opacityAnim },
           { top: fadeAnim }
         ]}
       >

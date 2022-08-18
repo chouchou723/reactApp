@@ -11,6 +11,7 @@ const useFadeAnim = (isOpen, resetValue) => {
     const scrollRef = useRef(null)
     const heightAnim = useRef(new Animated.Value(0)).current
     const fadeAnim = useRef(new Animated.Value(0)).current
+    const opacityAnim = useRef(new Animated.Value(0)).current
 
     useEffect(() => {
         const fade = (v, t) => {
@@ -27,10 +28,19 @@ const useFadeAnim = (isOpen, resetValue) => {
                 useNativeDriver: false
             }).start();
         }
+        const fadeOpacity = (v, t) => {
+            Animated.timing(opacityAnim, {
+                toValue: v,
+                duration: t,
+                useNativeDriver: false
+            }).start();
+        }
         if (isOpen) {
-            fadeH(height * 0.6, 500)
-            fade(getHeightDp(60), 500)
+            fadeOpacity(1, 1)
+            fadeH(height * 0.5, 100)
+            fade(getHeightDp(60), 100)
         } else {
+            fadeOpacity(0, 1)
             fadeH(0, 500)
             fade(-height, 500)
         }
@@ -45,7 +55,7 @@ const useFadeAnim = (isOpen, resetValue) => {
         }
     }, [isOpen])
 
-    return { heightAnim, fadeAnim, scrollRef }
+    return { heightAnim, fadeAnim, scrollRef, opacityAnim }
 }
 
 export default useFadeAnim
