@@ -402,20 +402,20 @@ export default (props) => {
               boundaryGap: false,
               data: xaxis
             },
-            dataZoom: [
-              {
-                show: true,
-                realtime: true,
-                start: 0,
-                end: 50
-              },
-              {
-                type: 'inside',
-                realtime: true,
-                start: 0,
-                end: 50
-              }
-            ],
+            // dataZoom: [
+            //   {
+            //     show: true,
+            //     realtime: true,
+            //     start: 0,
+            //     end: 50
+            //   },
+            //   {
+            //     type: 'inside',
+            //     realtime: true,
+            //     start: 0,
+            //     end: 50
+            //   }
+            // ],
             yAxis: [
               {
                 type: 'value',
@@ -498,22 +498,24 @@ export default (props) => {
               </View>
 
               <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
-                {/* <ScrollView
+                <ScrollView
                   horizontal
                   showsHorizontalScrollIndicator
-                > */}
-                {
-                  useMemo(() => {
-                    return <Echarts
-                      option={option}
-                      //  height={getHeightDp(800)}
-                      width={xaxis.length * 12}
-                    />
-                  }, [xaxis, yaxis1, yaxis2])
-                }
+                >
+                  {
+                    useMemo(() => {
+                      return <Echarts
+                        option={option}
+                        //  height={getHeightDp(800)}
+                        width={
+                          xaxis.length * 12
+                        }
+                      />
+                    }, [xaxis, yaxis1, yaxis2])
+                  }
 
 
-                {/* <View>
+                  {/* <View>
                     {xaxis && yaxis1 && yaxis2 ?
 
 
@@ -559,7 +561,7 @@ export default (props) => {
                     }
 
                   </View> */}
-                {/* </ScrollView> */}
+                </ScrollView>
               </View>
 
               <DatePicker
