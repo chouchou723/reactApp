@@ -187,7 +187,7 @@ export default (props) => {
             width: Dimensions.get("window").width * 0.5
           },
           tabBarScrollEnabled: true,
-          swipeEnabled: false,
+          // swipeEnabled: false,
         }}
       >
         {[{ name: '功耗', id: 1 }, { name: '温度', id: 2 }].map(({ id, name }) => {
