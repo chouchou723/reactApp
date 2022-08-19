@@ -13,7 +13,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import com.app.opensettings.*;
 import com.app.backHome.*;
-
+import com.github.yamill.orientation.OrientationPackage;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -33,9 +33,14 @@ public class MainApplication extends Application implements ReactApplication {
           // packages.add(new MyReactNativePackage());
             packages.add(new OpenSettingsPackage());
             packages.add(new BackHomePackage());
-
+          //  packages.add(new OrientationPackage());
             return packages;
         }
+
+        // @Override    
+        // public boolean canOverrideExistingModule() {        
+        //   return true;    
+        // }  
 
         @Override
         protected String getJSMainModuleName() {

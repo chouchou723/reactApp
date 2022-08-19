@@ -38,8 +38,6 @@ const useCapsuleButton = (data = [], navigation) => {
         elevation: 0, // remove shadow on Android
         shadowOpacity: 0, // remove shadow on iOS
         borderBottomWidth: 0,
-
-
       },
       headerTitle: () =>
         <View

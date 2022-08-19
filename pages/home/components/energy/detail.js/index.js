@@ -7,7 +7,7 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { Echarts, echarts } from 'react-native-secharts';
-import { Text, ButtonGroup, Card } from '@rneui/themed'
+import { Text, ButtonGroup, Button, Card } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
 import { colors } from '@config'
@@ -21,6 +21,8 @@ import {
   LineChart,
 } from "react-native-chart-kit";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Orientation from 'react-native-orientation';
+
 import { fetchApi } from '@utils'
 
 const Tab = createMaterialTopTabNavigator();
@@ -73,6 +75,8 @@ export default (props) => {
 
   const [selectedIndex3, setSelectedIndex3] = useState(0);
   const [selectedIndex4, setSelectedIndex4] = useState(0);
+
+  const [oPosition, setoPosition] = useState(0);
 
   const index = useCapsuleButton([
     '基础信息',
@@ -164,8 +168,6 @@ export default (props) => {
     setTempStartDateByEchart(selectDate[selectedIndex4][0])
     setTempEndDateByEchart(selectDate[selectedIndex4][1])
   }, [selectedIndex4])
-
-  console.log('index', index)
 
   if (index === 0) {
     return <TabNavigator
@@ -353,6 +355,7 @@ export default (props) => {
     return (<>
       <Tab.Navigator
         screenOptions={{
+
           tabBarStyle: {
             borderBottomWidth: 0,
             elevation: 0,
@@ -564,6 +567,27 @@ export default (props) => {
                     <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
                   </View>
                 </TouchableOpacity>
+
+                {oPosition === 0 ? <Button
+                  title="lock1"
+                  onPress={
+                    () => {
+                      Orientation.lockToLandscape()
+                      navigation.setOptions({ headerShown: false })
+                      setoPosition(1)
+                    }
+                  }
+                /> : null}
+                {oPosition === 1 ? <Button
+                  title="lock2"
+                  onPress={
+                    () => {
+                      Orientation.lockToPortrait()
+                      navigation.setOptions({ headerShown: true })
+                      setoPosition(0)
+                    }
+                  }
+                /> : null}
               </View>
 
               <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
@@ -571,11 +595,12 @@ export default (props) => {
                   horizontal
                   showsHorizontalScrollIndicator
                 > */}
+
                 <Echarts
                   option={option}
-                  //  height={getHeightDp(800)}
+                  height={oPosition === 0 ? getHeightDp(700) : getHeightDp(400)}
                   width={
-                    getWidthDp(700)
+                    oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
                     // xaxis.length * 12
                   }
                 />
