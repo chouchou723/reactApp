@@ -1,25 +1,20 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
-  ScrollView,
   StyleSheet,
   Dimensions,
-  TouchableOpacity
+  TouchableOpacity,
 } from 'react-native';
-import { Echarts, echarts } from 'react-native-secharts';
-import { Text, ButtonGroup, Button, Card } from '@rneui/themed'
+import { Echarts } from 'react-native-secharts';
+import { Text } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
 import { colors } from '@config'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-import { Empty } from '@/components';
 import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 import DatePicker from 'react-native-date-picker'
-import {
-  LineChart,
-} from "react-native-chart-kit";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Orientation from 'react-native-orientation';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -34,9 +29,40 @@ const selectDate = {
   3: [moment().subtract(1, 'years').toDate(), moment().toDate()]
 }
 const width = Dimensions.get("window").width
+
+const SelectButtonGroup = ({ selectedIndex, setState }) => {
+
+  return <View
+    style={{
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      backgroundColor: colors.grey5,
+      borderRadius: 25,
+      height: 40,
+      marginHorizontal: 5,
+      marginVertical: 10
+    }}>
+    {['今日', '近一周', '近一个月', '近一年'].map((item, index) =>
+      <TouchableOpacity
+        style={[{
+          borderRadius: 25,
+          height: 40,
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '25%'
+        }, selectedIndex === index ? { backgroundColor: colors.grey2 } : {}]}
+        onPress={() => setState(index)}>
+        <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+          <Text style={selectedIndex === index ? { color: 'white' } : {}}>{item}</Text>
+        </View>
+      </TouchableOpacity>
+    )}
+  </View>
+}
+
 export default (props) => {
   const { route, navigation } = props
-  const { id, deviceType } = route.params
+  const { id } = route.params
   const isDarkMode = useDarkMode()
 
   const [powStartDate, setPowStartDate] = useState(new Date())
@@ -217,13 +243,9 @@ export default (props) => {
                   borderRadius: 10
                 }]}>
                 <View>
-                  <ButtonGroup
-                    buttons={['今日', '近一周', '近一个月', '近一年']}
+                  <SelectButtonGroup
                     selectedIndex={id === 1 ? selectedIndex1 : selectedIndex2}
-                    onPress={(value) => {
-                      id === 1 ? setSelectedIndex1(value) : setSelectedIndex2(value)
-                    }}
-                    containerStyle={{ marginBottom: 20 }}
+                    setState={id === 1 ? setSelectedIndex1 : setSelectedIndex2}
                   />
                 </View>
                 <View
@@ -304,7 +326,6 @@ export default (props) => {
                               </View>
                             )}
                         </>
-
                       }
 
                     </View>
@@ -318,6 +339,7 @@ export default (props) => {
                   locale='zh-Hans'
                   confirmText='确认'
                   cancelText='取消'
+                  title='开始时间'
                   open={startOpen}
                   date={startDate}
                   onConfirm={(date) => {
@@ -334,6 +356,7 @@ export default (props) => {
                   locale='zh-Hans'
                   confirmText='确认'
                   cancelText='取消'
+                  title='结束时间'
                   open={endOpen}
                   date={endDate}
                   onConfirm={(date) => {
@@ -477,13 +500,9 @@ export default (props) => {
           borderRadius: 10
         }]}>
         <View>
-          <ButtonGroup
-            buttons={['今日', '近一周', '近一个月', '近一年']}
+          <SelectButtonGroup
             selectedIndex={id === 3 ? selectedIndex3 : selectedIndex4}
-            onPress={(value) => {
-              id === 3 ? setSelectedIndex3(value) : setSelectedIndex4(value)
-            }}
-            containerStyle={{ marginBottom: 20 }}
+            setState={id === 3 ? setSelectedIndex3 : setSelectedIndex4}
           />
         </View>
         <View
@@ -552,7 +571,6 @@ export default (props) => {
           alignSelf: 'center'
         },]}>
 
-
           <Echarts
             option={option}
             height={oPosition === 0 ? getHeightDp(700) : getHeightDp(400)}
@@ -569,6 +587,7 @@ export default (props) => {
           locale='zh-Hans'
           confirmText='确认'
           cancelText='取消'
+          title='开始时间'
           open={startOpenByEchart}
           date={startDateByEchart}
           onConfirm={(date) => {
@@ -585,6 +604,7 @@ export default (props) => {
           locale='zh-Hans'
           confirmText='确认'
           cancelText='取消'
+          title='结束时间'
           open={endOpenByEchart}
           date={endDateByEchart}
           onConfirm={(date) => {
@@ -630,25 +650,6 @@ export default (props) => {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    padding: getWidthDp(25),
-    paddingTop: getHeightDp(40),
-    justifyContent: 'flex-start'
-  },
-  view: {
-    flex: 1,
-    paddingLeft: getWidthDp(40),
-    paddingRight: getWidthDp(40),
-  },
-  text: {
-    fontSize: getFontDp(32),
-    fontWeight: 'bold',
-    alignSelf: 'center',
-    marginTop: getHeightDp(20),
-    marginBottom: getHeightDp(20),
-  },
   selectItem: {
     width: getWidthDp(200),
     height: getHeightDp(50),
@@ -667,9 +668,6 @@ const styles = StyleSheet.create({
     shadowRadius: 3.84,
     elevation: 15,
   },
-  item: {
-    // fontSize: getFontDp(20)
-  },
   LinearGradientSty: {
     marginBottom: getHeightDp(30),
     width: "90%",
@@ -682,19 +680,6 @@ const styles = StyleSheet.create({
   },
   LinearGradientView: {
     flexDirection: 'column',
-    // backgroundColor: 'rgba(255,255,255,0.1)',
     alignItems: 'center',
   },
-  LinearGradientText: {
-    //  width: '100%',
-    fontSize: getFontDp(30),
-    // backgroundColor: 'green',
-    fontWeight: '500'
-  },
-  BadgeView: {
-    marginTop: getHeightDp(20),
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-around'
-  }
 })
