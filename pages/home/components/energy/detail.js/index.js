@@ -22,7 +22,7 @@ import {
 } from "react-native-chart-kit";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Orientation from 'react-native-orientation';
-
+import Icon from 'react-native-vector-icons/Ionicons';
 import { fetchApi } from '@utils'
 
 const Tab = createMaterialTopTabNavigator();
@@ -33,7 +33,7 @@ const selectDate = {
   2: [moment().subtract(1, 'months').toDate(), moment().toDate()],
   3: [moment().subtract(1, 'years').toDate(), moment().toDate()]
 }
-
+const width = Dimensions.get("window").width
 export default (props) => {
   const { route, navigation } = props
   const { id, deviceType } = route.params
@@ -369,16 +369,17 @@ export default (props) => {
       const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
       const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
-
       const option = {
         color: id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087'],
         tooltip: {
           trigger: 'axis'
         },
-        legend: {
+        legend: oPosition === 0 ? {
           data: id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']
-        },
+        } : {},
         grid: {
+          height: '70%',
+          top: '10%',
           left: '3%',
           right: '4%',
           bottom: '3%',
@@ -386,25 +387,36 @@ export default (props) => {
         },
         xAxis: {
           axisLabel: {
-            rotate: 75, //倾斜角度
-            interval: 10
+            // rotate: 75, //倾斜角度 75
+            interval: 10,
+            formatter: function (value = '', index) {
+              // let l = xaxis?.length - 1;
+              // if (value?.length > 10) {
+              //   if (index !== 0 && index !== l) {
+              //     return value.slice(11, 16)
+              //   }
+              //   return value // value.split(' ')[1] + '\n' + value.split(' ')[0];
+              // }
+              return value;
+            }
           },
           type: 'category',
           boundaryGap: false,
-          data: xaxis
+          data: xaxis,
+
         },
         dataZoom: [
           {
             show: true,
             realtime: true,
             start: 0,
-            end: 30
+            end: 10
           },
           {
             type: 'inside',
             realtime: true,
             start: 0,
-            end: 30
+            end: 10
           }
         ],
         yAxis: [
@@ -424,16 +436,6 @@ export default (props) => {
             data: yaxis1,
             areaStyle: {
               opacity: 0.6,
-              // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              //   {
-              //     offset: 0,
-              //     color: 'rgb(128, 255, 165)'
-              //   },
-              //   {
-              //     offset: 1,
-              //     color: 'rgb(1, 191, 236)'
-              //   }
-              // ])
             },
           },
           {
@@ -443,16 +445,6 @@ export default (props) => {
             data: yaxis2,
             areaStyle: {
               opacity: 0.6,
-              // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              //   {
-              //     offset: 0,
-              //     color: 'rgb(128, 255, 165)'
-              //   },
-              //   {
-              //     offset: 1,
-              //     color: 'rgb(1, 191, 236)'
-              //   }
-              // ])
             },
           }
         ] :
@@ -464,16 +456,6 @@ export default (props) => {
               data: yaxis1,
               areaStyle: {
                 opacity: 0.6,
-                // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                //   {
-                //     offset: 0,
-                //     color: 'rgb(128, 255, 165)'
-                //   },
-                //   {
-                //     offset: 1,
-                //     color: 'rgb(1, 191, 236)'
-                //   }
-                // ])
               },
             },
             {
@@ -483,16 +465,6 @@ export default (props) => {
               data: yaxis2,
               areaStyle: {
                 opacity: 0.6,
-                // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                //   {
-                //     offset: 0,
-                //     color: 'rgb(128, 255, 165)'
-                //   },
-                //   {
-                //     offset: 1,
-                //     color: 'rgb(1, 191, 236)'
-                //   }
-                // ])
               },
             }
           ]
@@ -501,7 +473,7 @@ export default (props) => {
       const SelectComponent = <View
         style={[{
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
-          margin: getHeightDp(30),
+          margin: getHeightDp(50),
           borderRadius: 10
         }]}>
         <View>
@@ -548,9 +520,13 @@ export default (props) => {
               <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
             </View>
           </TouchableOpacity>
+        </View>
 
-          {oPosition === 0 ? <Button
-            title="lock1"
+        <View style={[{ width: '95%', flexWrap: 'wrap-reverse' },
+        oPosition === 0 ? { marginTop: getHeightDp(50) } : {}]}>
+          {oPosition === 0 ? <Icon
+            size={getFontDp(40)}
+            name="expand-outline"
             onPress={
               () => {
                 Orientation.lockToLandscape()
@@ -559,8 +535,9 @@ export default (props) => {
               }
             }
           /> : null}
-          {oPosition === 1 ? <Button
-            title="lock2"
+          {oPosition === 1 ? <Icon
+            size={getFontDp(40)}
+            name="exit-outline"
             onPress={
               () => {
                 Orientation.lockToPortrait()
@@ -571,15 +548,16 @@ export default (props) => {
           /> : null}
         </View>
 
-        <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
+        <View style={[{
+          alignSelf: 'center'
+        },]}>
 
 
           <Echarts
             option={option}
-            height={oPosition === 0 ? getHeightDp(700) : getHeightDp(600)}
+            height={oPosition === 0 ? getHeightDp(700) : getHeightDp(400)}
             width={
               oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
-
             }
           />
 
@@ -617,7 +595,7 @@ export default (props) => {
             setEndOpenByEchart(false)
           }}
         />
-      </View>
+      </View >
       if (oPosition === 0) {
         return <Tab.Screen
           key={id}
@@ -636,7 +614,7 @@ export default (props) => {
               elevation: 0,
             },
             tabBarItemStyle: {
-              width: Dimensions.get("window").width * 0.5
+              width: width * 0.5
             },
             tabBarScrollEnabled: true,
             swipeEnabled: false,
