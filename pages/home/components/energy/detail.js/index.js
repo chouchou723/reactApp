@@ -352,345 +352,300 @@ export default (props) => {
 
   } else if (index === 2) {
 
-    return (<>
-      <Tab.Navigator
-        screenOptions={{
+    const dataMap = [{ name: '功耗', id: 3 }, { name: '温度', id: 4 }].map(({ id, name }) => {
 
-          tabBarStyle: {
-            borderBottomWidth: 0,
-            elevation: 0,
+      const setStartOpenByEchart = id === 3 ? setPowStartOpenByEchart : setTempStartOpenByEchart
+      const setEndOpenByEchart = id === 3 ? setPowEndOpenByEchart : setTempEndOpenByEchart
+
+      const startOpenByEchart = id === 3 ? powStartOpenByEchart : tempStartOpenByEchart
+      const endOpenByEchart = id === 3 ? powEndOpenByEchart : tempEndOpenByEchart
+
+      const setStartDateByEchart = id === 3 ? setPowStartDateByEchart : setTempStartDateByEchart
+      const setEndDateByEchart = id === 3 ? setPowEndDateByEchart : setTempEndDateByEchart
+
+      const startDateByEchart = id === 3 ? powStartDateByEchart : tempStartDateByEchart
+      const endDateByEchart = id === 3 ? powEndDateByEchart : tempEndDateByEchart
+      const xaxis = id === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
+      const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
+      const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
+
+
+      const option = {
+        color: id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087'],
+        tooltip: {
+          trigger: 'axis'
+        },
+        legend: {
+          data: id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']
+        },
+        grid: {
+          left: '3%',
+          right: '4%',
+          bottom: '3%',
+          containLabel: true
+        },
+        xAxis: {
+          axisLabel: {
+            rotate: 75, //倾斜角度
+            interval: 10
           },
-          tabBarItemStyle: {
-            width: Dimensions.get("window").width * 0.5
+          type: 'category',
+          boundaryGap: false,
+          data: xaxis
+        },
+        dataZoom: [
+          {
+            show: true,
+            realtime: true,
+            start: 0,
+            end: 30
           },
-          tabBarScrollEnabled: true,
-          swipeEnabled: false,
-        }}
-      >
-        {[{ name: '功耗', id: 3 }, { name: '温度', id: 4 }].map(({ id, name }) => {
-
-          const setStartOpenByEchart = id === 3 ? setPowStartOpenByEchart : setTempStartOpenByEchart
-          const setEndOpenByEchart = id === 3 ? setPowEndOpenByEchart : setTempEndOpenByEchart
-
-          const startOpenByEchart = id === 3 ? powStartOpenByEchart : tempStartOpenByEchart
-          const endOpenByEchart = id === 3 ? powEndOpenByEchart : tempEndOpenByEchart
-
-          const setStartDateByEchart = id === 3 ? setPowStartDateByEchart : setTempStartDateByEchart
-          const setEndDateByEchart = id === 3 ? setPowEndDateByEchart : setTempEndDateByEchart
-
-          const startDateByEchart = id === 3 ? powStartDateByEchart : tempStartDateByEchart
-          const endDateByEchart = id === 3 ? powEndDateByEchart : tempEndDateByEchart
-          const xaxis = id === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
-          const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
-          const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
-
-
-          const option = {
-            color: id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087'],
-            tooltip: {
-              trigger: 'axis'
+          {
+            type: 'inside',
+            realtime: true,
+            start: 0,
+            end: 30
+          }
+        ],
+        yAxis: [
+          {
+            type: 'value',
+            axisLabel: {
+              show: true,
+              formatter: '{value}' + (id === 3 ? 'W' : "℃"),
             },
-            legend: {
-              data: id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']
+          }
+        ],
+        series: id === 3 ? [
+          {
+            name: '平均功耗',
+            type: 'line',
+            stack: 'Total',
+            data: yaxis1,
+            areaStyle: {
+              opacity: 0.6,
+              // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              //   {
+              //     offset: 0,
+              //     color: 'rgb(128, 255, 165)'
+              //   },
+              //   {
+              //     offset: 1,
+              //     color: 'rgb(1, 191, 236)'
+              //   }
+              // ])
             },
-            grid: {
-              left: '3%',
-              right: '4%',
-              bottom: '3%',
-              containLabel: true
+          },
+          {
+            name: '峰值功耗',
+            type: 'line',
+            stack: 'Total',
+            data: yaxis2,
+            areaStyle: {
+              opacity: 0.6,
+              // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              //   {
+              //     offset: 0,
+              //     color: 'rgb(128, 255, 165)'
+              //   },
+              //   {
+              //     offset: 1,
+              //     color: 'rgb(1, 191, 236)'
+              //   }
+              // ])
             },
-            xAxis: {
-              axisLabel: {
-                rotate: 75, //倾斜角度
-                interval: 10
+          }
+        ] :
+          [
+            {
+              name: '设备外温度',
+              type: 'line',
+              stack: 'Total',
+              data: yaxis1,
+              areaStyle: {
+                opacity: 0.6,
+                // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                //   {
+                //     offset: 0,
+                //     color: 'rgb(128, 255, 165)'
+                //   },
+                //   {
+                //     offset: 1,
+                //     color: 'rgb(1, 191, 236)'
+                //   }
+                // ])
               },
-              type: 'category',
-              boundaryGap: false,
-              data: xaxis
             },
-            dataZoom: [
-              {
-                show: true,
-                realtime: true,
-                start: 0,
-                end: 30
+            {
+              name: '设备内温度',
+              type: 'line',
+              stack: 'Total',
+              data: yaxis2,
+              areaStyle: {
+                opacity: 0.6,
+                // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                //   {
+                //     offset: 0,
+                //     color: 'rgb(128, 255, 165)'
+                //   },
+                //   {
+                //     offset: 1,
+                //     color: 'rgb(1, 191, 236)'
+                //   }
+                // ])
               },
-              {
-                type: 'inside',
-                realtime: true,
-                start: 0,
-                end: 30
+            }
+          ]
+      };
+
+      const SelectComponent = <View
+        style={[{
+          backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
+          margin: getHeightDp(30),
+          borderRadius: 10
+        }]}>
+        <View>
+          <ButtonGroup
+            buttons={['今日', '近一周', '近一个月', '近一年']}
+            selectedIndex={id === 3 ? selectedIndex3 : selectedIndex4}
+            onPress={(value) => {
+              id === 3 ? setSelectedIndex3(value) : setSelectedIndex4(value)
+            }}
+            containerStyle={{ marginBottom: 20 }}
+          />
+        </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-around',
+            width: '100%',
+            justifyContent: 'center',
+          }}>
+          <TouchableOpacity
+            onPress={() => {
+              setStartOpenByEchart(true)
+            }}
+          >
+            <View style={styles.selectItem}>
+              <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
+            </View>
+          </TouchableOpacity>
+          <View
+            style={{
+              width: getWidthDp(80),
+              height: getHeightDp(50),
+              justifyContent: 'center',
+              alignItems: 'center'
+            }}>
+            <Text>到</Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => {
+              setEndOpenByEchart(true)
+            }}
+          >
+            <View style={styles.selectItem}>
+              <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
+            </View>
+          </TouchableOpacity>
+
+          {oPosition === 0 ? <Button
+            title="lock1"
+            onPress={
+              () => {
+                Orientation.lockToLandscape()
+                navigation.setOptions({ headerShown: false })
+                setoPosition(1)
               }
-            ],
-            yAxis: [
-              {
-                type: 'value',
-                axisLabel: {
-                  show: true,
-                  formatter: '{value}' + (id === 3 ? 'W' : "℃"),
-                },
+            }
+          /> : null}
+          {oPosition === 1 ? <Button
+            title="lock2"
+            onPress={
+              () => {
+                Orientation.lockToPortrait()
+                navigation.setOptions({ headerShown: true })
+                setoPosition(0)
               }
-            ],
-            series: id === 3 ? [
-              {
-                name: '平均功耗',
-                type: 'line',
-                stack: 'Total',
-                data: yaxis1,
-                areaStyle: {
-                  opacity: 0.6,
-                  // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  //   {
-                  //     offset: 0,
-                  //     color: 'rgb(128, 255, 165)'
-                  //   },
-                  //   {
-                  //     offset: 1,
-                  //     color: 'rgb(1, 191, 236)'
-                  //   }
-                  // ])
-                },
-              },
-              {
-                name: '峰值功耗',
-                type: 'line',
-                stack: 'Total',
-                data: yaxis2,
-                areaStyle: {
-                  opacity: 0.6,
-                  // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  //   {
-                  //     offset: 0,
-                  //     color: 'rgb(128, 255, 165)'
-                  //   },
-                  //   {
-                  //     offset: 1,
-                  //     color: 'rgb(1, 191, 236)'
-                  //   }
-                  // ])
-                },
-              }
-            ] :
-              [
-                {
-                  name: '设备外温度',
-                  type: 'line',
-                  stack: 'Total',
-                  data: yaxis1,
-                  areaStyle: {
-                    opacity: 0.6,
-                    // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                    //   {
-                    //     offset: 0,
-                    //     color: 'rgb(128, 255, 165)'
-                    //   },
-                    //   {
-                    //     offset: 1,
-                    //     color: 'rgb(1, 191, 236)'
-                    //   }
-                    // ])
-                  },
-                },
-                {
-                  name: '设备内温度',
-                  type: 'line',
-                  stack: 'Total',
-                  data: yaxis2,
-                  areaStyle: {
-                    opacity: 0.6,
-                    // color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                    //   {
-                    //     offset: 0,
-                    //     color: 'rgb(128, 255, 165)'
-                    //   },
-                    //   {
-                    //     offset: 1,
-                    //     color: 'rgb(1, 191, 236)'
-                    //   }
-                    // ])
-                  },
-                }
-              ]
-          };
+            }
+          /> : null}
+        </View>
+
+        <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
 
 
-          return <Tab.Screen
-            key={id}
-            name={name}
-            component={() => <View
-              style={[{
-                backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
-                margin: getHeightDp(30),
-                borderRadius: 10
-              }]}>
-              <View>
-                <ButtonGroup
-                  buttons={['今日', '近一周', '近一个月', '近一年']}
-                  selectedIndex={id === 3 ? selectedIndex3 : selectedIndex4}
-                  onPress={(value) => {
-                    id === 3 ? setSelectedIndex3(value) : setSelectedIndex4(value)
-                  }}
-                  containerStyle={{ marginBottom: 20 }}
-                />
-              </View>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-around',
-                  width: '100%',
-                  justifyContent: 'center',
-                }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    setStartOpenByEchart(true)
-                  }}
-                >
-                  <View style={styles.selectItem}>
-                    <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
-                  </View>
-                </TouchableOpacity>
-                <View
-                  style={{
-                    width: getWidthDp(80),
-                    height: getHeightDp(50),
-                    justifyContent: 'center',
-                    alignItems: 'center'
-                  }}>
-                  <Text>到</Text>
-                </View>
-                <TouchableOpacity
-                  onPress={() => {
-                    setEndOpenByEchart(true)
-                  }}
-                >
-                  <View style={styles.selectItem}>
-                    <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
-                  </View>
-                </TouchableOpacity>
+          <Echarts
+            option={option}
+            height={oPosition === 0 ? getHeightDp(700) : getHeightDp(600)}
+            width={
+              oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
 
-                {oPosition === 0 ? <Button
-                  title="lock1"
-                  onPress={
-                    () => {
-                      Orientation.lockToLandscape()
-                      navigation.setOptions({ headerShown: false })
-                      setoPosition(1)
-                    }
-                  }
-                /> : null}
-                {oPosition === 1 ? <Button
-                  title="lock2"
-                  onPress={
-                    () => {
-                      Orientation.lockToPortrait()
-                      navigation.setOptions({ headerShown: true })
-                      setoPosition(0)
-                    }
-                  }
-                /> : null}
-              </View>
+            }
+          />
 
-              <View style={{ marginTop: getHeightDp(50), alignSelf: 'center' }}>
-                {/* <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator
-                > */}
+        </View>
 
-                <Echarts
-                  option={option}
-                  height={oPosition === 0 ? getHeightDp(700) : getHeightDp(400)}
-                  width={
-                    oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
-                    // xaxis.length * 12
-                  }
-                />
+        <DatePicker
+          modal
+          mode='date'
+          locale='zh-Hans'
+          confirmText='确认'
+          cancelText='取消'
+          open={startOpenByEchart}
+          date={startDateByEchart}
+          onConfirm={(date) => {
+            setStartOpenByEchart(false)
+            setStartDateByEchart(date)
+          }}
+          onCancel={() => {
+            setStartOpenByEchart(false)
+          }}
+        />
+        <DatePicker
+          modal
+          mode='date'
+          locale='zh-Hans'
+          confirmText='确认'
+          cancelText='取消'
+          open={endOpenByEchart}
+          date={endDateByEchart}
+          onConfirm={(date) => {
+            setEndOpenByEchart(false)
+            setEndDateByEchart(date)
+          }}
+          onCancel={() => {
+            setEndOpenByEchart(false)
+          }}
+        />
+      </View>
+      if (oPosition === 0) {
+        return <Tab.Screen
+          key={id}
+          name={name}
+          component={() => SelectComponent} />
+      }
+      return SelectComponent
+    })
 
-
-                {/* <View>
-                    {xaxis && yaxis1 && yaxis2 ?
-
-
-                      // <LineChart
-                      //   data={{
-                      //     labels: xaxis,
-                      //     datasets: [{
-                      //       data: yaxis1,
-                      //       color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
-                      //       strokeWidth: 2
-                      //     },
-                      //     {
-                      //       data: yaxis2,
-                      //       color: (opacity = 1) => `rgba(134, 65, 244, ${opacity})`,
-                      //       strokeWidth: 2
-                      //     },
-                      //     ]
-                      //   }}
-                      //   width={
-                      //     300//xaxis.length * 20 + 450
-                      //   }
-                      //   height={getHeightDp(900)}
-                      //   verticalLabelRotation={90}
-                      //   withInnerLines={false}
-                      //   yAxisSuffix={id === 3 ? 'w' : "℃"}
-
-                      //   chartConfig={{
-                      //     backgroundGradientFrom: 0,
-                      //     backgroundGradientFromOpacity: 0,
-                      //     backgroundGradientTo: 0,
-                      //     backgroundGradientToOpacity: 0,
-                      //     color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                      //     labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                      //     backgroundColor: (opacity = 0) => `rgba(255, 255, 255, ${opacity})`,
-                      //     strokeWidth: 2,
-                      //   }}
-                      //   bezier
-                      // />
-                      :
-                      null
-
-
-                    }
-
-                  </View> */}
-                {/* </ScrollView> */}
-              </View>
-
-              <DatePicker
-                modal
-                mode='date'
-                locale='zh-Hans'
-                confirmText='确认'
-                cancelText='取消'
-                open={startOpenByEchart}
-                date={startDateByEchart}
-                onConfirm={(date) => {
-                  setStartOpenByEchart(false)
-                  setStartDateByEchart(date)
-                }}
-                onCancel={() => {
-                  setStartOpenByEchart(false)
-                }}
-              />
-              <DatePicker
-                modal
-                mode='date'
-                locale='zh-Hans'
-                confirmText='确认'
-                cancelText='取消'
-                open={endOpenByEchart}
-                date={endDateByEchart}
-                onConfirm={(date) => {
-                  setEndOpenByEchart(false)
-                  setEndDateByEchart(date)
-                }}
-                onCancel={() => {
-                  setEndOpenByEchart(false)
-                }}
-              />
-            </View>} />
-        })}
-
-      </Tab.Navigator>
+    return (<>{
+      oPosition === 0 ?
+        <Tab.Navigator
+          screenOptions={{
+            tabBarStyle: {
+              borderBottomWidth: 0,
+              elevation: 0,
+            },
+            tabBarItemStyle: {
+              width: Dimensions.get("window").width * 0.5
+            },
+            tabBarScrollEnabled: true,
+            swipeEnabled: false,
+          }}
+        >
+          {dataMap}
+        </Tab.Navigator> :
+        <View>{dataMap}</View>
+    }
     </>)
   }
   return null
