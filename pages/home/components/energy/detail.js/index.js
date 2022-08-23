@@ -39,8 +39,7 @@ const SelectButtonGroup = ({ selectedIndex, setState }) => {
       backgroundColor: colors.grey5,
       borderRadius: 25,
       height: 40,
-      marginHorizontal: 5,
-      marginVertical: 10
+      margin: 10
     }}>
     {['今日', '近一周', '近一个月', '近一年'].map((item, index) =>
       <TouchableOpacity
@@ -402,8 +401,8 @@ export default (props) => {
           data: id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']
         } : {},
         grid: {
-          height: '70%',
-          top: '10%',
+          height: '65%',
+          top: '15%',
           left: '3%',
           right: '4%',
           bottom: '3%',
@@ -413,7 +412,7 @@ export default (props) => {
           axisLabel: {
             // rotate: 75, //倾斜角度 75
             interval: 10,
-            formatter: function (value = '', index) {
+            formatter: function (value, index) {
               // let l = xaxis?.length - 1;
               // if (value?.length > 10) {
               //   if (index !== 0 && index !== l) {
@@ -510,6 +509,7 @@ export default (props) => {
         {oPosition === 0 ?
           <View
             style={{
+              marginTop: getHeightDp(30),
               flexDirection: 'row',
               justifyContent: 'space-around',
               width: '100%',
@@ -545,8 +545,11 @@ export default (props) => {
           </View>
           : null}
 
-        <View style={[{ width: '95%', flexWrap: 'wrap-reverse' },
-        oPosition === 0 ? { marginTop: getHeightDp(50) } : {}]}>
+        <View style={[{
+          width: '95%', flexWrap: 'wrap-reverse',
+          // position: 'relative', top: 20
+        },
+        oPosition === 0 ? { marginTop: getHeightDp(30) } : {}]}>
           {oPosition === 0 ? <Icon
             size={getFontDp(40)}
             name="expand-outline"
