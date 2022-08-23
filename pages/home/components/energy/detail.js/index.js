@@ -44,6 +44,7 @@ const SelectButtonGroup = ({ selectedIndex, setState }) => {
     }}>
     {['今日', '近一周', '近一个月', '近一年'].map((item, index) =>
       <TouchableOpacity
+        key={index}
         style={[{
           borderRadius: 25,
           height: 40,
@@ -212,7 +213,7 @@ export default (props) => {
             elevation: 0,
           },
           tabBarItemStyle: {
-            width: Dimensions.get("window").width * 0.5
+            //  width: Dimensions.get("window").width * 0.5
           },
           tabBarScrollEnabled: true,
           // swipeEnabled: false,
@@ -493,10 +494,11 @@ export default (props) => {
           ]
       };
 
-      const SelectComponent = <View
+
+      const SelectComponent = () => <View
         style={[{
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
-          margin: getHeightDp(50),
+          margin: oPosition === 0 ? getHeightDp(30) : 0,
           borderRadius: 10
         }]}>
         <View>
@@ -505,41 +507,43 @@ export default (props) => {
             setState={id === 3 ? setSelectedIndex3 : setSelectedIndex4}
           />
         </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-around',
-            width: '100%',
-            justifyContent: 'center',
-          }}>
-          <TouchableOpacity
-            onPress={() => {
-              setStartOpenByEchart(true)
-            }}
-          >
-            <View style={styles.selectItem}>
-              <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
-            </View>
-          </TouchableOpacity>
+        {oPosition === 0 ?
           <View
             style={{
-              width: getWidthDp(80),
-              height: getHeightDp(50),
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+              width: '100%',
               justifyContent: 'center',
-              alignItems: 'center'
             }}>
-            <Text>到</Text>
-          </View>
-          <TouchableOpacity
-            onPress={() => {
-              setEndOpenByEchart(true)
-            }}
-          >
-            <View style={styles.selectItem}>
-              <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
+            <TouchableOpacity
+              onPress={() => {
+                setStartOpenByEchart(true)
+              }}
+            >
+              <View style={styles.selectItem}>
+                <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
+              </View>
+            </TouchableOpacity>
+            <View
+              style={{
+                width: getWidthDp(80),
+                height: getHeightDp(50),
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+              <Text>到</Text>
             </View>
-          </TouchableOpacity>
-        </View>
+            <TouchableOpacity
+              onPress={() => {
+                setEndOpenByEchart(true)
+              }}
+            >
+              <View style={styles.selectItem}>
+                <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+          : null}
 
         <View style={[{ width: '95%', flexWrap: 'wrap-reverse' },
         oPosition === 0 ? { marginTop: getHeightDp(50) } : {}]}>
@@ -549,8 +553,10 @@ export default (props) => {
             onPress={
               () => {
                 Orientation.lockToLandscape()
-                navigation.setOptions({ headerShown: false })
-                setoPosition(1)
+                setTimeout(() => {
+                  navigation.setOptions({ headerShown: false })
+                  setoPosition(1)
+                }, 100)
               }
             }
           /> : null}
@@ -560,8 +566,10 @@ export default (props) => {
             onPress={
               () => {
                 Orientation.lockToPortrait()
-                navigation.setOptions({ headerShown: true })
-                setoPosition(0)
+                setTimeout(() => {
+                  navigation.setOptions({ headerShown: true })
+                  setoPosition(0)
+                }, 100)
               }
             }
           /> : null}
@@ -573,76 +581,81 @@ export default (props) => {
 
           <Echarts
             option={option}
-            height={oPosition === 0 ? getHeightDp(700) : getHeightDp(400)}
+            height={oPosition === 0 ? getHeightDp(700) : getHeightDp(350)}
             width={
               oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
             }
           />
 
         </View>
+        <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+          <DatePicker
+            modal
+            mode='date'
+            locale='zh-Hans'
+            confirmText='确认'
+            cancelText='取消'
+            title='开始时间'
+            open={startOpenByEchart}
+            date={startDateByEchart}
+            onConfirm={(date) => {
+              setStartOpenByEchart(false)
+              setStartDateByEchart(date)
+            }}
+            onCancel={() => {
+              setStartOpenByEchart(false)
+            }}
+          />
+          <DatePicker
+            modal
+            mode='date'
+            locale='zh-Hans'
+            confirmText='确认'
+            cancelText='取消'
+            title='结束时间'
+            open={endOpenByEchart}
+            date={endDateByEchart}
+            onConfirm={(date) => {
+              setEndOpenByEchart(false)
+              setEndDateByEchart(date)
+            }}
+            onCancel={() => {
+              setEndOpenByEchart(false)
+            }}
+          />
+        </View>
 
-        <DatePicker
-          modal
-          mode='date'
-          locale='zh-Hans'
-          confirmText='确认'
-          cancelText='取消'
-          title='开始时间'
-          open={startOpenByEchart}
-          date={startDateByEchart}
-          onConfirm={(date) => {
-            setStartOpenByEchart(false)
-            setStartDateByEchart(date)
-          }}
-          onCancel={() => {
-            setStartOpenByEchart(false)
-          }}
-        />
-        <DatePicker
-          modal
-          mode='date'
-          locale='zh-Hans'
-          confirmText='确认'
-          cancelText='取消'
-          title='结束时间'
-          open={endOpenByEchart}
-          date={endDateByEchart}
-          onConfirm={(date) => {
-            setEndOpenByEchart(false)
-            setEndDateByEchart(date)
-          }}
-          onCancel={() => {
-            setEndOpenByEchart(false)
-          }}
-        />
       </View >
-      if (oPosition === 0) {
-        return <Tab.Screen
-          key={id}
-          name={name}
-          component={() => SelectComponent} />
-      }
-      return SelectComponent
+      //if (oPosition === 0) {
+      return <Tab.Screen
+        key={id}
+        name={name}
+        component={SelectComponent}
+      />
+      // }
+      // return <SelectComponent />
     })
 
     return (<>{
-      oPosition === 0 ?
-        <Tab.Navigator
-          screenOptions={{
-            tabBarStyle: {
-              borderBottomWidth: 0,
-              elevation: 0,
-            },
-            tabBarItemStyle: {
-              width: width * 0.5
-            },
-            tabBarScrollEnabled: true,
-            swipeEnabled: false,
-          }}
-        >
-          {dataMap}
-        </Tab.Navigator> :
-        <View>{dataMap}</View>
+      //oPosition === 0 ?
+      <Tab.Navigator
+        //  initialRouteName='温度'
+        screenOptions={{
+          tabBarStyle: {
+            borderBottomWidth: 0,
+            elevation: 0,
+          },
+          tabBarItemStyle: {
+            // width: width * 0.5
+          },
+          tabBarScrollEnabled: true,
+          swipeEnabled: false,
+        }}
+      >
+        {dataMap}
+      </Tab.Navigator>
+      //  :
+      // <View>{dataMap}</View>
     }
     </>)
   }
