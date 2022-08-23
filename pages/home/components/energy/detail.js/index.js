@@ -28,7 +28,7 @@ const selectDate = {
   2: [moment().subtract(1, 'months').toDate(), moment().toDate()],
   3: [moment().subtract(1, 'years').toDate(), moment().toDate()]
 }
-const width = Dimensions.get("window").width
+const { width, height } = Dimensions.get("window")
 
 const SelectButtonGroup = ({ selectedIndex, setState }) => {
 
@@ -103,7 +103,6 @@ export default (props) => {
   const [selectedIndex4, setSelectedIndex4] = useState(0);
 
   const [oPosition, setoPosition] = useState(0);
-
   const index = useCapsuleButton([
     '基础信息',
     '能耗概况',
@@ -212,7 +211,7 @@ export default (props) => {
             elevation: 0,
           },
           tabBarItemStyle: {
-            //  width: Dimensions.get("window").width * 0.5
+            width: width * 0.5
           },
           tabBarScrollEnabled: true,
           // swipeEnabled: false,
@@ -405,7 +404,7 @@ export default (props) => {
           top: '15%',
           left: '3%',
           right: '4%',
-          bottom: '3%',
+          bottom: '5%',
           containLabel: true
         },
         xAxis: {
@@ -497,7 +496,7 @@ export default (props) => {
       const SelectComponent = () => <View
         style={[{
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
-          margin: oPosition === 0 ? getHeightDp(30) : 0,
+          margin: getHeightDp(30),
           borderRadius: 10
         }]}>
         <View>
@@ -649,7 +648,7 @@ export default (props) => {
             elevation: 0,
           },
           tabBarItemStyle: {
-            // width: width * 0.5
+            width: oPosition === 0 ? width * 0.5 : height * 0.5
           },
           tabBarScrollEnabled: true,
           swipeEnabled: false,
