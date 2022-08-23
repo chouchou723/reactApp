@@ -31,12 +31,12 @@ const selectDate = {
 const { width, height } = Dimensions.get("window")
 
 const SelectButtonGroup = ({ selectedIndex, setState }) => {
-
+  const isDarkMode = useDarkMode()
   return <View
     style={{
       flexDirection: 'row',
       justifyContent: 'space-between',
-      backgroundColor: colors.grey5,
+      backgroundColor: isDarkMode ? colors.grey1 : colors.grey5,
       borderRadius: 25,
       height: 40,
       margin: 10
@@ -53,12 +53,55 @@ const SelectButtonGroup = ({ selectedIndex, setState }) => {
         }, selectedIndex === index ? { backgroundColor: colors.grey2 } : {}]}
         onPress={() => setState(index)}>
         <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={selectedIndex === index ? { color: 'white' } : {}}>{item}</Text>
+          <Text style={selectedIndex === index ? { color: colors.grey100 } : {}}>{item}</Text>
         </View>
       </TouchableOpacity>
     )}
   </View>
 }
+
+
+const TimeSlot = ({ startDate, endDate, setStartOpen, setEndOpen }) => {
+  const isDarkMode = useDarkMode()
+  const tcolor = isDarkMode ? colors.grey100 : '#000'
+  return <View
+    style={{
+      marginTop: getHeightDp(30),
+      flexDirection: 'row',
+      justifyContent: 'space-around',
+      width: '100%',
+      justifyContent: 'center',
+    }}>
+    <TouchableOpacity
+      onPress={() => {
+        setStartOpen(true)
+      }}
+    >
+      <View style={styles.selectItem}>
+        <Text style={{ color: tcolor }}>{moment(startDate).format('YYYY-MM-DD')}</Text>
+      </View>
+    </TouchableOpacity>
+    <View
+      style={{
+        width: getWidthDp(80),
+        height: getHeightDp(50),
+        justifyContent: 'center',
+        alignItems: 'center'
+      }}>
+      <Text style={{ color: tcolor }} >到</Text>
+    </View>
+    <TouchableOpacity
+      onPress={() => {
+        setEndOpen(true)
+      }}
+    >
+      <View style={styles.selectItem}>
+        <Text style={{ color: tcolor }}>{moment(endDate).format('YYYY-MM-DD')}</Text>
+      </View>
+    </TouchableOpacity>
+  </View>
+}
+
 
 export default (props) => {
   const { route, navigation } = props
@@ -247,42 +290,12 @@ export default (props) => {
                     setState={id === 1 ? setSelectedIndex1 : setSelectedIndex2}
                   />
                 </View>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-around',
-                    width: '100%',
-                    justifyContent: 'center',
-                    // marginTop: getHeightDp(10),
-                  }}>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setStartOpen(true)
-                    }}
-                  >
-                    <View style={styles.selectItem}>
-                      <Text>{moment(startDate).format('YYYY-MM-DD')}</Text>
-                    </View>
-                  </TouchableOpacity>
-                  <View
-                    style={{
-                      width: 50,
-                      height: 30,
-                      justifyContent: 'center',
-                      alignItems: 'center'
-                    }}>
-                    <Text>到</Text>
-                  </View>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setEndOpen(true)
-                    }}
-                  >
-                    <View style={styles.selectItem}>
-                      <Text>{moment(endDate).format('YYYY-MM-DD')}</Text>
-                    </View>
-                  </TouchableOpacity>
-                </View>
+                <TimeSlot
+                  startDate={startDate}
+                  endDate={endDate}
+                  setStartOpen={setStartOpen}
+                  setEndOpen={setEndOpen}
+                />
 
                 <View style={{
                   alignSelf: 'center',
@@ -314,13 +327,13 @@ export default (props) => {
                                   style={{
                                     width: getWidthDp(80),
                                   }}>
-                                  <Text>{name}:</Text>
+                                  <Text style={{ color: isDarkMode ? colors.grey100 : '#000' }}>{name}:</Text>
                                 </View>
                                 <View
                                   style={{
                                     width: getWidthDp(200),
                                   }}>
-                                  <Text>{(value || '-') + (id === 1 ? ' W' : ' °C')}</Text>
+                                  <Text style={{ color: isDarkMode ? colors.grey100 : '#000' }}>{(value || '-') + (id === 1 ? ' W' : ' °C')}</Text>
                                 </View>
                               </View>
                             )}
@@ -391,14 +404,19 @@ export default (props) => {
       const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
       const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
+      const textStyleColor = isDarkMode ? colors.grey100 : '#000'
+
       const option = {
         color: id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087'],
         tooltip: {
           trigger: 'axis'
         },
-        legend: oPosition === 0 ? {
-          data: id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']
-        } : {},
+        legend: {
+          data: oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : [],
+          textStyle: {
+            color: textStyleColor
+          }
+        },
         grid: {
           height: '65%',
           top: '15%',
@@ -408,7 +426,11 @@ export default (props) => {
           containLabel: true
         },
         xAxis: {
+          splitLine: { show: false },
           axisLabel: {
+            textStyle: {
+              color: textStyleColor
+            },
             // rotate: 75, //倾斜角度 75
             interval: 10,
             formatter: function (value, index) {
@@ -444,9 +466,19 @@ export default (props) => {
         yAxis: [
           {
             type: 'value',
+            splitLine: {
+              show: true,
+              lineStyle: {
+                color: [isDarkMode ? colors.grey1 : colors.grey100],
+                type: 'solid'
+              }
+            },
             axisLabel: {
               show: true,
               formatter: '{value}' + (id === 3 ? 'W' : "℃"),
+              textStyle: {
+                color: textStyleColor
+              }
             },
           }
         ],
@@ -506,42 +538,12 @@ export default (props) => {
           />
         </View>
         {oPosition === 0 ?
-          <View
-            style={{
-              marginTop: getHeightDp(30),
-              flexDirection: 'row',
-              justifyContent: 'space-around',
-              width: '100%',
-              justifyContent: 'center',
-            }}>
-            <TouchableOpacity
-              onPress={() => {
-                setStartOpenByEchart(true)
-              }}
-            >
-              <View style={styles.selectItem}>
-                <Text>{moment(startDateByEchart).format('YYYY-MM-DD')}</Text>
-              </View>
-            </TouchableOpacity>
-            <View
-              style={{
-                width: getWidthDp(80),
-                height: getHeightDp(50),
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-              <Text>到</Text>
-            </View>
-            <TouchableOpacity
-              onPress={() => {
-                setEndOpenByEchart(true)
-              }}
-            >
-              <View style={styles.selectItem}>
-                <Text>{moment(endDateByEchart).format('YYYY-MM-DD')}</Text>
-              </View>
-            </TouchableOpacity>
-          </View>
+          <TimeSlot
+            startDate={startDateByEchart}
+            endDate={endDateByEchart}
+            setStartOpen={setStartOpenByEchart}
+            setEndOpen={setEndOpenByEchart}
+          />
           : null}
 
         <View style={[{
@@ -668,7 +670,7 @@ const styles = StyleSheet.create({
   selectItem: {
     width: getWidthDp(200),
     height: getHeightDp(50),
-    borderBottomColor: 'black',
+    borderBottomColor: colors.grey2,
     borderBottomWidth: 1,
     justifyContent: 'center',
     alignItems: 'center'
