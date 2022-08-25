@@ -6417,7 +6417,7 @@ react-native-screens@^3.9.0:
 
 react-native-secharts@^1.7.0:
   version "1.7.0"
-  resolved "https://registry.npmjs.org/react-native-secharts/-/react-native-secharts-1.7.0.tgz"
+  resolved "https://registry.yarnpkg.com/react-native-secharts/-/react-native-secharts-1.7.0.tgz#0dcd1504f873c7f1d40fff48666baeaf74e6e3c6"
   integrity sha512-XXRbqXumlQHJMusj07PSuBJtRrh7CSR/eBSTUwZ8JL2qjMClN9RGqfAbb7GvVXZJoknJFUAsXl/oB5mg+jseAw==
   dependencies:
     prop-types "^15.7.2"
@@ -6475,10 +6475,10 @@ react-native-watermark-component@^0.1.0:
   resolved "https://registry.npmjs.org/react-native-watermark-component/-/react-native-watermark-component-0.1.0.tgz"
   integrity sha512-LGi+bTe7SsRsDOAEASu3XO5fo1RiSBWPPdDqrpkTqwKuU04+CkMEXCbMGP2t0WY+gnwBFCZqAakPG7SO7lBkUw==
 
-react-native-webview@^11.18.2:
-  version "11.22.2"
-  resolved "https://registry.npmjs.org/react-native-webview/-/react-native-webview-11.22.2.tgz"
-  integrity sha512-bkstn3Vkf3JMrSE2R8xgIzgWu0c2+HAdiYJTo3xWcXN+LIAZFnn198s1QHcOFO7bfPObP4nSnIqzeQTiYjZYDA==
+react-native-webview@^11.23.0:
+  version "11.23.0"
+  resolved "https://registry.yarnpkg.com/react-native-webview/-/react-native-webview-11.23.0.tgz#603a584236da2e993906e6a094f165dcac3a1fdb"
+  integrity sha512-mGrgsMnYcQONvQy59xpBn87sKqkCsSkqIDRo+c2Ov4ISYl1j90wFBs+qViVJRWdoNHVuoCAZ4nZkJ65mhDpHhA==
   dependencies:
     escape-string-regexp "2.0.0"
     invariant "2.2.4"

@@ -63,7 +63,7 @@
     "react-native-textarea": "^1.0.4",
     "react-native-vector-icons": "^9.1.0",
     "react-native-watermark-component": "^0.1.0",
-    "react-native-webview": "^11.18.2",
+    "react-native-webview": "^11.23.0",
     "react-native-zy-echarts": "^1.0.0"
   },
   "devDependencies": {

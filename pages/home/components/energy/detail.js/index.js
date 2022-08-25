@@ -278,7 +278,6 @@ export default (props) => {
 
           const startDate = id === 1 ? powStartDate : tempStartDate
           const endDate = id === 1 ? powEndDate : tempEndDate
-
           return <Tab.Screen
             key={id}
             name={name}
@@ -303,50 +302,21 @@ export default (props) => {
                 />
 
                 <View style={{
-                  alignSelf: 'center',
+                  // alignSelf: 'center',
                   marginTop: getHeightDp(80)
                 }}>
 
-                  <LinearGradient
-                    key={1}
-                    colors={[useDynamicValue(colors.pwhite, colors.dkGreyBg), colors.unknow]}
-                    locations={[0.95, 1]}
-                    style={[styles.yy, styles.LinearGradientSty]}>
-                    <View style={styles.LinearGradientView}>
-                      {
-
-                        <>
-                          {(id === 1 ? [
-                            { name: '总值', value: powObj.totalPowerConsumption },
-                            { name: '平均', value: powObj.avgPowerConsumption },
-                            { name: '最高', value: powObj.maxPowerConsumption },
-                          ] :
-                            [
-                              { name: '平均', value: tempObj.avgTemp },
-                              { name: '最高', value: tempObj.avgOutletTemp },
-                              { name: '最低', value: tempObj.minOutletTemp },
-                            ])
-                            .map(({ name = '-', value = '-' }, index) =>
-                              <View style={{ flexDirection: 'row' }} key={name + index}>
-                                <View
-                                  style={{
-                                    width: getWidthDp(80),
-                                  }}>
-                                  <Text style={{ color: isDarkMode ? colors.grey100 : '#000' }}>{name}:</Text>
-                                </View>
-                                <View
-                                  style={{
-                                    width: getWidthDp(200),
-                                  }}>
-                                  <Text style={{ color: isDarkMode ? colors.grey100 : '#000' }}>{(value || '-') + (id === 1 ? ' W' : ' °C')}</Text>
-                                </View>
-                              </View>
-                            )}
-                        </>
-                      }
-
-                    </View>
-                  </LinearGradient>
+                  <DetailRenderItem data={id === 1 ? [
+                    { name: '总值(W)', value: powObj.totalPowerConsumption },
+                    { name: '平均(W)', value: powObj.avgPowerConsumption },
+                    { name: '最高(W)', value: powObj.maxPowerConsumption },
+                  ] :
+                    [
+                      { name: '平均°C', value: tempObj.avgTemp },
+                      { name: '最高°C', value: tempObj.avgOutletTemp },
+                      { name: '最低°C', value: tempObj.minOutletTemp },
+                    ]
+                  } />
 
                 </View>
 
@@ -442,16 +412,16 @@ export default (props) => {
             },
             // rotate: 75, //倾斜角度 75
             interval: 10,
-            formatter: function (value, index) {
-              // let l = xaxis?.length - 1;
-              // if (value?.length > 10) {
-              //   if (index !== 0 && index !== l) {
-              //     return value.slice(11, 16)
-              //   }
-              //   return value // value.split(' ')[1] + '\n' + value.split(' ')[0];
-              // }
-              return value;
-            }
+            // formatter: function (value, index) {
+            //   // let l = xaxis?.length - 1;
+            //   // if (value?.length > 10) {
+            //   //   if (index !== 0 && index !== l) {
+            //   //     return value.slice(11, 16)
+            //   //   }
+            //   //   return value // value.split(' ')[1] + '\n' + value.split(' ')[0];
+            //   // }
+            //   return value;
+            // }
           },
           type: 'category',
           boundaryGap: false,
@@ -589,11 +559,26 @@ export default (props) => {
         </View>
 
         <View style={[{
-          alignSelf: 'center'
+          //  alignSelf: 'center'
         },]}>
 
           <Echarts
-            option={option}
+            // option={option}
+            option={{
+              xAxis: {
+                type: 'category',
+                data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+              },
+              yAxis: {
+                type: 'value'
+              },
+              series: [
+                {
+                  data: [150, 230, 224, 218, 135, 147, 260],
+                  type: 'line'
+                }
+              ]
+            }}
             height={oPosition === 0 ? getHeightDp(700) : getHeightDp(350)}
             width={
               oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
