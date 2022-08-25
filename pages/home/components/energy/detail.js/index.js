@@ -4,6 +4,8 @@ import {
   StyleSheet,
   Dimensions,
   TouchableOpacity,
+  useWindowDimensions,
+  StatusBar
 } from 'react-native';
 import { Echarts } from 'react-native-secharts';
 import { Text } from '@rneui/themed'
@@ -38,22 +40,22 @@ const SelectButtonGroup = ({ selectedIndex, setState }) => {
       justifyContent: 'space-between',
       backgroundColor: isDarkMode ? colors.grey1 : colors.grey5,
       borderRadius: 25,
-      height: 40,
-      margin: 10
+      height: getHeightDp(70),
+      margin: getWidthDp(20)
     }}>
     {['今日', '近一周', '近一个月', '近一年'].map((item, index) =>
       <TouchableOpacity
         key={index}
         style={[{
           borderRadius: 25,
-          height: 40,
+          height: getHeightDp(70),
           alignItems: 'center',
           justifyContent: 'center',
           width: '25%'
         }, selectedIndex === index ? { backgroundColor: colors.grey2 } : {}]}
         onPress={() => setState(index)}>
         <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={selectedIndex === index ? { color: colors.grey100 } : {}}>{item}</Text>
+          <Text style={selectedIndex === index ? { color: isDarkMode ? colors.grey100 : '#fff' } : {}}>{item}</Text>
         </View>
       </TouchableOpacity>
     )}
@@ -237,6 +239,9 @@ export default (props) => {
     setTempEndDateByEchart(selectDate[selectedIndex4][1])
   }, [selectedIndex4])
 
+  const windowWidth = useWindowDimensions().width;
+  const windowHeight = useWindowDimensions().height;
+
   if (index === 0) {
     return <TabNavigator
       titleItem={[
@@ -400,10 +405,14 @@ export default (props) => {
 
       const startDateByEchart = id === 3 ? powStartDateByEchart : tempStartDateByEchart
       const endDateByEchart = id === 3 ? powEndDateByEchart : tempEndDateByEchart
+
       const xaxis = id === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
       const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
       const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
+      console.log('xaxis', xaxis)
+      console.log('yaxis1', yaxis1)
+      console.log('yaxis2', yaxis2)
       const textStyleColor = isDarkMode ? colors.grey100 : '#000'
 
       const option = {
@@ -640,17 +649,18 @@ export default (props) => {
       // return <SelectComponent />
     })
 
-    return (<>{
-      //oPosition === 0 ?
+    return (<>
+      <StatusBar hidden={oPosition === 1} />
       <Tab.Navigator
         //  initialRouteName='温度'
         screenOptions={{
           tabBarStyle: {
+            // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
             borderBottomWidth: 0,
             elevation: 0,
           },
           tabBarItemStyle: {
-            width: oPosition === 0 ? width * 0.5 : height * 0.5
+            width: windowWidth * 0.5
           },
           tabBarScrollEnabled: true,
           swipeEnabled: false,
@@ -658,9 +668,8 @@ export default (props) => {
       >
         {dataMap}
       </Tab.Navigator>
-      //  :
-      // <View>{dataMap}</View>
-    }
+
+
     </>)
   }
   return null

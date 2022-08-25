@@ -60,30 +60,32 @@ const HeaderTitleRadio = ({
                   sortType: execFun.next().value
                 })
               }}>
-              <View style={{ flexDirection: 'row' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Text
-                  style={[
-                    sorteItem.sortField === sortField && sorteItem.sortType ? {
-                      color: colors.feishu7,
-                      fontWeight: 'bold',
-                      fontSize: getFontDp(32)
-                    } : {
-                      color: isDarkMode ? colors.pwhite : colors.pblack,
-                      fontSize: getFontDp(32)
-                    }
+                  style={[{},
+                  sorteItem.sortField === sortField && sorteItem.sortType ? {
+                    color: colors.feishu7,
+                    fontWeight: 'bold',
+                    fontSize: getFontDp(32)
+                  } : {
+                    color: isDarkMode ? colors.pwhite : colors.pblack,
+                    fontSize: getFontDp(32)
+                  }
                   ]}>
                   {name}
                 </Text>
 
-                <View style={{ justifyContent: 'center', height: getHeightDp(15), alignSelf: 'center' }}>
+                <View style={{ justifyContent: 'center' }}>
                   <Icon
+                    style={{ height: 10 }}
                     name='caret-up-outline'
-                    size={12}
+                    size={10}
                     color={sorteItem.sortField === sortField && sorteItem.sortType === 'ASC' ? colors.feishu7 : colors.grey500}
                   />
                   <Icon
+                    style={{ height: 10 }}
                     name='caret-down-outline'
-                    size={12}
+                    size={10}
                     color={sorteItem.sortField === sortField && sorteItem.sortType === 'DESC' ? colors.feishu7 : colors.grey500}
                   />
                 </View>

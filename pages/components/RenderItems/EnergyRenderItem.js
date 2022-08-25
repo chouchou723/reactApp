@@ -100,12 +100,12 @@ export default (renderProps, isDarkMode, index) => {
           </View> */}
           <View style={styles.statusPartView1}>
             <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>当前功耗:</Text>
-            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{currentPowerConsumption || '-' + 'W'}</Text>
+            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{currentPowerConsumption ? currentPowerConsumption + 'W' : '-'}</Text>
 
           </View>
           <View style={styles.statusPartView}>
             <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>当前温度:</Text>
-            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{avgTemp || '-' + '°C'}</Text>
+            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{avgTemp ? avgTemp + '°C' : '-'}</Text>
           </View>
         </View>
       </TouchableOpacity>

@@ -36,13 +36,13 @@ const useFadeAnim = (isOpen, resetValue) => {
             }).start();
         }
         if (isOpen) {
-            fadeOpacity(1, 1)
-            fadeH(height * 0.5, 100)
-            fade(getHeightDp(60), 100)
+            fadeOpacity(1, 300)
+            fadeH(height * 0.5, 600)
+            fade(getHeightDp(60), 600)
         } else {
-            fadeOpacity(0, 1)
-            fadeH(0, 500)
-            fade(-height, 500)
+            fadeOpacity(0, 600)
+            fadeH(0, 1000)
+            fade(-height, 1500)
         }
 
         if (!isOpen) {
