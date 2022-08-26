@@ -494,7 +494,7 @@ export default (props) => {
           />
         </View>
 
-      </View >
+      </View>
       //if (oPosition === 0) {
       return <Tab.Screen
         key={id}

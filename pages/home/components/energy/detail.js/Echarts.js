@@ -12,14 +12,14 @@ const Echarts = ({
   xaxis = [],
   yaxis1 = [],
   yaxis2 = [],
-  color,
-  legendData,
-  name,
-  seriesNames,
-  powStartDateByEchart,
-  powEndDateByEchart,
-  tempStartDateByEchart,
-  tempEndDateByEchart
+  color = '',
+  legendData = [],
+  name = '',
+  seriesNames = [],
+  powStartDateByEchart = '',
+  powEndDateByEchart = '',
+  tempStartDateByEchart = '',
+  tempEndDateByEchart = ''
 
 }) => {
 
