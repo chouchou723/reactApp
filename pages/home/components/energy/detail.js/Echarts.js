@@ -44,9 +44,9 @@ const Echarts = ({
     },
     grid: {
       height: '65%',
-      top: '15%',
+      top: '16%',
       left: '5%',
-      right: '4%',
+      right: '5%',
       bottom: '5%',
       containLabel: true
     },
@@ -125,18 +125,33 @@ const Echarts = ({
     ]
   };
 
-  // useEffect(() => {
+  useEffect(() => {
+    setTimeout(() => {
+      if (echartRef.current?.setOption) {
+        echartRef.current.setOption(option)
+        // echartRef.current.setBackgroundColor('#ecf542');
+      }
+    }, 500)
 
-  //   echartRef.current.setOption(option)
-
-  //   echartRef.current.setBackgroundColor('#ecf542');
-  // }, [...xaxis])
+  }, [
+    xaxis,
+    yaxis1,
+    yaxis2,
+    color,
+    legendData,
+    name,
+    seriesNames,
+    powStartDateByEchart,
+    powEndDateByEchart,
+    tempStartDateByEchart,
+    tempEndDateByEchart
+  ])
 
   return <>
     {!isShow ? <Text style={{ position: 'absolute', top: getHeightDp(250), left: windowWidth * 0.5 - getWidthDp(80) }}>暂无数据</Text> : null}
     <ECharts
       ref={echartRef}
-      option={option}
+      option={{}}
       onData={param => { }}
     // WebView=> style={{ backgroundColor: this.props.backgroundColor }}
     />

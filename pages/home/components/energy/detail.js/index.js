@@ -22,6 +22,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { fetchApi } from '@utils'
 import { useRef } from 'react';
 import Echarts from './Echarts';
+import { useMemo } from 'react';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -148,6 +149,8 @@ export default (props) => {
   const [selectedIndex3, setSelectedIndex3] = useState(0);
   const [selectedIndex4, setSelectedIndex4] = useState(0);
 
+  const [selectId, setSelectId] = useState(3);
+
   const [oPosition, setoPosition] = useState(0);
   const index = useCapsuleButton([
     '基础信息',
@@ -266,7 +269,7 @@ export default (props) => {
           // swipeEnabled: false,
         }}
       >
-        {[{ name: '功耗', id: 1 }, { name: '温度', id: 2 }].map(({ id, name }) => {
+        {[{ name: '功耗(能耗)', id: 1 }, { name: '温度(能耗)', id: 2 }].map(({ id, name }) => {
 
           const setStartOpen = id === 1 ? setPowStartOpen : setTempStartOpen
           const setEndOpen = id === 1 ? setPowEndOpen : setTempEndOpen
@@ -363,35 +366,36 @@ export default (props) => {
 
   } else if (index === 2) {
 
-    const dataMap = [{ name: '功耗', id: 3 }, { name: '温度', id: 4 }].map(({ id, name }) => {
+    const setStartOpenByEchart = selectId === 3 ? setPowStartOpenByEchart : setTempStartOpenByEchart
+    const setEndOpenByEchart = selectId === 3 ? setPowEndOpenByEchart : setTempEndOpenByEchart
 
-      const setStartOpenByEchart = id === 3 ? setPowStartOpenByEchart : setTempStartOpenByEchart
-      const setEndOpenByEchart = id === 3 ? setPowEndOpenByEchart : setTempEndOpenByEchart
+    const startOpenByEchart = selectId === 3 ? powStartOpenByEchart : tempStartOpenByEchart
+    const endOpenByEchart = selectId === 3 ? powEndOpenByEchart : tempEndOpenByEchart
 
-      const startOpenByEchart = id === 3 ? powStartOpenByEchart : tempStartOpenByEchart
-      const endOpenByEchart = id === 3 ? powEndOpenByEchart : tempEndOpenByEchart
+    const setStartDateByEchart = selectId === 3 ? setPowStartDateByEchart : setTempStartDateByEchart
+    const setEndDateByEchart = selectId === 3 ? setPowEndDateByEchart : setTempEndDateByEchart
 
-      const setStartDateByEchart = id === 3 ? setPowStartDateByEchart : setTempStartDateByEchart
-      const setEndDateByEchart = id === 3 ? setPowEndDateByEchart : setTempEndDateByEchart
+    const startDateByEchart = selectId === 3 ? powStartDateByEchart : tempStartDateByEchart
+    const endDateByEchart = selectId === 3 ? powEndDateByEchart : tempEndDateByEchart
 
-      const startDateByEchart = id === 3 ? powStartDateByEchart : tempStartDateByEchart
-      const endDateByEchart = id === 3 ? powEndDateByEchart : tempEndDateByEchart
+    const xaxis = selectId === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
+    const yaxis1 = selectId === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
+    const yaxis2 = selectId === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
-      const xaxis = id === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
-      const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
-      const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
-
+    const dataMap = [{ name: '功耗(统计)', sId: 3 }, { name: '温度(统计)', sId: 4 }].map(({ sId, name }) => {
 
       const SelectComponent = () => <View
         style={[{
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
-          margin: getHeightDp(30),
+          width: oPosition === 0 ? getWidthDp(670) : getWidthDp(1480),
+          marginVertical: getHeightDp(30),
+          alignSelf: 'center',
           borderRadius: 10
         }]}>
         <View>
           <SelectButtonGroup
-            selectedIndex={id === 3 ? selectedIndex3 : selectedIndex4}
-            setState={id === 3 ? setSelectedIndex3 : setSelectedIndex4}
+            selectedIndex={sId === 3 ? selectedIndex3 : selectedIndex4}
+            setState={sId === 3 ? setSelectedIndex3 : setSelectedIndex4}
           />
         </View>
         {oPosition === 0 ?
@@ -436,27 +440,7 @@ export default (props) => {
           /> : null}
         </View>
 
-        <View style={[{
-          alignSelf: 'center',
-          height: oPosition === 0 ? getHeightDp(700) : getHeightDp(350),
-          width: oPosition === 0 ? getWidthDp(700) : getWidthDp(1480)
-        },]}>
 
-          <Echarts
-            color={id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087']}
-            legendData={oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : []}
-            name={id === 3 ? 'W' : "℃"}
-            xaxis={xaxis}
-            yaxis1={yaxis1}
-            yaxis2={yaxis2}
-            seriesNames={[id === 3 ? '平均功耗' : '设备外温度', id === 3 ? '峰值功耗' : '设备内温度']}
-            powStartDateByEchart={powStartDateByEchart}
-            powEndDateByEchart={powEndDateByEchart}
-            tempStartDateByEchart={tempStartDateByEchart}
-            tempEndDateByEchart={tempEndDateByEchart}
-          />
-
-        </View>
         <View style={{ justifyContent: 'center', alignItems: 'center' }}>
           <DatePicker
             modal
@@ -500,6 +484,11 @@ export default (props) => {
         key={id}
         name={name}
         component={SelectComponent}
+        listeners={() => ({
+          tabPress: (e) => {
+            setSelectId(sId)
+          },
+        })}
       />
       // }
       // return <SelectComponent />
@@ -507,25 +496,56 @@ export default (props) => {
 
     return (<>
       <StatusBar hidden={oPosition === 1} />
-      <Tab.Navigator
-        //  initialRouteName='温度'
-        screenOptions={{
-          tabBarStyle: {
-            // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
-            borderBottomWidth: 0,
-            elevation: 0,
-          },
-          tabBarItemStyle: {
-            width: windowWidth * 0.5
-          },
-          tabBarScrollEnabled: true,
-          swipeEnabled: false,
-        }}
-      >
-        {dataMap}
-      </Tab.Navigator>
+      <View style={{ width: '100%', height: oPosition === 0 ? getHeightDp(360) : getHeightDp(250) }}>
+        <Tab.Navigator
+          // initialRouteName='功耗'
+          screenOptions={{
+            tabBarStyle: {
+              // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
+              borderBottomWidth: 0,
+              elevation: 0,
+
+            },
+            tabBarItemStyle: {
+              width: windowWidth * 0.5
+            },
+            tabBarScrollEnabled: true,
+            swipeEnabled: false,
+          }}
+        >
+          {dataMap}
+        </Tab.Navigator>
+      </View>
 
 
+      <View style={[{
+        // marginTop: -500,
+        // position: 'absolute',
+        // top: getHeightDp(400),
+        // backgroundColor: 'green',
+        borderBottomLeftRadius: 25,
+        borderBottomRightRadius: 25,
+        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
+        alignSelf: 'center',
+        height: oPosition === 0 ? getHeightDp(700) : getHeightDp(350),
+        width: oPosition === 0 ? getWidthDp(670) : getWidthDp(1480),
+        paddingBottom: getHeightDp(5)
+      },]}>
+
+        <Echarts
+          color={selectId === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087']}
+          legendData={oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : []}
+          name={selectId === 3 ? 'W' : "℃"}
+          xaxis={xaxis}
+          yaxis1={yaxis1}
+          yaxis2={yaxis2}
+          seriesNames={[selectId === 3 ? '平均功耗' : '设备外温度', selectId === 3 ? '峰值功耗' : '设备内温度']}
+          powStartDateByEchart={powStartDateByEchart}
+          powEndDateByEchart={powEndDateByEchart}
+          tempStartDateByEchart={tempStartDateByEchart}
+          tempEndDateByEchart={tempEndDateByEchart}
+        />
+      </View>
     </>)
   }
   return null
