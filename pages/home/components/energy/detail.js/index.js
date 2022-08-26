@@ -263,7 +263,7 @@ export default (props) => {
             elevation: 0,
           },
           tabBarItemStyle: {
-            width: width * 0.5
+            width: windowWidth * 0.5
           },
           tabBarScrollEnabled: true,
           // swipeEnabled: false,
