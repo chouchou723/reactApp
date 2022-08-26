@@ -42,6 +42,7 @@
     "react-native-device-info": "^9.0.2",
     "react-native-dynamic": "^1.0.0",
     "react-native-echarts": "^0.0.1",
+    "react-native-echarts-wrapper": "^2.0.0",
     "react-native-element-dropdown": "^1.8.10",
     "react-native-gesture-handler": "^1.10.3",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",

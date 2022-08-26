@@ -7,7 +7,6 @@ import {
   useWindowDimensions,
   StatusBar
 } from 'react-native';
-import { Echarts } from 'react-native-secharts';
 import { Text } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
@@ -21,6 +20,8 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import Orientation from 'react-native-orientation';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { fetchApi } from '@utils'
+import { useRef } from 'react';
+import Echarts from './Echarts';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -380,129 +381,6 @@ export default (props) => {
       const yaxis1 = id === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
       const yaxis2 = id === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
-      console.log('xaxis', xaxis)
-      console.log('yaxis1', yaxis1)
-      console.log('yaxis2', yaxis2)
-      const textStyleColor = isDarkMode ? colors.grey100 : '#000'
-
-      const option = {
-        color: id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087'],
-        tooltip: {
-          trigger: 'axis'
-        },
-        legend: {
-          data: oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : [],
-          textStyle: {
-            color: textStyleColor
-          }
-        },
-        grid: {
-          height: '65%',
-          top: '15%',
-          left: '3%',
-          right: '4%',
-          bottom: '5%',
-          containLabel: true
-        },
-        xAxis: {
-          splitLine: { show: false },
-          axisLabel: {
-            textStyle: {
-              color: textStyleColor
-            },
-            // rotate: 75, //倾斜角度 75
-            interval: 10,
-            // formatter: function (value, index) {
-            //   // let l = xaxis?.length - 1;
-            //   // if (value?.length > 10) {
-            //   //   if (index !== 0 && index !== l) {
-            //   //     return value.slice(11, 16)
-            //   //   }
-            //   //   return value // value.split(' ')[1] + '\n' + value.split(' ')[0];
-            //   // }
-            //   return value;
-            // }
-          },
-          type: 'category',
-          boundaryGap: false,
-          data: xaxis,
-
-        },
-        dataZoom: [
-          {
-            show: true,
-            realtime: true,
-            start: 0,
-            end: 10
-          },
-          {
-            type: 'inside',
-            realtime: true,
-            start: 0,
-            end: 10
-          }
-        ],
-        yAxis: [
-          {
-            type: 'value',
-            splitLine: {
-              show: true,
-              lineStyle: {
-                color: [isDarkMode ? colors.grey1 : colors.grey100],
-                type: 'solid'
-              }
-            },
-            axisLabel: {
-              show: true,
-              formatter: '{value}' + (id === 3 ? 'W' : "℃"),
-              textStyle: {
-                color: textStyleColor
-              }
-            },
-          }
-        ],
-        series: id === 3 ? [
-          {
-            name: '平均功耗',
-            type: 'line',
-            stack: 'Total',
-            data: yaxis1,
-            areaStyle: {
-              opacity: 0.6,
-            },
-          },
-          {
-            name: '峰值功耗',
-            type: 'line',
-            stack: 'Total',
-            data: yaxis2,
-            areaStyle: {
-              opacity: 0.6,
-            },
-          }
-        ] :
-          [
-            {
-              name: '设备外温度',
-              type: 'line',
-              stack: 'Total',
-              data: yaxis1,
-              areaStyle: {
-                opacity: 0.6,
-              },
-            },
-            {
-              name: '设备内温度',
-              type: 'line',
-              stack: 'Total',
-              data: yaxis2,
-              areaStyle: {
-                opacity: 0.6,
-              },
-            }
-          ]
-      };
-
 
       const SelectComponent = () => <View
         style={[{
@@ -559,30 +437,23 @@ export default (props) => {
         </View>
 
         <View style={[{
-          //  alignSelf: 'center'
+          alignSelf: 'center',
+          height: oPosition === 0 ? getHeightDp(700) : getHeightDp(350),
+          width: oPosition === 0 ? getWidthDp(700) : getWidthDp(1480)
         },]}>
 
           <Echarts
-            // option={option}
-            option={{
-              xAxis: {
-                type: 'category',
-                data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-              },
-              yAxis: {
-                type: 'value'
-              },
-              series: [
-                {
-                  data: [150, 230, 224, 218, 135, 147, 260],
-                  type: 'line'
-                }
-              ]
-            }}
-            height={oPosition === 0 ? getHeightDp(700) : getHeightDp(350)}
-            width={
-              oPosition === 0 ? getWidthDp(700) : getWidthDp(1500)
-            }
+            color={id === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087']}
+            legendData={oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : []}
+            name={id === 3 ? 'W' : "℃"}
+            xaxis={xaxis}
+            yaxis1={yaxis1}
+            yaxis2={yaxis2}
+            seriesNames={[id === 3 ? '平均功耗' : '设备外温度', id === 3 ? '峰值功耗' : '设备内温度']}
+            powStartDateByEchart={powStartDateByEchart}
+            powEndDateByEchart={powEndDateByEchart}
+            tempStartDateByEchart={tempStartDateByEchart}
+            tempEndDateByEchart={tempEndDateByEchart}
           />
 
         </View>
