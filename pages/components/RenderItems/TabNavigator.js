@@ -7,6 +7,7 @@ import {
 import { useCallback } from 'react';
 import { getHeightDp, getWidthDp } from '@size';
 import { WaterMarkViewCom } from '@components'
+import { colors } from '@config'
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -14,6 +15,7 @@ const TabNavigator = ({ titleItem, renderItem }) => {
   return (
     <Tab.Navigator
       screenOptions={{
+        tabBarPressColor: colors.grey50,
         tabBarStyle: {
           borderBottomWidth: 0,
           elevation: 0,

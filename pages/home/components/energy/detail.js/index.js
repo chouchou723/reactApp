@@ -258,6 +258,7 @@ export default (props) => {
     return (<>
       <Tab.Navigator
         screenOptions={{
+          tabBarPressColor: colors.grey50,
           tabBarStyle: {
             borderBottomWidth: 0,
             elevation: 0,
@@ -466,6 +467,7 @@ export default (props) => {
         <Tab.Navigator
           // initialRouteName='功耗'
           screenOptions={{
+            tabBarPressColor: colors.grey50,
             tabBarStyle: {
               // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
               borderBottomWidth: 0,
