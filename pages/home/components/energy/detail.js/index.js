@@ -282,83 +282,84 @@ export default (props) => {
 
           const startDate = id === 1 ? powStartDate : tempStartDate
           const endDate = id === 1 ? powEndDate : tempEndDate
+
+          const SelectItem = () => <View
+            style={[{
+              backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
+              margin: getHeightDp(30),
+              borderRadius: 10
+            }]}>
+            <View>
+              <SelectButtonGroup
+                selectedIndex={id === 1 ? selectedIndex1 : selectedIndex2}
+                setState={id === 1 ? setSelectedIndex1 : setSelectedIndex2}
+              />
+            </View>
+            <TimeSlot
+              startDate={startDate}
+              endDate={endDate}
+              setStartOpen={setStartOpen}
+              setEndOpen={setEndOpen}
+            />
+
+            <View style={{
+              // alignSelf: 'center',
+              marginTop: getHeightDp(80)
+            }}>
+
+              <DetailRenderItem data={id === 1 ? [
+                { name: '总值(W)', value: powObj.totalPowerConsumption },
+                { name: '平均(W)', value: powObj.avgPowerConsumption },
+                { name: '最高(W)', value: powObj.maxPowerConsumption },
+              ] :
+                [
+                  { name: '平均°C', value: tempObj.avgTemp },
+                  { name: '最高°C', value: tempObj.avgOutletTemp },
+                  { name: '最低°C', value: tempObj.minOutletTemp },
+                ]
+              } />
+
+            </View>
+
+            <DatePicker
+              modal
+              mode='date'
+              locale='zh-Hans'
+              confirmText='确认'
+              cancelText='取消'
+              title='开始时间'
+              open={startOpen}
+              date={startDate}
+              onConfirm={(date) => {
+                setStartOpen(false)
+                setStartDate(date)
+              }}
+              onCancel={() => {
+                setStartOpen(false)
+              }}
+            />
+            <DatePicker
+              modal
+              mode='date'
+              locale='zh-Hans'
+              confirmText='确认'
+              cancelText='取消'
+              title='结束时间'
+              open={endOpen}
+              date={endDate}
+              onConfirm={(date) => {
+                setEndOpen(false)
+                setEndDate(date)
+              }}
+              onCancel={() => {
+                setEndOpen(false)
+              }}
+            />
+          </View>
           return <Tab.Screen
             key={id}
             name={name}
-            component={() =>
-              <View
-                style={[{
-                  backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
-                  margin: getHeightDp(30),
-                  borderRadius: 10
-                }]}>
-                <View>
-                  <SelectButtonGroup
-                    selectedIndex={id === 1 ? selectedIndex1 : selectedIndex2}
-                    setState={id === 1 ? setSelectedIndex1 : setSelectedIndex2}
-                  />
-                </View>
-                <TimeSlot
-                  startDate={startDate}
-                  endDate={endDate}
-                  setStartOpen={setStartOpen}
-                  setEndOpen={setEndOpen}
-                />
-
-                <View style={{
-                  // alignSelf: 'center',
-                  marginTop: getHeightDp(80)
-                }}>
-
-                  <DetailRenderItem data={id === 1 ? [
-                    { name: '总值(W)', value: powObj.totalPowerConsumption },
-                    { name: '平均(W)', value: powObj.avgPowerConsumption },
-                    { name: '最高(W)', value: powObj.maxPowerConsumption },
-                  ] :
-                    [
-                      { name: '平均°C', value: tempObj.avgTemp },
-                      { name: '最高°C', value: tempObj.avgOutletTemp },
-                      { name: '最低°C', value: tempObj.minOutletTemp },
-                    ]
-                  } />
-
-                </View>
-
-                <DatePicker
-                  modal
-                  mode='date'
-                  locale='zh-Hans'
-                  confirmText='确认'
-                  cancelText='取消'
-                  title='开始时间'
-                  open={startOpen}
-                  date={startDate}
-                  onConfirm={(date) => {
-                    setStartOpen(false)
-                    setStartDate(date)
-                  }}
-                  onCancel={() => {
-                    setStartOpen(false)
-                  }}
-                />
-                <DatePicker
-                  modal
-                  mode='date'
-                  locale='zh-Hans'
-                  confirmText='确认'
-                  cancelText='取消'
-                  title='结束时间'
-                  open={endOpen}
-                  date={endDate}
-                  onConfirm={(date) => {
-                    setEndOpen(false)
-                    setEndDate(date)
-                  }}
-                  onCancel={() => {
-                    setEndOpen(false)
-                  }}
-                />
-              </View>} />
+            component={SelectItem} />
         })}
 
       </Tab.Navigator>
