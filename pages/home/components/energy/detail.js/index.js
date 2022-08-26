@@ -442,42 +442,7 @@ export default (props) => {
         </View>
 
 
-        <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-          <DatePicker
-            modal
-            mode='date'
-            locale='zh-Hans'
-            confirmText='确认'
-            cancelText='取消'
-            title='开始时间'
-            open={startOpenByEchart}
-            date={startDateByEchart}
-            onConfirm={(date) => {
-              setStartOpenByEchart(false)
-              setStartDateByEchart(date)
-            }}
-            onCancel={() => {
-              setStartOpenByEchart(false)
-            }}
-          />
-          <DatePicker
-            modal
-            mode='date'
-            locale='zh-Hans'
-            confirmText='确认'
-            cancelText='取消'
-            title='结束时间'
-            open={endOpenByEchart}
-            date={endDateByEchart}
-            onConfirm={(date) => {
-              setEndOpenByEchart(false)
-              setEndDateByEchart(date)
-            }}
-            onCancel={() => {
-              setEndOpenByEchart(false)
-            }}
-          />
-        </View>
+
 
       </View>
       //if (oPosition === 0) {
@@ -524,8 +489,8 @@ export default (props) => {
         // position: 'absolute',
         // top: getHeightDp(400),
         // backgroundColor: 'green',
-        borderBottomLeftRadius: 25,
-        borderBottomRightRadius: 25,
+        borderBottomLeftRadius: 10,
+        borderBottomRightRadius: 10,
         backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
         alignSelf: 'center',
         height: oPosition === 0 ? getHeightDp(700) : getHeightDp(350),
@@ -545,6 +510,43 @@ export default (props) => {
           powEndDateByEchart={powEndDateByEchart}
           tempStartDateByEchart={tempStartDateByEchart}
           tempEndDateByEchart={tempEndDateByEchart}
+        />
+      </View>
+      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <DatePicker
+          modal
+          mode='date'
+          locale='zh-Hans'
+          confirmText='确认'
+          cancelText='取消'
+          title='开始时间'
+          open={startOpenByEchart}
+          date={startDateByEchart}
+          onConfirm={(date) => {
+            setStartDateByEchart(date)
+            setStartOpenByEchart(false)
+          }}
+          onCancel={() => {
+            setStartOpenByEchart(false)
+          }}
+        />
+        <DatePicker
+          modal
+          mode='date'
+          locale='zh-Hans'
+          confirmText='确认'
+          cancelText='取消'
+          title='结束时间'
+          open={endOpenByEchart}
+          date={endDateByEchart}
+          onConfirm={(date) => {
+
+            setEndDateByEchart(date)
+            setEndOpenByEchart(false)
+          }}
+          onCancel={() => {
+            setEndOpenByEchart(false)
+          }}
         />
       </View>
     </>)
