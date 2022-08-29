@@ -37,12 +37,12 @@ const Echarts = ({
     tooltip: {
       trigger: 'axis'
     },
-    legend: {
-      data: legendData,
-      textStyle: {
-        color: textStyleColor
-      }
-    },
+    // legend: {
+    //   data: legendData,
+    //   textStyle: {
+    //     color: textStyleColor
+    //   }
+    // },
     grid: {
       height: '65%',
       top: oPosition === 0 ? '16%' : '18%',
@@ -139,7 +139,7 @@ const Echarts = ({
     yaxis1,
     yaxis2,
     color,
-    legendData,
+    // ...legendData,
     name,
     seriesNames,
     powStartDateByEchart,

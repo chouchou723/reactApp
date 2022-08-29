@@ -5,7 +5,8 @@ import {
   Dimensions,
   TouchableOpacity,
   useWindowDimensions,
-  StatusBar
+  StatusBar,
+  Platform
 } from 'react-native';
 import { Text, Header } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
@@ -400,14 +401,15 @@ export default (props) => {
           width: oPosition === 0 ? getWidthDp(670) : getWidthDp(1480),
           marginVertical: oPosition === 0 ? getHeightDp(30) : getHeightDp(20),
           alignSelf: 'center',
-          borderRadius: 10
+          borderTopLeftRadius: 10,
+          borderTopRightRadius: 10,
         }]}>
-        <View>
-          <SelectButtonGroup
-            selectedIndex={sId === 3 ? selectedIndex3 : selectedIndex4}
-            setState={sId === 3 ? setSelectedIndex3 : setSelectedIndex4}
-          />
-        </View>
+
+        <SelectButtonGroup
+          selectedIndex={sId === 3 ? selectedIndex3 : selectedIndex4}
+          setState={sId === 3 ? setSelectedIndex3 : setSelectedIndex4}
+        />
+
         {oPosition === 0 ?
           <TimeSlot
             startDate={startDateByEchart}
@@ -427,11 +429,11 @@ export default (props) => {
             name="expand-outline"
             onPress={
               () => {
-                Orientation.lockToLandscape()
                 setTimeout(() => {
+                  Orientation.lockToLandscape()
                   navigation.setOptions({ headerShown: false })
                   setoPosition(1)
-                }, 100)
+                }, 500)
               }
             }
           /> : null}
@@ -507,7 +509,6 @@ export default (props) => {
               // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
               borderBottomWidth: 0,
               elevation: 0,
-
             },
             tabBarItemStyle: {
               width: windowWidth * 0.5
@@ -520,7 +521,6 @@ export default (props) => {
         </Tab.Navigator>
       </View>
 
-
       <View style={[{
         borderBottomLeftRadius: 10,
         borderBottomRightRadius: 10,
@@ -528,13 +528,15 @@ export default (props) => {
         alignSelf: 'center',
         height: oPosition === 0 ? getHeightDp(700) : getHeightDp(350),
         width: oPosition === 0 ? getWidthDp(670) : getWidthDp(1480),
-        paddingBottom: getHeightDp(5)
+
+        //  paddingBottom: getHeightDp(5),
+        marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 : 0
       },]}>
 
         <Echarts
           oPosition={oPosition}
           color={selectId === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087']}
-          legendData={oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : []}
+          legendData={id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']}
           name={selectId === 3 ? 'W' : "℃"}
           xaxis={xaxis}
           yaxis1={yaxis1}
