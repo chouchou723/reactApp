@@ -9,6 +9,7 @@ import {
 import { getHeightDp, getWidthDp } from '@size';
 
 const Echarts = ({
+  oPosition = 0,
   xaxis = [],
   yaxis1 = [],
   yaxis2 = [],
@@ -44,7 +45,7 @@ const Echarts = ({
     },
     grid: {
       height: '65%',
-      top: '16%',
+      top: oPosition === 0 ? '16%' : '18%',
       left: '5%',
       right: '5%',
       bottom: '5%',
@@ -148,7 +149,7 @@ const Echarts = ({
   ])
 
   return <>
-    {!isShow ? <Text style={{ position: 'absolute', top: getHeightDp(250), left: windowWidth * 0.5 - getWidthDp(80) }}>暂无数据</Text> : null}
+    {!isShow ? <Text style={{ position: 'absolute', top: oPosition === 0 ? getHeightDp(250) : getHeightDp(100), left: windowWidth * 0.5 - getWidthDp(80) }}>暂无数据</Text> : null}
     <ECharts
       ref={echartRef}
       option={{}}

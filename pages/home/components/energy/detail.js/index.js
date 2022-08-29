@@ -7,7 +7,7 @@ import {
   useWindowDimensions,
   StatusBar
 } from 'react-native';
-import { Text } from '@rneui/themed'
+import { Text, Header } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
 import { colors } from '@config'
@@ -270,7 +270,7 @@ export default (props) => {
           // swipeEnabled: false,
         }}
       >
-        {[{ name: '功耗(能耗)', id: 1 }, { name: '温度(能耗)', id: 2 }].map(({ id, name }) => {
+        {[{ name: '功耗', id: 1 }, { name: '温度', id: 2 }].map(({ id, name }) => {
 
           const setStartOpen = id === 1 ? setPowStartOpen : setTempStartOpen
           const setEndOpen = id === 1 ? setPowEndOpen : setTempEndOpen
@@ -384,13 +384,21 @@ export default (props) => {
     const yaxis1 = selectId === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
     const yaxis2 = selectId === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
 
-    const dataMap = [{ name: '功耗(统计)', sId: 3 }, { name: '温度(统计)', sId: 4 }].map(({ sId, name }) => {
+    const dataMap = [{
+      name: '统计功耗',
+      sId: 3
+    },
+    {
+      name: '统计温度',
+      sId: 4
+    }
+    ].map(({ sId, name }) => {
 
       const SelectComponent = () => <View
         style={[{
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
           width: oPosition === 0 ? getWidthDp(670) : getWidthDp(1480),
-          marginVertical: getHeightDp(30),
+          marginVertical: oPosition === 0 ? getHeightDp(30) : getHeightDp(20),
           alignSelf: 'center',
           borderRadius: 10
         }]}>
@@ -427,7 +435,7 @@ export default (props) => {
               }
             }
           /> : null}
-          {oPosition === 1 ? <Icon
+          {/* {oPosition === 1 ? <Icon
             size={getFontDp(40)}
             name="exit-outline"
             onPress={
@@ -439,16 +447,14 @@ export default (props) => {
                 }, 100)
               }
             }
-          /> : null}
+          /> : null} */}
         </View>
-
-
 
 
       </View>
       //if (oPosition === 0) {
       return <Tab.Screen
-        key={id}
+        key={sId}
         name={name}
         component={SelectComponent}
         listeners={() => ({
@@ -463,7 +469,36 @@ export default (props) => {
 
     return (<>
       <StatusBar hidden={oPosition === 1} />
-      <View style={{ width: '100%', height: oPosition === 0 ? getHeightDp(360) : getHeightDp(250) }}>
+      {oPosition === 1 ?
+        <Header
+          backgroundColor={
+            '#fff'// colors.grey50
+          }
+          containerStyle={{
+            borderBottomColor: colors.grey50,
+            borderBottomWidth: 1
+          }}
+          leftComponent={
+            <Icon
+              size={getFontDp(40)}
+              name="arrow-back"
+              color='#000'
+              onPress={
+                () => {
+                  Orientation.lockToPortrait()
+                  setTimeout(() => {
+                    navigation.setOptions({ headerShown: true })
+                    setoPosition(0)
+                  }, 100)
+                }
+              }
+            />
+          }
+          centerComponent={{ text: '统计信息', style: { color: '#000' } }}
+        /> : null
+      }
+
+      <View style={{ width: '100%', height: oPosition === 0 ? getHeightDp(360) : getHeightDp(200) }}>
         <Tab.Navigator
           // initialRouteName='功耗'
           screenOptions={{
@@ -487,10 +522,6 @@ export default (props) => {
 
 
       <View style={[{
-        // marginTop: -500,
-        // position: 'absolute',
-        // top: getHeightDp(400),
-        // backgroundColor: 'green',
         borderBottomLeftRadius: 10,
         borderBottomRightRadius: 10,
         backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
@@ -501,6 +532,7 @@ export default (props) => {
       },]}>
 
         <Echarts
+          oPosition={oPosition}
           color={selectId === 3 ? ['#00DDFF', '#FFBF00'] : ['#00DDFF', '#FF0087']}
           legendData={oPosition === 0 ? id === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] : []}
           name={selectId === 3 ? 'W' : "℃"}
