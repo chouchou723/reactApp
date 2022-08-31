@@ -722,9 +722,9 @@ export default (props) => {
         //  paddingBottom: getHeightDp(5),
         // marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 :  oPosition === 0 ?0:-getHeightDp(30),
       },]}>
-        {(Array.isArray(xaxis) && xaxis.length === 0) ? <View style={{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' }}>
+        {(Array.isArray(xaxis) && xaxis.length === 0) ? <View style={styles.loadView}>
           <Text style={{ color: colors.greyOutline }}>暂无数据</Text></View> : null}
-        {testFlag ? null : <View style={{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' }}>
+        {testFlag ? null : <View style={styles.loadView}>
           <Text style={{ color: isDarkMode ? colors.greyOutline : colors.grey1 }}>图表加载中...</Text></View>}
         <View style={{ flex: 1, opacity: testFlag, }}>
           <Echarts
@@ -999,6 +999,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   fullView: { position: 'absolute', right: getWidthDp(20), top: getHeightDp(105) },
+  loadView:{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' },
   boxTitle: {
     justifyContent: 'center',
     alignItems: 'center',
