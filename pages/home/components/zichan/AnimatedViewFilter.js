@@ -29,7 +29,7 @@ import { useFadeAnim } from '@usehooks';
 
 const assetStatusData =
   [{
-    "name": "已接受",
+    "name": "已接收",
     "id": 'receive'
   },
   {
@@ -72,7 +72,7 @@ export default forwardRef(({
     locationRef.current.handelSetState(conditions.location || {})
   }
 
-  const {  fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
+  const { fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
     //
@@ -110,7 +110,7 @@ export default forwardRef(({
         <View>
           <Animated.ScrollView
             ref={scrollRef}
-            style={{ height: height*0.55 }}
+            style={{ height: height * 0.55 }}
           >
             <View style={styles.container}>
 

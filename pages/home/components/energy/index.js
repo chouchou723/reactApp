@@ -268,8 +268,8 @@ export default ({ navigation }) => {
         <HeaderTitleRadio
           data={[
             { name: '全部', id: undefined },
+            { name: '功耗', id: 'CURR_PC', isSort: true, sortField: 'CURR_PC' },
             { name: '温度', id: 'CURR_TEMP', isSort: true, sortField: 'CURR_TEMP' },
-            { name: '功耗', id: 'CURR_PC', isSort: true, sortField: 'CURR_PC' }
           ]}
           closeModal={() => setIsOpen(false)}
           setState={setstate}

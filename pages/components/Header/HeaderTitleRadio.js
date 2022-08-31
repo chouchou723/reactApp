@@ -12,13 +12,13 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 function* sortFun() {
   while (true) {
-    yield 'ASC'
     yield 'DESC'
+    yield 'ASC'
     yield undefined
   }
 }
 
-const execFun = sortFun()
+let execFun = sortFun()
 
 const HeaderTitleRadio = ({
   data = [],
@@ -55,6 +55,9 @@ const HeaderTitleRadio = ({
               onPress={() => {
                 closeModal()
                 setState(id)
+                if (sortField !== sorteItem.sortField) {
+                  execFun = sortFun();
+                }
                 setSorteItem({
                   sortField: sortField,
                   sortType: execFun.next().value
@@ -75,19 +78,19 @@ const HeaderTitleRadio = ({
                   {name}
                 </Text>
 
-                <View style={{ justifyContent: 'center',marginLeft:getWidthDp(5) }}>
+                <View style={{ justifyContent: 'center', marginLeft: getWidthDp(5) }}>
                   <Icon
                     style={{ marginTop: getHeightDp(2) }}
                     // style={{ height: getFontDp(20) }}
                     name='caret-up-outline'
                     size={getFontDp(20)}
-                    color={sorteItem.sortField === sortField && sorteItem.sortType === 'ASC' ? colors.feishu7 : isDarkMode ? colors.pwhite:colors.grey500}
+                    color={sorteItem.sortField === sortField && sorteItem.sortType === 'ASC' ? colors.feishu7 : isDarkMode ? colors.pwhite : colors.grey500}
                   />
                   <Icon
                     style={{ marginTop: -getHeightDp(2) }}
                     name='caret-down-outline'
                     size={getFontDp(20)}
-                    color={sorteItem.sortField === sortField && sorteItem.sortType === 'DESC' ? colors.feishu7 : isDarkMode ? colors.pwhite:colors.grey500}
+                    color={sorteItem.sortField === sortField && sorteItem.sortType === 'DESC' ? colors.feishu7 : isDarkMode ? colors.pwhite : colors.grey500}
                   />
                 </View>
 
