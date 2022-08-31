@@ -32,6 +32,7 @@ const Echarts = ({
       trigger: 'axis'
     },
     legend: {
+        show:isShow?true:false,
       data: legendData,
       top:oPosition === 0 ?0:'-2%',
       textStyle: {

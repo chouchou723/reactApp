@@ -111,7 +111,7 @@ export default ({ navigation }) => {
   const handleSearch = (init, isSetTimeout = false) => {
     const getData = async () => {
 
-      let url = `/energy/analysis/statDeviceEnergyInfoList?page=${init ? 1 : searchResult.page}`
+      let url = `/energy/analysis/statDeviceEnergyInfoList?pageNum=${init ? 1 : searchResult.page}`
       const {
         manufacturer,
         location,
@@ -158,11 +158,11 @@ export default ({ navigation }) => {
           url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
         }
       }
+      console.log('url', url)
 
       LoadingUtil.showLoading('能耗更新中...')
       const res = await fetchApi({ url })
 
-      LoadingUtil.dismissLoading();
 
       if (isSetTimeout) {
         setTimeout(() => {
@@ -170,16 +170,19 @@ export default ({ navigation }) => {
             ...res.data,
             data: init ? res.data.data : [...searchResult.data, ...res.data.data],// 其他条件变化触发第一页更新
             showFoot: 0,
-            pageNum: init ? 1 : searchResult.pageNum
+            page: init ? 1 : searchResult.page
           })
+      LoadingUtil.dismissLoading();
         }, 1000);
       } else {
         setSearchResult({
           ...res.data,
           data: init ? res.data.data : [...searchResult.data, ...res.data.data],// 其他条件变化触发第一页更新
           showFoot: 0,
-          pageNum: init ? 1 : searchResult.pageNum
+          page: init ? 1 : searchResult.page
         })
+      LoadingUtil.dismissLoading();
+
       }
 
       setIsrefresh(false)
@@ -193,10 +196,10 @@ export default ({ navigation }) => {
 
   useEffect(() => {
 
-    if (searchResult.pageNum > 1) {
+    if (searchResult.page > 1) {
       handleSearch(false)
     }
-  }, [searchResult.pageNum])
+  }, [searchResult.page])
 
   useEffect(() => {
     handleSearch(true)
@@ -209,11 +212,11 @@ export default ({ navigation }) => {
       return;
     }
     //如果当前页大于或等于总页数，那就是到最后一页了，返回
-    if (searchResult.pageNum >= Math.ceil(searchResult.total / 10)) {
+    if (searchResult.page >= Math.ceil(searchResult.total / 10)) {
       setSearchResult({ ...searchResult, showFoot: 1 })
     } else {
-      const pageNum = searchResult.pageNum + 1
-      setSearchResult({ ...searchResult, pageNum: pageNum, showFoot: 2 })
+      const page = searchResult.page + 1
+      setSearchResult({ ...searchResult, page: page, showFoot: 2 })
     }
   }
 

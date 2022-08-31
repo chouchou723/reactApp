@@ -718,7 +718,8 @@ export default (props) => {
         //  paddingBottom: getHeightDp(5),
         marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 :  oPosition === 0 ?0:-getHeightDp(30),
       },]}>
-   {xaxis.length===0 ? <Text style={{ position: 'absolute',color:colors.greyOutline, zIndex:1000,left: oPosition === 0 ? width*0.4 : height*0.5 }}>暂无数据</Text> : null}
+   {xaxis.length===0 ? <View style={{ position: 'absolute', zIndex:1000,alignItems:'center',width:'100%'}}>
+    <Text style={{color:colors.greyOutline}}>暂无数据</Text></View> : null}
         <Echarts
           oPosition={oPosition}
           color={selectId === 3 ? ['#379aff', '#fedd44'] : ['#39d5ad', '#ff6302']}
