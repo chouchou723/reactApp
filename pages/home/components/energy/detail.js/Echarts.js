@@ -83,13 +83,13 @@ const Echarts = ({
       data: xaxis.map((value, index) => {
         let l = xaxis.length - 1;
         if (value.length > 10) {
-          if (index !== 0 && index !== l) {
-            return value.slice(11, 16)
-          } else {
+        //   if (index !== 0 && index !== l) {
+            // return value.slice(11, 16)
+        //   } else {
             return value.split(' ')[1] + '\n' + value.split(' ')[0];
-          }
+        //   }
         } else {
-          return value;
+          return  value.split('-')[1]+'-'+value.split('-')[2]+'\n' +value.split('-')[0] ;
         }
       }),
 

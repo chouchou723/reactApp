@@ -199,7 +199,7 @@ export default ({ navigation }) => {
           url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
         }
       }
-      console.log('url', url)
+    //   console.log('url', url)
       LoadingUtil.showLoading('监测更新中...')
       const res = await fetchApi({ url })
 
@@ -233,7 +233,7 @@ export default ({ navigation }) => {
   }
 
   useEffect(() => {
-    console.log(searchResult.page, 'searchResult.page')
+    // console.log(searchResult.page, 'searchResult.page')
     if (searchResult.page > 1) {
       handleSearch(false)
     }
@@ -244,7 +244,7 @@ export default ({ navigation }) => {
   }, [healthStatus])
 
   const onEndReached = () => {
-    console.log(searchResult.page, searchResult.count, searchResult.showFoot)
+    // console.log(searchResult.page, searchResult.count, searchResult.showFoot)
     //如果是正在加载中或没有更多数据了，则返回
     if (searchResult.showFoot != 0) {
       return;

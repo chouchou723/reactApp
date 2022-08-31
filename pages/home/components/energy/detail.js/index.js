@@ -704,7 +704,7 @@ export default (props) => {
       </View>
 
       <View style={[{
-        //    marginTop: oPosition === 0 ?0:-getHeightDp(30),
+           marginTop: oPosition === 0 ?0:-getHeightDp(30),
         // borderBottomLeftRadius: 10,
         // borderBottomRightRadius: 10,
         // backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
@@ -817,7 +817,8 @@ export default (props) => {
       <Modal
         key='modalChartEnd'
         statusBarTranslucent
-        deviceHeight={height}
+        deviceWidth={oPosition === 1 ? height : width}
+        deviceHeight={oPosition === 1 ? width : height}
         isVisible={endOpenByEchart}
         onRequestClose={() => {
           setEndOpenByEchart(false)
