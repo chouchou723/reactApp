@@ -63,7 +63,7 @@ const TimeSlot = ({ startDate, endDate, setStartOpen, setEndOpen, selectedIndex,
   const isDarkMode = useDarkMode()
   const tcolor = isDarkMode ? colors.grey100 : '#000'
   return <View
-    style={styles.tsView}>
+    style={[styles.tsView, { marginTop: oPosition === 0 ? 0 : getHeightDp(10) }]}>
     <TouchableOpacity
       onPress={() => {
         setStartOpen(true)
@@ -704,7 +704,7 @@ export default (props) => {
       </View>
 
       <View style={[{
-           marginTop: oPosition === 0 ?0:-getHeightDp(30),
+        marginTop: oPosition === 0 ? 0 : -getHeightDp(30),
         // borderBottomLeftRadius: 10,
         // borderBottomRightRadius: 10,
         // backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
@@ -976,7 +976,7 @@ const styles = StyleSheet.create({
     borderRadius: 5
   },
   tsView: {
-    marginTop: getHeightDp(20),
+    // marginTop: getHeightDp(10),
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: '100%',
@@ -988,7 +988,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  fullView: { position: 'absolute', right: getWidthDp(20), top: getHeightDp(125) },
+  fullView: { position: 'absolute', right: getWidthDp(20), top: getHeightDp(105) },
   boxTitle: {
     justifyContent: 'center',
     alignItems: 'center',

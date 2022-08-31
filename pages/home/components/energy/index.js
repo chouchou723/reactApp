@@ -168,20 +168,20 @@ export default ({ navigation }) => {
         setTimeout(() => {
           setSearchResult({
             ...res.data,
-            data: init ? res.data.data : [...searchResult.data, ...res.data.data],// 其他条件变化触发第一页更新
+            data: init ? (res.data.data || []) : [...searchResult.data, ...res.data.data],// 其他条件变化触发第一页更新
             showFoot: 0,
             page: init ? 1 : searchResult.page
           })
-      LoadingUtil.dismissLoading();
+          LoadingUtil.dismissLoading();
         }, 1000);
       } else {
         setSearchResult({
           ...res.data,
-          data: init ? res.data.data : [...searchResult.data, ...res.data.data],// 其他条件变化触发第一页更新
+          data: init ? (res.data.data || []) : [...searchResult.data, ...res.data.data],// 其他条件变化触发第一页更新
           showFoot: 0,
           page: init ? 1 : searchResult.page
         })
-      LoadingUtil.dismissLoading();
+        LoadingUtil.dismissLoading();
 
       }
 
