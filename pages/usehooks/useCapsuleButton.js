@@ -46,7 +46,7 @@ const useCapsuleButton = (data = [], navigation) => {
             // justifyContent:'center'
             // height: getHeightDp(60)
           },
-          global.os == "ios" ? { marginBottom: getHeightDp(30) } : {}]}>
+          global.os == "ios" ? { marginBottom: getHeightDp(5) } : {}]}>
           <View style={{
             flexDirection: 'row',
             borderRadius: borderRadiusValue,
@@ -65,7 +65,7 @@ const useCapsuleButton = (data = [], navigation) => {
                 >
                   <View style={[{
                     width: getWidthDp(160),
-                    height: getHeightDp(60),
+                    height: getHeightDp(50),
                     justifyContent: 'center',
                     alignItems: 'center',
                     backgroundColor: sindex === index ? colors.primary2 : isDarkMode ? colors.dkGreyBgno : colors.pwhite,
