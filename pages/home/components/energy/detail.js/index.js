@@ -4,13 +4,13 @@ import {
   StyleSheet,
   Dimensions,
   TouchableOpacity,
-  useWindowDimensions,BackHandler,
+  useWindowDimensions, BackHandler,
   StatusBar,
   Platform
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { Text, Header,Button } from '@rneui/themed'
+import { Text, Header, Button } from '@rneui/themed'
 import LinearGradient from 'react-native-linear-gradient';
 import moment from 'moment'
 import { colors } from '@config'
@@ -42,16 +42,16 @@ const { width, height } = Dimensions.get("screen")
 const SelectButtonGroup = ({ selectedIndex, setState }) => {
   const isDarkMode = useDarkMode()
   return <View
-    style={[styles.fourSelect,{
-        backgroundColor: isDarkMode ? colors.grey1 : colors.grey5,
+    style={[styles.fourSelect, {
+      backgroundColor: isDarkMode ? colors.grey1 : colors.grey5,
     }]}>
     {['今日', '近一周', '近一个月', '近一年'].map((item, index) =>
       <TouchableOpacity
         key={index}
-        style={[styles.oneSelect,  { backgroundColor:selectedIndex === index ? colors.primary2:'' }]}
+        style={[styles.oneSelect, { backgroundColor: selectedIndex === index ? colors.primary2 : '' }]}
         onPress={() => setState(index)}>
         <View style={styles.jcalcenter}>
-          <Text style={selectedIndex === index ? { color: colors.pwhite  } : {color: isDarkMode ? colors.pwhite : colors.pblack }}>{item}</Text>
+          <Text style={selectedIndex === index ? { color: colors.pwhite } : { color: isDarkMode ? colors.pwhite : colors.pblack }}>{item}</Text>
         </View>
       </TouchableOpacity>
     )}
@@ -59,7 +59,7 @@ const SelectButtonGroup = ({ selectedIndex, setState }) => {
 }
 
 
-const TimeSlot = ({ startDate, endDate, setStartOpen, setEndOpen,selectedIndex,oPosition }) => {
+const TimeSlot = ({ startDate, endDate, setStartOpen, setEndOpen, selectedIndex, oPosition }) => {
   const isDarkMode = useDarkMode()
   const tcolor = isDarkMode ? colors.grey100 : '#000'
   return <View
@@ -67,14 +67,14 @@ const TimeSlot = ({ startDate, endDate, setStartOpen, setEndOpen,selectedIndex,o
     <TouchableOpacity
       onPress={() => {
         setStartOpen(true)
-        if(oPosition===1){
-            setTimeout(() => {
-                StatusBar.setHidden(true)
-            }, 1000);
+        if (oPosition === 1) {
+          setTimeout(() => {
+            StatusBar.setHidden(true)
+          }, 1000);
         }
       }}
     >
-      <View style={[styles.selectItem,{borderBottomColor:selectedIndex===5?colors.feishu1:isDarkMode ? colors.greysearch : colors.underlayColor}]}>
+      <View style={[styles.selectItem, { borderBottomColor: selectedIndex === 5 ? colors.feishu1 : isDarkMode ? colors.greysearch : colors.underlayColor }]}>
         <Text style={{ color: tcolor }}>{moment(startDate).format('YYYY-MM-DD')}</Text>
       </View>
     </TouchableOpacity>
@@ -87,7 +87,7 @@ const TimeSlot = ({ startDate, endDate, setStartOpen, setEndOpen,selectedIndex,o
         setEndOpen(true)
       }}
     >
-      <View style={[styles.selectItem,{borderBottomColor:selectedIndex===5?colors.feishu1:isDarkMode ? colors.greysearch : colors.underlayColor}]}>
+      <View style={[styles.selectItem, { borderBottomColor: selectedIndex === 5 ? colors.feishu1 : isDarkMode ? colors.greysearch : colors.underlayColor }]}>
         <Text style={{ color: tcolor }}>{moment(endDate).format('YYYY-MM-DD')}</Text>
       </View>
     </TouchableOpacity>
@@ -118,7 +118,7 @@ export default (props) => {
   const [selectedIndex1, setSelectedIndex1] = useState(0);
   const [selectedIndex2, setSelectedIndex2] = useState(0);
 
-  const [tempStartdate,setTempStartdate] =  useState(new Date());
+  const [tempStartdate, setTempStartdate] = useState(new Date());
   //
   const [powStartDateByEchart, setPowStartDateByEchart] = useState(new Date())
   const [powStartOpenByEchart, setPowStartOpenByEchart] = useState(false)
@@ -139,7 +139,7 @@ export default (props) => {
   const [selectedIndex4, setSelectedIndex4] = useState(0);
 
   const [selectId, setSelectId] = useState(3);
-    const [overSelectId,setOverSelectId] = useState(1);
+  const [overSelectId, setOverSelectId] = useState(1);
   const [oPosition, setoPosition] = useState(0);
   const index = useCapsuleButton([
     '基础信息',
@@ -182,28 +182,28 @@ export default (props) => {
   }
 
   useEffect(() => {
-    if(info?.serialNum){
-        getApi(info?.serialNum, powStartDate, powEndDate, setPowObj)
+    if (info?.serialNum) {
+      getApi(info?.serialNum, powStartDate, powEndDate, setPowObj)
     }
   }, [info?.serialNum, powStartDate, powEndDate])
 
   useEffect(() => {
-    if(info?.serialNum){
-    getApi(info?.serialNum, tempStartDate, tempEndDate, setTempObj)
+    if (info?.serialNum) {
+      getApi(info?.serialNum, tempStartDate, tempEndDate, setTempObj)
     }
   }, [info?.serialNum, tempStartDate, tempEndDate])
 
   useEffect(() => {
-    if(selectedIndex1<5){
-        setPowStartDate(selectDate[selectedIndex1][0])
-        setPowEndDate(selectDate[selectedIndex1][1])
+    if (selectedIndex1 < 5) {
+      setPowStartDate(selectDate[selectedIndex1][0])
+      setPowEndDate(selectDate[selectedIndex1][1])
     }
   }, [selectedIndex1])
 
   useEffect(() => {
-    if(selectedIndex1<5){
-    setTempStartDate(selectDate[selectedIndex2][0])
-    setTempEndDate(selectDate[selectedIndex2][1])
+    if (selectedIndex1 < 5) {
+      setTempStartDate(selectDate[selectedIndex2][0])
+      setTempEndDate(selectDate[selectedIndex2][1])
     }
   }, [selectedIndex2])
 
@@ -223,46 +223,46 @@ export default (props) => {
   }
 
   useEffect(() => {
-    if(info?.guid){
-    getApiByEchart(info?.guid, powStartDateByEchart, powEndDateByEchart, setPowObjByEchart, 3)
+    if (info?.guid) {
+      getApiByEchart(info?.guid, powStartDateByEchart, powEndDateByEchart, setPowObjByEchart, 3)
     }
   }, [info?.guid, powStartDateByEchart, powEndDateByEchart])
 
   useEffect(() => {
-    if(info?.guid){
-    getApiByEchart(info?.guid, tempStartDateByEchart, tempEndDateByEchart, setTempObjByEchart, 4)
+    if (info?.guid) {
+      getApiByEchart(info?.guid, tempStartDateByEchart, tempEndDateByEchart, setTempObjByEchart, 4)
     }
   }, [info?.guid, tempStartDateByEchart, tempEndDateByEchart])
 
   useEffect(() => {
-    if(selectedIndex3<5){
-        setPowStartDateByEchart(selectDate[selectedIndex3][0])
-        setPowEndDateByEchart(selectDate[selectedIndex3][1])
+    if (selectedIndex3 < 5) {
+      setPowStartDateByEchart(selectDate[selectedIndex3][0])
+      setPowEndDateByEchart(selectDate[selectedIndex3][1])
     }
   }, [selectedIndex3])
 
   useEffect(() => {
-    if(selectedIndex4<5){
-        setTempStartDateByEchart(selectDate[selectedIndex4][0])
-        setTempEndDateByEchart(selectDate[selectedIndex4][1])
+    if (selectedIndex4 < 5) {
+      setTempStartDateByEchart(selectDate[selectedIndex4][0])
+      setTempEndDateByEchart(selectDate[selectedIndex4][1])
     }
   }, [selectedIndex4])
-  useEffect(()=>{
+  useEffect(() => {
     setSelectId(3);
     setOverSelectId(1)
-  },[index])
+  }, [index])
   useFocusEffect(
     React.useCallback(() => {
-    //    console.log(9090)
+      //    console.log(9090)
       const backAction = () => {
         if (oPosition === 1) {
-            Orientation.lockToPortrait()
-            setTimeout(() => {
-              navigation.setOptions({ headerShown: true })
-              setoPosition(0)
-            }, 100)
-        }else{
-            navigation.goBack()
+          Orientation.lockToPortrait()
+          setTimeout(() => {
+            navigation.setOptions({ headerShown: true })
+            setoPosition(0)
+          }, 100)
+        } else {
+          navigation.goBack()
         }
         return true;
       };
@@ -273,9 +273,9 @@ export default (props) => {
       return () => backHandler.remove();
     }, [oPosition])
   );
-  
+
   const windowWidth = useWindowDimensions().width;
-//   const windowHeight = useWindowDimensions().height;
+  //   const windowHeight = useWindowDimensions().height;
 
   if (index === 0) {
     return <TabNavigator
@@ -283,7 +283,7 @@ export default (props) => {
         { name: "设备信息", data: data1 },
         { name: "位置信息", data: data2 },
       ]}
-      renderItem={data => <DetailRenderItem data={data}  />}
+      renderItem={data => <DetailRenderItem data={data} />}
     />
   } else if (index === 1) {
     const setStartOpen = overSelectId === 1 ? setPowStartOpen : setTempStartOpen
@@ -297,12 +297,12 @@ export default (props) => {
 
     const startDate = overSelectId === 1 ? powStartDate : tempStartDate
     const endDate = overSelectId === 1 ? powEndDate : tempEndDate;
-    const swState = overSelectId === 1 ? selectedIndex1 : selectedIndex2;        
+    const swState = overSelectId === 1 ? selectedIndex1 : selectedIndex2;
     const setSwState = overSelectId === 1 ? setSelectedIndex1 : setSelectedIndex2
     return (<>
       <Tab.Navigator
         screenOptions={{
-            tabBarPressColor: isDarkMode?colors.dkGreyBgno:colors.grey50,
+          tabBarPressColor: isDarkMode ? colors.dkGreyBgno : colors.grey50,
           tabBarStyle: {
             borderBottomWidth: 0,
             elevation: 0,
@@ -316,7 +316,7 @@ export default (props) => {
       >
         {[{ name: '功耗概况', id: 1 }, { name: '温度概况', id: 2 }].map(({ id, name }) => {
 
-       
+
           const SelectItem = () => <View
             style={[{
               backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
@@ -343,16 +343,16 @@ export default (props) => {
             }}>
 
               <DetailRenderItem data={id === 1 ? [
-                { name: '总值(W)', value: powObj.totalPowerConsumption,color:colors.feishu3},
-                { name: '平均(W)', value: powObj.avgPowerConsumption,color:colors.fengzhi },
-                { name: '最高(W)', value: powObj.maxPowerConsumption ,color:colors.red},
+                { name: '总值(W)', value: powObj.totalPowerConsumption, color: colors.feishu3 },
+                { name: '平均(W)', value: powObj.avgPowerConsumption, color: colors.fengzhi },
+                { name: '最高(W)', value: powObj.maxPowerConsumption, color: colors.red },
               ] :
                 [
-                  { name: '平均°C', value: tempObj.avgOutletTemp,color:colors.fengzhi },
-                  { name: '最高°C', value: tempObj.maxOutletTemp ,color:colors.red},
-                  { name: '最低°C', value: tempObj.minOutletTemp,color:colors.feishu1 },
+                  { name: '平均°C', value: tempObj.avgOutletTemp, color: colors.fengzhi },
+                  { name: '最高°C', value: tempObj.maxOutletTemp, color: colors.red },
+                  { name: '最低°C', value: tempObj.minOutletTemp, color: colors.feishu1 },
                 ]
-              } type='egent'/>
+              } type='egent' />
 
             </View>
             {/* <DatePicker
@@ -382,160 +382,160 @@ export default (props) => {
             name={name}
             component={SelectItem}
             listeners={() => ({
-                tabPress: (e) => {
-                  setOverSelectId(id)
-                },
-              })} />
+              tabPress: (e) => {
+                setOverSelectId(id)
+              },
+            })} />
         })}
 
       </Tab.Navigator>
-           <Modal
-                key='modalStartOver'
-                statusBarTranslucent
-                deviceHeight={height}
-                isVisible={startOpen}
-                onRequestClose={() => {
-                    setStartOpen(false)
-                }}
-              >
-        
-                <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
-                <View
-                    style={[styles.boxTitle]}
-                  >
-                    <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>开始日期</Text>
-                  </View >
-                  < View style={{
-                    //   width: '100%',
-                    height: getHeightDp(280),
-                    alignItems:'center',
-                    justifyContent:'center'
-                  }
-                  }>
-                    <DatePicker
-                    key='darkdtover1'
-                    style={styles.DatePickerSty}
-                      mode='date'
-                      fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
-                      textColor={isDarkMode?colors.pwhite:colors.pblack}
-                      locale='zh-Hans'
-                      maximumDate={endDate}
-                      date={startDate}
-                      onDateChange={setTempStartdate}
-                    />
-                    </View>
-                  <View
-                    style={{
-                      height: getHeightDp(80),
-                      flexDirection: 'row',
-                      justifyContent: 'space-around',
-                      backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-                      borderRadius: 5
-                    }}>
-                    <Button
-                      type="clear"
-                      title="取消"
-                      titleStyle={{
-                        color: colors.grey100,
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={() => {
-                        setStartOpen(false)
-                      }}
-                    />
-        
-                    <Button
-                      title="确定"
-                      type="clear"
-                      titleStyle={{
-                        color: colors.blue,
-                        fontWeight: 'bold',
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={()=>{
-                        setStartOpen(false)
-                        setStartDate(tempStartdate)
-                        setSwState(5)
-                      }}
-        
-                    />
-                  </View>
-                  </View>
-              </Modal >
-              <Modal
-                key='modalEndOver'
-                statusBarTranslucent
-                deviceHeight={height}
-                isVisible={endOpen}
-                onRequestClose={() => {
-                    setEndOpen(false)
-                }}
-              >
-        
-                <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
-                <View
-                    style={[styles.boxTitle]}
-                  >
-                    <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>结束日期</Text>
-                  </View >
-                  < View style={{
-                    //   width: '100%',
-                    height: getHeightDp(280),
-                    alignItems:'center',
-                    justifyContent:'center'
-                  }
-                  }>
-                    <DatePicker
-                    key='darkdtover2'
-                    style={styles.DatePickerSty}
-                      mode='date'
-                      fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
-                      textColor={isDarkMode?colors.pwhite:colors.pblack}
-                      locale='zh-Hans'
-                      minimumDate={startDate}
-                      maximumDate={new Date()}
-                      date={endDate}
-                      onDateChange={setTempStartdate}
-                    />
-                    </View>
-                  <View
-                    style={{
-                      height: getHeightDp(80),
-                      flexDirection: 'row',
-                      justifyContent: 'space-around',
-                      backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-                      borderRadius: 5
-                    }}>
-                    <Button
-                      type="clear"
-                      title="取消"
-                      titleStyle={{
-                        color: colors.grey100,
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={() => {
-                        setEndOpen(false)
-                      }}
-                    />
-        
-                    <Button
-                      title="确定"
-                      type="clear"
-                      titleStyle={{
-                        color: colors.blue,
-                        fontWeight: 'bold',
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={()=>{
-                        setEndOpen(false)
-                        setEndDate(tempStartdate)
-                        setSwState(5)
-                      }}
-        
-                    />
-                  </View>
-                  </View>
-              </Modal >
+      <Modal
+        key='modalStartOver'
+        statusBarTranslucent
+        deviceHeight={height}
+        isVisible={startOpen}
+        onRequestClose={() => {
+          setStartOpen(false)
+        }}
+      >
+
+        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
+          <View
+            style={[styles.boxTitle]}
+          >
+            <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>开始日期</Text>
+          </View >
+          < View style={{
+            //   width: '100%',
+            height: getHeightDp(280),
+            alignItems: 'center',
+            justifyContent: 'center'
+          }
+          }>
+            <DatePicker
+              key='darkdtover1'
+              style={styles.DatePickerSty}
+              mode='date'
+              fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
+              textColor={isDarkMode ? colors.pwhite : colors.pblack}
+              locale='zh-Hans'
+              maximumDate={endDate}
+              date={startDate}
+              onDateChange={setTempStartdate}
+            />
+          </View>
+          <View
+            style={{
+              height: getHeightDp(80),
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+              backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+              borderRadius: 5
+            }}>
+            <Button
+              type="clear"
+              title="取消"
+              titleStyle={{
+                color: colors.grey100,
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setStartOpen(false)
+              }}
+            />
+
+            <Button
+              title="确定"
+              type="clear"
+              titleStyle={{
+                color: colors.blue,
+                fontWeight: 'bold',
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setStartOpen(false)
+                setStartDate(tempStartdate)
+                setSwState(5)
+              }}
+
+            />
+          </View>
+        </View>
+      </Modal >
+      <Modal
+        key='modalEndOver'
+        statusBarTranslucent
+        deviceHeight={height}
+        isVisible={endOpen}
+        onRequestClose={() => {
+          setEndOpen(false)
+        }}
+      >
+
+        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
+          <View
+            style={[styles.boxTitle]}
+          >
+            <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>结束日期</Text>
+          </View >
+          < View style={{
+            //   width: '100%',
+            height: getHeightDp(280),
+            alignItems: 'center',
+            justifyContent: 'center'
+          }
+          }>
+            <DatePicker
+              key='darkdtover2'
+              style={styles.DatePickerSty}
+              mode='date'
+              fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
+              textColor={isDarkMode ? colors.pwhite : colors.pblack}
+              locale='zh-Hans'
+              minimumDate={startDate}
+              maximumDate={new Date()}
+              date={endDate}
+              onDateChange={setTempStartdate}
+            />
+          </View>
+          <View
+            style={{
+              height: getHeightDp(80),
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+              backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+              borderRadius: 5
+            }}>
+            <Button
+              type="clear"
+              title="取消"
+              titleStyle={{
+                color: colors.grey100,
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setEndOpen(false)
+              }}
+            />
+
+            <Button
+              title="确定"
+              type="clear"
+              titleStyle={{
+                color: colors.blue,
+                fontWeight: 'bold',
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setEndOpen(false)
+                setEndDate(tempStartdate)
+                setSwState(5)
+              }}
+
+            />
+          </View>
+        </View>
+      </Modal >
     </>)
 
   } else if (index === 2) {
@@ -554,10 +554,10 @@ export default (props) => {
     const xaxis = selectId === 3 ? powObjByEchart.xaxis : tempObjByEchart.xaxis
     const yaxis1 = selectId === 3 ? powObjByEchart.avgPcYAxis : tempObjByEchart.inletTempYaxis
     const yaxis2 = selectId === 3 ? powObjByEchart.maxPcYAxis : tempObjByEchart.outletTempYaxis
-   
-    const swState = selectId === 3 ? selectedIndex3 : selectedIndex4;        
+
+    const swState = selectId === 3 ? selectedIndex3 : selectedIndex4;
     const setSwState = selectId === 3 ? setSelectedIndex3 : setSelectedIndex4
-    
+
     const dataMap = [{
       name: '功耗统计',
       sId: 3
@@ -567,54 +567,54 @@ export default (props) => {
       sId: 4
     }
     ].map(({ sId, name }) => {
-      
+
 
       const SelectComponent = () => <View
         style={[{
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-          width: oPosition === 0 ? width*0.91 : height,
-          height:getHeightDp(200),
-          marginTop:oPosition === 0 ?getHeightDp(30):0,
-        //   marginVertical: oPosition === 0 ? getHeightDp(30) : getHeightDp(20),
+          width: oPosition === 0 ? width * 0.91 : height,
+          height: getHeightDp(200),
+          marginTop: oPosition === 0 ? getHeightDp(30) : 0,
+          //   marginVertical: oPosition === 0 ? getHeightDp(30) : getHeightDp(20),
           alignSelf: 'center',
           borderTopLeftRadius: 10,
           borderTopRightRadius: 10,
         }]}>
         {oPosition === 0 ?
-         <SelectButtonGroup
-         selectedIndex={swState}
-         setState={setSwState}
-       />
-          : null}
-   <TimeSlot
-    oPosition={oPosition}
-            startDate={startDateByEchart}
-            endDate={endDateByEchart}
+          <SelectButtonGroup
             selectedIndex={swState}
-            setStartOpen={setStartOpenByEchart}
-            setEndOpen={setEndOpenByEchart}
+            setState={setSwState}
           />
+          : null}
+        <TimeSlot
+          oPosition={oPosition}
+          startDate={startDateByEchart}
+          endDate={endDateByEchart}
+          selectedIndex={swState}
+          setStartOpen={setStartOpenByEchart}
+          setEndOpen={setEndOpenByEchart}
+        />
         {/* <View style={[{
           width: '95%', flexWrap: 'wrap-reverse',
           // position: 'relative', top: 20
         },]}> */}
-          {oPosition === 0 ? <Icon
-            size={getFontDp(40)}
-            color={isDarkMode ? colors.pwhite : colors.pblack}
-            style={styles.fullView}
-            name="expand-outline"
-            onPress={
-              () => {
-                setTimeout(() => {
-                    StatusBar.setHidden(true)
-                  Orientation.lockToLandscape()
-                  navigation.setOptions({ headerShown: false })
-                  setoPosition(1)
-                }, 500)
-              }
+        {oPosition === 0 ? <Icon
+          size={getFontDp(40)}
+          color={isDarkMode ? colors.pwhite : colors.pblack}
+          style={styles.fullView}
+          name="expand-outline"
+          onPress={
+            () => {
+              setTimeout(() => {
+                StatusBar.setHidden(true)
+                Orientation.lockToLandscape()
+                navigation.setOptions({ headerShown: false })
+                setoPosition(1)
+              }, 500)
             }
-          /> : null}
-          {/* {oPosition === 1 ? <Icon
+          }
+        /> : null}
+        {/* {oPosition === 1 ? <Icon
             size={getFontDp(40)}
             name="exit-outline"
             onPress={
@@ -656,37 +656,37 @@ export default (props) => {
             borderBottomWidth: 1,
           }}
           leftComponent={
-            <View style={styles.leftCC}> 
+            <View style={styles.leftCC}>
 
-            <Icon
-              size={getFontDp(50)}
-              name="arrow-back"
-              color={isDarkMode ? colors.pwhite : colors.pblack}
-              onPress={
-                () => {
-                  Orientation.lockToPortrait()
-                  setTimeout(() => {
-                    StatusBar.setHidden(false)
-                    navigation.setOptions({ headerShown: true })
-                    setoPosition(0)
-                  }, 100)
+              <Icon
+                size={getFontDp(50)}
+                name="arrow-back"
+                color={isDarkMode ? colors.pwhite : colors.pblack}
+                onPress={
+                  () => {
+                    Orientation.lockToPortrait()
+                    setTimeout(() => {
+                      StatusBar.setHidden(false)
+                      navigation.setOptions({ headerShown: true })
+                      setoPosition(0)
+                    }, 100)
+                  }
                 }
-              }
-            />
-            <Text style={[styles.centtitle, { color: isDarkMode ? colors.pwhite : colors.pblack, }]}>
+              />
+              <Text style={[styles.centtitle, { color: isDarkMode ? colors.pwhite : colors.pblack, }]}>
                 统计信息
-            </Text>
+              </Text>
             </View>
           }
         //   centerComponent={{ text: '统计信息', style: { color: isDarkMode ? colors.pwhite : colors.pblack, } }}
         /> : null
       }
 
-      <View style={{ width: '100%', height: oPosition === 0 ? getHeightDp(300) : getHeightDp(200)}}>
+      <View style={{ width: '100%', height: oPosition === 0 ? getHeightDp(300) : getHeightDp(200) }}>
         <Tab.Navigator
           // initialRouteName='功耗'
           screenOptions={{
-            tabBarPressColor: isDarkMode?colors.dkGreyBgno:colors.grey50,
+            tabBarPressColor: isDarkMode ? colors.dkGreyBgno : colors.grey50,
             tabBarStyle: {
               // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
               borderBottomWidth: 0,
@@ -704,26 +704,26 @@ export default (props) => {
       </View>
 
       <View style={[{
-    //    marginTop: oPosition === 0 ?0:-getHeightDp(30),
+        //    marginTop: oPosition === 0 ?0:-getHeightDp(30),
         // borderBottomLeftRadius: 10,
         // borderBottomRightRadius: 10,
         // backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
         alignSelf: 'center',
-        flex:1,
-        justifyContent:'center',
+        flex: 1,
+        justifyContent: 'center',
         // height: oPosition === 0 ? getHeightDp(650) : getWidthDp(400),
-        width:  oPosition === 0 ? width*0.91 : height,
+        width: oPosition === 0 ? width * 0.91 : height,
         // paddingBottom: getHeightDp(5)
 
         //  paddingBottom: getHeightDp(5),
-        marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 :  oPosition === 0 ?0:-getHeightDp(30),
+        // marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 :  oPosition === 0 ?0:-getHeightDp(30),
       },]}>
-   {xaxis.length===0 ? <View style={{ position: 'absolute', zIndex:1000,alignItems:'center',width:'100%'}}>
-    <Text style={{color:colors.greyOutline}}>暂无数据</Text></View> : null}
+        {xaxis.length === 0 ? <View style={{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' }}>
+          <Text style={{ color: colors.greyOutline }}>暂无数据</Text></View> : null}
         <Echarts
           oPosition={oPosition}
           color={selectId === 3 ? ['#379aff', '#fedd44'] : ['#39d5ad', '#ff6302']}
-          legendData={selectId === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度'] }
+          legendData={selectId === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']}
           name={selectId === 3 ? 'W' : "℃"}
           xaxis={xaxis}
           yaxis1={yaxis1}
@@ -735,167 +735,167 @@ export default (props) => {
         />
       </View>
       <Modal
-                key='modalChartStart'
-                isVisible={startOpenByEchart}
-                statusBarTranslucent
-                deviceWidth={oPosition === 1 ?height:width}
-                deviceHeight={oPosition === 1 ?width:height}
-                onRequestClose={() => {
-                    setStartOpenByEchart(false)
-                }}
-                // backdropOpacity={0.8}
-                // animationIn="zoomInDown"
-                // animationOut="zoomOutUp"
-                // animationInTiming={1000}
-                // animationOutTiming={1000}
-                // backdropTransitionInTiming={1000}
-                // backdropTransitionOutTiming={1000}
-              >
-                <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
-                <View
-                    style={[styles.boxTitle]}
-                  >
-                    <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>开始日期</Text>
-                  </View >
-                  < View style={{
-                    //   width: '100%',
-                    height: getHeightDp(280),
-                    alignItems:'center',
-                    justifyContent:'center'
-                  }
-                  }>
-                    <DatePicker
-                    key='darkdtchart1'
-                    style={styles.DatePickerSty}
-                      mode='date'
-                      fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
-                      textColor={isDarkMode?colors.pwhite:colors.pblack}
-                      locale='zh-Hans'
-                      maximumDate={endDateByEchart}
-                      date={startDateByEchart}
-                      onDateChange={setTempStartdate}
-                    />
-                    </View>
-                  <View
-                    style={{
-                      height: getHeightDp(80),
-                      flexDirection: 'row',
-                      justifyContent: 'space-around',
-                      backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-                      borderRadius: 5
-                    }}>
-                    <Button
-                      type="clear"
-                      title="取消"
-                      titleStyle={{
-                        color: colors.grey100,
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={() => {
-                        setStartOpenByEchart(false)
-                      }}
-                    />
-        
-                    <Button
-                      title="确定"
-                      type="clear"
-                      titleStyle={{
-                        color: colors.blue,
-                        fontWeight: 'bold',
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={()=>{
-                        setStartOpenByEchart(false)
-                        setStartDateByEchart(tempStartdate)
-                        setSwState(5)
-                      }}
-        
-                    />
-                  </View>
-                  </View>
-              </Modal >
-              <Modal
-                key='modalChartEnd'
-                statusBarTranslucent
-                deviceHeight={height}
-                isVisible={endOpenByEchart}
-                onRequestClose={() => {
-                    setEndOpenByEchart(false)
-                }}
-                // backdropOpacity={0.8}
-                // animationIn="zoomInDown"
-                // animationOut="zoomOutUp"
-                // animationInTiming={1000}
-                // animationOutTiming={1000}
-                // backdropTransitionInTiming={1000}
-                // backdropTransitionOutTiming={1000}
-              >
-        
-                <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
-                <View
-                    style={[styles.boxTitle]}
-                  >
-                    <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>结束日期</Text>
-                  </View >
-                  < View style={{
-                    //   width: '100%',
-                    height: getHeightDp(280),
-                    alignItems:'center',
-                    justifyContent:'center'
-                  }
-                  }>
-                    <DatePicker
-                    key='darkdtchart2'
-                    style={styles.DatePickerSty}
-                      mode='date'
-                      fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
-                      textColor={isDarkMode?colors.pwhite:colors.pblack}
-                      locale='zh-Hans'
-                      minimumDate={startDateByEchart}
-                      maximumDate={new Date()}
-                      date={endDateByEchart}
-                      onDateChange={setTempStartdate}
-                    />
-                    </View>
-                  <View
-                    style={{
-                      height: getHeightDp(80),
-                      flexDirection: 'row',
-                      justifyContent: 'space-around',
-                      backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-                      borderRadius: 5
-                    }}>
-                    <Button
-                      type="clear"
-                      title="取消"
-                      titleStyle={{
-                        color: colors.grey100,
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={() => {
-                        setEndOpenByEchart(false)
-                      }}
-                    />
-        
-                    <Button
-                      title="确定"
-                      type="clear"
-                      titleStyle={{
-                        color: colors.blue,
-                        fontWeight: 'bold',
-                      }}
-                      containerStyle={{ flex: 1, justifyContent: 'center' }}
-                      onPress={()=>{
-                        setEndOpenByEchart(false)
-                        setEndDateByEchart(tempStartdate)
-                        setSwState(5)
-                      }}
-        
-                    />
-                  </View>
-                  </View>
-              </Modal >
-        {/* <DatePicker
+        key='modalChartStart'
+        isVisible={startOpenByEchart}
+        statusBarTranslucent
+        deviceWidth={oPosition === 1 ? height : width}
+        deviceHeight={oPosition === 1 ? width : height}
+        onRequestClose={() => {
+          setStartOpenByEchart(false)
+        }}
+      // backdropOpacity={0.8}
+      // animationIn="zoomInDown"
+      // animationOut="zoomOutUp"
+      // animationInTiming={1000}
+      // animationOutTiming={1000}
+      // backdropTransitionInTiming={1000}
+      // backdropTransitionOutTiming={1000}
+      >
+        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
+          <View
+            style={[styles.boxTitle]}
+          >
+            <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>开始日期</Text>
+          </View >
+          < View style={{
+            //   width: '100%',
+            height: getHeightDp(280),
+            alignItems: 'center',
+            justifyContent: 'center'
+          }
+          }>
+            <DatePicker
+              key='darkdtchart1'
+              style={styles.DatePickerSty}
+              mode='date'
+              fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
+              textColor={isDarkMode ? colors.pwhite : colors.pblack}
+              locale='zh-Hans'
+              maximumDate={endDateByEchart}
+              date={startDateByEchart}
+              onDateChange={setTempStartdate}
+            />
+          </View>
+          <View
+            style={{
+              height: getHeightDp(80),
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+              backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+              borderRadius: 5
+            }}>
+            <Button
+              type="clear"
+              title="取消"
+              titleStyle={{
+                color: colors.grey100,
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setStartOpenByEchart(false)
+              }}
+            />
+
+            <Button
+              title="确定"
+              type="clear"
+              titleStyle={{
+                color: colors.blue,
+                fontWeight: 'bold',
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setStartOpenByEchart(false)
+                setStartDateByEchart(tempStartdate)
+                setSwState(5)
+              }}
+
+            />
+          </View>
+        </View>
+      </Modal >
+      <Modal
+        key='modalChartEnd'
+        statusBarTranslucent
+        deviceHeight={height}
+        isVisible={endOpenByEchart}
+        onRequestClose={() => {
+          setEndOpenByEchart(false)
+        }}
+      // backdropOpacity={0.8}
+      // animationIn="zoomInDown"
+      // animationOut="zoomOutUp"
+      // animationInTiming={1000}
+      // animationOutTiming={1000}
+      // backdropTransitionInTiming={1000}
+      // backdropTransitionOutTiming={1000}
+      >
+
+        <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>
+          <View
+            style={[styles.boxTitle]}
+          >
+            <Text style={{ fontSize: getFontDp(35), color: isDarkMode ? colors.pwhite : colors.pblack }}>结束日期</Text>
+          </View >
+          < View style={{
+            //   width: '100%',
+            height: getHeightDp(280),
+            alignItems: 'center',
+            justifyContent: 'center'
+          }
+          }>
+            <DatePicker
+              key='darkdtchart2'
+              style={styles.DatePickerSty}
+              mode='date'
+              fadeToColor={isDarkMode ? colors.dkGreyBgno : colors.pwhite}
+              textColor={isDarkMode ? colors.pwhite : colors.pblack}
+              locale='zh-Hans'
+              minimumDate={startDateByEchart}
+              maximumDate={new Date()}
+              date={endDateByEchart}
+              onDateChange={setTempStartdate}
+            />
+          </View>
+          <View
+            style={{
+              height: getHeightDp(80),
+              flexDirection: 'row',
+              justifyContent: 'space-around',
+              backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
+              borderRadius: 5
+            }}>
+            <Button
+              type="clear"
+              title="取消"
+              titleStyle={{
+                color: colors.grey100,
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setEndOpenByEchart(false)
+              }}
+            />
+
+            <Button
+              title="确定"
+              type="clear"
+              titleStyle={{
+                color: colors.blue,
+                fontWeight: 'bold',
+              }}
+              containerStyle={{ flex: 1, justifyContent: 'center' }}
+              onPress={() => {
+                setEndOpenByEchart(false)
+                setEndDateByEchart(tempStartdate)
+                setSwState(5)
+              }}
+
+            />
+          </View>
+        </View>
+      </Modal >
+      {/* <DatePicker
           modal
           mode='date'
           maximumDate={endDateByEchart}
@@ -914,7 +914,7 @@ export default (props) => {
             setStartOpenByEchart(false)
           }}
         /> */}
-        {/* <DatePicker
+      {/* <DatePicker
           modal
           mode='date'
           locale='zh-Hans'
@@ -949,45 +949,45 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  fourSelect:{ 
-     flexDirection: 'row',
-  justifyContent: 'space-between',
-  borderRadius: 15,
-  height: getHeightDp(60),
-  margin: getWidthDp(20),
-  width:getWidthDp(560),
-  alignSelf:'center'
-},
-  oneSelect:{
+  fourSelect: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderRadius: 15,
+    height: getHeightDp(60),
+    margin: getWidthDp(20),
+    width: getWidthDp(560),
+    alignSelf: 'center'
+  },
+  oneSelect: {
     borderRadius: 15,
     height: getHeightDp(60),
     alignItems: 'center',
     justifyContent: 'center',
     width: '25%'
   },
-  jcalcenter:{ justifyContent: 'center', alignItems: 'center' },
+  jcalcenter: { justifyContent: 'center', alignItems: 'center' },
   modalSty: {
     // margin: 5,
-    alignSelf:'center',
-    width:getWidthDp(700),
+    alignSelf: 'center',
+    width: getWidthDp(700),
     justifyContent: 'center',
     alignContent: 'center',
     borderRadius: 5
   },
-  tsView:{
+  tsView: {
     marginTop: getHeightDp(20),
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: '100%',
     justifyContent: 'center',
   },
-  daoView:{
+  daoView: {
     width: getWidthDp(80),
     height: getHeightDp(50),
     justifyContent: 'center',
     alignItems: 'center'
   },
-  fullView:{position:'absolute',right:getWidthDp(20),top:getHeightDp(125)},
+  fullView: { position: 'absolute', right: getWidthDp(20), top: getHeightDp(125) },
   boxTitle: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -995,19 +995,19 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(20),
   },
   DatePickerSty: {
-    width:getWidthDp(700),
+    width: getWidthDp(700),
     // height: getHeightDp(300),
     // width: getWidthDp(470),
     // marginTop: -getHeightDp(20),
     transform: [{ scale: 0.90 }],
   },
-  leftCC:{
-    flexDirection:'row',
-    alignItems:'center'
+  leftCC: {
+    flexDirection: 'row',
+    alignItems: 'center'
   },
-  centtitle:{
-    fontSize:getFontDp(30),
-    marginLeft:getWidthDp(10)
+  centtitle: {
+    fontSize: getFontDp(30),
+    marginLeft: getWidthDp(10)
   },
   yy: {
     shadowColor: "#000",
