@@ -140,6 +140,8 @@ export default (props) => {
 
   const [selectId, setSelectId] = useState(3);
   const [overSelectId, setOverSelectId] = useState(1);
+
+  const [testFlag, switchFlat] = useState(0)
   const [oPosition, setoPosition] = useState(0);
   const index = useCapsuleButton([
     '基础信息',
@@ -249,7 +251,8 @@ export default (props) => {
   }, [selectedIndex4])
   useEffect(() => {
     setSelectId(3);
-    setOverSelectId(1)
+    setOverSelectId(1);
+    switchFlat(0)
   }, [index])
   useFocusEffect(
     React.useCallback(() => {
@@ -705,9 +708,10 @@ export default (props) => {
 
       <View style={[{
         marginTop: oPosition === 0 ? 0 : -getHeightDp(30),
+        // opacity: testFlag,
         // borderBottomLeftRadius: 10,
         // borderBottomRightRadius: 10,
-        // backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
+        backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
         alignSelf: 'center',
         flex: 1,
         justifyContent: 'center',
@@ -718,21 +722,27 @@ export default (props) => {
         //  paddingBottom: getHeightDp(5),
         // marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 :  oPosition === 0 ?0:-getHeightDp(30),
       },]}>
-        {xaxis.length === 0 ? <View style={{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' }}>
+        {(Array.isArray(xaxis) && xaxis.length === 0) ? <View style={{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' }}>
           <Text style={{ color: colors.greyOutline }}>暂无数据</Text></View> : null}
-        <Echarts
-          oPosition={oPosition}
-          color={selectId === 3 ? ['#379aff', '#fedd44'] : ['#39d5ad', '#ff6302']}
-          legendData={selectId === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']}
-          name={selectId === 3 ? 'W' : "℃"}
-          xaxis={xaxis}
-          yaxis1={yaxis1}
-          yaxis2={yaxis2}
-          powStartDateByEchart={powStartDateByEchart}
-          powEndDateByEchart={powEndDateByEchart}
-          tempStartDateByEchart={tempStartDateByEchart}
-          tempEndDateByEchart={tempEndDateByEchart}
-        />
+        {testFlag ? null : <View style={{ position: 'absolute', zIndex: 1000, alignItems: 'center', width: '100%' }}>
+          <Text style={{ color: isDarkMode ? colors.greyOutline : colors.grey1 }}>图表加载中...</Text></View>}
+        <View style={{ flex: 1, opacity: testFlag, }}>
+          <Echarts
+            switchFlat={switchFlat}
+            oPosition={oPosition}
+            color={selectId === 3 ? ['#379aff', '#fedd44'] : ['#39d5ad', '#ff6302']}
+            legendData={selectId === 3 ? ['平均功耗', '峰值功耗'] : ['设备外温度', '设备内温度']}
+            name={selectId === 3 ? 'W' : "℃"}
+            xaxis={xaxis}
+            yaxis1={yaxis1}
+            yaxis2={yaxis2}
+            powStartDateByEchart={powStartDateByEchart}
+            powEndDateByEchart={powEndDateByEchart}
+            tempStartDateByEchart={tempStartDateByEchart}
+            tempEndDateByEchart={tempEndDateByEchart}
+          />
+        </View>
+
       </View>
       <Modal
         key='modalChartStart'

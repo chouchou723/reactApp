@@ -4,6 +4,7 @@ import { useDarkMode } from 'react-native-dynamic';
 import { colors } from '@config'
 
 const Echarts = ({
+  switchFlat = () => { },
   oPosition = 0,
   xaxis = [],
   yaxis1 = [],
@@ -83,13 +84,13 @@ const Echarts = ({
       data: xaxis.map((value, index) => {
         let l = xaxis.length - 1;
         if (value.length > 10) {
-        //   if (index !== 0 && index !== l) {
-            // return value.slice(11, 16)
-        //   } else {
-            return value.split(' ')[1] + '\n' + value.split(' ')[0];
-        //   }
+          //   if (index !== 0 && index !== l) {
+          // return value.slice(11, 16)
+          //   } else {
+          return value.split(' ')[1] + '\n' + value.split(' ')[0];
+          //   }
         } else {
-          return  value.split('-')[1]+'-'+value.split('-')[2]+'\n' +value.split('-')[0] ;
+          return value.split('-')[1] + '-' + value.split('-')[2] + '\n' + value.split('-')[0];
         }
       }),
 
@@ -232,6 +233,11 @@ const Echarts = ({
       ref={echartRef}
       option={option}
       backgroundColor={isDarkMode ? colors.greytiem : colors.pwhite}
+      onLoadEnd={() => {
+        setTimeout(() => {
+          switchFlat(1)
+        }, 100);
+      }}
     // WebView=> style={{ backgroundColor: this.props.backgroundColor }}
     />
   </>
