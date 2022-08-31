@@ -155,7 +155,7 @@ const Echarts = ({
       {
         name: legendData[0],
         type: 'line',
-        stack: 'Total',
+        // stack: 'Total',
         data: yaxis1,
         areaStyle: {
           color: {
@@ -176,7 +176,7 @@ const Echarts = ({
       {
         name: legendData[1],
         type: 'line',
-        stack: 'Total',
+        // stack: 'Total',
         data: yaxis2,
         areaStyle: {
         //   opacity: 0.6,
@@ -199,6 +199,7 @@ const Echarts = ({
   };
 
   useEffect(() => {
+    console.log(name,120)
     // setTimeout(() => {
       if (echartRef.current?.setOption) {
         echartRef.current.setOption(option);
@@ -212,12 +213,12 @@ const Echarts = ({
     yaxis1,
     yaxis2,
     legendData,
-    color,
-    name,
-    powStartDateByEchart,
-    powEndDateByEchart,
-    tempStartDateByEchart,
-    tempEndDateByEchart,
+    // color,
+    // name,
+    // powStartDateByEchart,
+    // powEndDateByEchart,
+    // tempStartDateByEchart,
+    // tempEndDateByEchart,
     isDarkMode,
   ])
 

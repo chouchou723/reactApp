@@ -247,6 +247,10 @@ export default (props) => {
         setTempEndDateByEchart(selectDate[selectedIndex4][1])
     }
   }, [selectedIndex4])
+  useEffect(()=>{
+    setSelectId(3);
+    setOverSelectId(1)
+  },[index])
   useFocusEffect(
     React.useCallback(() => {
     //    console.log(9090)
@@ -535,7 +539,6 @@ export default (props) => {
     </>)
 
   } else if (index === 2) {
-
     const setStartOpenByEchart = selectId === 3 ? setPowStartOpenByEchart : setTempStartOpenByEchart
     const setEndOpenByEchart = selectId === 3 ? setPowEndOpenByEchart : setTempEndOpenByEchart
 
