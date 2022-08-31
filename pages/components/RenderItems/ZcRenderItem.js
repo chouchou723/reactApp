@@ -14,20 +14,32 @@ import { navigate } from '../../../RootNavigation';
 
 export default (renderProps,isDarkMode,index) => {
     // const isDarkMode = useDarkMode()
-  const { deviceName, ip, serialNum, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
+  const { deviceName, ip, serialNum, assetStatus,manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
 
   const colorList = {
-      1: '#229efd',
-      2: '#6863fb',
-    3: '#1fd0a2',
-    4: '#ffc801',
-    5: '#e80000',
-    6: '#ff6106',
-    7: '#d65683',
-    8: '#aeb4b9',
+    //   1: '#229efd',
+    //   2: '#6863fb',
+    // 3: '#1fd0a2',
+    // 4: '#ffc801',
+    // 5: '#e80000',
+    // 6: '#ff6106',
+    // 7: '#d65683',
+    // 8: '#aeb4b9',
+    'receive':'#229efd',
+    'reserve':'#6863fb',
+    'onShelf':'#1fd0a2',
+    'offShelf':'#ffc801',
+    'emigrate':'#e80000',
   }
-  const dt = deviceType.split('-')[0];
-  const color = colorList[dt]
+  const assetText = {
+    'receive':'已接收',
+    'reserve':'已入库',
+    'onShelf':'已上架',
+    'offShelf':'已下架',
+    'emigrate':'已迁出',
+  }
+//   const dt = deviceType.split('-')[0];
+  const color = colorList[assetStatus]
   return (
       <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite,marginTop:index===0?getHeightDp(10):getHeightDp(25)}]}>
           <TouchableOpacity
@@ -38,13 +50,14 @@ export default (renderProps,isDarkMode,index) => {
           <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
             {deviceName}
           </Text>
-          <Text style={[styles.deviceTypeTitle, { color: color, borderColor: color }]}>{joinDeviceType?.split('-')[0]}</Text>
+          <Text style={[styles.deviceTypeTitle, { color: color, borderColor: color }]}>{assetText[assetStatus]}</Text>
         </View>
         <Card.Divider style={styles.divider} />
         <View>
           {[
             { name: 'IP', value: ip || '暂无' },
             { name: '序列号', value: serialNum || '暂无' },
+            { name: '设备类型', value: joinDeviceType || '暂无' },
             { name: '厂商', value: manufacturer || '暂无' },
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) => <View style={styles.itemView} key={index + 'zcrit'}>

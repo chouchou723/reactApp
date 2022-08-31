@@ -245,6 +245,7 @@ function Login(props) {
           roleName: res?.data?.user?.roleName,
           phone: res?.data?.user?.phone,
           mail: res?.data?.user?.mail,
+          domainType:res.data.user.domainType,
           color: 'feishu' + (Math.floor(Math.random() * 12) + 1)
         }
       ))
@@ -317,7 +318,7 @@ function Login(props) {
 
       <View style={styles.containerBody}>
         <Image source={require('./images/bg.png')} style={styles.style_image} />
-        <Text style={styles.title}>HALO</Text>
+        <Text style={styles.title}>掌上智维</Text>
         <View style={{ height: getHeightDp(500) }} >
           <View style={styles.containerMain}>
             <Input
@@ -414,6 +415,11 @@ function Login(props) {
         animationOutTiming={1000}
         backdropTransitionInTiming={1000}
         backdropTransitionOutTiming={1000}
+        onRequestClose={() => {
+            setIsVisible(false);
+            initIpPort();
+            Keyboard.dismiss();
+        }}
       >
 
         <View style={[styles.modalSty, { backgroundColor: isDarkMode ? colors.dkGreyBgno : colors.pwhite }]}>

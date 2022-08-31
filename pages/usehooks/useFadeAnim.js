@@ -21,13 +21,13 @@ const useFadeAnim = (isOpen, resetValue) => {
                 useNativeDriver: false
             }).start();
         }
-        const fadeH = (v, t) => {
-            Animated.timing(heightAnim, {
-                toValue: v,
-                duration: t,
-                useNativeDriver: false
-            }).start();
-        }
+        // const fadeH = (v, t) => {
+        //     Animated.timing(heightAnim, {
+        //         toValue: v,
+        //         duration: t,
+        //         useNativeDriver: false
+        //     }).start();
+        // }
         const fadeOpacity = (v, t) => {
             Animated.timing(opacityAnim, {
                 toValue: v,
@@ -37,11 +37,11 @@ const useFadeAnim = (isOpen, resetValue) => {
         }
         if (isOpen) {
             fadeOpacity(1, 100)
-            fadeH(height * 0.5, 500)
+            // fadeH(height * 0.5, 500)
             fade(getHeightDp(60), 500)
         } else {
             fadeOpacity(0, 100)
-            fadeH(0, 500)
+            // fadeH(0, 500)
             fade(-height, 500)
         }
 

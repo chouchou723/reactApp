@@ -48,7 +48,7 @@ export default ({
             <Icon
               name={isOpen ? 'caret-up': 'caret-down'}
               size={getFontDp(24)}
-              color={colors.grey500}
+              color={isDarkMode?colors.pwhite:colors.grey500}
             />
           }
         </View>

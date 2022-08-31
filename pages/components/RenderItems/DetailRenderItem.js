@@ -19,11 +19,11 @@ const showString = (value) => {
   return value
 }
 
-export default ({ data = [] }) => {
+export default ({ data = [] ,type=''}) => {
   const isDarkMode = useDarkMode()
 
   return (
-    <View style={[styles.container, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9, }]}>
+    <View style={[!type?styles.container:styles.container1, !type?{ backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9}:{}]}>
       {data.map(({ name, value, color = '', titleColor = '' }, index) =>
         <View
           key={'zzdl' + index}
@@ -51,8 +51,10 @@ export default ({ data = [] }) => {
 
 const styles = StyleSheet.create({
   container: {
-
     margin: getHeightDp(30),
     borderRadius: 10
+  },
+  container1:{
+    marginBottom:getHeightDp(20)
   }
 })

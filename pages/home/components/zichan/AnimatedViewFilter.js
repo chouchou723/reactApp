@@ -72,7 +72,7 @@ export default forwardRef(({
     locationRef.current.handelSetState(conditions.location || {})
   }
 
-  const { heightAnim, fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
+  const {  fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
     //
@@ -110,7 +110,7 @@ export default forwardRef(({
         <View>
           <Animated.ScrollView
             ref={scrollRef}
-            style={{ height: heightAnim }}
+            style={{ height: height*0.55 }}
           >
             <View style={styles.container}>
 

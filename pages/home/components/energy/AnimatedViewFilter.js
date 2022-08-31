@@ -40,7 +40,7 @@ export default forwardRef(({
     deviceTypeRef.current.handelSetState(conditions.deviceType || {})
   }
 
-  const { heightAnim, fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
+  const {  fadeAnim, scrollRef, opacityAnim } = useFadeAnim(isOpen, resetValue)
 
   const handleSubmit = () => {
     conditions.manufacturer = manufacturerRef.current.handleGetState()
@@ -75,7 +75,7 @@ export default forwardRef(({
         <View>
           <Animated.ScrollView
             ref={scrollRef}
-            style={{ height: heightAnim }}
+            style={{ height: height*0.55 }}
           >
             <View style={styles.container}>
 
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     flex: 1,
-    marginTop: getHeightDp(80),
+    marginTop: getHeightDp(40),
     height: getHeightDp(90)
   },
   resetView: {

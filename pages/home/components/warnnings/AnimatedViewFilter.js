@@ -77,7 +77,8 @@ export default forwardRef(({
         <View>
           <Animated.ScrollView
             ref={scrollRef}
-            style={{ height: heightAnim }}
+            style={{ height: height*0.62 }}
+           
           >
             <View style={styles.container}>
               <RadioPicker
@@ -87,7 +88,7 @@ export default forwardRef(({
                 { name: "警告", id: 'Warning' },
                 { name: "轻微", id: 'Minor' }]}
               />
-
+           
               <View style={styles.deviceTypeView}>
                 <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
                 <Icon

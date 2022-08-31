@@ -9,7 +9,7 @@ import Modal from 'react-native-modal';
 import { CascadePicker } from "react-native-slidepicker";
 import { colors } from '@config';
 import { getFontDp, getHeightDp, getWidthDp } from '@size';
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get('screen');
 import { useDarkMode } from 'react-native-dynamic';
 
 const CascadePickerCom = ({
@@ -25,7 +25,8 @@ const CascadePickerCom = ({
     <Modal
       style={styles.modalSty}
       testID={'modal'}
-
+// statusBarTranslucent
+// deviceHeight={height}
       backdropTransitionInTiming={500}
       backdropTransitionOutTiming={0}
       isVisible={modalVisible}
@@ -53,7 +54,7 @@ const CascadePickerCom = ({
                 activeBgColor:isDarkMode?colors.dkGreyBg: colors.grey5,
                 activeFontColor:isDarkMode?colors.feishu1: colors.primary2,
                 normalBgColor: isDarkMode?colors.dkGreyBg:colors.pwhite,
-                normalFontColor:isDarkMode?colors.pwhite: colors.grey2,
+                normalFontColor:isDarkMode?colors.pwhite: colors.grey2
             }}
             headOptions={{
               cancelText: '取消',
@@ -72,9 +73,9 @@ export default CascadePickerCom
 
 const styles = StyleSheet.create({
   modalSty: {
-    flex: 1,
+    // flex: 1,
     margin: 0,
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   },
   touchableWithoutFeedbackView: {
     position: 'absolute',
@@ -87,7 +88,7 @@ const styles = StyleSheet.create({
    
     height: getHeightDp(500),
     paddingLeft: getWidthDp(20),
-    paddingRight: getWidthDp(20)
+    paddingRight: getWidthDp(20),
   },
   confirmStyle: {
     color: colors.primary

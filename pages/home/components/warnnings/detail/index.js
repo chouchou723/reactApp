@@ -201,7 +201,8 @@ export default (props) => {
             transparent={true}
             visible={modalVisible}
             onRequestClose={() => {
-              setModalVisible(!modalVisible);
+                onChangeText('')
+                setModalVisible(false)
             }}
           >
             <View style={{ flex: 1, paddingTop: platform === 'ios' ? top : 0, }}>
@@ -214,7 +215,7 @@ export default (props) => {
                     type="clear"
                     titleStyle={{ color: colors.feishu1, fontWeight: 'bold', fontSize: getFontDp(30) }}
                     onPress={() => submitProcess()}
-                    title="确定"
+                    title="保存"
                   />
                 }
                 centerComponent={

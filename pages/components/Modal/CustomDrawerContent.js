@@ -22,7 +22,7 @@ import { useDarkMode } from 'react-native-dynamic';
 
 export default (props) => {
   const navigation = useNavigation();
-  const [userInfo, setUserInfo] = useState({ userName: 'N/A', roleName: '', color: 'feishu1' })
+  const [userInfo, setUserInfo] = useState({ userName: 'N/A', roleName: '', color: 'feishu1',domainType:'HALO' })
   const isDrawerOpen = useDrawerStatus()
   const isDarkMode = useDarkMode()
 
@@ -68,7 +68,7 @@ export default (props) => {
               系统设置
             </Text>
           </View>
-          <DrawerItem
+          {userInfo.domainType==='HALO'?  <DrawerItem
             label="修改密码"
             labelStyle={{ color: isDarkMode ? colors.pwhite : colors.grey500 }}
             icon={() => {
@@ -82,7 +82,8 @@ export default (props) => {
               navigation.navigate('EditPwd')
             }}
           >
-          </DrawerItem>
+          </DrawerItem>:null}
+        
           <DrawerItem
             label="关于程序"
             labelStyle={{ color: isDarkMode ? colors.pwhite : colors.grey500 }}

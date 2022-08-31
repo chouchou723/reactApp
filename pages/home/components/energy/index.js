@@ -159,7 +159,7 @@ export default ({ navigation }) => {
         }
       }
 
-      LoadingUtil.showLoading('监测更新中...')
+      LoadingUtil.showLoading('能耗更新中...')
       const res = await fetchApi({ url })
 
       LoadingUtil.dismissLoading();

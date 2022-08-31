@@ -33,48 +33,50 @@ export default (renderProps, isDarkMode, index) => {
   // const netStatus = policyArray.length === 0 ? 'unknown' : monitState === 0 ? 'offline' : 'online';
   // const powerStatus = policyArray.length === 0 ? 'off' : powerState === 0 ? 'off' : 'on';
   // const monitorStat = policyArray.length === 0 ? 'out' : authenticationState === 1 ? 'out' : 'in'
-  const textColorList = {
-    'unknown': colors.grey3,
-    'offline': colors.critical,
-    'online': colors.ok,
-    'on': colors.ok,
-    'off': colors.grey3,
-    'out': colors.critical,
-    'in': colors.ok,
-  }
-  const textMap = {
-    'unknown': '未知',
-    'offline': '离线',
-    'online': '在线',
-    'off': '关闭',
-    'on': '开启',
-    'out': '已脱管',
-    'in': '监测中'
-  }
+//   const textColorList = {
+//     'unknown': colors.grey3,
+//     'offline': colors.critical,
+//     'online': colors.ok,
+//     'on': colors.ok,
+//     'off': colors.grey3,
+//     'out': colors.critical,
+//     'in': colors.ok,
+//   }
+//   const textMap = {
+//     'unknown': '未知',
+//     'offline': '离线',
+//     'online': '在线',
+//     'off': '关闭',
+//     'on': '开启',
+//     'out': '已脱管',
+//     'in': '监测中'
+//   }
   return (
     <Card
       containerStyle={{
         borderRadius: 10, elevation: 5, borderWidth: 0,
         backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-        marginTop: index === 0 ? getHeightDp(10) : getHeightDp(25)
+        marginTop: index === 0 ? getHeightDp(10) : getHeightDp(25),
+        paddingBottom:getHeightDp(15),
+        paddingTop:getHeightDp(15),
       }}>
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={() => navigate('energyDetails', { id: guid, deviceType: deviceType })}>
         <View
           style={{
-            marginBottom: getHeightDp(20),
+            marginBottom: getHeightDp(10),
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
           <Text numberOfLines={1} style={[styles.deviceNameText, { color: isDarkMode ? colors.pwhite : colors.grey200, }]}>
             {deviceName}
           </Text>
-          <MaterialCommunityIcons
+          {/* <MaterialCommunityIcons
             name={healthStatus === 'OK' ? "mood" : 'mood-bad'}
             size={getFontDp(40)}
             color={healthStatus === 'OK' ? colors.ok : colors.critical}
-          />
+          /> */}
         </View>
         <Card.Divider style={styles.divider} />
 
@@ -100,12 +102,12 @@ export default (renderProps, isDarkMode, index) => {
           </View> */}
           <View style={styles.statusPartView1}>
             <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>当前功耗:</Text>
-            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{currentPowerConsumption ? currentPowerConsumption + 'W' : '-'}</Text>
+            <Text style={[styles.textColor1, { color: colors.fengzhi }]}>{currentPowerConsumption ? currentPowerConsumption + 'W' : '-'}</Text>
 
           </View>
           <View style={styles.statusPartView}>
             <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>当前温度:</Text>
-            <Text style={[styles.textColor1, { color: colors.grey3 }]}>{avgTemp ? avgTemp + '°C' : '-'}</Text>
+            <Text style={[styles.textColor1, { color: colors.inlet }]}>{avgTemp ? avgTemp + '°C' : '-'}</Text>
           </View>
         </View>
       </TouchableOpacity>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
-  StyleSheet,
+  StyleSheet,Dimensions
 } from 'react-native';
 import {
   Button,
@@ -10,7 +10,7 @@ import {
 import Modal from "react-native-modal";
 import { colors } from '@config'
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
-
+const { height } = Dimensions.get('screen');
 export default class ConfirmModal extends React.Component {
   constructor(props) {
     super(props);
@@ -47,6 +47,8 @@ export default class ConfirmModal extends React.Component {
     return (
       <Modal
         testID={'modal'}
+        statusBarTranslucent
+        deviceHeight={height}
         isVisible={this.state.isVisible}
         animationIn="zoomInDown"
         animationOut="zoomOutUp"
@@ -54,6 +56,9 @@ export default class ConfirmModal extends React.Component {
         animationOutTiming={100}
         backdropTransitionInTiming={1000}
         backdropTransitionOutTiming={10}
+        onRequestClose={() => {
+            this.closeModal()
+        }}
       >
         <View style={[styles.modalSty, { backgroundColor: this.state.theme ? colors.dkGreyBgno : colors.pwhite }]}>
           <View

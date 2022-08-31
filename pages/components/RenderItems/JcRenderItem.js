@@ -41,14 +41,16 @@ export default (renderProps, isDarkMode,index) => {
       containerStyle={{
         borderRadius: 10, elevation: 5, borderWidth: 0,
         backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
-        marginTop:index===0?getHeightDp(10):getHeightDp(25)
+        marginTop:index===0?getHeightDp(10):getHeightDp(25),
+        paddingBottom:getHeightDp(15),
+        paddingTop:getHeightDp(15),
       }}>
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={() => navigate('deviceDetails', { id: guid, deviceType: deviceType })}>
         <View
           style={{
-            marginBottom: getHeightDp(20),
+            marginBottom: getHeightDp(10),
             flexDirection: 'row',
             justifyContent: 'space-between'
           }}>
@@ -77,7 +79,7 @@ export default (renderProps, isDarkMode,index) => {
             </View>
           )}
         </View>
-        <Card.Divider style={styles.divider1} />
+        <Card.Divider style={styles.divider1} /> 
         <View style={styles.statusView}>
         <View style={styles.statusPartView1}>
             <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>监测:</Text>

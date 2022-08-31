@@ -312,14 +312,16 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
 
       <Overlay
         isVisible={visible}
-        onBackdropPress={toggleOverlay}
+        statusBarTranslucent
+        // onBackdropPress={toggleOverlay}
+        backdropStyle={{backgroundColor:colors.dkGreyBg}}
         overlayStyle={[{
           padding: 0,
           backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite,
           paddingBottom: getHeightDp(40),
 
         },
-        global.os == "ios" ? { marginTop: -getHeightDp(300) } : {}
+        global.os == "ios" ? { marginTop: -getHeightDp(300) } : {marginTop: -getHeightDp(100)}
         ]}
       >
         <View style={[styles.operationView,
@@ -336,7 +338,7 @@ export default function SwipeListViewCom({ guid, setRefreshurl }) {
           />
           <Text style={{ color: isDarkMode ? colors.pwhite : colors.pblack, fontSize: getFontDp(34) }}>处理方案</Text>
           <Button
-            title="确认"
+            title="保存"
             type="clear"
             onPress={handleOk}
             titleStyle={[{ fontSize: getFontDp(30), color: colors.feishu1, fontWeight: 'bold' }]}

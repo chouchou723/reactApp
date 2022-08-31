@@ -2,12 +2,15 @@ import { DynamicValue } from 'react-native-dynamic'
 
 // const backgroundColor = new DynamicValue('white', 'black')
 export default {
+    fengzhi:'#39d5ad',
+    inlet:'#ff6302',
   primary: '#397af8',
   primary1: '#4d86f7',
   primary2: '#6296f9',
   secondary: '#8F0CE8',
   secondary2: '#00B233',
   secondary3: '#00FF48',
+  greytiem:'#1e1e1e',
   grey1: '#43484d',
   grey2: '#5e6977',
   pgrey2: '#5e6977',
@@ -19,7 +22,7 @@ export default {
   greyheader: '#121212',
   dkGreyBg: '#232323d9',
   dkGreyBgno: '#232323',
-  bgwhitep9: '#ffffff7a',
+  bgwhitep9: '#ffffffbf',
   greyOutline: '#cbd2d9',
   greyBlack: '#4c4c4c',
   defaultGrey: '#f2f2f2',

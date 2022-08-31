@@ -8,20 +8,23 @@ import { useCallback } from 'react';
 import { getHeightDp, getWidthDp } from '@size';
 import { WaterMarkViewCom } from '@components'
 import { colors } from '@config'
+import {  useDarkMode } from 'react-native-dynamic';
 
 const Tab = createMaterialTopTabNavigator();
 
 const TabNavigator = ({ titleItem, renderItem }) => {
+  const isDarkMode = useDarkMode()
+
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarPressColor: colors.grey50,
+        tabBarPressColor: isDarkMode?colors.dkGreyBgno:colors.grey50,
         tabBarStyle: {
           borderBottomWidth: 0,
           elevation: 0,
         },
         tabBarItemStyle: {
-          width: titleItem.length === 1 ? getWidthDp(300) : titleItem.length === 3 ? getWidthDp(250) : getWidthDp(220),
+          width: titleItem.length === 1 ? getWidthDp(300) :titleItem.length === 2 ? getWidthDp(375) : titleItem.length === 3 ? getWidthDp(250) : getWidthDp(220),
         },
         tabBarScrollEnabled: true
       }}
