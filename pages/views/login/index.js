@@ -523,7 +523,7 @@ function Login(props) {
                 }}
                 keyboardType="numeric"
                 onSubmitEditing={submitIp}
-                maxLength={4}
+                maxLength={5}
                 // style={styles.text_input}  http://172.16.5.27:5001
                 placeholder={'端口'}
                 placeholderTextColor={isDarkMode ? colors.grey200 : colors.grey100}
