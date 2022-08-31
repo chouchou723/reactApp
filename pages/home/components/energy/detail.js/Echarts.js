@@ -212,6 +212,7 @@ const Echarts = ({
     yaxis1,
     yaxis2,
     legendData,
+    color,
     name,
     powStartDateByEchart,
     powEndDateByEchart,

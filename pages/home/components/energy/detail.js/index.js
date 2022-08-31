@@ -5,7 +5,8 @@ import {
   Dimensions,
   TouchableOpacity,
   useWindowDimensions,BackHandler,
-  StatusBar
+  StatusBar,
+  Platform
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
@@ -573,9 +574,9 @@ export default (props) => {
           marginTop:oPosition === 0 ?getHeightDp(30):0,
         //   marginVertical: oPosition === 0 ? getHeightDp(30) : getHeightDp(20),
           alignSelf: 'center',
-          borderRadius: 10
+          borderTopLeftRadius: 10,
+          borderTopRightRadius: 10,
         }]}>
-      
         {oPosition === 0 ?
          <SelectButtonGroup
          selectedIndex={swState}
@@ -601,12 +602,12 @@ export default (props) => {
             name="expand-outline"
             onPress={
               () => {
-                Orientation.lockToLandscape()
                 setTimeout(() => {
                     StatusBar.setHidden(true)
+                  Orientation.lockToLandscape()
                   navigation.setOptions({ headerShown: false })
                   setoPosition(1)
-                }, 100)
+                }, 500)
               }
             }
           /> : null}
@@ -687,7 +688,6 @@ export default (props) => {
               // marginTop: oPosition === 0 ? 0 : getHeightDp(60),
               borderBottomWidth: 0,
               elevation: 0,
-
             },
             tabBarItemStyle: {
               width: windowWidth * 0.5
@@ -700,7 +700,6 @@ export default (props) => {
         </Tab.Navigator>
       </View>
 
-
       <View style={[{
        marginTop: oPosition === 0 ?0:-getHeightDp(30),
         // borderBottomLeftRadius: 10,
@@ -712,6 +711,9 @@ export default (props) => {
         // height: oPosition === 0 ? getHeightDp(650) : getWidthDp(400),
         width:  oPosition === 0 ? width*0.91 : height,
         // paddingBottom: getHeightDp(5)
+
+        //  paddingBottom: getHeightDp(5),
+        marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 : 0
       },]}>
    {xaxis.length===0 ? <Text style={{ position: 'absolute',color:colors.greyOutline, zIndex:1000,left: oPosition === 0 ? width*0.4 : height*0.5 }}>暂无数据</Text> : null}
         <Echarts
