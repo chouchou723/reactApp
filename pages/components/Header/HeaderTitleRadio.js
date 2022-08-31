@@ -14,7 +14,7 @@ function* sortFun() {
   while (true) {
     yield 'DESC'
     yield 'ASC'
-    yield undefined
+    // yield undefined
   }
 }
 
