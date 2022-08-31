@@ -701,7 +701,7 @@ export default (props) => {
       </View>
 
       <View style={[{
-       marginTop: oPosition === 0 ?0:-getHeightDp(30),
+    //    marginTop: oPosition === 0 ?0:-getHeightDp(30),
         // borderBottomLeftRadius: 10,
         // borderBottomRightRadius: 10,
         // backgroundColor: isDarkMode ? colors.dkGreyBg : colors.bgwhitep9,
@@ -713,7 +713,7 @@ export default (props) => {
         // paddingBottom: getHeightDp(5)
 
         //  paddingBottom: getHeightDp(5),
-        marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 : 0
+        marginTop: Platform.OS === 'ios' ? oPosition === 0 ? -getHeightDp(4) : 0 :  oPosition === 0 ?0:-getHeightDp(30),
       },]}>
    {xaxis.length===0 ? <Text style={{ position: 'absolute',color:colors.greyOutline, zIndex:1000,left: oPosition === 0 ? width*0.4 : height*0.5 }}>暂无数据</Text> : null}
         <Echarts
