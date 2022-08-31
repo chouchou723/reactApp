@@ -20,7 +20,7 @@ import { getWidthDp, getHeightDp, getFontDp } from '@size';
 import { DynamicStyleSheet, useDynamicValue, useDarkMode } from 'react-native-dynamic';
 import DatePicker from 'react-native-date-picker'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import Orientation from 'react-native-orientation';
+import Orientation from 'react-native-orientation-locker';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { fetchApi } from '@utils'
 import { useRef } from 'react';
