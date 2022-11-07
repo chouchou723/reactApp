@@ -43,7 +43,6 @@ export default (props) => {
   const baseRef = useRef(null)
 
   const [isrefresh, setIsrefresh] = useState(false)
-  const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(1)
 
   const clearState = () => {
     setFilterNum(0)
@@ -73,60 +72,6 @@ export default (props) => {
 
   const list3 = useFetchHooks(`/dataCenter/queryDataCenterTreeByRole`, [])
   const dataCenterTreeCascade = getList(list3, [], 'dc')
-
-  // const handleSearchRefresh = (init) => {//手动刷新用
-  //   const getData = async () => {
-  //     const { manufacturer, deviceType, assetStatus, location } = conditionRef.current
-
-  //     const [{ id: manufacturerId }, { name: productName }] = manufacturer || [{ id: undefined }, { name: undefined }]
-
-  //     const [{ id: gid }, { id: fid }, { id: pid }] = location || [{ id: undefined }, { id: undefined }, { id: undefined }]
-
-  //     let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : page}`
-
-  //     if (createType !== undefined) {
-  //       url += `&createType=${createType}`
-  //     }
-  //     if (manufacturerId !== undefined) {
-  //       url += `&manufacturerId=${manufacturerId}`
-  //     }
-  //     if (productName !== undefined) {
-  //       url += `&productName=${productName}`
-  //     }
-  //     if (assetStatus !== undefined) {
-  //       url += `&assetStatus=${assetStatus}`
-  //     }
-  //     if (gid !== undefined) {
-  //       url += `&gid=${gid}`
-  //     }
-  //     if (fid !== undefined) {
-  //       url += `&fid=${fid}`
-  //     }
-  //     if (pid !== undefined) {
-  //       url += `&pid=${pid}`
-  //     }
-  //     if (deviceType !== undefined) {
-  //       const deviceTypeList = deviceType.filter(item => item?.name)
-  //       if (deviceTypeList.length > 0) {
-  //         url += `&deviceType=${deviceTypeList.map(item => item.id).join('-')}`
-  //       }
-  //     }
-  //     console.log('url', url)
-  //     LoadingUtil.showLoading('资产更新中...')
-  //     const res = await fetchApi({ url })
-  //     setTimeout(() => {
-  //       setCount(res.count)
-  //       setData(init ? res.data : [...data, ...res.data])
-  //       setShowFoot(0)
-  //       setPage(init ? 1 : page)
-  //       LoadingUtil.dismissLoading();
-  //     }, 1000);
-
-  //     setIsrefresh(false)
-  //   }
-  //   getData()
-  // }
-
 
   const handleSearch = (init, isSetTimeout = false) => {
     const getData = async () => {

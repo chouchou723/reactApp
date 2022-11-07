@@ -39,9 +39,9 @@ const ConfigDetails = ({ info = {} }) => {
 
   const tabItem = info.deviceType.indexOf('2') === 0 ? netDevice : (info.protocolType === 'ipmi' || info.redfishVersion || info.deviceType.indexOf('1') === 0) ? server :
     (info.deviceType.indexOf('3') === 0 && info.deviceType !== '3-14-16') ? storage : [];
- 
-  if (((info.protocolType === 'ipmi' || info.redfishVersion || info.deviceType.indexOf('1') === 0)&&Object.keys(serverData).length === 0)||
-  ((info.deviceType.indexOf('2') === 0&&netDeviceData.length === 0))||((info.deviceType.indexOf('3') === 0 && info.deviceType !== '3-14-16')&&Object.keys(storageData).length === 0)){
+
+  if (((info.protocolType === 'ipmi' || info.redfishVersion || info.deviceType.indexOf('1') === 0) && Object.keys(serverData).length === 0) ||
+    ((info.deviceType.indexOf('2') === 0 && netDeviceData.length === 0)) || ((info.deviceType.indexOf('3') === 0 && info.deviceType !== '3-14-16') && Object.keys(storageData).length === 0)) {
     return null
   }
 
@@ -52,7 +52,9 @@ const ConfigDetails = ({ info = {} }) => {
       titleItem={tabItem}
       renderItem={
         (data, key) => {
-          return <WaterMarkViewCom><ConfigRenderItem key={key} data={data} tabtype={key} /></WaterMarkViewCom>
+          return <WaterMarkViewCom>
+            <ConfigRenderItem key={key} data={data} tabtype={key} />
+          </WaterMarkViewCom>
         }}
     />)
     :

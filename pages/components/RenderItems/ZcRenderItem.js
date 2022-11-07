@@ -12,9 +12,10 @@ import { colors } from '@config';
 import { getHeightDp, getWidthDp, getFontDp } from '@size';
 import { navigate } from '../../../RootNavigation';
 
-export default (renderProps,isDarkMode,index) => {
-    // const isDarkMode = useDarkMode()
-  const { deviceName, ip, serialNum, assetStatus,manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
+export default (renderProps, isDarkMode, index, queryExtensionField) => {
+
+  // const isDarkMode = useDarkMode()
+  const { deviceName, ip, serialNum, assetStatus, manufacturer, productName, deviceType, joinDeviceType, guid } = renderProps;
 
   const colorList = {
     //   1: '#229efd',
@@ -25,29 +26,29 @@ export default (renderProps,isDarkMode,index) => {
     // 6: '#ff6106',
     // 7: '#d65683',
     // 8: '#aeb4b9',
-    'receive':'#229efd',
-    'reserve':'#6863fb',
-    'onShelf':'#1fd0a2',
-    'offShelf':'#ffc801',
-    'emigrate':'#e80000',
+    'receive': '#229efd',
+    'reserve': '#6863fb',
+    'onShelf': '#1fd0a2',
+    'offShelf': '#ffc801',
+    'emigrate': '#e80000',
   }
   const assetText = {
-    'receive':'已接收',
-    'reserve':'已入库',
-    'onShelf':'已上架',
-    'offShelf':'已下架',
-    'emigrate':'已迁出',
+    'receive': '已接收',
+    'reserve': '已入库',
+    'onShelf': '已上架',
+    'offShelf': '已下架',
+    'emigrate': '已迁出',
   }
-//   const dt = deviceType.split('-')[0];
+  //   const dt = deviceType.split('-')[0];
   const color = colorList[assetStatus]
   return (
-      <Card containerStyle={[styles.cardTitle,{backgroundColor:isDarkMode?colors.dkGreyBg:colors.pwhite,marginTop:index===0?getHeightDp(10):getHeightDp(25)}]}>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => navigate('zichan_details', { guid: guid })}>
+    <Card containerStyle={[styles.cardTitle, { backgroundColor: isDarkMode ? colors.dkGreyBg : colors.pwhite, marginTop: index === 0 ? getHeightDp(10) : getHeightDp(25) }]}>
+      <TouchableOpacity
+        activeOpacity={0.6}
+        onPress={() => navigate('zichan_details', { guid: guid })}>
         <View
           style={styles.title}>
-          <Text numberOfLines={1} style={[styles.deviceNameText,{ color:isDarkMode?colors.pwhite: colors.grey200,}]}>
+          <Text numberOfLines={1} style={[styles.deviceNameText, { color: isDarkMode ? colors.pwhite : colors.grey200, }]}>
             {deviceName}
           </Text>
           <Text style={[styles.deviceTypeTitle, { color: color, borderColor: color }]}>{assetText[assetStatus]}</Text>
@@ -62,20 +63,21 @@ export default (renderProps,isDarkMode,index) => {
             { name: '型号', value: productName || '暂无' },
           ].map(({ name, value }, index) => <View style={styles.itemView} key={index + 'zcrit'}>
 
-            <Text style={[styles.textColor,{ color:isDarkMode?colors.pwhite: colors.grey500,}]}>{name}:</Text>
-            <Text style={[styles.labelColor,{  color:isDarkMode?colors.greyOutline: colors.grey3,}]}>{value}</Text>
+            <Text style={[styles.textColor, { color: isDarkMode ? colors.pwhite : colors.grey500, }]}>{name}:</Text>
+            <Text style={[styles.labelColor, { color: isDarkMode ? colors.greyOutline : colors.grey3, }]}>{value}</Text>
           </View>
           )}
         </View>
-    </TouchableOpacity>
-      </Card>
+      </TouchableOpacity>
+    </Card>
 
   );
 }
 
 const styles = StyleSheet.create({
-  cardTitle: { borderRadius: 10, elevation: 5, borderWidth: 0,
- },
+  cardTitle: {
+    borderRadius: 10, elevation: 5, borderWidth: 0,
+  },
   deviceTypeTitle: {
     fontSize: getFontDp(24),
     borderWidth: 1,
@@ -100,19 +102,19 @@ const styles = StyleSheet.create({
     marginBottom: getHeightDp(10)
   },
   textColor: {
-   
+
     // fontWeight:'bold',
     fontSize: getFontDp(30),
   },
   labelColor: {
-  
+
     fontSize: getFontDp(30),
     marginLeft: getWidthDp(10),
   },
   deviceNameText: {
     fontSize: getFontDp(36),
     fontWeight: 'bold',
-   
+
     width: '75%'
   }
 })
