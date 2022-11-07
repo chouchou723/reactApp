@@ -142,15 +142,14 @@ export default ({ navigation }) => {
         url += `&sortType=${sorteItem.sortType}`
       }
 
-
       if (gid !== undefined) {
-        url += `&gid=${gid}`
+        url += `&dataCenterId=${gid}`
       }
       if (fid !== undefined) {
-        url += `&fid=${fid}`
+        url += `&machineRoomId=${fid}`
       }
       if (pid !== undefined) {
-        url += `&pid=${pid}`
+        url += `&cabinetId=${pid}`
       }
       if (deviceType !== undefined) {
         const deviceTypeList = deviceType.filter(item => item?.name)
