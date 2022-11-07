@@ -12,6 +12,7 @@ const ManageDetails = ({ info = {} }) => {
     deviceOwner,
     extensionLabelObj,
     deviceUseDepartmentFullName,
+    belongedToDepartmentFullName,
     deviceUseDate,
     deviceUser
   } = info
@@ -20,7 +21,7 @@ const ManageDetails = ({ info = {} }) => {
 
   const data1 = [
     { name: '资产编号', value: assetId },
-    { name: '所属部门', value: department },
+    { name: '所属部门', value: belongedToDepartmentFullName },
     { name: '资产管理标签', value: manageTag },
     { name: '资产用途', value: deviceUse },
     { name: '资产所有人', value: deviceOwner },
