@@ -80,7 +80,7 @@ export default forwardRef(({
             <View style={styles.container}>
 
               <View style={styles.deviceTypeView}>
-                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
+                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>资产类型</Text>
                 <Icon
                   style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
                   onPress={() => {
