@@ -198,15 +198,15 @@ const ZhiChanAdd = (props) => {
   const onPress = async () => {
 
     if (!zcmc) {
-      seterr1('资产名称必填')
+      seterr1('设备名称必填')
       return
     }
     if (!zclx) {
-      seterr2('资产类型必填')
+      seterr2('设备类型必填')
       return
     }
     if (!zccs) {
-      seterr3('资产厂商必填')
+      seterr3('设备厂商必填')
       return
     }
     if (errIp || errUNumber) {
@@ -269,17 +269,17 @@ const ZhiChanAdd = (props) => {
             <View style={styles.inputSty}>
               <View style={{ flexDirection: 'row' }}>
                 <Text style={styles.requiredColor}>*</Text>
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产名称</Text>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>设备名称</Text>
               </View>
               <TextInput
                 style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
-                placeholder='请输入资产名称'
+                placeholder='请输入设备名称'
                 placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
                 onChangeText={text => {
                   if (text) {
                     seterr1('')
                   } else {
-                    seterr1('资产名称必填')
+                    seterr1('设备名称必填')
                   }
                   setzcmc(text)
                 }}
@@ -298,7 +298,7 @@ const ZhiChanAdd = (props) => {
               </View>
               <TextInput
                 style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
-                placeholder='请输入资产序列号'
+                placeholder='请输入设备序列号'
                 placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
                 onChangeText={text => setxlh(text)}
                 value={xlh}
@@ -307,12 +307,12 @@ const ZhiChanAdd = (props) => {
 
             <View style={styles.inputSty}>
               <View style={{ flexDirection: 'row' }}>
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产IP</Text>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>设备IP</Text>
               </View>
               <TextInput
                 style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
 
-                placeholder='请输入资产IP'
+                placeholder='请输入设备IP'
                 placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
                 onChangeText={text => {
                   if (validateIP(text) || !text) {
@@ -329,12 +329,12 @@ const ZhiChanAdd = (props) => {
             <View style={styles.inputSty}>
               <View style={{ flexDirection: 'row' }}>
 
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产U数</Text>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>设备U数</Text>
               </View>
               <TextInput
                 style={[styles.inputBorder, { color: isDarkMode ? colors.greyOutline : colors.pblack }]}
 
-                placeholder='请输入资产U数'
+                placeholder='请输入设备U数'
                 placeholderTextColor={useDynamicValue(colors.grey100, colors.grey200)}
 
                 onChangeText={text => {
@@ -352,7 +352,7 @@ const ZhiChanAdd = (props) => {
             <View style={styles.selectSty}>
               <View style={{ flexDirection: 'row', }}>
                 <Text style={styles.requiredColor}></Text>
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产型号</Text>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>设备型号</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(3) }}>
                   <View style={styles.zccsView}>
 
@@ -373,7 +373,7 @@ const ZhiChanAdd = (props) => {
             <View style={styles.selectSty}>
               <View style={{ flexDirection: 'row' }}>
                 <Text style={styles.requiredColor}>*</Text>
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产类型</Text>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>设备类型</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(1) }}>
                   <View style={styles.zccsView}>
                     <Text style={[styles.zclxText, { color: isDarkMode ? zclx.length === 0 ? colors.grey200 : colors.greyOutline : zclx.length === 0 ? colors.grey100 : colors.pblack }]}>
@@ -398,7 +398,7 @@ const ZhiChanAdd = (props) => {
             <View style={styles.selectSty}>
               <View style={{ flexDirection: 'row' }}>
                 <Text style={styles.requiredColor}>*</Text>
-                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>资产厂商</Text>
+                <Text style={{ fontSize: getFontDp(30), color: isDarkMode ? colors.pwhite : colors.pblack }}>设备厂商</Text>
                 <TouchableOpacity onPressIn={() => { Keyboard.dismiss(); onselect(2) }}>
                   <View style={styles.zccsView}>
 
@@ -422,8 +422,8 @@ const ZhiChanAdd = (props) => {
 
             <View style={styles.tipView}>
               <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>说明:</Text>
-              <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>1.为保证后续可识别该资产,建议序列号和资产IP必填一个</Text>
-              <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>2.此处添加的资产默认状态为已接收</Text>
+              <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>1.为保证后续可识别该设备,建议序列号和设备IP必填一个</Text>
+              <Text style={[styles.fontSty, { color: isDarkMode ? colors.grey100 : colors.grey200 }]}>2.此处添加的设备默认状态为已接收</Text>
             </View>
 
           </View>

@@ -98,7 +98,7 @@ function MyTabs({ navigation }) {
       <Tab.Screen
         name="zichan"
         options={{
-          tabBarLabel: '资产',
+          tabBarLabel: '设备',
           tabBarLabelStyle: {
             fontSize: getFontDp(26),
             marginBottom: getHeightDp(10),
@@ -107,7 +107,7 @@ function MyTabs({ navigation }) {
 
           },
           //   headerShown: true,
-          title: '资产',
+          title: '设备',
 
           tabBarIcon: ({ color, size, focused }) => {
             // focused?testAni():'';

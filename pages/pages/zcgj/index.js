@@ -7,7 +7,7 @@ import ConfigDetails from '../components/ConfigDetails'
 const ZcGj = ({ info, navigation, queryExtensionField }) => {
 
   const index = useCapsuleButton([
-    '资产信息',
+    '设备信息',
     '配置信息',
     '管理信息',
   ], navigation)

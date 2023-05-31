@@ -107,14 +107,18 @@ export default ({ navigation }) => {
   const [arrPre, setArrPre] = useState('');
   const { compositeAnim, TabBarIcon } = useBottomAnimatedHooks(0)
   const [sources, setSources] = useState([
-    { title: '资产总数', source: img1, total: 0 },
+    { title: '设备总数', source: img1, total: 0 },
     { title: '设备纳管', source: img3, total: 0 },
     { title: '告警总数', source: img6, total: 0 },
     { title: '数据中心', source: img4, total: 0 },
     { title: '机房数量', source: img5, total: 0 },
     { title: '机柜数量', source: img2, total: 0 },
   ]);
-
+const offenAction = [
+    // {label:'设备接收',value:1,icon:"local-shipping",iconColor:'#229efd',fromTo:'deviceAccept'},
+{label:'设备上架',value:2,icon:"login",iconColor:'#1fd0a2',fromTo:'deviceUp'},
+{label:'设备下架',value:3,icon:"logout",iconColor:'#ffc801',fromTo:'deviceDown'},
+{label:'设备报废',value:4,icon:"restore-from-trash",iconColor:'#e80000',fromTo:'deviceTrash'},]
   const userInfo = userInfohooks()
 
   const colorList = [
@@ -133,7 +137,7 @@ export default ({ navigation }) => {
     '#0381ff', '#fcd818', '#f10000', '#4ad991', '#ff5f00', '#ffc800'
   ];
 
-  const checkScan = () => {//检查权限
+  const checkScan = (fromTo) => {//检查权限
     request(global.os === 'android' ? PERMISSIONS.ANDROID.CAMERA : PERMISSIONS.IOS.CAMERA).then((result) => {
       console.log(result);
       if (result !== 'granted') {
@@ -143,7 +147,7 @@ export default ({ navigation }) => {
           , message: '请在设置中开启相机权限,以便扫描二维码', confirmBtnName: "设置", fnConfirm: jumpSystem, theme: isDarkMode
         })
       } else if (result === 'granted') {
-        navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo: 'zichan_details' })
+        navigation.navigate('ScanQRCode', { fromPath: 'home', fromTo })
       }
     })
   }
@@ -171,7 +175,7 @@ export default ({ navigation }) => {
   const initChart = (res1, res2) => {//设置上中数据
     const { asset, countDateCeter, warning } = res1;
     setnaguantotal(res2);
-    setSources([{ title: '资产总数', source: img1, total: asset?.total || 0 },
+    setSources([{ title: '设备总数', source: img1, total: asset?.total || 0 },
     { title: '设备纳管', source: img3, total: res2?.total || 0 },
     { title: '告警总数', source: img6, total: warning?.total || 0 },
     { title: '数据中心', source: img4, total: countDateCeter?.datacenter || 0 },
@@ -223,7 +227,7 @@ export default ({ navigation }) => {
             name="qr-code-scanner"
             size={getFontDp(50)}
             color={isDarkMode ? colors.pwhite : colors.pblack}
-            onPress={checkScan}
+            onPress={()=>{checkScan('zichan_details')}}
           />
         }
       // pathName='home'
@@ -341,6 +345,25 @@ export default ({ navigation }) => {
           )}
         </View>
         <WaterMarkViewCom>
+          <DividerCom title="常用操作" style={{ fontWeight: 'bold' }} />
+        </WaterMarkViewCom>
+        <View style={styles.rowoper}>
+          {offenAction.map(({label,value,icon,fromTo,iconColor})=>{
+            return (
+                <View style={[styles.operView,styles.yy]}   key={value + 'oass'}>
+                     <MaterialIcons
+            name={icon}
+            size={getFontDp(50)}
+            color={iconColor}
+            onPress={()=>{checkScan(fromTo)}}
+          />
+          <Text style={{ color: isDarkMode ? colors.pwhite : colors.grey2 }}>{label}</Text>
+
+                </View>
+            )
+          })}
+        </View>
+        <WaterMarkViewCom>
           <DividerCom title="实时状况" style={{ fontWeight: 'bold' }} />
         </WaterMarkViewCom>
         <View style={styles.row2}>
@@ -456,6 +479,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignSelf: 'center',
     marginBottom: -getHeightDp(20),
+  },
+  rowoper: {
+    width: '90%',
+    flexDirection: "row",
+    // backgroundColor: '',
+    flexWrap: "wrap",
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+    paddingLeft:getWidthDp(20),
+    paddingRight:getWidthDp(20),
+},
+operView:{
+    backgroundColor:colors.pwhite,
+      height:getHeightDp(120),
+      flexBasis:'24.9%',
+    justifyContent:'center',
+    alignItems:'center',
+    borderRadius:getWidthDp(10),
   },
   row3: {
     width: '90%',

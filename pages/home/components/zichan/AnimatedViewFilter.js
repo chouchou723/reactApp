@@ -33,7 +33,7 @@ const assetStatusData =
     "id": 'receive'
   },
   {
-    "name": "已入库",
+    "name": "已迁入",
     "id": 'reserve'
   },
   {
@@ -55,7 +55,7 @@ export default forwardRef(({
   setIsOpen,
   handleSubmitSearch,
   manufacturerCascade, // 厂商型号
-  deviceClassCascade,// 资产类型
+  deviceClassCascade,// 设备类型
   dataCenterTreeCascade,
   conditions
 }, ref) => {
@@ -77,11 +77,11 @@ export default forwardRef(({
   const handleSubmit = () => {
     //
     conditions.location = locationRef.current.handleGetState()
-    // 资产状态
+    // 设备状态
     conditions.assetStatus = assetStatusRef.current.handleGetState()
     // 厂商型号
     conditions.manufacturer = manufacturerRef.current.handleGetState()
-    // 资产类型
+    // 设备类型
     conditions.deviceType = deviceTypeRef.current.handleGetState()
     // 赋值search
     handleSubmitSearch()
@@ -116,7 +116,7 @@ export default forwardRef(({
 
               <RadioPicker
                 ref={assetStatusRef}
-                title='资产状态'
+                title='设备状态'
                 data={assetStatusData}
               />
 
@@ -149,7 +149,7 @@ export default forwardRef(({
               </View>
 
               <View style={styles.deviceTypeView}>
-                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>资产类型</Text>
+                <Text style={[styles.title, { color: isDarkMode ? colors.pwhite : colors.pblack }]}>设备类型</Text>
                 <Icon
                   style={{ color: isDarkMode ? colors.pwhite : colors.pblack }}
                   onPress={() => {

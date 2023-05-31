@@ -112,7 +112,7 @@ export default (props) => {
         }
       }
       console.log('url', url)
-      LoadingUtil.showLoading('资产更新中...')
+      LoadingUtil.showLoading('设备更新中...')
       const res = await fetchApi({ url })
 
 
@@ -209,7 +209,7 @@ export default (props) => {
         shadowOpacity: 0, // remove shadow on iOS
       },
       headerTitle: () => <HeaderTool
-        title='资产'
+        title='设备'
 
         pathName='search'
         from='zichan'

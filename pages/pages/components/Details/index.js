@@ -70,29 +70,29 @@ const Details = ({ info = {} }) => {
     //   console.log(year,month,day)
   }
   const data1 = [
-    { name: '资产名称', value: deviceName },
-    { name: '资产厂商', value: manufacturer },
-    { name: '资产型号', value: productName },
-    { name: '资产IP', value: ip },
-    { name: '资产序列号', value: serialNum },
-    { name: '资产类型', value: joinDeviceType },
-    { name: '资产U数', value: deviceUNumber },
-    { name: '资产重量(KG)', value: deviceWeight },
-    { name: '资产额定功率(W)', value: deviceRatedPower },
-    { name: '资产智能标签', value: tag },
+    { name: '设备名称', value: deviceName },
+    { name: '设备厂商', value: manufacturer },
+    { name: '设备型号', value: productName },
+    { name: '设备IP', value: ip },
+    { name: '设备序列号', value: serialNum },
+    { name: '设备类型', value: joinDeviceType },
+    { name: '设备U数', value: deviceUNumber },
+    { name: '设备重量(KG)', value: deviceWeight },
+    { name: '设备额定功率(W)', value: deviceRatedPower },
+    { name: '设备智能标签', value: tag },
     { name: '投入使用日期', value: productionDate },
     { name: '使用年限', value: getUseTime(productionDate) },
-    { name: '资产责任人', value: chargePerson },
+    { name: '设备责任人', value: chargePerson },
     { name: '描述', value: description },
   ]
   const data2 = [
 
     {
-      name: '资产状态', value: [{
+      name: '设备状态', value: [{
         label: '已接收',
         value: 'receive'
       }, {
-        label: '已入库',
+        label: '已迁入',
         value: 'reserve'
       }, {
         label: '已上架',
@@ -110,8 +110,8 @@ const Details = ({ info = {} }) => {
     { name: '供电状态', value: +info?.powerSupplyStatus === 1 ? '已上电' : '未上电' },
     { name: '业务状态', value: +info?.bussinessStatus == 1 ? '已上线' : '未上线' },
     { name: '关联业务', value: joinBussiness },
-    // { name: '资产序列号', value: serialNum },
-    // { name: '资产类型', value: joinDeviceType },
+    // { name: '设备序列号', value: serialNum },
+    // { name: '设备类型', value: joinDeviceType },
     { name: '维保信息', value: +info?.maintenanceStatus == 1 ? '已填写' : '未填写' },
     {
       name: '维保状态', color: info.maintenanceDeadLineStatus === 'passed' ? colors.critical :

@@ -8,6 +8,7 @@ import {
   PermissionsAndroid,
   Dimensions,
   View,
+  Alert,
 } from 'react-native';
 import { Text } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -20,9 +21,10 @@ import { AlertModal } from '@components/Modal'
 
 const ScanQRCode = (props) => {
   const { navigation, route } = props
-  const { fromTo } = route.params;
-  // const [alertModalFlag, setAlertModalFlag] = useState(false);
-  // const [alertMessage, setAlertMessage] = useState('');
+  const { fromTo,cabInfo,deviceInfo } = route.params;
+  console.log(cabInfo,'cabInfocabInfocabInfo')
+  const [alertModalFlag, setAlertModalFlag] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('将二维码放入框内，即可自动扫描');
 
   const moveAnim = useRef(new Animated.Value(-2)).current;
 
@@ -51,16 +53,56 @@ const ScanQRCode = (props) => {
       }),
     ]).start(() => startAnimation());
   };
-
+const backRoute=()=>{
+    console.log(fromTo)
+    if(fromTo==='deviceUp'){//首页设备上架
+        if(!cabInfo){//代表首页过来,返回的话
+         navigation.goBack()
+            return
+        }else{
+            navigation.replace('deviceUp', { code: 'rackInfo',data:'',cabInfo,deviceInfo })
+        }
+  }else if(fromTo==='scanDevice'){//扫码设备上架
+           navigation.replace('deviceUp', { code: 'rackInfo',data:'',cabInfo,deviceInfo })
+  }else if(fromTo==='deviceDown'||fromTo==='deviceTrash'){
+    navigation.goBack()
+  }
+}
   const onBarCodeRead = (result) => {
     console.log('result', result)
     const { data, type, rawData } = result; //只要拿到data就可以了
     //扫码后的操作
     if (rawData) {
-      console.log('data', data)
-      console.log('fromTo', fromTo)
-      if (fromTo === 'zichan_details') { // object
-        navigation.replace(fromTo, { code: data })
+        console.log('data', data)
+        console.log('fromTo', fromTo)
+        if (fromTo === 'zichan_details') { // object
+            navigation.replace(fromTo, { code: data })
+        }else if(fromTo==='deviceUp'){//首页设备上架
+            if(data.indexOf('/dataCenter/queryCabinet?page=1&limit=10&pid=')===-1){//假如扫的不是机柜二维码报错
+                setAlertMessage('请扫描正确的机柜二维码!')
+                return
+            }
+        navigation.replace(fromTo, { code: 'rackInfo',data,deviceInfo })
+      }else if(fromTo==='scanDevice'){//扫码设备上架
+        if(data.indexOf('/assetManagement/queryAssetsByCondition?guid=')===-1){//假如扫的不是设备二维码报错
+            setAlertMessage('请扫描正确的设备二维码!')
+            return
+        }
+        navigation.replace('deviceUp', {code: 'deviceInfo',data ,cabInfo})
+      }else if(fromTo==='deviceDown'){//设备下架
+        if(data.indexOf('/assetManagement/queryAssetsByCondition?guid=')===-1){//假如扫的不是设备二维码报错
+            setAlertMessage('请扫描正确的设备二维码!')
+            return
+        }
+        navigation.replace('deviceDown', {code:data,state:'deviceDown'})
+
+      } else if(fromTo==='deviceTrash'){//设备报废
+        if(data.indexOf('/assetManagement/queryAssetsByCondition?guid=')===-1){//假如扫的不是设备二维码报错
+            setAlertMessage('请扫描正确的设备二维码!')
+            return
+        }
+        navigation.replace('deviceTrash', {code:data,state:'deviceTrash'})
+
       } else {
         navigation.replace(fromTo, { code: data })
       }
@@ -92,7 +134,7 @@ const ScanQRCode = (props) => {
             />
           </ImageBackground>
           <Text style={styles.rectangleText}>
-            将二维码放入框内，即可自动扫描
+            {alertMessage}
           </Text>
           {/* <View
             style={{
@@ -120,7 +162,7 @@ const ScanQRCode = (props) => {
           name="close-circle-sharp"
           size={getFontDp(120)}
           color={colors.pwhite}
-          onPress={() => navigation.goBack()}
+          onPress={backRoute}
         />
       </View>
     </View>

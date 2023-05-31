@@ -20,16 +20,16 @@ const ManageDetails = ({ info = {} }) => {
   const queryExtensionField = useFetchHooks(`/assetManagement/queryExtensionField`, [])
 
   const data1 = [
-    { name: '资产编号', value: assetId },
+    { name: '设备编号', value: assetId },
     { name: '所属部门', value: belongedToDepartmentFullName },
-    { name: '资产管理标签', value: manageTag },
-    { name: '资产用途', value: deviceUse },
-    { name: '资产所有人', value: deviceOwner },
+    { name: '设备管理标签', value: manageTag },
+    { name: '设备用途', value: deviceUse },
+    { name: '设备所有人', value: deviceOwner },
   ]
 
   const data2 = [
-    { name: '资产使用部门', value: deviceUseDepartmentFullName },
-    { name: '资产使用人', value: deviceUser },
+    { name: '设备使用部门', value: deviceUseDepartmentFullName },
+    { name: '设备使用人', value: deviceUser },
     { name: '领用日期', value: deviceUseDate },
   ]
 
@@ -43,9 +43,9 @@ const ManageDetails = ({ info = {} }) => {
     <TabNavigator key="zidee"
 
       titleItem={[
-        { name: "资产管理信息", data: data1, key: 'zjx1' },
-        { name: "资产使用信息", data: data2, key: 'zjx2' },
-        { name: "资产扩展信息", data: data3, key: 'zjx3' },
+        { name: "设备管理信息", data: data1, key: 'zjx1' },
+        { name: "设备使用信息", data: data2, key: 'zjx2' },
+        { name: "设备扩展信息", data: data3, key: 'zjx3' },
       ]}
       renderItem={data => <DetailRenderItem data={data} />}
     />

@@ -34,7 +34,7 @@ export default (renderProps, isDarkMode, index, queryExtensionField) => {
   }
   const assetText = {
     'receive': '已接收',
-    'reserve': '已入库',
+    'reserve': '已迁入',
     'onShelf': '已上架',
     'offShelf': '已下架',
     'emigrate': '已迁出',

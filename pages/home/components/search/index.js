@@ -48,7 +48,7 @@ export default (props) => {
   }[from]
 
   const placeholder = {
-    zichan: '资产名称/IP/序列号',
+    zichan: '设备名称/IP/序列号',
     jiance: '输入设备名称/序列号/IP',
     gaojing: "流水号/告警设备/设备IP/序列号",
     energy: '输入设备名称/序列号/IP',

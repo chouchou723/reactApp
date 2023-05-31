@@ -21,6 +21,8 @@ import { ScanQRCode } from '@components'
 import Search from '@/home/components/search';
 import zichanDetails from '@/home/components/zichan/deviceDetails'
 import ZhiChanAdd from '@/home/components/zichan/add'
+import ZiChanUp from '@/home/components/zichan/deviceUp'
+import ZiChanProcess from '@/home/components/zichan/deviceProcess'
 import EditPwd from '@/home/components/editPwd'
 import { navigationRef } from './RootNavigation';
 // import { GlobalContext, GlobalProvider } from './globalContext'
@@ -184,6 +186,27 @@ const RootRouteScreen = () => {
           component={ZhiChanAdd}
 
           options={{ headerShown: true, title: '资产新增' }}
+        />
+         <Stack.Screen
+          name="deviceUp"
+          //   component={ZhiChanAdd}
+          component={ZiChanUp}
+
+          options={{ headerShown: true, title: '设备上架' }}
+        />
+         <Stack.Screen
+          name="deviceDown"
+          //   component={ZhiChanAdd}
+          component={ZiChanProcess}
+
+          options={{ headerShown: true, title: '设备下架' }}
+        />
+         <Stack.Screen
+          name="deviceTrash"
+          //   component={ZhiChanAdd}
+          component={ZiChanProcess}
+
+          options={{ headerShown: true, title: '设备报废' }}
         />
         <Stack.Screen
           name="EditPwd"
