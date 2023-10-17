@@ -146,7 +146,7 @@ export default ({ navigation }) => {
   const handleSearch = (init, isSetTimeout = false) => {
     const getData = async () => {
 
-      let url = `/assetManagement/queryAssetsByCondition?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
+      let url = `/maintenance/queryDeviceMonitorPage?page=${init ? 1 : searchResult.page}&incorporateManagementStatus=1`
       const {
         manufacturer,
         location,

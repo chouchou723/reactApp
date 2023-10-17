@@ -7,7 +7,7 @@ import {
 import { Text } from '@rneui/themed'
 import { colors } from '@config'
 import Icon from 'react-native-vector-icons/Ionicons';
-import { isType, nameByServer, nameByStorages } from '@utils'
+import { isType, nameByServer, nameByStorages,nameBlade } from '@utils'
 import { TabNavigator, DetailRenderItem } from '@components/RenderItems';
 import { useFetchHooks, useCapsuleButton } from '@usehooks';
 import { getWidthDp, getHeightDp, getFontDp } from '@size';
@@ -30,9 +30,9 @@ export default (props) => {
   ], navigation)
   const [refreshurl, setRefreshurl] = useState(+(new Date()))
 
-  const info_res = useFetchHooks(`/assetManagement/queryAssetsByCondition?guid=${id}`)
+  const info_res = useFetchHooks(`/maintenance/getDeviceMonitorByGuId?guId=${id}`)
 
-  const info = Array.isArray(info_res?.data) ? info_res.data[0] : { policyArray: [] }
+  const info =(info_res?.data) ? info_res.data: { policyArray: [],innerDeviceType:'',protocolType:'',redfishVersion:'' }
 
   const warningInfo = useFetchHooks(`/warning/countWarningBySerialNum?deviceGuid=${id}&${refreshurl}`)
 
@@ -47,7 +47,6 @@ export default (props) => {
     { name: '设备IP', value: info?.ip },
     { name: '设备序列号', value: info?.serialNum },
   ]
-
   const data2 = [
     { name: '所在数据中心', value: loaction1 },
     { name: '所在机房', value: loaction2 },
@@ -57,7 +56,7 @@ export default (props) => {
 
   const data3 = [
     { name: '网络状态', value: (info.policyArray.length === 0) ? '未知' : info?.monitState === 0 ? '离线' : '在线', color: (info.policyArray.length === 0) ? colors['unknow'] : info.monitState === 0 ? colors['critical'] : colors['ok'] },
-    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '已下电' : '已上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['critical'] : colors['ok'] },
+    { name: '电源状态', value: (info.policyArray.length === 0) || info.powerState === 'Off' ? '下电' : '上电', color: (info.policyArray.length === 0) || info.powerState === 'Off' ? colors['critical'] : colors['ok'] },
     { name: '严重告警', value: warningInfo.critical, color: colors['critical'] },
     { name: '警告告警', value: warningInfo.warning, color: colors['warning'] },
     { name: '轻微告警', value: warningInfo.minor, color: colors['minor'] },
@@ -81,8 +80,7 @@ export default (props) => {
   }
 
   if (index === 1 && Object.keys(partsObj).length > 1) {
-
-    const obj = deviceType.split('-')[0] === '1' ? nameByServer : nameByStorages
+    const obj = (info.innerDeviceType.indexOf('1-6')===0?nameBlade:(info.protocolType==='ipmi'||info.redfishVersion||info.innerDeviceType.indexOf('1')===0) ? nameByServer : nameByStorages)
 
     return <ScrollView
       showsVerticalScrollIndicator={false}

@@ -27,7 +27,7 @@ const ScanQRCode = (props) => {
   const [alertMessage, setAlertMessage] = useState('将二维码放入框内，即可自动扫描');
 
   const moveAnim = useRef(new Animated.Value(-2)).current;
-
+const barCodeTypeList = fromTo==='deviceAccept'?[RNCamera.Constants.BarCodeType.code128,RNCamera.Constants.BarCodeType.code39,RNCamera.Constants.BarCodeType.code39mod43,RNCamera.Constants.BarCodeType.code93]:[RNCamera.Constants.BarCodeType.qr]
   useEffect(() => {
 
     startAnimation();
@@ -40,7 +40,7 @@ const ScanQRCode = (props) => {
   const startAnimation = () => {
     Animated.sequence([
       Animated.timing(moveAnim, {
-        toValue: 300,
+        toValue: fromTo==='deviceAccept'?100:300,
         duration: 1500,
         easing: Easing.linear,
         useNativeDriver: false,
@@ -64,12 +64,15 @@ const backRoute=()=>{
         }
   }else if(fromTo==='scanDevice'){//扫码设备上架
            navigation.replace('deviceUp', { code: 'rackInfo',data:'',cabInfo,deviceInfo })
-  }else if(fromTo==='deviceDown'||fromTo==='deviceTrash'){
+  }else if(fromTo==='deviceDown'||fromTo==='deviceTrash'||fromTo==='deviceAccept'){
     navigation.goBack()
   }
 }
   const onBarCodeRead = (result) => {
-    console.log('result', result)
+    if( result.bounds.origin[0].y<676&&result.bounds.origin[0].y>646){
+        console.log('result', result,Dimensions.get('screen').height,Dimensions.get('screen'))
+
+    }
     const { data, type, rawData } = result; //只要拿到data就可以了
     //扫码后的操作
     if (rawData) {
@@ -103,7 +106,9 @@ const backRoute=()=>{
         }
         navigation.replace('deviceTrash', {code:data,state:'deviceTrash'})
 
-      } else {
+      } else if(fromTo==='deviceAccept'){
+        // console.log()
+      }else {
         navigation.replace(fromTo, { code: data })
       }
     }
@@ -114,11 +119,17 @@ const backRoute=()=>{
 
 
       {/* <AlertModal message={alertMessage} visable={alertModalFlag} time={3000} fn={setAlertModalFlag} /> */}
+{/* <View style={fromTo==='deviceAccept'?styles.topModal:styles.topModal1}>
 
+</View>
+<View style={fromTo==='deviceAccept'?styles.bottomModal:styles.bottomModal1}>
+
+</View> */}
       <RNCamera
         autoFocus={RNCamera.Constants.AutoFocus.on} /*自动对焦*/
         style={[styles.preview]}
         captureAudio={false}
+        barCodeTypes={barCodeTypeList}
         type={RNCamera.Constants.Type.back} /*切换前后摄像头 front前back后*/
         flashMode={RNCamera.Constants.FlashMode.off} /*相机闪光模式*/
         onBarCodeRead={onBarCodeRead}>
@@ -128,7 +139,7 @@ const backRoute=()=>{
 
           <ImageBackground
             source={require('./qrcode_bg1.png')}
-            style={styles.qrcodeImg}>
+            style={fromTo==='deviceAccept'?styles.qrcodeImg1:styles.qrcodeImg}>
             <Animated.View
               style={[styles.border, { transform: [{ translateY: moveAnim }] }]}
             />
@@ -173,6 +184,44 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: 'row',
+  },
+  topModal:{
+    position:'absolute',
+    width: '100%',
+    height:'50%',
+    top:0,
+    backgroundColor: 'transparent',
+    transform:[{translateY:-getHeightDp(120)}],
+    zIndex:10
+  },
+  topModal1:{
+    position:'absolute',
+    width: '100%',
+    height:'50%',
+    top:0,
+    backgroundColor: 'transparent',
+    transform:[{translateY:-getHeightDp(320)}],
+    zIndex:10
+  },
+  bottomModal:{
+    position:'absolute',
+    width: '100%',
+    height:'50%',
+    bottom:0,
+    backgroundColor: 'transparent',
+    transform:[{translateY:getHeightDp(120)}],
+
+    zIndex:10
+  },
+  bottomModal1:{
+    position:'absolute',
+    width: '100%',
+    height:'50%',
+    bottom:0,
+    backgroundColor: 'transparent',
+    transform:[{translateY:getHeightDp(320)}],
+
+    zIndex:10
   },
   preview: {
     flex: 1,
@@ -220,6 +269,12 @@ const styles = StyleSheet.create({
   qrcodeImg: {
     width: getWidthDp(600),
     height: getWidthDp(600),
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 10
+  },
+  qrcodeImg1:{
+    width: getWidthDp(600),
+    height: getWidthDp(200),
     backgroundColor: 'rgba(255,255,255,0.1)',
     borderRadius: 10
   },

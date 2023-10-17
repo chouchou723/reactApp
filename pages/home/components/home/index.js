@@ -115,7 +115,7 @@ export default ({ navigation }) => {
     { title: '机柜数量', source: img2, total: 0 },
   ]);
 const offenAction = [
-    // {label:'设备接收',value:1,icon:"local-shipping",iconColor:'#229efd',fromTo:'deviceAccept'},
+    {label:'设备接收',value:1,icon:"local-shipping",iconColor:'#229efd',fromTo:'deviceAccept'},
 {label:'设备上架',value:2,icon:"login",iconColor:'#1fd0a2',fromTo:'deviceUp'},
 {label:'设备下架',value:3,icon:"logout",iconColor:'#ffc801',fromTo:'deviceDown'},
 {label:'设备报废',value:4,icon:"restore-from-trash",iconColor:'#e80000',fromTo:'deviceTrash'},]

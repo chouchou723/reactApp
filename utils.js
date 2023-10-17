@@ -214,6 +214,15 @@ export const WarnningsKeyToValue = {
   Minor: "轻微",
 }
 
+export const nameBlade= {
+    managerBlade:'管理刀片',
+    serverBlade:'服务器刀片',
+    cpu:'处理器',
+    memory:'内存',
+    connectBlade:'连接刀片',
+    power:'电源',
+    fans:'风扇',
+}
 export const nameByServer = {
   cpu: '处理器',
   memory: '内存',

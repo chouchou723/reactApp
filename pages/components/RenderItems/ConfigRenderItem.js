@@ -6,7 +6,60 @@ import { useDarkMode } from 'react-native-dynamic';
 
 import { Empty } from '@/components';
 const titles = {
-    server2: {
+    serverA: {
+        label: [
+            '名称',
+            '序列号',
+            '厂商',
+            '产品名',
+            '型号',
+            '固件版本',
+            'MAC地址',
+            '硬件版本',
+            '生产日期'
+        ], props: ['name', 'serialNumber', 'manufacturer', 'productName', 'model','firmwareVersion', 'macAddress', 'hardwareVersion','productionDate']
+    }, serverB: {
+        label: [
+            '名称',
+            '序列号',
+            '厂商',
+            '产品名',
+            '型号',
+            '固件版本',
+            '硬件版本',
+            'BIOS版本'
+        ], props: ['name', 'serialNumber', 'manufacturer', 'productName','model', 'firmwareVersion', 'hardwareVersion', 'biosVersion']
+    }, serverBcpu: {
+        label: [
+            '所属刀片',
+            '名称',
+            '厂商',
+            '型号',
+            '主频(MHz)'
+        ], props: ['belong','name',  'manufacturer','model', 'frequencyMHz']
+    }, serverBmem: {
+        label: [
+            '所属刀片',
+            '名称',
+            '类型',
+            '容量(MB)',
+            '主频(MHz)'
+        ], props: ['belong','name', 'memoryDeviceType', 'capacityMiB','operatingSpeedMhz']
+    },
+    
+    serverC: {
+        label: [
+            '名称',
+            '序列号',
+            '厂商',
+            '产品名',
+            '型号',
+            'MAC',
+            '固件版本',
+            '硬件版本',
+            '生产日期'
+        ], props: ['name', 'serialNumber', 'manufacturer','productName', 'model', 'macAddress', 'firmwareVersion', 'hardwareVersion','productionDate']
+    },server2: {
         label: [
             '名称',
             '序列号',
@@ -52,6 +105,15 @@ const titles = {
             '端口数',
             '位置',
         ], props: ['name', 'serialNumber', 'networkTechnology', 'manufacturer', 'model', 'cardManufacturer', 'cardModel', 'networkPortCount', 'position']
+    },
+    serverNet: {
+        label: [
+            '所属网卡',
+            '端口号',
+            '端口类型',
+            'MAC地址',
+            '速率(Gbps)'
+        ], props: ['belong', 'physicalPortNumber', 'portType', 'wwpn', 'linkSpeedGbps']
     },
     server6: {
         label: [
